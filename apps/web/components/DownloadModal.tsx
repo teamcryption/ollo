@@ -9,6 +9,7 @@ import {
   loadIndex,
   loadMotion,
   loadIcons,
+  loadIllustrationTemplates,
   nameSvg,
   svgDataUrl,
   type Category,
@@ -30,6 +31,7 @@ import { UiIcon } from './ui-icons';
 import { ANIM_FORMATS, SWATCHES, copyText, type AnimFormat } from './shared';
 import { LiveIllustration } from './LiveIllustration';
 import type { LiveMode } from '@/lib/hairline';
+import { useIllustrationTemplates } from '@/lib/lazy';
 
 export type DownloadTarget =
   | { kind: 'icon'; icon: IconEntry; list: IconEntry[]; format: AnimFormat }
@@ -78,7 +80,7 @@ export function DownloadModal({ target, ...rest }: { target: DownloadTarget; opt
     target.kind === 'icon' ? (
       <IconPanel icon={target.list[i]} index={i} count={count} go={go} initialFormat={target.format} {...rest} />
     ) : (
-      <IllustrationPanel item={target.list[i]} index={i} count={count} go={go} categories={target.categories} {...rest} />
+      <IllustrationPanel item={target.list[i]} list={target.list} index={i} count={count} go={go} categories={target.categories} {...rest} />
     );
 
   return (
@@ -536,6 +538,7 @@ function IconPanel({
 
 function IllustrationPanel({
   item,
+  list,
   index,
   count,
   go,
@@ -545,7 +548,7 @@ function IllustrationPanel({
   onToast,
   onFavourite,
   isFavourite,
-}: { item: Illustration; index: number; count: number; go: (d: number) => void; categories: Category[] } & Common) {
+}: { item: Illustration; list: Illustration[]; index: number; count: number; go: (d: number) => void; categories: Category[] } & Common) {
   const defaults = { colour: 'ink', theme: siteTheme as IllTheme, type: 'stroke' as const, fill: 1, bg: 'transparent' as IllBackground };
   const [colour, setColour] = useState(defaults.colour);
   const [custom, setCustom] = useState('#3A57FF');
@@ -559,6 +562,12 @@ function IllustrationPanel({
   const [live, setLive] = useState<LiveMode>('animated');
   const [scrollBox, setScrollBox] = useState<HTMLElement | null>(null);
   const motion: IllMotion = item.live ? 'still' : motionPick;
+  // this item's templates (and its neighbours', so ← → are instant) load on demand
+  const ready = useIllustrationTemplates([item]);
+  useEffect(() => {
+    loadIllustrationTemplates([index - 1, index + 1].map((k) => list[(k + count) % count]?.n).filter(Boolean) as string[]).catch(() => {});
+  }, [index, count, list]);
+  const ensure = () => loadIllustrationTemplates([item.n]).catch(() => {});
 
   const reset = () => {
     setColour(defaults.colour);
@@ -585,6 +594,7 @@ function IllustrationPanel({
   const desc = item.g ? `${item.t} scene, isometric. Tags: ${item.g.split(' ').slice(0, 4).join(', ')}.` : `${item.t} scene, isometric.`;
 
   const doDownload = async () => {
+    await ensure();
     if (format === 'lottie') {
       onToast(await save(`${item.n}.json`, JSON.stringify(illLottie()), 'application/json'));
     } else if (format === 'png') {
@@ -594,6 +604,7 @@ function IllustrationPanel({
     }
   };
   const doCopy = async () => {
+    await ensure();
     if (format === 'lottie') {
       onToast((await copyText(JSON.stringify(illLottie()))) ? 'Lottie JSON copied to clipboard' : 'Copy failed');
       return;
@@ -633,7 +644,7 @@ function IllustrationPanel({
           ) : (
             <div className="ill-stage">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={svgDataUrl(previewSvg)} alt={item.t} />
+              {ready && <img src={svgDataUrl(previewSvg)} alt={item.t} />}
             </div>
           )}
           <button className="modal-nav-in modal-next-in only-phone" aria-label="Next" onClick={() => go(1)}>

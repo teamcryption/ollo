@@ -56,28 +56,80 @@ export type Illustration = {
   a?: number;
 };
 
-/** Where the JSON lives: /data/ on the site, data/ next to the published preview page. */
-const DATA = (typeof window !== 'undefined' && (window as unknown as { __OLLO__?: { data?: string } }).__OLLO__?.data) || '/data/';
+/* Two data sources:
+   - API mode (default): the ollo API Worker (docs/backend/ARCHITECTURE.md). Slim lists up front,
+     heavy payloads (icon SVGs, illustration templates, Hairline figures) per item, on demand.
+   - Legacy static mode: when window.__OLLO__.data is set (the published preview page, the Figma
+     plugin), the static JSON written by scripts/build-data.mjs is read from there, as before. */
+type OlloGlobal = { data?: string; api?: string };
+const OLLO = typeof window !== 'undefined' ? (window as unknown as { __OLLO__?: OlloGlobal }).__OLLO__ : undefined;
+/** The deployed API Worker; NEXT_PUBLIC_OLLO_API or window.__OLLO__.api override it. */
+export const DEFAULT_API = 'https://ollo-api.resentric.workers.dev';
+/** Static data folder (legacy mode only). */
+const DATA = OLLO?.data || '/data/';
+/** True when reading the static files instead of the API. */
+export const STATIC_DATA = !!OLLO?.data;
+function envApi(): string | undefined {
+  // Next inlines this at build time; other bundles (preview page, Figma plugin) have no `process`
+  try {
+    return process.env.NEXT_PUBLIC_OLLO_API || undefined;
+  } catch {
+    return undefined;
+  }
+}
+export const API = (OLLO?.api ?? envApi() ?? DEFAULT_API).replace(/\/+$/, '');
 
 const cache = new Map<string, Promise<unknown>>();
+function get(url: string) {
+  return fetch(url).then((r) => {
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    return r;
+  });
+}
 function load<T>(url: string): Promise<T> {
   if (!cache.has(url)) {
-    cache.set(
-      url,
-      fetch(url).then((r) => {
-        if (!r.ok) throw new Error(`${url}: ${r.status}`);
-        return r.json();
-      }),
-    );
+    const p = get(url).then((r) => r.json());
+    // a failed request may be retried later
+    p.catch(() => cache.delete(url));
+    cache.set(url, p);
   }
   return cache.get(url) as Promise<T>;
 }
+/** Text resource (the Hairline kernel), cached like load(). */
+export function loadText(url: string): Promise<string> {
+  if (!cache.has(url)) {
+    const p = get(url).then((r) => r.text());
+    p.catch(() => cache.delete(url));
+    cache.set(url, p);
+  }
+  return cache.get(url) as Promise<string>;
+}
+/** Uncached JSON GET (per-item batches; the callers keep their own caches). */
+export const fetchJson = <T,>(url: string): Promise<T> => get(url).then((r) => r.json() as Promise<T>);
+
+/** Splits a list into runs of at most n. */
+const runs = <T,>(list: T[], n: number) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
+
+/** Memoised promise that forgets a failure, so the next call retries (network blip, API deploy). */
+function retryable<T>(p: Promise<T>, reset: () => void): Promise<T> {
+  p.catch(reset);
+  return p;
+}
+
 let indexPromise: Promise<Index> | null = null;
 export const loadIndex = () =>
-  (indexPromise ??= load<Index>(`${DATA}index.json`).then((d) => {
-    for (const i of d.icons) i.a = i.mi === undefined ? 0 : 1;
-    return d;
-  }));
+  (indexPromise ??= retryable(
+    load<Index>(STATIC_DATA ? `${DATA}index.json` : `${API}/v1/index`).then((d) => {
+      for (const i of d.icons) {
+        i.a = i.mi === undefined ? 0 : 1;
+        // API entries carry no chunk number (paths come per icon)
+        if (i.k === undefined) i.k = 0;
+      }
+      d.chunks ??= 0;
+      return d;
+    }),
+    () => (indexPromise = null),
+  ));
 
 /* Icon paths live in chunk files (scripts/build-data.mjs): o<k>.json holds the shared paths and
    the light/regular/bold/duotone path lists, f<k>.json the fill paths. Only the chunks of the
@@ -103,8 +155,37 @@ function decode(name: string, style: IconStyle, attrs: string[], o: OutlineChunk
   return SVG_OPEN + list.map(([p, a]) => `<path d="${typeof p === 'number' ? rec.d![p] : p}"${attrs[a]}/>`).join('') + '</svg>';
 }
 
-/** SVGs of the given icons in one style; fetches only the chunks they live in. */
+/* API mode: SVGs come per icon from /v1/icons/svg (decoded server-side exactly like decode()).
+   `pending` holds the in-flight request of each `${style}:${name}` so concurrent callers share it. */
+const pending = new Map<string, Promise<void>>();
+const SVG_BATCH = 200;
+async function loadIconsApi(icons: IconEntry[], style: IconStyle): Promise<Record<string, string>> {
+  const want = [...new Set(icons.map((i) => i.n))];
+  const missing = want.filter((n) => !rendered.has(`${style}:${n}`) && !pending.has(`${style}:${n}`)).sort();
+  for (const names of runs(missing, SVG_BATCH)) {
+    const req = fetchJson<Record<string, string>>(`${API}/v1/icons/svg?style=${style}&names=${names.map(encodeURIComponent).join(',')}`).then(
+      (got) => {
+        for (const [n, svg] of Object.entries(got)) if (svg) rendered.set(`${style}:${n}`, svg);
+      },
+    );
+    const done = req.finally(() => {
+      for (const n of names) pending.delete(`${style}:${n}`);
+    });
+    for (const n of names) pending.set(`${style}:${n}`, done);
+  }
+  const waits = new Set(want.map((n) => pending.get(`${style}:${n}`)).filter(Boolean) as Promise<void>[]);
+  await Promise.all(waits);
+  const out: Record<string, string> = {};
+  for (const n of want) {
+    const svg = rendered.get(`${style}:${n}`);
+    if (svg) out[n] = svg;
+  }
+  return out;
+}
+
+/** SVGs of the given icons in one style; fetches only the chunks (static) or icons (API) on screen. */
 export async function loadIcons(icons: IconEntry[], style: IconStyle): Promise<Record<string, string>> {
+  if (!STATIC_DATA) return loadIconsApi(icons, style);
   const index = await loadIndex();
   const chunks = [...new Set(icons.map((i) => i.k))];
   const kind = style === 'fill' ? 'f' : 'o';
@@ -128,11 +209,14 @@ export async function loadIcons(icons: IconEntry[], style: IconStyle): Promise<R
 /** Motion spec per icon name (59k icons share a few hundred recipes in motion.json). */
 let motionPromise: Promise<Record<string, MotionSpec>> | null = null;
 export const loadMotion = () =>
-  (motionPromise ??= Promise.all([loadIndex(), load<MotionSpec[]>(`${DATA}motion.json`)]).then(([index, table]) => {
-    const out: Record<string, MotionSpec> = {};
-    for (const i of index.icons) if (i.mi !== undefined) out[i.n] = table[i.mi];
-    return out;
-  }));
+  (motionPromise ??= retryable(
+    Promise.all([loadIndex(), load<MotionSpec[]>(STATIC_DATA ? `${DATA}motion.json` : `${API}/v1/motion`)]).then(([index, table]) => {
+      const out: Record<string, MotionSpec> = {};
+      for (const i of index.icons) if (i.mi !== undefined) out[i.n] = table[i.mi];
+      return out;
+    }),
+    () => (motionPromise = null),
+  ));
 /** Fill and Duotone of a live (Hairline) illustration, derived from its Stroke still — the data
  *  ships Stroke only to keep illustrations.json small. Mirrors hlStyles in scripts/build-data.mjs:
  *  Fill = faces in {{primary}}, lines and dots knocked out in {{background}};
@@ -147,17 +231,79 @@ export function hairlineStyles(stroke: string): { fill: string; duotone: string 
   const duotone = body.replace(/fill="\{\{background\}\}"/g, 'fill="{{secondary}}"');
   return { fill: head + fill, duotone: head + duotone };
 }
+/** Stroke → derived Fill and Duotone for live figures, as the list has always done. */
+function completeTypes(it: Illustration) {
+  if (it.live && it.types.stroke && !it.types.fill) Object.assign(it.types, hairlineStyles(it.types.stroke));
+}
 let illPromise: Promise<Illustration[]> | null = null;
+/** Every illustration's meta (n, t, c, g, live, a, motion). In API mode `types` starts empty and is
+ *  filled per item by loadIllustrationTemplates; the static files carry the templates inline. */
 export const loadIllustrations = () =>
-  (illPromise ??= load<Illustration[] | { parts: number }>(`${DATA}illustrations.json`).then(async (d) => {
-    // The preview build splits the list into ill/i<k>.json parts (each upload has a size cap).
-    const items = Array.isArray(d)
-      ? d
-      : (await Promise.all(Array.from({ length: d.parts }, (_, k) => load<Illustration[]>(`${DATA}ill/i${k}.json`)))).flat();
-    for (const it of items) if (it.live && it.types.stroke && !it.types.fill) Object.assign(it.types, hairlineStyles(it.types.stroke));
-    return items;
-  }));
-/** The live illustrations' engine (the Hairline kernel) and each figure's code. */
+  (illPromise ??= retryable(STATIC_DATA
+    ? load<Illustration[] | { parts: number }>(`${DATA}illustrations.json`).then(async (d) => {
+        // The preview build splits the list into ill/i<k>.json parts (each upload has a size cap).
+        const items = Array.isArray(d)
+          ? d
+          : (await Promise.all(Array.from({ length: d.parts }, (_, k) => load<Illustration[]>(`${DATA}ill/i${k}.json`)))).flat();
+        for (const it of items) {
+          completeTypes(it);
+          tplDone.add(it.n);
+        }
+        return items;
+      })
+    : load<Illustration[]>(`${API}/v1/illustrations`).then((items) => {
+        for (const it of items) it.types ??= {};
+        return items;
+      }), () => (illPromise = null)));
+
+/* Illustration templates (API mode), filled into the cached list's own objects. Requests made in
+   the same tick are merged into batches of ≤ 100 names; each name is requested once. */
+const tplDone = new Set<string>();
+const tplPending = new Map<string, Promise<void>>();
+let tplQueue: { names: Set<string>; flush: Promise<void> } | null = null;
+const TPL_BATCH = 100;
+/** True once the item's templates are in `item.types`. */
+export const hasTemplates = (it: Illustration) => tplDone.has(it.n) || Object.keys(it.types ?? {}).length > 0;
+export async function loadIllustrationTemplates(names: string[]): Promise<void> {
+  const list = await loadIllustrations();
+  if (STATIC_DATA) return;
+  const byName = new Map(list.map((it) => [it.n, it]));
+  for (const n of names) {
+    if (tplDone.has(n) || tplPending.has(n) || !byName.has(n)) continue;
+    if (!tplQueue) {
+      const q = { names: new Set<string>(), flush: Promise.resolve() };
+      q.flush = new Promise<void>((r) => setTimeout(r, 0)).then(async () => {
+        tplQueue = null;
+        await Promise.all(
+          runs([...q.names].sort(), TPL_BATCH).map(async (batch) => {
+            try {
+              const got = await fetchJson<Record<string, Partial<Record<IllustrationType, string>>>>(
+                `${API}/v1/illustrations/templates?names=${batch.map(encodeURIComponent).join(',')}`,
+              );
+              for (const n of batch) {
+                const it = byName.get(n), t = got[n];
+                if (!it || !t) continue;
+                Object.assign(it.types, t);
+                completeTypes(it);
+                tplDone.add(n);
+              }
+            } catch (e) {
+              console.warn('ollo: illustration templates', e); // left unloaded; asked again on next use
+            } finally {
+              for (const n of batch) tplPending.delete(n);
+            }
+          }),
+        );
+      });
+      tplQueue = q;
+    }
+    tplQueue.names.add(n);
+    tplPending.set(n, tplQueue.flush);
+  }
+  await Promise.all(new Set(names.map((n) => tplPending.get(n)).filter(Boolean) as Promise<void>[]));
+}
+
+/** The live illustrations' engine (the Hairline kernel) and each figure's code (static mode). */
 export const loadHairline = () => load<{ kernel: string; figures: Record<string, { code: string }> }>(`${DATA}hairline.json`);
 
 /** Relevance search (lib/search.ts). */

@@ -20,6 +20,7 @@ import {
 } from '@/lib/data';
 import { usePhone, type Theme } from '@/lib/hooks';
 import { illustrationSvg } from '@/lib/illustration';
+import { useIllustrationTemplates } from '@/lib/lazy';
 import { LibIcon, useLibraryIcons } from '@/lib/libraryIcons';
 import { BrandMark, type BrandId } from './BrandMarks';
 import { FigmaMark } from './Account';
@@ -464,7 +465,8 @@ function useShowcaseIllustrations(list: Illustration[] | null, n: number) {
 }
 
 function IllView({ item, type, theme, className }: { item?: Illustration; type: IllustrationType; theme: Theme; className?: string }) {
-  const svg = useMemo(() => (item ? illustrationSvg(item, { type, theme, colour: null, background: 'transparent' }) : ''), [item, type, theme]);
+  const ready = useIllustrationTemplates([item]);
+  const svg = useMemo(() => (item && ready ? illustrationSvg(item, { type, theme, colour: null, background: 'transparent' }) : ''), [item, ready, type, theme]);
   return <span className={`lp-ill${className ? ' ' + className : ''}`} dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 

@@ -1,7 +1,8 @@
 'use client';
 // Illustrations screen (Figma 33:4883 desktop, 38:11748 tablet, 36:8623 phone).
 import { useEffect, useMemo, useState } from 'react';
-import { fmt, loadIllustrations, searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
+import { fmt, loadIllustrations, loadIllustrationTemplates, searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
+import { useIllustrationTemplates, useNearViewport } from '@/lib/lazy';
 import { illustrationSvg, type IllTheme } from '@/lib/illustration';
 import type { LiveMode } from '@/lib/hairline';
 import { LiveIllustration } from './LiveIllustration';
@@ -334,8 +335,9 @@ export function Illustrations({
                 type={s.type}
                 theme={effTheme}
                 colour={hex}
-                onOpen={() => {
+                onOpen={async () => {
                   if (!IN_FIGMA) return onOpen({ kind: 'illustration', item, list, categories: s.categories });
+                  await loadIllustrationTemplates([item.n]).catch(() => {});
                   // Figma plugin: insert as a component with a Type variant (Free: Stroke; Pro: + Fill, Duotone).
                   const types = (['stroke', 'fill', 'duotone'] as IllType[]).filter((t) => item.types[t] && (figmaPro() || t === 'stroke'));
                   const label = (t: IllType) => t[0].toUpperCase() + t.slice(1);
@@ -371,32 +373,40 @@ export function Illustrations({
 
 /** A live tile (Interactive, Scroll): the figure itself, answering the pointer or the page's scroll. */
 function IllCard({ item, live, animate, type, theme, colour, onOpen }: { item: Illustration; live: LiveMode | null; animate: boolean; type: IllType; theme: IllTheme; colour: string | null; onOpen: () => void }) {
-  if (live) {
-    return (
-      <div className="ill-card">
-        <span className="ill-tile is-live" onClick={onOpen}>
-          <LiveIllustration name={item.n} mode={live} style={type} theme={theme} colour={colour} />
-        </span>
-        <button className="ill-name ill-name-btn" onClick={onOpen} aria-label={`${item.t}, open download options`}>
-          {item.t}
-        </button>
-      </div>
-    );
-  }
+  if (live) return <LiveCard item={item} live={live} type={type} theme={theme} colour={colour} onOpen={onOpen} />;
   return <StillCard item={item} animate={animate} type={type} theme={theme} colour={colour} onOpen={onOpen} />;
+}
+
+/** The figure (and its code) loads once the tile nears the viewport. */
+function LiveCard({ item, live, type, theme, colour, onOpen }: { item: Illustration; live: LiveMode; type: IllType; theme: IllTheme; colour: string | null; onOpen: () => void }) {
+  const [ref, near] = useNearViewport<HTMLDivElement>();
+  return (
+    <div className="ill-card" ref={ref}>
+      <span className="ill-tile is-live" onClick={onOpen}>
+        {near && <LiveIllustration name={item.n} mode={live} style={type} theme={theme} colour={colour} />}
+      </span>
+      <button className="ill-name ill-name-btn" onClick={onOpen} aria-label={`${item.t}, open download options`}>
+        {item.t}
+      </button>
+    </div>
+  );
 }
 
 /** A still tile; a live illustration plays its animation while the pointer is over it. */
 function StillCard({ item, animate, type, theme, colour, onOpen }: { item: Illustration; animate: boolean; type: IllType; theme: IllTheme; colour: string | null; onOpen: () => void }) {
   const [hover, setHover] = useState(false);
-  const still = useMemo(() => illustrationSvg(item, { type, theme, colour }), [item, type, theme, colour]);
+  // the template loads as the tile nears the viewport; until then the tile shows its loading state
+  const [ref, near] = useNearViewport<HTMLButtonElement>();
+  const ready = useIllustrationTemplates([item], near);
+  const still = useMemo(() => (ready ? illustrationSvg(item, { type, theme, colour }) : ''), [ready, item, type, theme, colour]);
   const moving = useMemo(
-    () => (animate && hover && item.motion ? illustrationSvg(item, { type, theme, colour, motion: 'float' }) : null),
-    [animate, hover, item, type, theme, colour],
+    () => (ready && animate && hover && item.motion ? illustrationSvg(item, { type, theme, colour, motion: 'float' }) : null),
+    [ready, animate, hover, item, type, theme, colour],
   );
   const playing = animate && hover && !!item.live;
   return (
     <button
+      ref={ref}
       className="ill-card"
       onClick={onOpen}
       onMouseEnter={() => setHover(true)}
@@ -405,13 +415,13 @@ function StillCard({ item, animate, type, theme, colour, onOpen }: { item: Illus
       onBlur={() => setHover(false)}
       aria-label={`${item.t}, open download options`}
     >
-      <span className={`ill-tile theme-${theme}${playing ? ' is-live' : ''}`}>
+      <span className={`ill-tile theme-${theme}${playing ? ' is-live' : ''}${!ready && !playing ? ' is-skeleton' : ''}`}>
         {playing ? (
           <LiveIllustration name={item.n} mode="animated" style={type} theme={theme} colour={colour} />
-        ) : (
+        ) : ready ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img src={svgDataUrl(moving ?? still)} alt="" />
-        )}
+        ) : null}
       </span>
       <span className="ill-name">{item.t}</span>
     </button>

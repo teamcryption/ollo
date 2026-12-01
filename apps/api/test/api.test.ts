@@ -1,0 +1,216 @@
+import { applyD1Migrations, createExecutionContext, env, waitOnExecutionContext } from 'cloudflare:test';
+import { beforeAll, describe, expect, it } from 'vitest';
+import worker from '../src/index';
+import fixtureSql from './fixture.sql?raw';
+import currentJson from './fixture/r2/current.json?raw';
+import indexJson from './fixture/r2/v/test-1/index.json?raw';
+import motionJson from './fixture/r2/v/test-1/motion.json?raw';
+import illustrationsJson from './fixture/r2/v/test-1/illustrations.json?raw';
+import expected from './fixture/expected.json';
+
+const V = expected.version;
+const STYLES = ['light', 'regular', 'bold', 'duotone', 'fill'] as const;
+type Svgs = Record<string, Record<(typeof STYLES)[number], string | undefined>>;
+const svgs = expected.svg as unknown as Svgs;
+
+async function call(path: string, init?: RequestInit): Promise<Response> {
+  const ctx = createExecutionContext();
+  const res = await worker.fetch(new Request(`https://api.test${path}`, init), env, ctx);
+  await waitOnExecutionContext(ctx);
+  return res;
+}
+async function get<T = any>(path: string): Promise<{ res: Response; body: T }> {
+  const res = await call(path);
+  const text = await res.text();
+  let body: any = text;
+  if ((res.headers.get('content-type') ?? '').includes('json')) body = JSON.parse(text);
+  return { res, body };
+}
+
+beforeAll(async () => {
+  await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
+  await env.DB.exec(fixtureSql.trim());
+  await env.ASSETS.put('current.json', currentJson);
+  await env.ASSETS.put(`v/${V}/index.json`, indexJson);
+  await env.ASSETS.put(`v/${V}/motion.json`, motionJson);
+  await env.ASSETS.put(`v/${V}/illustrations.json`, illustrationsJson);
+});
+
+describe('version + snapshots', () => {
+  it('/v1/version', async () => {
+    const { res, body } = await get('/v1/version');
+    expect(res.status).toBe(200);
+    expect(body).toEqual({ version: V, counts: expected.counts, updated_at: '2026-12-02T00:00:00.000Z' });
+    expect(res.headers.get('cache-control')).toBe('public, max-age=30');
+    expect(res.headers.get('access-control-allow-origin')).toBe('*');
+  });
+
+  it.each([
+    ['/v1/index', indexJson],
+    ['/v1/motion', motionJson],
+    ['/v1/illustrations', illustrationsJson],
+  ])('%s streams the R2 snapshot byte-for-byte', async (path, raw) => {
+    const res = await call(path);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('application/json; charset=utf-8');
+    expect(res.headers.get('etag')).toBe(`"${V}"`);
+    expect(res.headers.get('vary')).toBe('Accept-Encoding');
+    expect(await res.text()).toBe(raw);
+  });
+
+  it('/v1/categories', async () => {
+    const { body } = await get('/v1/categories');
+    expect(body.length).toBe(43);
+    expect(body[0]).toEqual({ id: 'interface', title: 'Interface', count: 1665 });
+  });
+});
+
+describe('/v1/icons/svg', () => {
+  it.each(STYLES)('matches web decode() for every fixture icon in %s', async (style) => {
+    const { res, body } = await get(`/v1/icons/svg?style=${style}&names=${expected.names.join(',')}`);
+    expect(res.status).toBe(200);
+    const want: Record<string, string> = {};
+    for (const n of expected.names) if (svgs[n]![style]) want[n] = svgs[n]![style]!;
+    expect(body).toEqual(want);
+  });
+
+  it('home in all 5 styles equals decode() of the static files', async () => {
+    for (const style of STYLES) {
+      const { body } = await get(`/v1/icons/svg?style=${style}&names=home`);
+      expect(body.home).toBe(svgs.home![style]);
+      expect(body.home).toMatch(/^<svg viewBox="0 0 24 24"/);
+    }
+  });
+
+  it('dedupes, trims and omits unknown names; defaults to regular', async () => {
+    const { body } = await get('/v1/icons/svg?names=home,%20home,nope-icon,,bell');
+    expect(Object.keys(body)).toEqual(['home', 'bell']);
+    expect(body.home).toBe(svgs.home!.regular);
+  });
+
+  it('handles > 100 names (D1 batch split)', async () => {
+    const names = [...Array.from({ length: 180 }, (_, i) => `missing-${i}`), 'home', 'user'];
+    const { res, body } = await get(`/v1/icons/svg?style=bold&names=${names.join(',')}`);
+    expect(res.status).toBe(200);
+    expect(body).toEqual({ home: svgs.home!.bold, user: svgs.user!.bold });
+  });
+
+  it.each([
+    ['?style=thin&names=home', 400],
+    ['?style=regular', 400],
+    ['?names=Home', 400],
+    ['?names=home;drop', 400],
+    [`?names=${'a'.repeat(81)}`, 400],
+    [`?names=${Array.from({ length: 201 }, (_, i) => `i${i}`).join(',')}`, 400],
+  ])('rejects %s', async (qs, status) => {
+    const { res, body } = await get(`/v1/icons/svg${qs}`);
+    expect(res.status).toBe(status);
+    expect(typeof body.error).toBe('string');
+    expect(res.headers.get('access-control-allow-origin')).toBe('*');
+  });
+});
+
+describe('/v1/icons/:name', () => {
+  it('returns meta, motion and all styles', async () => {
+    const { res, body } = await get('/v1/icons/home');
+    expect(res.status).toBe(200);
+    expect(body).toMatchObject({ n: 'home', t: 'Home', c: 'navigation', m: 'draw' });
+    expect(body.motion).toMatchObject({ duration: expect.any(Number), tracks: expect.any(Array) });
+    for (const s of STYLES) expect(body.svg[s]).toBe(svgs.home![s]);
+  });
+  it('motion is null when the icon has none', async () => {
+    const { body } = await get('/v1/icons/user');
+    expect(body.motion).toBeNull();
+    expect(body.m).toBeUndefined();
+  });
+  it('404 for unknown, 400 for invalid', async () => {
+    expect((await call('/v1/icons/does-not-exist')).status).toBe(404);
+    expect((await call('/v1/icons/Bad_Name')).status).toBe(400);
+  });
+});
+
+describe('/v1/search', () => {
+  it.each(Object.entries(expected.searches))('q=%j matches apps/web/lib/search.ts', async (q, names) => {
+    const { body } = await get(`/v1/search?q=${encodeURIComponent(q)}&limit=500`);
+    expect(body.total).toBe(names.length);
+    expect(body.items.map((i: { n: string }) => i.n)).toEqual(names);
+  });
+  it('items carry {n,t,c,g,m,b}; limit + offset page', async () => {
+    const { body } = await get('/v1/search?q=&limit=2&offset=1');
+    expect(body.total).toBe(expected.names.length);
+    expect(body.items.map((i: { n: string }) => i.n)).toEqual(expected.searches['']!.slice(1, 3));
+    expect(Object.keys(body.items[0]).sort()).toEqual(['c', 'g', 'n', 't']);
+    const { body: b2 } = await get('/v1/search?q=bell');
+    expect(b2.items[0]).toEqual({ n: 'bell', t: 'Bell', c: 'notifications', g: 'notification alert alarm reminder', m: 'wiggle' });
+  });
+  it('collection filter', async () => {
+    const { body } = await get('/v1/search?collection=notifications');
+    expect(body.items.every((i: { c: string }) => i.c === 'notifications')).toBe(true);
+    expect(body.items.map((i: { n: string }) => i.n)).toContain('bell');
+    const { body: none } = await get('/v1/search?collection=nope');
+    expect(none).toEqual({ total: 0, items: [] });
+  });
+  it('limit is capped at 500, bad params rejected', async () => {
+    expect((await call('/v1/search?limit=9999')).status).toBe(200);
+    expect((await call('/v1/search?limit=abc')).status).toBe(400);
+    expect((await call('/v1/search?offset=-1')).status).toBe(400);
+    expect((await call('/v1/search?collection=Bad!')).status).toBe(400);
+  });
+});
+
+describe('illustrations + hairline', () => {
+  it('/v1/illustrations/templates', async () => {
+    const names = Object.keys(expected.templates);
+    const { body } = await get(`/v1/illustrations/templates?names=${names.join(',')},unknown-one`);
+    expect(body).toEqual(expected.templates);
+  });
+  it('/v1/hairline/figures', async () => {
+    const { body } = await get('/v1/hairline/figures?names=petscale,magnet,nope');
+    expect(body).toEqual(expected.figures);
+  });
+  it('/v1/hairline/kernel is javascript', async () => {
+    const res = await call('/v1/hairline/kernel');
+    expect(res.headers.get('content-type')).toBe('application/javascript; charset=utf-8');
+    expect(await res.text()).toBe(expected.kernel);
+  });
+  it('templates cap at 100 names', async () => {
+    const names = Array.from({ length: 101 }, (_, i) => `x${i}`).join(',');
+    expect((await call(`/v1/illustrations/templates?names=${names}`)).status).toBe(400);
+  });
+});
+
+describe('http behaviour', () => {
+  it('OPTIONS preflight', async () => {
+    const res = await call('/v1/icons/svg', { method: 'OPTIONS' });
+    expect(res.status).toBe(204);
+    expect(res.headers.get('access-control-allow-origin')).toBe('*');
+    expect(res.headers.get('access-control-allow-methods')).toContain('GET');
+  });
+  it('cache-control depends on v', async () => {
+    expect((await call('/v1/categories')).headers.get('cache-control')).toBe('public, max-age=300, s-maxage=31536000');
+    expect((await call(`/v1/categories?v=${V}`)).headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
+    expect((await call('/v1/categories?v=old-1')).headers.get('cache-control')).toBe('public, max-age=60');
+  });
+  it('ETag / If-None-Match -> 304', async () => {
+    const res = await call('/v1/categories', { headers: { 'If-None-Match': `W/"${V}"` } });
+    expect(res.status).toBe(304);
+    expect(res.headers.get('etag')).toBe(`"${V}"`);
+    expect(res.headers.get('access-control-allow-origin')).toBe('*');
+  });
+  it('edge cache hit serves identical body', async () => {
+    const a = await call('/v1/icons/svg?names=home,bell&style=fill');
+    const b = await call('/v1/icons/svg?style=fill&names=home,bell&v=' + V);
+    expect(await b.text()).toBe(await a.text());
+  });
+  it('HEAD has no body; POST is 405; unknown path 404 with CORS', async () => {
+    const head = await call('/v1/categories', { method: 'HEAD' });
+    expect(head.status).toBe(200);
+    expect(await head.text()).toBe('');
+    const post = await call('/v1/categories', { method: 'POST' });
+    expect(post.status).toBe(405);
+    const nf = await call('/v1/nope');
+    expect(nf.status).toBe(404);
+    expect(nf.headers.get('access-control-allow-origin')).toBe('*');
+    expect(await nf.json()).toEqual({ error: 'not found' });
+  });
+});

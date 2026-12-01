@@ -1,0 +1,21 @@
+{
+  "name": "@library/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "fixture": "node test/make-fixture.mjs",
+    "test": "vitest run",
+    "db:local": "wrangler d1 migrations apply ollo-db --local && wrangler d1 execute ollo-db --local --file test/fixture.sql"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}

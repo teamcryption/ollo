@@ -17,7 +17,7 @@ import {
   type Index,
   type MotionSpec,
 } from '@/lib/data';
-import { useLocalList, useTheme } from '@/lib/hooks';
+import { useFavourites, useLocalList, useTheme } from '@/lib/hooks';
 import { Logo } from './Logo';
 import { UiIcon } from './ui-icons';
 import { IllustrationFilters, IllustrationSidebar, Illustrations, useIllustrationState } from './Illustrations';
@@ -80,7 +80,7 @@ export function Library() {
   const [sheet, setSheet] = useState<null | 'filters' | 'menu'>(null);
   const [download, setDownload] = useState<DownloadTarget | null>(null);
   const recent = useLocalList('ollo-recent', 60);
-  const favourites = useLocalList('ollo-favourites', 500);
+  const favourites = useFavourites('ollo-favourites', 500);
   const deferredQuery = useDeferredValue(query);
   // Views by URL hash so they also work on the published preview page and in the Figma plugin:
   // #home (landing), #library (?q=…&mode=icons|illustrations|animated), #subscribe / #pro (pricing),

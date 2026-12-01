@@ -1,0 +1,44 @@
+-- ollo backend schema v1 (see docs/backend/ARCHITECTURE.md)
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id TEXT PRIMARY KEY,
+  ord INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS icons (
+  n TEXT PRIMARY KEY,
+  ord INTEGER NOT NULL,
+  t TEXT NOT NULL,
+  c TEXT NOT NULL,
+  g TEXT NOT NULL DEFAULT '',
+  m TEXT,
+  b INTEGER,
+  mi INTEGER,
+  o TEXT,
+  f TEXT
+);
+CREATE INDEX IF NOT EXISTS icons_ord ON icons (ord);
+CREATE INDEX IF NOT EXISTS icons_c_ord ON icons (c, ord);
+CREATE INDEX IF NOT EXISTS icons_b ON icons (b);
+
+CREATE TABLE IF NOT EXISTS motion (id INTEGER PRIMARY KEY, spec TEXT NOT NULL);
+
+CREATE TABLE IF NOT EXISTS illustrations (
+  n TEXT PRIMARY KEY,
+  ord INTEGER NOT NULL,
+  t TEXT NOT NULL,
+  c TEXT NOT NULL,
+  g TEXT NOT NULL DEFAULT '',
+  live INTEGER,
+  a INTEGER,
+  motion TEXT,
+  stroke TEXT,
+  fill TEXT,
+  duotone TEXT
+);
+CREATE INDEX IF NOT EXISTS illustrations_ord ON illustrations (ord);
+
+CREATE TABLE IF NOT EXISTS hairline_figures (n TEXT PRIMARY KEY, code TEXT NOT NULL);
