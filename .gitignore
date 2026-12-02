@@ -8,3 +8,5 @@ packages/forge/reports/review.html
 .review/
 packages/forge/reports/fp-cache.json
 .claude/
+tools/backend/.out/
+.wrangler/

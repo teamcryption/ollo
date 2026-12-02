@@ -1,10 +1,10 @@
 // Live illustrations: runs Hairline figures (packages/hairline-figures) inside the site's cards and popup.
-// The kernel and each figure arrive as code in data/hairline.json and are started once, as scripts,
-// so a figure is exactly what its own page runs. Three ways to run one:
+// The kernel and each figure arrive as code (from the API per figure, or data/hairline.json in static
+// mode) and are started once, as scripts, so a figure is exactly what its own page runs. Three ways to run one:
 //   animated     it plays its own tour on a loop (a hand can still take over)
 //   interactive  it answers the pointer only
 //   scroll       its tour is walked by how far it has scrolled through its scroll box (the window by default)
-import { loadHairline } from './data';
+import { API, STATIC_DATA, fetchJson, loadHairline, loadText } from './data';
 import { mix } from './colour';
 import { THEME_BG, THEME_INK, type IllTheme } from './illustration';
 
@@ -35,21 +35,87 @@ function run(code: string) {
   document.head.appendChild(s);
   s.remove();
 }
+function register(name: string, code: string) {
+  const w = window as W;
+  w.__hlFigs ??= {};
+  if (w.__hlFigs[name]) return;
+  // each figure in its own scope; its closing hairline({...}) call registers it
+  run(`(() => { const hairline = (fig) => { window.__hlFigs[${JSON.stringify(name)}] = fig; };\n${code}\n})();`);
+}
 
-/** Starts the kernel and every figure once; resolves to the figures by name. */
-export function hairlineFigures() {
+/** Static mode: starts the kernel and every figure from hairline.json once; resolves to the figures by name. */
+function allFigures() {
   return (ready ??= loadHairline().then((data) => {
     const w = window as W;
     if (!w.HL) run(data.kernel);
-    w.__hlFigs ??= {};
-    for (const [name, f] of Object.entries(data.figures)) {
-      if (w.__hlFigs[name]) continue;
-      // each figure in its own scope; its closing hairline({...}) call registers it
-      run(`(() => { const hairline = (fig) => { window.__hlFigs[${JSON.stringify(name)}] = fig; };\n${f.code}\n})();`);
-    }
+    for (const [name, f] of Object.entries(data.figures)) register(name, f.code);
     w.HL!.inject(document);
-    return w.__hlFigs;
+    return (w.__hlFigs ??= {});
   }));
+}
+
+/* API mode: the kernel once from /v1/hairline/kernel, and only the figures being mounted from
+   /v1/hairline/figures. Figures asked for in the same tick share one request (≤ 100 names). */
+let kernel: Promise<void> | null = null;
+const ensureKernel = () =>
+  (kernel ??= loadText(`${API}/v1/hairline/kernel`).then(
+    (code) => {
+      const w = window as W;
+      if (!w.HL) run(code);
+      w.__hlFigs ??= {};
+      w.HL!.inject(document);
+    },
+    (e) => {
+      kernel = null;
+      throw e;
+    },
+  ));
+const figPending = new Map<string, Promise<void>>();
+let figQueue: { names: Set<string>; flush: Promise<void> } | null = null;
+const FIG_BATCH = 100;
+function requestFigures(names: string[]): Promise<void> {
+  const w = window as W;
+  for (const n of names) {
+    if (w.__hlFigs?.[n] || figPending.has(n)) continue;
+    if (!figQueue) {
+      const q = { names: new Set<string>(), flush: Promise.resolve() };
+      q.flush = Promise.all([ensureKernel(), new Promise((r) => setTimeout(r, 0))]).then(async () => {
+        figQueue = null;
+        const list = [...q.names].sort();
+        await Promise.all(
+          Array.from({ length: Math.ceil(list.length / FIG_BATCH) }, (_, i) => list.slice(i * FIG_BATCH, i * FIG_BATCH + FIG_BATCH)).map(async (batch) => {
+            try {
+              const got = await fetchJson<Record<string, string>>(`${API}/v1/hairline/figures?names=${batch.map(encodeURIComponent).join(',')}`);
+              for (const n of batch) if (got[n]) register(n, got[n]);
+            } catch (e) {
+              console.warn('ollo: hairline figures', e);
+            } finally {
+              for (const n of batch) figPending.delete(n);
+            }
+          }),
+        );
+      });
+      // the kernel failing must not leave the names stuck as pending
+      q.flush = q.flush.catch((e) => {
+        figQueue = null;
+        for (const n of q.names) figPending.delete(n);
+        console.warn('ollo: hairline kernel', e);
+      });
+      figQueue = q;
+    }
+    figQueue.names.add(n);
+    figPending.set(n, figQueue.flush);
+  }
+  return Promise.all(new Set(names.map((n) => figPending.get(n)).filter(Boolean) as Promise<void>[])).then(() => undefined);
+}
+
+/** Resolves to the registered figures by name. Static mode starts every figure; API mode loads
+ *  `names` (default: none beyond those already loaded) and the kernel. */
+export async function hairlineFigures(names: string[] = []): Promise<Record<string, Figure>> {
+  if (STATIC_DATA) return allFigures();
+  await ensureKernel();
+  await requestFigures(names);
+  return ((window as W).__hlFigs ??= {});
 }
 
 /**
@@ -73,7 +139,7 @@ export function liveStyle(style: LiveStyle, theme: IllTheme, colour: string | nu
 
 /** Mounts figure `name` into `stage`. `root` is the scroll box for scroll mode (default: the window). */
 export async function mountLive(stage: HTMLElement, name: string, mode: LiveMode, onRead: (t: string) => void, root?: HTMLElement | null) {
-  const figs = await hairlineFigures();
+  const figs = await hairlineFigures([name]);
   const fig = figs[name], HL = (window as W).HL!;
   if (!fig) return () => {};
   stage.setAttribute('data-hairline', fig.name);

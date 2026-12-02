@@ -5,7 +5,7 @@
 // Choice Card, Plan Card and Auth Showcase.
 //
 // Views are URL hashes (like #subscribe) so they also work on the published preview page and inside
-// the Figma plugin. Account data comes from lib/account.ts (browser-only until accounts go live).
+// the Figma plugin. Account data comes from lib/account.ts (Supabase Auth + profiles/invoices).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   account,
@@ -14,17 +14,19 @@ import {
   lifetimeUpgrade,
   longDate,
   offPercent,
+  onAuthNotice,
   PLAN_NAME,
   PRICE,
   proBatchesEnd,
   useAccount,
+  useAuthReady,
   type PaidPlan,
   type Plan,
   type Role,
   type Use,
 } from '@/lib/account';
 import { PriceCards, type PlanAction } from './Pricing';
-import { fmt, loadIcons, loadIllustrations, loadIndex, type IconStyle } from '@/lib/data';
+import { fmt, loadIcons, loadIllustrations, loadIllustrationTemplates, loadIndex, type IconStyle } from '@/lib/data';
 import { IN_FIGMA } from '@/lib/figma';
 import { illustrationSvg } from '@/lib/illustration';
 import type { Theme } from '@/lib/hooks';
@@ -69,6 +71,10 @@ export function AccountScreens(p: Props) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [p.view]);
+  // Expired / other-browser email links (lib/account.ts) explain themselves with a toast.
+  const toast = useRef(p.onToast);
+  toast.current = p.onToast;
+  useEffect(() => onAuthNotice((t) => toast.current(t)), []);
   if (IN_FIGMA && (p.view === 'signin' || p.view === 'signup')) return <PluginSignIn />;
   switch (p.view) {
     case 'signin':
@@ -232,10 +238,16 @@ function AuthShowcase({ theme, iconCount, illustrationCount }: Pick<Props, 'them
   const svgs = useLibraryIcons(cells.map(([n, s]) => [n, s]));
   const [ill, setIll] = useState('');
   useEffect(() => {
-    loadIllustrations().then((list) => {
+    let live = true;
+    loadIllustrations().then(async (list) => {
       const item = list.find((i) => i.n === 'server-stack') ?? list[0];
-      if (item) setIll(illustrationSvg(item, { type: 'stroke', theme, colour: null, background: 'white' }));
-    });
+      if (!item) return;
+      await loadIllustrationTemplates([item.n]);
+      if (live) setIll(illustrationSvg(item, { type: 'stroke', theme, colour: null, background: 'white' }));
+    }).catch(() => {});
+    return () => {
+      live = false;
+    };
   }, [theme]);
   return (
     <aside className="auth-showcase only-desktop" aria-hidden="true">
@@ -361,13 +373,23 @@ const Skip = () => (
 
 const validEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
+/** Google OAuth; while the provider is off in Supabase it shows the "switches on" toast. */
+function useGoogle(onToast: Props['onToast']) {
+  const [busy, setBusy] = useState(false);
+  const run = async () => {
+    if (busy) return;
+    setBusy(true);
+    const r = await account.google();
+    // On success the page is already navigating to Google; keep the button disabled.
+    if (r.error) (setBusy(false), onToast(r.error));
+  };
+  return [busy, run] as const;
+}
+
 function GoogleButton({ label, onToast }: { label: string; onToast: Props['onToast'] }) {
+  const [busy, run] = useGoogle(onToast);
   return (
-    <button
-      type="button"
-      className="btn btn-outline btn-lg btn-block"
-      onClick={() => onToast('Google sign-in switches on when accounts go live')}
-    >
+    <button type="button" className="btn btn-outline btn-lg btn-block" disabled={busy} onClick={run}>
       <GoogleMark />
       {label}
     </button>
@@ -379,13 +401,21 @@ function SignIn(p: Props) {
   const [password, setPassword] = useState('');
   const [keep, setKeep] = useState(true);
   const [tried, setTried] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [serverErr, setServerErr] = useState<string>();
   const emailErr = tried && !validEmail(email) ? 'Enter the email you signed up with' : undefined;
-  const pwErr = tried && !password ? 'Enter your password' : undefined;
-  const submit = (e: React.FormEvent) => {
+  const pwErr = tried && !password ? 'Enter your password' : serverErr;
+  // TODO: "Keep me signed in" is not wired yet; Supabase keeps the session in localStorage either way.
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTried(true);
-    if (!validEmail(email) || !password) return;
-    account.signIn(email.trim());
+    setServerErr(undefined);
+    if (!validEmail(email) || !password || busy) return;
+    setBusy(true);
+    const r = await account.signIn(email.trim(), password);
+    setBusy(false);
+    if (r.unconfirmed) return go('verify');
+    if (r.error) return setServerErr(r.error);
     go('library');
     p.onToast('Signed in');
   };
@@ -395,15 +425,15 @@ function SignIn(p: Props) {
       <GoogleButton label="Continue with Google" onToast={p.onToast} />
       <OrDivider label="or sign in with email" />
       <form className="form-fields" onSubmit={submit} noValidate>
-        <Field label="Email" type="email" autoComplete="email" placeholder="you@studio.com" value={email} onChange={(e) => setEmail(e.target.value)} error={emailErr} />
-        <Field label="Password" type="password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => setPassword(e.target.value)} error={pwErr} />
+        <Field label="Email" type="email" autoComplete="email" placeholder="you@studio.com" value={email} onChange={(e) => (setEmail(e.target.value), setServerErr(undefined))} error={emailErr} />
+        <Field label="Password" type="password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => (setPassword(e.target.value), setServerErr(undefined))} error={pwErr} />
         <div className="form-row">
           <Checkbox label="Keep me signed in" checked={keep} onChange={setKeep} />
           <a className="text-link" href="#forgot">
             Forgot password?
           </a>
         </div>
-        <button className="btn btn-primary btn-lg btn-block" type="submit">
+        <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy}>
           Sign in
         </button>
       </form>
@@ -428,16 +458,26 @@ function SignUp(p: Props) {
   const [password, setPassword] = useState('');
   const [news, setNews] = useState(true);
   const [tried, setTried] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [serverErr, setServerErr] = useState<{ field: 'email' | 'password'; text: string }>();
   const errs = {
     name: tried && !name.trim() ? 'Enter your name' : undefined,
-    email: tried && !validEmail(email) ? 'Enter a valid email' : undefined,
-    password: tried && password.length < 8 ? 'Use at least 8 characters' : undefined,
+    email: tried && !validEmail(email) ? 'Enter a valid email' : serverErr?.field === 'email' ? serverErr.text : undefined,
+    password: tried && password.length < 8 ? 'Use at least 8 characters' : serverErr?.field === 'password' ? serverErr.text : undefined,
   };
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTried(true);
-    if (!name.trim() || !validEmail(email) || password.length < 8) return;
-    account.signUp(name.trim(), email.trim());
+    setServerErr(undefined);
+    if (!name.trim() || !validEmail(email) || password.length < 8 || busy) return;
+    setBusy(true);
+    const r = await account.signUp(name.trim(), email.trim(), password, { news });
+    setBusy(false);
+    if (r.error) {
+      if (/already exists|valid email/i.test(r.error)) return setServerErr({ field: 'email', text: r.error });
+      if (/characters|password/i.test(r.error)) return setServerErr({ field: 'password', text: r.error });
+      return p.onToast(r.error);
+    }
     go('verify');
   };
   return (
@@ -447,7 +487,7 @@ function SignUp(p: Props) {
       <OrDivider label="or use your email" />
       <form className="form-fields" onSubmit={submit} noValidate>
         <Field label="Full name" autoComplete="name" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} error={errs.name} />
-        <Field label="Work email" type="email" autoComplete="email" placeholder="you@studio.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errs.email} />
+        <Field label="Work email" type="email" autoComplete="email" placeholder="you@studio.com" value={email} onChange={(e) => (setEmail(e.target.value), setServerErr(undefined))} error={errs.email} />
         <Field
           label="Password"
           type="password"
@@ -459,7 +499,7 @@ function SignUp(p: Props) {
           helper="At least 8 characters, with a number or symbol."
         />
         <Checkbox label="Email me when new icon batches land (weekly)" checked={news} onChange={setNews} />
-        <button className="btn btn-primary btn-lg btn-block" type="submit">
+        <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy}>
           Create account
         </button>
       </form>
@@ -478,7 +518,7 @@ function OtpInput({ onChange }: { onChange: (v: string) => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [digits]);
   const put = (from: number, chars: string) => {
-    const ds = chars.replace(/D/g, '').slice(0, 6 - from).split('');
+    const ds = chars.replace(/\D/g, '').slice(0, 6 - from).split('');
     if (!ds.length) return;
     setDigits((cur) => {
       const n = [...cur];
@@ -502,7 +542,7 @@ function OtpInput({ onChange }: { onChange: (v: string) => void }) {
           autoFocus={i === 0}
           value={v}
           onChange={(e) => {
-            const raw = e.target.value.replace(/D/g, '');
+            const raw = e.target.value.replace(/\D/g, '');
             if (!raw) return setDigits((cur) => cur.map((x, k) => (k === i ? '' : x)));
             // A typed digit replaces this box; pasted or autofilled codes spread across the boxes.
             put(i, raw.length > 1 && raw.startsWith(v) ? raw.slice(v.length) : raw);
@@ -534,17 +574,31 @@ function useCountdown(from: number) {
 }
 
 function Verify(p: Props & { email?: string }) {
+  const a = useAccount();
   const [code, setCode] = useState('');
   const [left, restart] = useCountdown(45);
+  const [busy, setBusy] = useState(false);
   const full = code.replace(/\s/g, '').length === 6;
-  const submit = (e: React.FormEvent) => {
+  // Confirmed with the email's link (in this tab or another): the session arrives, carry on.
+  useEffect(() => {
+    if (a?.verified) go('welcome');
+  }, [a?.verified]);
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!full) return;
-    account.verify();
+    if (!full || busy) return;
+    setBusy(true);
+    const r = await account.verify(code);
+    setBusy(false);
+    if (r.error) return p.onToast(r.error);
     go('welcome');
   };
+  const resend = async () => {
+    restart();
+    const r = await account.resend();
+    p.onToast(r.error ?? 'New code sent');
+  };
   return (
-    <AuthLayout {...p} switchLabel="Sign out" onSwitch={() => (account.signOut(), go('library'))}>
+    <AuthLayout {...p} switchLabel="Sign out" onSwitch={() => void account.signOut().then(() => go('library'))}>
       <button className="btn btn-ghost btn-sm back-btn" onClick={() => go('signup')}>
         <UiIcon name="chevron-left" size={18} />
         Back
@@ -552,7 +606,7 @@ function Verify(p: Props & { email?: string }) {
       <Heading title="Check your inbox" sub={<>We sent a 6-digit code to {p.email || 'your email'}. Enter it to verify your email.</>} />
       <form className="form-fields" onSubmit={submit}>
         <OtpInput onChange={setCode} />
-        <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={!full}>
+        <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={!full || busy}>
           Verify email
         </button>
       </form>
@@ -563,7 +617,7 @@ function Verify(p: Props & { email?: string }) {
             Resend code in 0:{String(left).padStart(2, '0')}
           </span>
         ) : (
-          <button className="text-link" onClick={() => (restart(), p.onToast('New code sent'))}>
+          <button className="text-link" onClick={resend}>
             Resend code
           </button>
         )}
@@ -580,6 +634,8 @@ function Forgot(p: Props) {
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [tried, setTried] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [googleBusy, google] = useGoogle(p.onToast);
   return (
     <AuthLayout {...p} switchText="Remembered it?" switchLabel="Sign in" onSwitch={() => go('signin')}>
       <button className="btn btn-ghost btn-sm back-btn" onClick={() => go('signin')}>
@@ -596,7 +652,12 @@ function Forgot(p: Props) {
       />
       {sent ? (
         <>
-          <a className="btn btn-primary btn-lg btn-block" href="#reset">
+          {/* The real link is in the email (it signs this browser in for recovery and opens #reset). */}
+          <a
+            className="btn btn-primary btn-lg btn-block"
+            href="#reset"
+            onClick={(e) => (e.preventDefault(), p.onToast('Open the link in the email we just sent you'))}
+          >
             Open reset link
           </a>
           <p className="link-row">
@@ -610,10 +671,15 @@ function Forgot(p: Props) {
         <form
           className="form-fields"
           noValidate
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
             setTried(true);
-            if (validEmail(email)) setSent(true);
+            if (!validEmail(email) || busy) return;
+            setBusy(true);
+            const r = await account.forgot(email.trim());
+            setBusy(false);
+            if (r.error) return p.onToast(r.error);
+            setSent(true);
           }}
         >
           <Field
@@ -626,12 +692,12 @@ function Forgot(p: Props) {
             onChange={(e) => setEmail(e.target.value)}
             error={tried && !validEmail(email) ? 'Enter a valid email' : undefined}
           />
-          <button className="btn btn-primary btn-lg btn-block" type="submit">
+          <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy}>
             Send reset link
           </button>
           <p className="link-row">
             Signed up with Google?{' '}
-            <button type="button" className="text-link" onClick={() => p.onToast('Google sign-in switches on when accounts go live')}>
+            <button type="button" className="text-link" disabled={googleBusy} onClick={google}>
               Continue with Google
             </button>
           </p>
@@ -647,14 +713,20 @@ function Reset(p: Props) {
   const s = strength(pw);
   const mismatch = confirm.length > 0 && confirm !== pw;
   const ok = pw.length >= 8 && confirm === pw;
+  const [busy, setBusy] = useState(false);
+  // The email's reset link signs this browser in for recovery (PASSWORD_RECOVERY) and lands here.
   return (
     <AuthLayout {...p} switchLabel="Sign in" onSwitch={() => go('signin')}>
       <Heading title="Set a new password" sub="Choose a password you don’t use anywhere else. You’ll stay signed in on this device." />
       <form
         className="form-fields"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          if (!ok) return;
+          if (!ok || busy) return;
+          setBusy(true);
+          const r = await account.updatePassword(pw);
+          setBusy(false);
+          if (r.error) return p.onToast(r.error);
           go('library');
           p.onToast('Password updated');
         }}
@@ -680,7 +752,7 @@ function Reset(p: Props) {
             <span key={i} className={i <= s ? 'is-on' : undefined} />
           ))}
         </div>
-        <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={!ok}>
+        <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={!ok || busy}>
           Update password
         </button>
       </form>
@@ -879,13 +951,14 @@ function Checkout(p: Props) {
   const owned = a?.plan === plan || a?.plan === 'lifetime';
   const pay = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!a) return go('signin');
+    if (!a || !a.verified) return go(a ? 'verify' : 'signin');
     if (owned) return;
-    // Real payments open the payment provider's secure checkout here; this preview only
-    // records the plan in this browser. Card fields below are never read or stored.
+    // TODO(payments): open the payment provider's secure checkout here. Until then account.buy()
+    // records the plan for this account in this browser only. Card fields below are never read or stored.
     setPaying(true);
-    setTimeout(() => {
-      account.buy(plan);
+    setTimeout(async () => {
+      const r = await account.buy(plan);
+      if (r.error) return setPaying(false), p.onToast(r.error);
       go('done');
     }, 900);
   };
@@ -1128,7 +1201,11 @@ function Done() {
 
 function AccountBilling(p: Props) {
   const a = useAccount();
-  if (!a) {
+  const ready = useAuthReady();
+  // Wait for the stored session before showing "Sign in" (no flash for signed-in visitors).
+  if (!ready && !a) return <main className="account-page" id="main" />;
+  // Signed up but not confirmed yet: nothing to show until the email is verified.
+  if (!a || !a.verified) {
     return (
       <main className="account-page" id="main">
         <div className="account-empty card">
@@ -1257,7 +1334,7 @@ function AccountBilling(p: Props) {
                 </span>
               </div>
               {a.figma ? (
-                <button className="btn btn-outline btn-sm" onClick={() => (account.disconnectFigma(), p.onToast('Figma plugin disconnected'))}>
+                <button className="btn btn-outline btn-sm" onClick={async () => p.onToast((await account.disconnectFigma()).error ?? 'Figma plugin disconnected')}>
                   Disconnect
                 </button>
               ) : (
@@ -1314,13 +1391,9 @@ function AccountBilling(p: Props) {
             </span>
             <button
               className="btn btn-outline btn-sm is-danger"
-              onClick={() => {
-                if (confirm('Delete your ollo account? This can’t be undone.')) {
-                  account.signOut();
-                  go('library');
-                  p.onToast('Account deleted');
-                }
-              }}
+              // TODO(accounts): deleting an auth user needs a server-side function (service role);
+              // until it exists, say so instead of pretending the account is gone.
+              onClick={() => p.onToast('Account deletion switches on soon. Email support to delete it now.')}
             >
               Delete account
             </button>
@@ -1459,6 +1532,7 @@ function ConnectFigma(p: Props) {
   const a = useAccount();
   const code = (hashParam('code') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'K7Q4MD';
   const [done, setDone] = useState(false);
+  const [connecting, setConnecting] = useState(false);
   return (
     <FlowLayout center right={<a className="btn btn-ghost btn-sm" href="#help">Help</a>}>
       <div className="connect card">
@@ -1507,7 +1581,16 @@ function ConnectFigma(p: Props) {
                   <button className="btn btn-outline btn-lg" onClick={() => go('library')}>
                     Cancel
                   </button>
-                  <button className="btn btn-primary btn-lg" onClick={() => (account.connectFigma(), setDone(true), p.onToast('Figma connected'))}>
+                  <button className="btn btn-primary btn-lg" disabled={connecting}
+                    onClick={async () => {
+                      setConnecting(true);
+                      const r = await account.connectFigma();
+                      setConnecting(false);
+                      if (r.error) return p.onToast(r.error);
+                      setDone(true);
+                      p.onToast('Figma connected');
+                    }}
+                  >
                     Allow and connect
                   </button>
                 </div>

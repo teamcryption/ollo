@@ -3,8 +3,9 @@
 // picks the look. The concept is kept in their browser; prompt-to-illustration drawing (Hairline,
 // server side) is not connected yet, so the panel says so and shows the closest figures we already have.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
+import { hasTemplates, searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
 import { illustrationSvg, type IllTheme } from '@/lib/illustration';
+import { useIllustrationTemplates } from '@/lib/lazy';
 import { Roll } from '@/lib/motion';
 import { LiveIllustration } from './LiveIllustration';
 import { UiIcon } from './ui-icons';
@@ -88,6 +89,8 @@ export function CreateConcept({
 
   const sample = useMemo(() => items.find((i) => i.live && i.c === 'office') ?? items.find((i) => i.live), [items]);
   const hero = matches.find((m) => m.live) ?? sample;
+  // stills shown once a concept is done: the hero and the closest matches
+  useIllustrationTemplates([hero, ...matches.slice(0, 6)], phase === 'done');
 
   const create = () => {
     const p = prompt.trim();
@@ -158,9 +161,9 @@ export function CreateConcept({
                   {hero &&
                     (liveMode && hero.live ? (
                       <LiveIllustration key={hero.n + look + liveMode} name={hero.n} mode={liveMode} style={look} theme={theme} colour={null} />
-                    ) : (
+                    ) : hasTemplates(hero) ? (
                       <img alt={hero.t} src={svgDataUrl(illustrationSvg(hero, { type: look, theme, colour: null }))} />
-                    ))}
+                    ) : null)}
                 </div>
                 <p className="create-note">
                   <UiIcon name="info" size={16} />
@@ -244,7 +247,7 @@ export function CreateConcept({
               <div className="create-matches">
                 {matches.slice(0, 6).map((m) => (
                   <button key={m.n} className="create-match" onClick={() => onPick(m)} title={m.t}>
-                    <img alt="" src={svgDataUrl(illustrationSvg(m, { type: look, theme, colour: null }))} />
+                    {hasTemplates(m) ? <img alt="" src={svgDataUrl(illustrationSvg(m, { type: look, theme, colour: null }))} /> : <img alt="" />}
                     <span>{m.t}</span>
                   </button>
                 ))}
