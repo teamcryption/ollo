@@ -2,23 +2,22 @@
 // Real library icons in chosen styles (home Light, bell Regular…) for marketing surfaces:
 // the auth panel, welcome screen, landing page and pricing cards.
 import { useEffect, useState } from 'react';
-import { loadIcons, loadIndex, type IconStyle } from './data';
+import { loadIconsByName, type IconStyle } from './data';
 
 export function useLibraryIcons(want: [string, IconStyle][]) {
   const key = want.map((w) => w.join(':')).join(',');
   const [svgs, setSvgs] = useState<Record<string, string>>({});
   useEffect(() => {
     let live = true;
-    loadIndex().then(async (index) => {
-      const byName = new Map(index.icons.map((i) => [i.n, i]));
-      const out: Record<string, string> = {};
-      const styles = [...new Set(want.map((w) => w[1]))];
-      for (const s of styles) {
-        const entries = want.filter((w) => w[1] === s).map((w) => byName.get(w[0])).filter(Boolean) as typeof index.icons;
-        const got = await loadIcons(entries, s);
-        for (const [n, svg] of Object.entries(got)) out[`${n}:${s}`] = svg;
-      }
-      if (live) setSvgs(out);
+    // One request per style, all styles in parallel; no index needed (only names).
+    const styles = [...new Set(want.map((w) => w[1]))];
+    Promise.all(
+      styles.map(async (s) => {
+        const got = await loadIconsByName(want.filter((w) => w[1] === s).map((w) => w[0]), s);
+        return Object.entries(got).map(([n, svg]) => [`${n}:${s}`, svg] as const);
+      }),
+    ).then((parts) => {
+      if (live) setSvgs(Object.fromEntries(parts.flat()));
     });
     return () => {
       live = false;

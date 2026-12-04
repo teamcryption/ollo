@@ -52,7 +52,9 @@ export async function handleAccount(req: Request, env: AuthEnv): Promise<Respons
   if (path !== '/api/me' && path !== '/api/favourites') throw new AuthAccessError(404, 'NOT_FOUND', 'Not found');
   validateRequestOrigin(req, env);
   const db = env.OLLO_AUTH_DB!;
-  const session = await readSession(req, createAuth(env));
+  // No session cookie = signed out: skip Better Auth and the D1 lookup (most landing visits).
+  const hasCookie = /(?:^|;\s*)(?:__Secure-)?ollo\.session_token=/.test(req.headers.get('Cookie') ?? '');
+  const session = hasCookie ? await readSession(req, createAuth(env)) : null;
 
   if (path === '/api/me' && req.method === 'GET') {
     const capabilities = getAuthCapabilities(env);

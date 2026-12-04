@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ICON_SIZES,
   ICON_STYLES,
@@ -10,14 +10,17 @@ import {
   loadIndex,
   loadMotion,
   loadIcons,
+  loadSummary,
   searchIcons,
   svgDataUrl,
   type IconEntry,
   type IconStyle,
   type Index,
   type MotionSpec,
+  type Summary,
 } from '@/lib/data';
 import { useFavourites, useLocalList, useTheme } from '@/lib/hooks';
+import { warmSearch } from '@/lib/search';
 import { Logo } from './Logo';
 import { UiIcon } from './ui-icons';
 import { IllustrationFilters, IllustrationSidebar, Illustrations, useIllustrationState } from './Illustrations';
@@ -48,12 +51,18 @@ const PRO_STYLES = new Set<IconStyle>(['bold', 'fill', 'duotone']);
 
 const TILE_ICON: Record<TileSize, number> = { S: 24, M: 32, L: 40 };
 const PAGE = 36; // fallback before the grid has measured itself
-const AUTO_LOADS = 4; // pages added by scrolling before "Load more" shows
+// Scrolling keeps adding pages (AJAX); "Load more" stays as the fallback if the observer can't fire.
+const AUTO_LOADS = Infinity;
+/** How far below the viewport the next page starts loading, so tiles are ready before they show. */
+const PRELOAD_MARGIN = '0px 0px 1200px 0px';
 
 export function Library() {
   const [theme, toggleTheme] = useTheme();
   const [mode, setMode] = useState<Mode>('icons');
   const [index, setIndex] = useState<Index | null>(null);
+  const [summary, setSummary] = useState<Summary | null>(null);
+  // false until the URL hash has been read, so the landing page doesn't start the library's index download
+  const [routed, setRouted] = useState(false);
   const [svgs, setSvgs] = useState<Record<string, string> | null>(null);
   const [motion, setMotion] = useState<Record<string, MotionSpec> | null>(null);
   // The library always opens on All icons.
@@ -102,6 +111,7 @@ export function Library() {
               ? h
               : 'library';
       setView(next);
+      setRouted(true);
       setSheet(null);
       if (next === 'library') {
         const m = params.get('mode');
@@ -123,9 +133,27 @@ export function Library() {
   };
   const ill = useIllustrationState();
 
+  // The landing page needs only a few numbers (/v1/summary); the full index (~1.3 MB) loads for the
+  // library, or in the background once the landing page has settled so "Browse" opens instantly.
+  const onHome = view === 'home';
   useEffect(() => {
-    loadIndex().then(setIndex);
-  }, []);
+    if (!routed || index) return;
+    if (!onHome) {
+      loadIndex().then(setIndex);
+      return;
+    }
+    loadSummary().then(setSummary, () => {});
+    let idle = 0;
+    const timer = window.setTimeout(() => {
+      const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      idle = ric ? ric(() => void loadIndex().then(setIndex), { timeout: 4000 }) : window.setTimeout(() => void loadIndex().then(setIndex), 0);
+    }, 5000);
+    return () => {
+      window.clearTimeout(timer);
+      const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+      if (idle) (cic ?? window.clearTimeout)(idle);
+    };
+  }, [routed, onHome, index]);
   useEffect(() => {
     if (animated && !motion) loadMotion().then(setMotion);
   }, [animated, motion]);
@@ -142,7 +170,20 @@ export function Library() {
     return page.current;
   }, []);
   const roundRows = (n: number) => Math.ceil(n / page.current.cols) * page.current.cols;
+  // Reset to one page in the same render the filter changes, so the new list never draws the old
+  // (possibly thousands of tiles long) length first.
+  const filterKey = `${collection}|${deferredQuery}|${sort}|${mode}|${animated}|${motionKind}|${index ? 1 : 0}`;
+  const [lastFilterKey, setLastFilterKey] = useState(filterKey);
+  if (lastFilterKey !== filterKey) {
+    setLastFilterKey(filterKey);
+    setShown(page.current.size);
+    setAutoLoads(0);
+  }
   useEffect(() => {
+    // New results start at the top. Jump there instantly: a smooth scroll back up would pass the
+    // load-more sentinel on the way and pile up pages of the new list.
+    const grid = gridWrap.current?.querySelector<HTMLElement>('.icon-grid');
+    if (grid && grid.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setShown(measure().size);
     setAutoLoads(0);
   }, [collection, deferredQuery, sort, mode, animated, motionKind, index, measure]);
@@ -175,6 +216,8 @@ export function Library() {
   }, []);
 
   const catTitles = useMemo(() => new Map(index?.categories.map((c) => [c.id, c.title]) ?? []), [index]);
+  // Build the search words in idle time once the index is here, so the first search is instant.
+  useEffect(() => (index ? warmSearch(index.icons, catTitles) : undefined), [index, catTitles]);
 
   // A search runs in the selected collection first. When nothing there matches, it falls back to the
   // whole library (each result keeps its real category); otherwise it reports matches elsewhere.
@@ -285,35 +328,49 @@ export function Library() {
               : (catTitles.get(collection) ?? '');
   const visible = useMemo(() => list.slice(0, shown), [list, shown]);
   // SVGs only for the icons on screen; their chunk files load on demand.
+  // Style of the SVGs currently in `svgs`. A style switch keeps the old drawings on screen until the
+  // new ones arrive (no skeleton flash), then replaces them in one go.
   const svgStyle = useRef(style);
+  // The `visible` list whose SVGs have been answered (gates the next page).
+  const [drawnFor, setDrawnFor] = useState<IconEntry[] | null>(null);
   useEffect(() => {
     let live = true;
-    if (svgStyle.current !== style) {
+    loadIcons(visible, style).then((d) => {
+      if (!live) return;
+      const switched = svgStyle.current !== style;
       svgStyle.current = style;
-      setSvgs(null);
-    }
-    loadIcons(visible, style).then((d) => live && setSvgs((prev) => ({ ...(prev ?? {}), ...d })));
+      setSvgs((prev) => (switched ? d : { ...(prev ?? {}), ...d }));
+      setDrawnFor(visible);
+      // Warm the next page in the background so scrolling never waits on the network.
+      const next = list.slice(visible.length, visible.length + page.current.size);
+      if (next.length) loadIcons(next, style).catch(() => {});
+    });
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, style]);
   const more = visible.length < list.length;
   // Scrolling near the end adds a page, up to AUTO_LOADS times; then "Load more" takes over.
+  // Only add a page once the grid is really drawn (index + this page's SVGs in). While the grid shows
+  // its skeleton the sentinel sits right under it and would otherwise keep firing without end.
+  const pageDrawn = !!index && !!svgs && drawnFor === visible;
   useEffect(() => {
     const el = sentinel.current;
-    if (!el || !more || autoLoads >= AUTO_LOADS) return;
+    if (!el || !more || !pageDrawn || autoLoads >= AUTO_LOADS) return;
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect(); // one page per observation; the effect re-arms after it renders
         setShown((v) => roundRows(v + page.current.size));
         setAutoLoads((a) => a + 1);
       },
-      { rootMargin: '0px 0px 120px 0px' },
+      { rootMargin: PRELOAD_MARGIN },
     );
     io.observe(el);
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [more, autoLoads, shown]);
+  }, [more, pageDrawn, autoLoads, shown]);
   const searchPlaceholder =
     mode === 'icons' ? `Search ${total ? fmt(total) : ''} icons` : `Search ${fmt(ill.items?.length ?? 0)} illustrations`;
 
@@ -507,7 +564,7 @@ export function Library() {
         <Landing
           theme={theme}
           toggleTheme={toggleTheme}
-          index={index}
+          summary={summary ?? (index && { total: index.total, latest: index.latest, latestCount: index.icons.filter((i) => i.b === index.latest).length })}
           illustrations={ill.items}
           industries={ill.categories}
           onToast={showToast}
@@ -938,6 +995,10 @@ function IconGrid({
   emptyLabel: string;
 }) {
   const [hover, setHover] = useState<string | null>(null);
+  // Stable click handler so memoised tiles don't re-render when the parent does.
+  const onTileRef = useRef(onTile);
+  onTileRef.current = onTile;
+  const click = useCallback((i: IconEntry) => onTileRef.current(i), []);
   if (loading) {
     return (
       <div className={`icon-grid tile-${tile}`} aria-busy="true">
@@ -952,39 +1013,81 @@ function IconGrid({
   return (
     <ul className={`icon-grid tile-${tile}`} role="list">
       {icons.map((i) => {
-        const svg = svgs?.[i.n];
         const spec = motion?.[i.n];
-        const playing = spec && (autoplay || hover === i.n);
         return (
-          <li key={i.n}>
-            <button
-              className={`icon-tile${copied === i.n ? ' is-copied' : ''}`}
-              onClick={() => onTile(i)}
-              title={catTitle ? `${i.t} · ${catTitle(i.c)}` : i.t}
-              aria-label={spec ? `${i.t}, open download options` : `Copy ${i.t} SVG`}
-              style={{ color: colourHex, ['--px' as string]: `${px}px` }}
-              onMouseEnter={spec ? () => setHover(i.n) : undefined}
-              onMouseLeave={spec ? () => setHover(null) : undefined}
-            >
-              {svg && playing ? (
-                // An <img> isolates each icon's keyframes from the others.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={svgDataUrl(animatedIconSvg(svg, spec, colourHex, px))} width={px} height={px} alt="" />
-              ) : svg ? (
-                <span className="icon-svg" dangerouslySetInnerHTML={{ __html: svg }} />
-              ) : null}
-              {copied === i.n && (
-                <span className="tile-check" aria-hidden="true">
-                  <UiIcon name="check" size={14} strokeWidth={2} />
-                </span>
-              )}
-            </button>
-          </li>
+          <IconTile
+            key={i.n}
+            icon={i}
+            svg={svgs?.[i.n]}
+            spec={spec}
+            playing={!!spec && (autoplay || hover === i.n)}
+            colourHex={colourHex}
+            px={px}
+            copied={copied === i.n}
+            title={catTitle ? `${i.t} · ${catTitle(i.c)}` : i.t}
+            onTile={click}
+            onHover={setHover}
+          />
         );
       })}
     </ul>
   );
 }
+
+/** One grid tile. Memoised: a page load, hover or copy re-renders only the tiles whose props changed. */
+const IconTile = memo(function IconTile({
+  icon: i,
+  svg,
+  spec,
+  playing,
+  colourHex,
+  px,
+  copied,
+  title,
+  onTile,
+  onHover,
+}: {
+  icon: IconEntry;
+  svg?: string;
+  spec?: MotionSpec;
+  playing: boolean;
+  colourHex: string;
+  px: number;
+  copied: boolean;
+  title: string;
+  onTile: (i: IconEntry) => void;
+  onHover: (n: string | null) => void;
+}) {
+  // Building the animated SVG is costly; do it once per icon/colour/size, not on every render.
+  const animated = useMemo(() => (svg && spec && playing ? svgDataUrl(animatedIconSvg(svg, spec, colourHex, px)) : null), [svg, spec, playing, colourHex, px]);
+  const inner = useMemo(() => (svg ? { __html: svg } : null), [svg]);
+  return (
+    <li>
+      <button
+        className={`icon-tile${copied ? ' is-copied' : ''}`}
+        onClick={() => onTile(i)}
+        title={title}
+        aria-label={spec ? `${i.t}, open download options` : `Copy ${i.t} SVG`}
+        style={{ color: colourHex, ['--px' as string]: `${px}px` }}
+        onMouseEnter={spec ? () => onHover(i.n) : undefined}
+        onMouseLeave={spec ? () => onHover(null) : undefined}
+      >
+        {animated ? (
+          // An <img> isolates each icon's keyframes from the others.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={animated} width={px} height={px} alt="" />
+        ) : inner ? (
+          <span className="icon-svg" dangerouslySetInnerHTML={inner} />
+        ) : null}
+        {copied && (
+          <span className="tile-check" aria-hidden="true">
+            <UiIcon name="check" size={14} strokeWidth={2} />
+          </span>
+        )}
+      </button>
+    </li>
+  );
+});
 
 
 

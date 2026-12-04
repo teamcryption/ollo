@@ -86,6 +86,27 @@ function prep(i: Searchable, catTitles: Map<string, string>): Prepared {
   return p;
 }
 
+/**
+ * Prepares search words for every item in small idle-time slices, so the first search doesn't
+ * freeze the page building them for ~78k icons at once. Returns a cancel function.
+ */
+export function warmSearch(items: Searchable[], catTitles: Map<string, string>): () => void {
+  type Idle = (cb: (d: { timeRemaining(): number }) => void, o?: { timeout: number }) => number;
+  const w = globalThis as unknown as { requestIdleCallback?: Idle; cancelIdleCallback?: (id: number) => void };
+  const ric: Idle = w.requestIdleCallback ?? ((cb) => setTimeout(() => cb({ timeRemaining: () => 8 }), 16) as unknown as number);
+  const cancel = w.cancelIdleCallback ?? ((id: number) => clearTimeout(id));
+  let at = 0, id = 0;
+  const step = (d: { timeRemaining(): number }) => {
+    while (at < items.length && d.timeRemaining() > 1) {
+      const end = Math.min(items.length, at + 500);
+      for (; at < end; at++) prep(items[at]!, catTitles);
+    }
+    if (at < items.length) id = ric(step, { timeout: 1000 });
+  };
+  id = ric(step, { timeout: 1000 });
+  return () => cancel(id);
+}
+
 /** Best score of one query word (or a synonym, scored a little lower) against one icon. */
 function wordScore(p: Prepared, w: string): number {
   const direct = (t: string, f: number) => {

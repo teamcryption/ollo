@@ -9,14 +9,14 @@ import {
   animatedIconSvg,
   exportIconSvg,
   fmt,
-  loadMotion,
+  loadMotionFor,
   svgDataUrl,
   type Category,
   type IconStyle,
   type Illustration,
   type IllustrationType,
-  type Index,
   type MotionSpec,
+  type Summary,
 } from '@/lib/data';
 import { usePhone, type Theme } from '@/lib/hooks';
 import { illustrationSvg } from '@/lib/illustration';
@@ -33,7 +33,7 @@ import { UiIcon, type UiIconName } from './ui-icons';
 type Props = {
   theme: Theme;
   toggleTheme: () => void;
-  index: Index | null;
+  summary: Summary | null;
   illustrations: Illustration[] | null;
   industries: Category[];
   onSearch: (q: string, mode: 'icons' | 'illustrations' | 'animated') => void;
@@ -54,10 +54,10 @@ const hash = (h: string) => (location.hash = h);
 
 export function Landing(p: Props) {
   const a = useAccount();
-  const icons = p.index?.total ?? 78000;
+  const icons = p.summary?.total ?? 78000;
   const ills = p.illustrations?.length ?? 1000;
-  const latest = p.index?.latest ?? 0;
-  const latestCount = useMemo(() => (p.index ? p.index.icons.filter((i) => i.b === latest).length : 0), [p.index, latest]);
+  const latest = p.summary?.latest ?? 0;
+  const latestCount = p.summary?.latestCount ?? 0;
   const allSvgs = useLibraryIcons(SHOW.flatMap((n) => STYLES.map(([s]) => [n, s] as [string, IconStyle])));
   const plan = (id: Plan): PlanAction =>
     id === 'free'
@@ -68,7 +68,7 @@ export function Landing(p: Props) {
         };
 
   const root = useRef<HTMLDivElement>(null);
-  useReveal(root, [p.index, p.illustrations, a]);
+  useReveal(root, [p.summary, p.illustrations, a]);
   useSmoothScroll();
   // Phones get the iPhone layout from Figma (156:11302): fewer, stacked sections.
   const phone = usePhone();
@@ -431,10 +431,11 @@ function Hero({ icons, ills, onSearch, phone }: { icons: number; ills: number; o
   );
 }
 
+/** Motion specs of the icons this page animates (SHOW + the CTA row), not the whole library's. */
 function useMotion() {
   const [m, setM] = useState<Record<string, MotionSpec> | null>(null);
   useEffect(() => {
-    loadMotion().then(setM);
+    loadMotionFor([...SHOW, ...CTA_ROW.map(([n]) => n)]).then(setM);
   }, []);
   return m;
 }
