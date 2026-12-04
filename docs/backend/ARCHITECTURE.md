@@ -122,3 +122,12 @@ R2 `v/<version>/*` → R2 `current.json` → D1 `meta.version` + `updated_at`. S
 before any reader sees the new version, and both version pointers flip at the very end. Rows of icons
 removed from the library disappear at the prune step (before the switch); a client still on the old
 index just gets that name omitted from `/v1/icons/svg`. Details and flags: `tools/backend/README.md`.
+
+## Website hosting (Cloudflare)
+The site is a static export served by the assets-only Worker `ollo-web`
+(`apps/web/wrangler.jsonc`, https://ollo-web.resentric.workers.dev). No icon data ships with it:
+`scripts/build-cf.mjs` builds into `apps/web/out` with `NEXT_OUTPUT=export` and drops `out/data`.
+```
+pnpm --filter @library/web deploy   # build:cf + wrangler deploy
+```
+Supabase Auth: Site URL = the ollo-web URL; it is also in the redirect allow list.
