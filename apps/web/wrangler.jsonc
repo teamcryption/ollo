@@ -1,12 +1,32 @@
-// ollo website on Cloudflare: a static-assets Worker. Build with `pnpm --filter @library/web build:cf`,
-// deploy with `pnpm --filter @library/web deploy`. Data comes from the `ollo-api` Worker.
+// ollo website on Cloudflare: static site (./out) + accounts on the same origin, like clyro.
+// Build + deploy: `pnpm --filter @library/web deploy`. Icon data comes from the `ollo-api` Worker.
+// Secrets (wrangler secret put): BETTER_AUTH_SECRET, GOOGLE_CLIENT_SECRET, RESEND_API_KEY.
 {
   "name": "ollo-web",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "OLLO_AUTH_DB",
+      "database_name": "ollo-auth",
+      "database_id": "fddba489-7dcb-48ba-a406-ad93860f5c08",
+      "migrations_dir": "migrations/auth"
+    }
+  ],
+  "vars": {
+    "BETTER_AUTH_URL": "https://ollo-web.resentric.workers.dev",
+    // Public OAuth client id (Google Cloud project "ollo"); empty = Google sign-in off.
+    "GOOGLE_CLIENT_ID": "",
+    // Verified sender for verification codes / reset links, e.g. "ollo <hello@ollo.com>"; empty = email off.
+    "OLLO_AUTH_EMAIL_FROM": ""
   },
   "observability": { "enabled": true }
 }

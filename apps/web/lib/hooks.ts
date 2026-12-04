@@ -1,8 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { useUserId } from './account';
-import { supabase } from './supabase';
+import { accountApi, useUserId } from './account';
 
 export type Theme = 'light' | 'dark';
 
@@ -58,7 +57,7 @@ export function useLocalList(key: string, max: number) {
   return { items, push, toggle, clear };
 }
 
-/** Favourites: this browser's list while signed out; the account's list (Supabase `favourites`)
+/** Favourites: this browser's list while signed out; the account's list (/api/favourites, D1)
  *  while signed in. On sign-in the local list is uploaded once and then cleared, so the account
  *  list is the only copy. Toggles write through optimistically and roll back on error. */
 export function useFavourites(key = 'ollo-favourites', max = 500) {
@@ -73,30 +72,22 @@ export function useFavourites(key = 'ollo-favourites', max = 500) {
   useEffect(() => {
     if (!uid) return set(null);
     let live = true;
-    const sb = supabase();
     (async () => {
       let mine: string[] = [];
       try {
         const v = JSON.parse(localStorage.getItem(key) ?? '[]');
-        if (Array.isArray(v)) mine = v.filter((x): x is string => typeof x === 'string' && x.length <= 100);
+        if (Array.isArray(v)) mine = v.filter((x): x is string => typeof x === 'string' && /^[a-z0-9-]{1,100}$/.test(x)).slice(0, max);
       } catch {}
       if (mine.length) {
-        // Oldest first, a second apart, so the local order (newest first) survives in created_at.
-        const now = Date.now();
-        const rows = mine.map((name, i) => ({ user_id: uid, name, created_at: new Date(now - i * 1000).toISOString() }));
-        const { error } = await sb.from('favourites').upsert(rows, { onConflict: 'user_id,name', ignoreDuplicates: true });
-        if (error) console.warn('[favourites] upload', error.message);
+        // Newest first; the server keeps that order.
+        const up = await accountApi('/api/favourites', { body: { add: mine } });
+        if (up.error) console.warn('[favourites] upload', up.error.status, up.error.code);
         else if (live) local.clear();
       }
-      const { data, error } = await sb
-        .from('favourites')
-        .select('name')
-        .eq('user_id', uid)
-        .order('created_at', { ascending: false })
-        .limit(max);
+      const r = await accountApi<{ names: string[] }>('/api/favourites');
       if (!live) return;
-      if (error) return console.warn('[favourites] load', error.message);
-      set((data ?? []).map((r: { name: string }) => r.name));
+      if (r.error) return console.warn('[favourites] load', r.error.status, r.error.code);
+      set((r.data?.names ?? []).slice(0, max));
     })();
     return () => {
       live = false;
@@ -109,10 +100,9 @@ export function useFavourites(key = 'ollo-favourites', max = 500) {
       if (!uid || !cur) return;
       const on = cur.includes(n);
       set(on ? cur.filter((x) => x !== n) : [n, ...cur].slice(0, max));
-      const t = supabase().from('favourites');
-      const { error } = on ? await t.delete().eq('user_id', uid).eq('name', n) : await t.insert({ user_id: uid, name: n });
+      const { error } = await accountApi('/api/favourites', { body: on ? { remove: [n] } : { add: [n] } });
       if (error) {
-        console.warn('[favourites] save', error.message);
+        console.warn('[favourites] save', error.status, error.code);
         const now = remoteRef.current ?? [];
         set(on ? (now.includes(n) ? now : [n, ...now]) : now.filter((x) => x !== n));
       }

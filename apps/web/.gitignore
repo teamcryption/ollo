@@ -4,3 +4,4 @@ public/data/
 *.tsbuildinfo
 out/
 .wrangler/
+.dev.vars

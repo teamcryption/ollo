@@ -11,16 +11,19 @@
     "build": "next build",
     "start": "next start -p 3100",
     "build:cf": "node scripts/build-cf.mjs",
-    "deploy": "node scripts/build-cf.mjs && wrangler deploy"
+    "deploy": "node scripts/build-cf.mjs && wrangler d1 migrations apply ollo-auth --remote && wrangler deploy",
+    "cf:dev": "wrangler d1 migrations apply ollo-auth --local && wrangler dev --port 8788"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
+    "@better-auth/core": "1.7.12",
+    "better-auth": "1.7.12",
     "gifenc": "1.0.3",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261202.1",
     "@library/build": "workspace:*",
     "@types/node": "^22.10.0",
     "@types/react": "^19.1.0",
