@@ -5,7 +5,7 @@
 // Choice Card, Plan Card and Auth Showcase.
 //
 // Views are URL hashes (like #subscribe) so they also work on the published preview page and inside
-// the Figma plugin. Account data comes from lib/account.ts (Supabase Auth + profiles/invoices).
+// the Figma plugin. Account data comes from lib/account.ts (Better Auth on the ollo-web Worker + D1).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   account,
@@ -373,7 +373,7 @@ const Skip = () => (
 
 const validEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
-/** Google OAuth; while the provider is off in Supabase it shows the "switches on" toast. */
+/** Google OAuth; while it is not configured on the server it shows a toast. */
 function useGoogle(onToast: Props['onToast']) {
   const [busy, setBusy] = useState(false);
   const run = async () => {
@@ -405,7 +405,7 @@ function SignIn(p: Props) {
   const [serverErr, setServerErr] = useState<string>();
   const emailErr = tried && !validEmail(email) ? 'Enter the email you signed up with' : undefined;
   const pwErr = tried && !password ? 'Enter your password' : serverErr;
-  // TODO: "Keep me signed in" is not wired yet; Supabase keeps the session in localStorage either way.
+  // TODO: "Keep me signed in" is not wired yet; the session cookie lasts 30 days either way.
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTried(true);

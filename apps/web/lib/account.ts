@@ -2,21 +2,19 @@
 // Account state for the sign-in, onboarding, checkout and account screens (Figma "Website Screens",
 // sections "Sign in, sign up and verification" … "Account, plan and billing").
 //
-// Backed by Supabase (project "ollo", lib/supabase.ts; schema in
-// supabase/migrations/20261202000000_accounts.sql):
-//   auth.users  sign up / sign in / email verification / password reset / Google
-//   profiles    name, role, uses, onboarded, figma_connected (client-editable); plan, purchased,
-//               batches_until (read-only here, written by the future payment webhook)
-//   invoices    read-only
-// No password or card detail is ever stored by this module.
+// Backed by the ollo-web Worker on the same origin (like clyro): Better Auth at /api/auth/* and
+// account data at /api/me (apps/web/worker, D1 "ollo-auth", schema in migrations/auth):
+//   user / session      sign up / sign in / 6-digit email code / password reset / Google
+//   profile             role, uses, onboarded, figma_connected (editable); plan, purchased,
+//                       batches_until (read-only here, written by the future payment webhook)
+//   invoice             read-only
+// The session is an HttpOnly cookie; no password, token or card detail is kept by this module.
 //
 // Pricing (Figma landing v1, "Pay once. Keep it forever."): no subscription.
 //   Free      $0
 //   Pro       $49 once (was $79): every style and type, plus the next 12 weekly batches (3 months)
 //   Lifetime  $99 once (was $149): everything in Pro, every weekly batch forever, up to 5 people
 import { useEffect, useState } from 'react';
-import type { AuthError, Session, User } from '@supabase/supabase-js';
-import { SUPABASE_KEY, SUPABASE_URL, supabase } from './supabase';
 
 export type Plan = 'free' | 'pro' | 'lifetime';
 export type PaidPlan = Exclude<Plan, 'free'>;
@@ -55,7 +53,6 @@ export const PRO_BATCHES = 12;
 /* ------------------------------------------------------------------ state */
 
 type Profile = {
-  name: string;
   role: Role | null;
   uses: string[] | null;
   onboarded: boolean;
@@ -65,11 +62,14 @@ type Profile = {
   batches_until: string | null;
 };
 type Invoice = Account['invoices'][number];
-/** Signed up, waiting for the email to be confirmed (no session yet). Kept for this tab only. */
+type User = { id: string; name: string; email: string; emailVerified: boolean };
+type Capabilities = { ready: boolean; emailPassword: boolean; google: boolean; passwordReset: boolean; emailVerification: boolean };
+type Me = { user: User | null; profile?: Profile; invoices?: Invoice[]; capabilities?: Capabilities };
+/** Signed up, waiting for the email code (no session yet). Kept for this tab only. */
 type Pending = { name: string; email: string };
 /** TODO(payments): stand-in checkout result, kept in this browser per user id until the payment
- *  provider's webhook writes profiles.plan / purchased / batches_until and invoices server-side.
- *  Clients cannot write those columns (RLS + column grants), so it is merged over the DB plan. */
+ *  provider's webhook writes profile.plan / purchased / batches_until and invoices server-side.
+ *  The API never lets the site write those columns, so it is merged over the server plan. */
 type Overlay = { plan: PaidPlan; purchased: string; batchesUntil?: string; invoices: Invoice[] };
 
 const OLD_KEY = 'ollo-account';
@@ -84,10 +84,13 @@ let ready = false;
 let user: User | null = null;
 let profile: Profile | null = null;
 let invoices: Invoice[] = [];
+let caps: Capabilities | null = null;
 let pending: Pending | null = null;
 let current: Account | null = null;
 let notice: string | null = null;
-/** Bumped on every user change so a slow profile load for an old user is dropped. */
+/** Password-reset token from the email link (?token=…#reset), used by updatePassword. */
+let resetToken: string | null = null;
+/** Bumped on every refresh so a slow answer for an older state is dropped. */
 let loadSeq = 0;
 
 const store = {
@@ -116,15 +119,14 @@ const asUses = (u: unknown): Use[] =>
 
 function compute(): Account | null {
   if (user) {
-    const meta = (user.user_metadata ?? {}) as { name?: string; full_name?: string };
-    const email = user.email ?? '';
     const overlay = store.get<Overlay>(ls(), overlayKey(user.id));
     const dbPlan: Plan = profile?.plan ?? 'free';
     const useOverlay = !!overlay && RANK[overlay.plan] > RANK[dbPlan];
     return {
-      name: profile?.name || meta.name || meta.full_name || email.split('@')[0] || '',
-      email,
-      verified: !!(user.email_confirmed_at || user.confirmed_at),
+      name: user.name || user.email.split('@')[0] || '',
+      email: user.email,
+      // Until verification emails are switched on, a signed-in account counts as verified.
+      verified: user.emailVerified || !caps?.emailVerification,
       plan: useOverlay ? overlay!.plan : dbPlan,
       purchased: (useOverlay ? overlay!.purchased : profile?.purchased) ?? undefined,
       batchesUntil: (useOverlay ? overlay!.batchesUntil : profile?.batches_until) ?? undefined,
@@ -155,76 +157,105 @@ function say(t: string) {
   else notice = t;
 }
 
-async function loadProfile(u: User) {
-  const seq = ++loadSeq;
-  const sb = supabase();
-  const [p, inv] = await Promise.all([
-    sb.from('profiles').select('name,role,uses,onboarded,figma_connected,plan,purchased,batches_until').eq('id', u.id).maybeSingle(),
-    sb.from('invoices').select('date,label,amount').order('date', { ascending: false }),
-  ]);
-  if (seq !== loadSeq) return;
-  if (p.error) console.warn('[account] profile', p.error.message);
-  if (inv.error) console.warn('[account] invoices', inv.error.message);
-  profile = (p.data as Profile | null) ?? null;
-  invoices = ((inv.data as Invoice[] | null) ?? []).map((i) => ({ date: i.date, label: i.label, amount: Number(i.amount) }));
+/* ------------------------------------------------------------------ http */
+
+type ApiError = { status: number; code: string; message: string };
+type ApiResult<T> = { data?: T; error?: ApiError };
+
+/** Same-origin JSON call; the session cookie travels automatically. Never throws. */
+async function api<T = unknown>(path: string, init: { method?: string; body?: unknown } = {}): Promise<ApiResult<T>> {
+  try {
+    const method = init.method ?? (init.body === undefined ? 'GET' : 'POST');
+    const headers: Record<string, string> = { Accept: 'application/json' };
+    if (init.body !== undefined) headers['Content-Type'] = 'application/json';
+    // Consistency check against stale tabs (the server compares it with the session's user).
+    if (user && method !== 'GET' && !path.startsWith('/api/auth/')) headers['X-Ollo-Account'] = user.id;
+    const res = await fetch(path, {
+      method,
+      headers,
+      credentials: 'same-origin',
+      cache: 'no-store',
+      body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    });
+    const text = await res.text();
+    let v: unknown = null;
+    try {
+      v = text ? JSON.parse(text) : null;
+    } catch {}
+    if (!res.ok) {
+      const o = (v ?? {}) as { code?: string; message?: string; error?: string };
+      return { error: { status: res.status, code: o.code ?? '', message: o.message ?? o.error ?? '' } };
+    }
+    return { data: v as T };
+  } catch (e) {
+    return { error: { status: 0, code: 'NETWORK', message: e instanceof Error ? e.message : 'network' } };
+  }
 }
 
-async function onSession(event: string, session: Session | null) {
-  const next = session?.user ?? null;
-  const changed = next?.id !== user?.id;
-  user = next;
-  if (next) {
-    setPending(null);
-    // Profile only needs (re)loading when the user changes or their details were updated.
-    if (changed || event === 'USER_UPDATED' || event === 'SIGNED_IN' || !profile) await loadProfile(next);
+/** Server errors → the short sentences the screens show. */
+function friendly(e: ApiError | undefined): string | undefined {
+  if (!e) return undefined;
+  const { code, message: msg, status } = e;
+  if (code === 'NETWORK') return 'Can’t reach ollo right now. Check your connection and try again.';
+  if (code === 'INVALID_EMAIL_OR_PASSWORD' || /invalid email or password/i.test(msg)) return 'Email or password is incorrect';
+  if (code === 'EMAIL_NOT_VERIFIED') return 'Confirm your email first';
+  if (/USER_ALREADY_EXISTS/.test(code) || /already exists/i.test(msg)) return 'An account with this email already exists. Sign in instead.';
+  if (code === 'PASSWORD_TOO_SHORT') return 'Use at least 8 characters, with a number or symbol';
+  if (code === 'PASSWORD_TOO_LONG') return 'Use at most 128 characters';
+  if (code === 'INVALID_EMAIL') return 'Enter a valid email';
+  if (code === 'INVALID_OTP' || code === 'OTP_EXPIRED' || code === 'TOO_MANY_ATTEMPTS') return 'That code is wrong or has expired';
+  if (code === 'INVALID_TOKEN') return 'This reset link has expired. Request a new one.';
+  if (status === 429) return 'Too many tries. Wait a minute and try again.';
+  if (code === 'AUTH_UNAVAILABLE' || status === 503) return 'Accounts are unavailable right now. Try again shortly.';
+  return msg || 'Something went wrong. Try again.';
+}
+
+/** Reload user, profile and invoices from /api/me. */
+async function refresh() {
+  const seq = ++loadSeq;
+  const r = await api<Me>('/api/me');
+  if (seq !== loadSeq) return;
+  if (r.error) {
+    // Keep what we had on a network blip; a 401/503 means signed out / unavailable.
+    if (r.error.code !== 'NETWORK') (user = null), (profile = null), (invoices = []);
+    console.warn('[account] me', r.error.status, r.error.code);
   } else {
-    loadSeq++;
-    profile = null;
-    invoices = [];
+    const me = r.data!;
+    caps = me.capabilities ?? caps;
+    user = me.user;
+    profile = me.user ? (me.profile ?? null) : null;
+    invoices = me.user ? (me.invoices ?? []).map((i) => ({ date: i.date, label: i.label, amount: Number(i.amount) })) : [];
+    if (user) setPending(null);
   }
-  if (event === 'PASSWORD_RECOVERY' && typeof location !== 'undefined' && !location.hash.startsWith('#reset')) {
-    location.hash = 'reset';
-  }
-  if (event === 'INITIAL_SESSION') {
+  if (!ready) {
     ready = true;
-    // The pre-Supabase stand-in kept a fake account here; it never had a real login.
-    if (!next) store.set(ls(), OLD_KEY, null);
-    cleanUrl(!!next);
+    // The pre-backend stand-in kept a fake account here; it never had a real login.
+    if (!user) store.set(ls(), OLD_KEY, null);
   }
   emit();
 }
 
-/** Links from Supabase emails land on the site with ?code=… or #error=…; tidy up and explain. */
-function cleanUrl(signedIn: boolean) {
+/** Links that land on the site: Google's return (?auth=…), password reset (?token=… / ?error=…). */
+function readUrl() {
   if (typeof location === 'undefined') return;
   const q = new URLSearchParams(location.search);
+  if (![...q.keys()].some((k) => k === 'auth' || k === 'token' || k === 'error')) return;
   const h = location.hash.slice(1);
-  const hp = new URLSearchParams(h.includes('?') ? h.split('?')[1] : h);
-  const desc = q.get('error_description') || hp.get('error_description');
-  const code = q.get('error_code') || hp.get('error_code');
-  const leftoverCode = q.get('code');
-  if (!desc && !leftoverCode) return;
-  const reset = h.startsWith('reset');
-  let to: string;
-  if (desc) {
-    to = reset ? 'forgot' : 'signin';
-    say(
-      code === 'otp_expired'
-        ? reset
-          ? 'That reset link has expired or was already used. Send a new one.'
-          : 'That link has expired or was already used. Sign in to get a new one.'
-        : desc.replace(/\+/g, ' '),
-    );
-  } else if (signedIn) {
-    to = h || 'library';
-  } else if (reset) {
-    // PKCE: the link only works in the browser that asked for it.
-    to = 'forgot';
-    say('Open the reset link in the browser you requested it from, or send a new one here.');
-  } else {
-    // The email is confirmed by the time Supabase redirects; only the session could not be made here.
+  let to = h || 'library';
+  if (h.startsWith('reset')) {
+    if (q.get('token')) resetToken = q.get('token');
+    else {
+      to = 'forgot';
+      say('That reset link has expired or was already used. Send a new one.');
+    }
+  } else if (q.get('auth') === 'error' || q.get('error')) {
     to = 'signin';
-    say('Email confirmed. Sign in to continue.');
+    const err = q.get('error') ?? '';
+    say(
+      /account_not_linked/i.test(err)
+        ? 'This email already has an ollo password. Sign in with your email and password.'
+        : 'Google sign-in didn’t finish. Try again.',
+    );
   }
   history.replaceState(history.state, '', location.pathname + '#' + to);
   window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -235,10 +266,10 @@ function start() {
   started = true;
   pending = store.get<Pending>(ss(), PENDING_KEY);
   current = compute();
-  // Don't call Supabase inside the callback itself (it holds the auth lock); defer a tick.
-  supabase().auth.onAuthStateChange((event, session) => {
-    setTimeout(() => void onSession(event, session), 0);
-  });
+  readUrl();
+  void refresh();
+  // Another tab may have signed in or out; check again when this one comes back.
+  window.addEventListener('focus', () => void refresh());
 }
 
 export function useAccount() {
@@ -258,7 +289,7 @@ export const getAccount = () => {
   return current;
 };
 
-/** False until the stored session (or a link's session) has been checked. */
+/** False until the session cookie has been checked. */
 export function useAuthReady() {
   const [r, setR] = useState(false);
   useEffect(() => {
@@ -278,7 +309,10 @@ export function useUserId() {
   return a && user ? user.id : null;
 }
 
-/** Messages about auth links (expired, other browser…). Delivered once to the first subscriber. */
+/** Sends a same-origin account API call (used by favourites in lib/hooks.ts). */
+export const accountApi = api;
+
+/** Messages about auth links (expired, Google errors…). Delivered once to the first subscriber. */
 export function onAuthNotice(f: (t: string) => void) {
   noticeListeners.add(f);
   if (notice) {
@@ -313,146 +347,126 @@ export const firstName = (a: Account | null) => a?.name.split(/\s+/)[0] || 'ther
 /** Upgrade price from Pro to Lifetime: the difference. */
 export const lifetimeUpgrade = () => PRICE.lifetime.now - PRICE.pro.now;
 
-/** Supabase errors → the short sentences the screens show. */
-function friendly(e: AuthError | { message: string; code?: string; status?: number } | null | undefined): string | undefined {
-  if (!e) return undefined;
-  const code = (e as { code?: string }).code ?? '';
-  const msg = e.message ?? '';
-  if (code === 'invalid_credentials' || /invalid login credentials/i.test(msg)) return 'Email or password is incorrect';
-  if (code === 'email_not_confirmed' || /email not confirmed/i.test(msg)) return 'Confirm your email first';
-  if (code === 'user_already_exists' || code === 'email_exists' || /already registered/i.test(msg))
-    return 'An account with this email already exists. Sign in instead.';
-  if (code === 'weak_password' || /password should/i.test(msg)) return 'Use at least 8 characters, with a number or symbol';
-  if (code === 'same_password') return 'Choose a password you haven’t used here before';
-  if (code === 'otp_expired' || /expired|invalid.*(otp|token)/i.test(msg)) return 'That code is wrong or has expired';
-  if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || (e as { status?: number }).status === 429)
-    return 'Too many tries. Wait a minute and try again.';
-  if (code === 'email_address_invalid') return 'Enter a valid email';
-  if (code === 'session_not_found' || code === 'session_expired' || /auth session missing/i.test(msg))
-    return 'This reset link has expired. Request a new one.';
-  if (/fetch|network/i.test(msg)) return 'Can’t reach ollo right now. Check your connection and try again.';
-  return msg || 'Something went wrong. Try again.';
-}
-
 const origin = () => (typeof location === 'undefined' ? '' : location.origin);
 const uid = () => user?.id ?? null;
 
-/** Optimistic profile update: shows at once, rolls back if Supabase refuses. */
-async function updateProfile(p: Partial<Pick<Profile, 'name' | 'role' | 'uses' | 'onboarded' | 'figma_connected'>>): Promise<Result> {
-  const id = uid();
-  if (!id) return { error: 'Sign in first' };
+type ProfilePatch = Partial<Pick<Profile, 'role' | 'uses' | 'onboarded' | 'figma_connected'>>;
+
+/** Optimistic profile update: shows at once, rolls back if the server refuses. */
+async function updateProfile(p: ProfilePatch): Promise<Result> {
+  if (!uid()) return { error: 'Sign in first' };
   const before = profile;
-  profile = { ...(profile ?? { name: '', role: null, uses: [], onboarded: false, figma_connected: null, plan: 'free', purchased: null, batches_until: null }), ...p };
+  profile = { ...(profile ?? { role: null, uses: [], onboarded: false, figma_connected: null, plan: 'free', purchased: null, batches_until: null }), ...p };
   emit();
-  const { error } = await supabase().from('profiles').update(p).eq('id', id);
-  if (error) {
-    console.warn('[account] update', error.message);
+  const r = await api('/api/me', { method: 'PATCH', body: p });
+  if (r.error) {
+    console.warn('[account] update', r.error.status, r.error.code);
     profile = before;
     emit();
-    return { error: friendly(error) };
+    return { error: friendly(r.error) };
   }
   return {};
 }
 
-let googleEnabled: boolean | null = null;
-async function providerEnabled(name: string) {
-  if (googleEnabled !== null) return googleEnabled;
-  try {
-    const r = await fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } });
-    const s = (await r.json()) as { external?: Record<string, boolean> };
-    googleEnabled = !!s.external?.[name];
-  } catch {
-    return false;
-  }
-  return googleEnabled;
+async function capabilities(): Promise<Capabilities | null> {
+  if (caps) return caps;
+  const r = await api<Capabilities>('/api/auth/capabilities');
+  if (r.data) caps = r.data;
+  return caps;
 }
 
+const sendCode = (email: string) => api('/api/auth/email-otp/send-verification-otp', { body: { email, type: 'email-verification' } });
+
 export const account = {
-  /** New account; Supabase emails a confirmation (link, plus a 6-digit code once the template has it). */
-  async signUp(name: string, email: string, password: string, opts: { news?: boolean } = {}): Promise<Result> {
-    const { data, error } = await supabase().auth.signUp({
-      email,
-      password,
-      options: { data: { name, news: !!opts.news }, emailRedirectTo: `${origin()}/#welcome` },
-    });
-    if (error) return { error: friendly(error) };
-    // With "Confirm email" on, an address that's already registered comes back with no identities.
-    if (data.user && !data.session && (data.user.identities?.length ?? 0) === 0)
-      return { error: 'An account with this email already exists. Sign in instead.' };
-    if (!data.session) {
+  /** New account. With verification email on, a 6-digit code is emailed and the screen asks for it. */
+  async signUp(name: string, email: string, password: string, _opts: { news?: boolean } = {}): Promise<Result> {
+    const r = await api<{ user?: User }>('/api/auth/sign-up/email', { body: { name, email, password, callbackURL: `${origin()}/#welcome` } });
+    if (r.error) return { error: friendly(r.error) };
+    await refresh();
+    if (!user) {
       setPending({ name, email });
       emit();
     }
     return {};
   },
-  /** 6-digit code from the confirmation email. */
+  /** 6-digit code from the verification email; signs in on success. */
   async verify(code: string): Promise<Result> {
     const email = pending?.email ?? user?.email;
     if (!email) return { error: 'Sign up or sign in again to get a new code' };
-    const token = code.replace(/\D/g, '');
-    const sb = supabase();
-    let r = await sb.auth.verifyOtp({ email, token, type: 'email' });
-    if (r.error) {
-      const again = await sb.auth.verifyOtp({ email, token, type: 'signup' });
-      if (!again.error) r = again;
-    }
+    const r = await api('/api/auth/email-otp/verify-email', { body: { email, otp: code.replace(/\D/g, '') } });
     if (r.error) return { error: friendly(r.error) };
-    if (r.data.session) await onSession('SIGNED_IN', r.data.session);
+    await refresh();
     return {};
   },
   async resend(): Promise<Result> {
     const email = pending?.email ?? user?.email;
     if (!email) return { error: 'Sign up or sign in again to get a new code' };
-    const { error } = await supabase().auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${origin()}/#welcome` } });
-    return { error: friendly(error) };
+    return { error: friendly((await sendCode(email)).error) };
   },
   /** `unconfirmed`: the email exists but isn't verified yet; the screen goes to #verify. */
   async signIn(email: string, password: string): Promise<Result & { unconfirmed?: boolean }> {
-    const { data, error } = await supabase().auth.signInWithPassword({ email, password });
-    if (error) {
-      if (error.code === 'email_not_confirmed' || /email not confirmed/i.test(error.message)) {
+    const r = await api('/api/auth/sign-in/email', { body: { email, password, rememberMe: true } });
+    if (r.error) {
+      if (r.error.code === 'EMAIL_NOT_VERIFIED') {
         setPending({ name: '', email });
         emit();
-        // A fresh email so "We sent a code to …" on the verify screen is true. Rate limits are fine to ignore.
-        void supabase().auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${origin()}/#welcome` } });
-        return { error: friendly(error), unconfirmed: true };
+        // A fresh code so "We sent a code to …" on the verify screen is true.
+        void sendCode(email);
+        return { error: friendly(r.error), unconfirmed: true };
       }
-      return { error: friendly(error) };
+      return { error: friendly(r.error) };
     }
-    if (data.session) await onSession('SIGNED_IN', data.session);
+    await refresh();
     return {};
   },
-  /** Google OAuth (redirects away). Errors when the provider isn't switched on in Supabase yet. */
+  /** Google OAuth: asks the server for Google's URL, checks it, then leaves the page. */
   async google(): Promise<Result> {
-    if (!(await providerEnabled('google'))) return { error: 'Google sign-in switches on when accounts go live' };
-    const { error } = await supabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: origin() } });
-    return { error: error ? 'Google sign-in switches on when accounts go live' : undefined };
+    const c = await capabilities();
+    if (!c?.google) return { error: 'Google sign-in is not switched on yet' };
+    const r = await api<{ url?: string }>('/api/auth/sign-in/social', {
+      body: {
+        provider: 'google',
+        disableRedirect: true,
+        callbackURL: `${origin()}/?auth=continue#library`,
+        newUserCallbackURL: `${origin()}/?auth=continue#welcome`,
+        errorCallbackURL: `${origin()}/?auth=error#signin`,
+      },
+    });
+    if (r.error) return { error: friendly(r.error) };
+    try {
+      const u = new URL(r.data?.url ?? '');
+      if (u.origin !== 'https://accounts.google.com') throw 0;
+      location.assign(u.href);
+      return {};
+    } catch {
+      return { error: 'Google sign-in didn’t start. Try again.' };
+    }
   },
-  /** Emails a reset link that opens #reset signed in for recovery. */
+  /** Emails a reset link that opens #reset with a one-time token. */
   async forgot(email: string): Promise<Result> {
-    const { error } = await supabase().auth.resetPasswordForEmail(email, { redirectTo: `${origin()}/#reset` });
-    return { error: friendly(error) };
+    const r = await api('/api/auth/request-password-reset', { body: { email, redirectTo: `${origin()}/#reset` } });
+    return { error: friendly(r.error) };
   },
-  /** New password, from the reset link's recovery session. */
+  /** New password, using the token from the reset link. */
   async updatePassword(password: string): Promise<Result> {
-    const sb = supabase();
-    const { data } = await sb.auth.getSession();
-    if (!data.session) return { error: 'This reset link has expired. Request a new one.' };
-    const { error } = await sb.auth.updateUser({ password });
-    return { error: friendly(error) };
+    if (!resetToken) return { error: 'This reset link has expired. Request a new one.' };
+    const r = await api('/api/auth/reset-password', { body: { newPassword: password, token: resetToken } });
+    if (r.error) return { error: friendly(r.error) };
+    resetToken = null;
+    return {};
   },
   async signOut(): Promise<Result> {
     setPending(null);
-    const { error } = await supabase().auth.signOut();
-    // Local sign-out still happens on network errors; refresh state either way.
+    const r = await api('/api/auth/sign-out', { body: {} });
     user = null;
     profile = null;
     invoices = [];
     emit();
-    return { error: error ? friendly(error) : undefined };
+    void refresh();
+    return { error: r.error ? friendly(r.error) : undefined };
   },
   answers(p: { role?: Role; uses?: Use[] }) {
-    const patch: Partial<Profile> = {};
+    const patch: ProfilePatch = {};
     if (p.role) patch.role = p.role;
     if (p.uses) patch.uses = p.uses;
     return updateProfile(patch);
@@ -461,7 +475,7 @@ export const account = {
     return updateProfile({ onboarded: true });
   },
   /** Paid plan after a successful checkout (pay once). Pro → Lifetime charges the difference.
-   *  TODO(payments): replace with the payment provider's checkout + webhook writing profiles/invoices.
+   *  TODO(payments): replace with the payment provider's checkout + webhook writing profile/invoice.
    *  Until then the result is a local overlay for this user in this browser only. */
   async buy(plan: PaidPlan): Promise<Result> {
     const a = current;

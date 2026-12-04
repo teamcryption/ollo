@@ -130,4 +130,8 @@ The site is a static export served by the assets-only Worker `ollo-web`
 ```
 pnpm --filter @library/web deploy   # build:cf + wrangler deploy
 ```
-Supabase Auth: Site URL = the ollo-web URL; it is also in the redirect allow list.
+Accounts (like clyro): Better Auth runs inside `ollo-web` at `/api/auth/*`; account data is at
+`/api/me` and `/api/favourites` (`apps/web/worker`), stored in D1 `ollo-auth` (`apps/web/migrations/auth`).
+Secrets: `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_SECRET`, `RESEND_API_KEY`; vars `GOOGLE_CLIENT_ID`,
+`OLLO_AUTH_EMAIL_FROM`. Email codes and reset links switch on once Resend + a sender domain exist.
+Google OAuth client: Google Cloud project `ollo`, redirect URI `<site>/api/auth/callback/google`.
