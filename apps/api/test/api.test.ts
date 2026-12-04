@@ -110,6 +110,21 @@ describe('/v1/icons/svg', () => {
   });
 });
 
+describe('/v1/icons/motion + /v1/summary', () => {
+  it('returns the spec of animated icons only, same as /v1/icons/:name', async () => {
+    const { res, body } = await get('/v1/icons/motion?names=home,user,nope-icon');
+    expect(res.status).toBe(200);
+    expect(Object.keys(body)).toEqual(['home']);
+    expect(body.home).toEqual((await get('/v1/icons/home')).body.motion);
+  });
+  it('summary carries the landing numbers', async () => {
+    const { res, body } = await get('/v1/summary');
+    expect(res.status).toBe(200);
+    const index = JSON.parse(indexJson);
+    expect(body).toEqual({ version: V, total: index.total, latest: index.latest, latestCount: expected.counts.latestCount });
+  });
+});
+
 describe('/v1/icons/:name', () => {
   it('returns meta, motion and all styles', async () => {
     const { res, body } = await get('/v1/icons/home');

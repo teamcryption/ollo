@@ -183,6 +183,13 @@ async function loadIconsApi(icons: IconEntry[], style: IconStyle): Promise<Recor
   return out;
 }
 
+/** SVGs by icon name (API mode needs no index entry, only the name). */
+export async function loadIconsByName(names: string[], style: IconStyle): Promise<Record<string, string>> {
+  if (!STATIC_DATA) return loadIconsApi(names.map((n) => ({ n }) as IconEntry), style);
+  const byName = new Map((await loadIndex()).icons.map((i) => [i.n, i]));
+  return loadIcons(names.map((n) => byName.get(n)).filter(Boolean) as IconEntry[], style);
+}
+
 /** SVGs of the given icons in one style; fetches only the chunks (static) or icons (API) on screen. */
 export async function loadIcons(icons: IconEntry[], style: IconStyle): Promise<Record<string, string>> {
   if (!STATIC_DATA) return loadIconsApi(icons, style);
@@ -217,6 +224,34 @@ export const loadMotion = () =>
     }),
     () => (motionPromise = null),
   ));
+/** Motion specs of just these icons (marketing pages): API mode asks /v1/icons/motion instead of
+ *  pulling the whole index; the static build reads the full table as before. */
+const motionFor = new Map<string, Promise<Record<string, MotionSpec>>>();
+export function loadMotionFor(names: string[]): Promise<Record<string, MotionSpec>> {
+  if (STATIC_DATA) return loadMotion();
+  const key = [...new Set(names)].sort().join(',');
+  if (!key) return Promise.resolve({});
+  if (!motionFor.has(key)) {
+    const p = Promise.all(
+      runs(key.split(','), SVG_BATCH).map((part) => fetchJson<Record<string, MotionSpec>>(`${API}/v1/icons/motion?names=${part.join(',')}`)),
+    ).then((parts) => Object.assign({}, ...parts) as Record<string, MotionSpec>);
+    p.catch(() => motionFor.delete(key));
+    motionFor.set(key, p);
+  }
+  return motionFor.get(key)!;
+}
+
+/** Headline numbers for the landing page without the 1.3 MB index (API mode). */
+export type Summary = { total: number; latest: number; latestCount: number };
+let summaryPromise: Promise<Summary> | null = null;
+export const loadSummary = () =>
+  (summaryPromise ??= retryable(
+    STATIC_DATA
+      ? loadIndex().then((d) => ({ total: d.total, latest: d.latest, latestCount: d.icons.filter((i) => i.b === d.latest).length }))
+      : load<Summary>(`${API}/v1/summary`),
+    () => (summaryPromise = null),
+  ));
+
 /** Fill and Duotone of a live (Hairline) illustration, derived from its Stroke still — the data
  *  ships Stroke only to keep illustrations.json small. Mirrors hlStyles in scripts/build-data.mjs:
  *  Fill = faces in {{primary}}, lines and dots knocked out in {{background}};

@@ -56,6 +56,10 @@ function route(path: string): Handler | null {
       return categories;
     case '/v1/icons/svg':
       return iconSvgs;
+    case '/v1/icons/motion':
+      return iconMotion;
+    case '/v1/summary':
+      return summary;
     case '/v1/search':
       return search;
     case '/v1/illustrations/templates':
@@ -79,7 +83,9 @@ const ROOT = {
     '/v1/motion',
     '/v1/categories',
     '/v1/icons/svg?style=&names=',
+    '/v1/icons/motion?names=',
     '/v1/icons/:name',
+    '/v1/summary',
     '/v1/search?q=&collection=&limit=&offset=',
     '/v1/illustrations',
     '/v1/illustrations/templates?names=',
@@ -190,6 +196,33 @@ const iconSvgs: Handler = async ({ url, env, version }) => {
     if (svg) out[n] = svg;
   }
   return json(out);
+};
+
+/** Motion spec per animated icon: `{ "<name>": spec }`; still icons and unknown names omitted. */
+const iconMotion: Handler = async ({ url, env }) => {
+  const names = parseNames(url, MAX_ICON_NAMES);
+  const rows = await selectByNames<{ n: string; spec: string }>(
+    env,
+    (p) => `SELECT i.n, m.spec FROM icons i JOIN motion m ON m.id = i.mi WHERE i.n IN (${p})`,
+    names,
+  );
+  const byName = new Map(rows.map((r) => [r.n, r.spec]));
+  const out: Record<string, unknown> = {};
+  for (const n of names) {
+    const spec = byName.get(n);
+    if (spec != null) out[n] = JSON.parse(spec);
+  }
+  return json(out);
+};
+
+/** Headline numbers for pages that do not need the whole index (the landing page). */
+const summary: Handler = async ({ env, version }) => {
+  const [total, latest, counts] = await Promise.all([
+    metaValue<number>(env, 'total'),
+    metaValue<number>(env, 'latest'),
+    metaValue<{ latestCount?: number }>(env, 'counts'),
+  ]);
+  return json({ version, total: total ?? 0, latest: latest ?? 0, latestCount: counts?.latestCount ?? 0 });
 };
 
 function iconDetail(name: string): Handler {

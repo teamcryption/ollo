@@ -75,6 +75,8 @@ when present and ≠ current version the response still serves current data but 
 | `/v1/index` | R2 `v/<version>/index.json` |
 | `/v1/motion` | R2 `v/<version>/motion.json` |
 | `/v1/icons/svg?style=<s>&names=a,b,c` | `{ "<name>": "<svg>" }` — ≤ 200 names, decoded server-side exactly like `decode()` in `apps/web/lib/data.ts` (same `SVG_OPEN`, `attrs`). Unknown names omitted. |
+| `/v1/icons/motion?names=a,b` | `{ "<name>": spec }` for animated icons only (≤ 200 names) — lets the landing page skip `/v1/index` + `/v1/motion` |
+| `/v1/summary` | `{ version, total, latest, latestCount }` — landing-page numbers without the index |
 | `/v1/icons/:name` | `{ n,t,c,g,m,b,motion:spec|null, svg:{light,regular,bold,duotone,fill} }` |
 | `/v1/search?q=&collection=&limit=&offset=` | server search using the **same** `apps/web/lib/search.ts` (`searchIcons`) — for API/React/Figma/AI consumers; website does not need it |
 | `/v1/categories` | `[{id,title,count}]` |
