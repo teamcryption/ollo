@@ -1,0 +1,12 @@
+// ollo website on Cloudflare: a static-assets Worker. Build with `pnpm --filter @library/web build:cf`,
+// deploy with `pnpm --filter @library/web deploy`. Data comes from the `ollo-api` Worker.
+{
+  "name": "ollo-web",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}
