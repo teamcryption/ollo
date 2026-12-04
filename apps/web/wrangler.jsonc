@@ -24,7 +24,7 @@
   "vars": {
     "BETTER_AUTH_URL": "https://ollo-web.resentric.workers.dev",
     // Public OAuth client id (Google Cloud project "ollo"); empty = Google sign-in off.
-    "GOOGLE_CLIENT_ID": "",
+    "GOOGLE_CLIENT_ID": "643129437070-88kjnb30s351af72od2k2ft4ofsll6j6.apps.googleusercontent.com",
     // Verified sender for verification codes / reset links, e.g. "ollo <hello@ollo.com>"; empty = email off.
     "OLLO_AUTH_EMAIL_FROM": ""
   },
