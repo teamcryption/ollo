@@ -547,7 +547,7 @@ function Showcase({
           </div>
           {!phone && (
           <div className="lp-card-foot">
-            <span>Click to copy SVG, JSX or paste straight into Figma. Recolour and resize before you copy.</span>
+            <span>Click to copy SVG or drop it straight into Figma. Recolour and resize before you copy.</span>
             <div className="segmented" role="radiogroup" aria-label="Size">
               {[16, 20, 24, 32].map((s) => (
                 <button key={s} role="radio" aria-checked={size === s} aria-selected={size === s} className="seg seg-sm" onClick={() => setSize(s)}>
@@ -1075,14 +1075,14 @@ function DevelopersSection({ svgs }: { svgs: Record<string, string> }) {
       <div className="lp-copy">
         <Head
           eyebrow="DEVELOPERS"
-          title="Ship icons as code in one line."
-          sub="Copy JSX or SVG from any tile today. The React package brings tree-shaken components with size, colour and style props."
+          title="Ship icons as code."
+          sub="Copy clean SVG from any tile today. A React package with size, colour and style props is coming next."
         />
         <Points
           items={[
-            ['Copy JSX or SVG', 'Clean, optimised markup named after the icon.'],
-            ['Size, colour and style props', 'One component, every style. Duotone follows your colour.'],
-            ['SVG sprite and CDN', 'Drop-in for any stack, no build step.'],
+            ['Copy SVG', 'Clean, optimised markup named after the icon, in currentColor.'],
+            ['Recolour and resize first', 'Pick the colour and size before you copy; strokes stay crisp at 16 to 32 px.'],
+            ['React package, coming soon', 'One component per icon with size, colour and style props.'],
           ]}
         />
       </div>
@@ -1122,7 +1122,7 @@ function HowSection({ icons, ills }: { icons: number; ills: number }) {
           [
             ['01', 'search', 'Find', `Search ${fmt(icons)} icons and ${fmt(ills)} illustrations by name, tag or industry. Typos and plurals are fine.`],
             ['02', 'palette', 'Customise', 'Pick a style, colour and size, light or dark. Duotone tints follow your colour.'],
-            ['03', 'download', 'Ship', 'Copy SVG or JSX, download PNG, Lottie, .lottie or GIF, or insert into Figma.'],
+            ['03', 'download', 'Ship', 'Copy SVG, download PNG, Lottie, .lottie or GIF, or insert into Figma.'],
           ] as [string, UiIconName, string, string][]
         ).map(([n, ic, t, d], i) => (
           <div key={n} className="lp-step rv" data-reveal="" style={{ ['--i' as string]: i }}>

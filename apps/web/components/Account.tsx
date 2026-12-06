@@ -786,7 +786,7 @@ function Welcome(p: Props) {
         </div>
         <ul className="feature-list" role="list">
           {[
-            [<Ic key="c" name="copy" />, 'Copy or download in one click', 'SVG, PNG and React code for every icon in Light and Regular.'],
+            [<Ic key="c" name="copy" />, 'Copy or download in one click', 'SVG of every icon in Light and Regular; SVG and PNG of the Free illustrations.'],
             [<Ic key="p" name="play" />, 'Animated icons and illustrations', 'Export Lottie, .lottie and GIF with Pro.'],
             [<FigmaMark key="f" />, 'Use it inside Figma', 'Insert components with every variant from the ollo plugin.'],
           ].map(([icon, t, d]) => (
@@ -912,7 +912,7 @@ function SetupPlan() {
         <PriceCards actions={actions} />
       </div>
       <ul className="trust-row" role="list">
-        {['14-day refund if you haven’t downloaded any files', 'Secure checkout · card, PayPal or Apple Pay'].map((t) => (
+        {['14-day refund if you haven’t downloaded Pro files', CHECKOUT_OPEN ? 'Secure checkout · card, PayPal or Apple Pay' : 'Checkout opens soon: you’ll hear first'].map((t) => (
           <li key={t}>
             <UiIcon name="check" size={16} strokeWidth={2} />
             {t}
@@ -959,7 +959,7 @@ function Checkout(p: Props) {
         <>
           <span className="secure only-wide">
             <LockMark />
-            Secure checkout
+            {CHECKOUT_OPEN ? 'Secure checkout' : 'Checkout opens soon'}
           </span>
           <button className="btn btn-ghost btn-sm" onClick={() => go('setup-plan')}>
             <UiIcon name="chevron-left" size={18} />

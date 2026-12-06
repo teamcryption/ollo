@@ -4,7 +4,7 @@
 // "was" + launch pills, and a Batch pass: one tiny ollo icon per weekly batch.
 // Used by the landing page, the pricing page (#subscribe) and onboarding step 3.
 import { useState, type ReactNode } from 'react';
-import { offPercent, PRICE, PRO_BATCHES, type Plan } from '@/lib/account';
+import { CHECKOUT_OPEN, offPercent, PRICE, PRO_BATCHES, type Plan } from '@/lib/account';
 import { usePhone } from '@/lib/hooks';
 import { LibIcon, useLibraryIcons } from '@/lib/libraryIcons';
 import { UiIcon } from './ui-icons';
@@ -36,7 +36,7 @@ const CARDS: Card[] = [
     points: [
       ['Every icon in Light and Regular', true],
       ['Some illustrations in Stroke, with animation', true],
-      ['Copy SVG and JSX, SVG and PNG', true],
+      ['Copy SVG, download illustrations as SVG and PNG', true],
       ['Figma plugin with Free styles', true],
       ['Commercial use with attribution', true],
     ],
@@ -216,7 +216,7 @@ export function DropsCard() {
 
 export const TrustRow = () => (
   <ul className="trust-row" role="list">
-    {['Commercial licence on every paid plan', 'Secure checkout · card, PayPal or Apple Pay', '14-day refund if you haven’t downloaded any files'].map((t) => (
+    {['Commercial licence on every paid plan', CHECKOUT_OPEN ? 'Secure checkout · card, PayPal or Apple Pay' : 'Checkout opens soon · join the waitlist today', '14-day refund if you haven’t downloaded Pro files'].map((t) => (
       <li key={t}>
         <UiIcon name="check" size={16} strokeWidth={2} />
         {t}
