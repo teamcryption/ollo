@@ -168,8 +168,9 @@ export function Library({ initial = '/' }: { initial?: string }) {
     // set again after hydration: the prerendered page's own <title> (one per route file) is restored by React
     const title = titleOf(r);
     document.title = title;
-    const t = setTimeout(() => (document.title = title), 50);
-    return () => clearTimeout(t);
+    const keep = new MutationObserver(() => document.title !== title && (document.title = title));
+    keep.observe(document.head, { subtree: true, childList: true, characterData: true });
+    return () => keep.disconnect();
   }, [route]);
   const libraryPath = (m: Mode, anim = false) => (m === 'illustrations' ? '/illustrations' : anim ? '/icons/animated' : '/icons');
   const toLibrary = (m: Mode) => navigate(libraryPath(m));
