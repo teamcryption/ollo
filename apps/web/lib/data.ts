@@ -178,7 +178,7 @@ export function ssrIcons(): IconEntry[] | null {
 /** The first illustrations (with free Stroke templates) from the page itself, until the list arrives. */
 export function ssrIllustrations(): Illustration[] | null {
   if (!SSR.illustrations?.length) return null;
-  for (const it of SSR.illustrations) if (Object.keys(it.types).length) tplDone.add(it.n);
+  for (const it of SSR.illustrations) for (const t of Object.keys(it.types)) tplDone.add(`${it.n}:${t}`);
   return SSR.illustrations;
 }
 
@@ -312,7 +312,7 @@ export const loadIllustrations = () =>
           : (await Promise.all(Array.from({ length: d.parts }, (_, k) => load<Illustration[]>(`${DATA}ill/i${k}.json`)))).flat();
         for (const it of items) {
           completeTypes(it);
-          tplDone.add(it.n);
+          for (const t of ILL_TYPES) tplDone.add(`${it.n}:${t}`);
         }
         return items;
       })
@@ -322,60 +322,77 @@ export const loadIllustrations = () =>
         for (const it of items) {
           it.types ??= {};
           const t = early.get(it.n);
-          if (t && Object.keys(t).length) {
-            Object.assign(it.types, t);
-            completeTypes(it);
-            tplDone.add(it.n);
-          }
+          if (t) for (const [k, v] of Object.entries(t)) if (v) (it.types[k as IllustrationType] = v), tplDone.add(`${it.n}:${k}`);
         }
         return items;
       }), () => (illPromise = null)));
 
-/* Illustration templates (API mode), filled into the cached list's own objects. Requests made in
-   the same tick are merged into batches of ≤ 100 names; each name is requested once. */
-const tplDone = new Set<string>();
+/* Illustration templates (API mode), per illustration and per type, filled into the cached list's
+   own objects. The grid asks only for the type it shows; the download panel for all three.
+   Requests made in the same tick are merged (≤ 48 names each); each name:type is asked once. */
+const ILL_TYPES: IllustrationType[] = ['stroke', 'fill', 'duotone'];
+const tplDone = new Set<string>(); // "name:type"
 const tplPending = new Map<string, Promise<void>>();
-let tplQueue: { names: Set<string>; flush: Promise<void> } | null = null;
-const TPL_BATCH = 100;
-/** True once the item's templates are in `item.types`. */
-export const hasTemplates = (it: Illustration) => tplDone.has(it.n) || Object.keys(it.types ?? {}).length > 0;
-export async function loadIllustrationTemplates(names: string[]): Promise<void> {
+const tplQueues = new Map<string, { names: Set<string>; flush: Promise<void> }>();
+const TPL_BATCH = 48;
+/** True once the item's templates for these types are in `item.types`. */
+export const hasTemplates = (it: Illustration, types: IllustrationType[] = ILL_TYPES) =>
+  types.every((t) => tplDone.has(`${it.n}:${t}`) || (STATIC_DATA && !!it.types?.[t]));
+export async function loadIllustrationTemplates(names: string[], types: IllustrationType[] = ILL_TYPES): Promise<void> {
   const list = await loadIllustrations();
   if (STATIC_DATA) return;
   const byName = new Map(list.map((it) => [it.n, it]));
+  const key = [...types].sort().join(',');
+  const waits = new Set<Promise<void>>();
   for (const n of names) {
-    if (tplDone.has(n) || tplPending.has(n) || !byName.has(n)) continue;
-    if (!tplQueue) {
-      const q = { names: new Set<string>(), flush: Promise.resolve() };
-      q.flush = new Promise<void>((r) => setTimeout(r, 0)).then(async () => {
-        tplQueue = null;
+    if (!byName.has(n)) continue;
+    const missing = types.filter((t) => !tplDone.has(`${n}:${t}`));
+    if (!missing.length) continue;
+    const pending = missing.map((t) => tplPending.get(`${n}:${t}`));
+    if (pending.every(Boolean)) {
+      pending.forEach((p) => waits.add(p!));
+      continue;
+    }
+    let q = tplQueues.get(key);
+    if (!q) {
+      const nq = { names: new Set<string>(), flush: Promise.resolve() };
+      nq.flush = new Promise<void>((r) => setTimeout(r, 0)).then(async () => {
+        tplQueues.delete(key);
         await Promise.all(
-          runs([...q.names].sort(), TPL_BATCH).map(async (batch) => {
+          runs([...nq.names].sort(), TPL_BATCH).map(async (batch) => {
             try {
               const got = await fetchJson<Record<string, Partial<Record<IllustrationType, string>>>>(
-                `${API}/v1/illustrations/templates?names=${batch.map(encodeURIComponent).join(',')}`,
+                `${API}/v1/illustrations/templates?types=${key}&names=${batch.map(encodeURIComponent).join(',')}`,
               );
               for (const n of batch) {
                 const it = byName.get(n), t = got[n];
                 if (!it || !t) continue;
-                Object.assign(it.types, t);
-                completeTypes(it);
-                tplDone.add(n);
+                if (t.stroke) it.types.stroke = t.stroke;
+                for (const k of types) {
+                  const v = t[k];
+                  // "derive": a live figure's Fill / Duotone, open to this visitor, drawn here from its Stroke
+                  if (v === 'derive') {
+                    if (it.types.stroke) it.types[k] = hairlineStyles(it.types.stroke)[k as 'fill' | 'duotone'];
+                  } else if (v) it.types[k] = v;
+                  tplDone.add(`${n}:${k}`);
+                }
               }
             } catch (e) {
               console.warn('ollo: illustration templates', e); // left unloaded; asked again on next use
             } finally {
-              for (const n of batch) tplPending.delete(n);
+              for (const n of batch) for (const t of types) tplPending.delete(`${n}:${t}`);
             }
           }),
         );
       });
-      tplQueue = q;
+      q = nq;
+      tplQueues.set(key, q);
     }
-    tplQueue.names.add(n);
-    tplPending.set(n, tplQueue.flush);
+    q.names.add(n);
+    for (const t of types) tplPending.set(`${n}:${t}`, q.flush);
+    waits.add(q.flush);
   }
-  await Promise.all(new Set(names.map((n) => tplPending.get(n)).filter(Boolean) as Promise<void>[]));
+  await Promise.all(waits);
 }
 
 /** The live illustrations' engine (the Hairline kernel) and each figure's code (static mode). */

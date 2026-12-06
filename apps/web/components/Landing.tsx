@@ -467,7 +467,7 @@ function useShowcaseIllustrations(list: Illustration[] | null, n: number) {
 }
 
 function IllView({ item, type, theme, className }: { item?: Illustration; type: IllustrationType; theme: Theme; className?: string }) {
-  const ready = useIllustrationTemplates([item]);
+  const ready = useIllustrationTemplates([item], true, [type]);
   const svg = useMemo(() => (item && ready ? illustrationSvg(item, { type, theme, colour: null, background: 'transparent' }) : ''), [item, ready, type, theme]);
   return <span className={`lp-ill${className ? ' ' + className : ''}`} dangerouslySetInnerHTML={{ __html: svg }} />;
 }
