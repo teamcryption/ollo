@@ -27,3 +27,14 @@ export const LEGAL_TITLE: Record<LegalView, string> = {
   privacy: 'Privacy Policy',
   refunds: 'Refund Policy',
 };
+
+/** Page titles of the account screens (prerendered metadata and client navigation). */
+export const ACCOUNT_TITLE: Record<string, string> = {
+  signin: 'Sign in',
+  signup: 'Create your account',
+  verify: 'Confirm your email',
+  forgot: 'Reset your password',
+  reset: 'Choose a new password',
+  account: 'Your account',
+  checkout: 'Checkout',
+};

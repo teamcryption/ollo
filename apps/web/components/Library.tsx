@@ -34,6 +34,7 @@ import { Landing } from './Landing';
 import { PricingBlock } from './Pricing';
 import { AccountScreens, isAccountView, type AccountView } from './Account';
 import { LEGAL_TITLE, LegalPage, NotFound, isLegalView, type LegalView } from './Legal';
+import { ACCOUNT_TITLE } from '@/lib/views';
 import { GateDialog } from './GateDialog';
 import { interceptLinks, legacyHash, navigate, setParam, useRoute } from '@/lib/router';
 import { initials, useAccount } from '@/lib/account';
@@ -87,7 +88,7 @@ function titleOf(r: Routed): string {
     if (r.animated) return `Animated icons · ${base}`;
     return r.item ? `${cap(r.item)} icon · ${base}` : `Icons · ${base}`;
   }
-  return `${LEGAL_TITLE[r.view as LegalView] ?? cap(r.view)} · ${base}`;
+  return `${LEGAL_TITLE[r.view as LegalView] ?? ACCOUNT_TITLE[r.view] ?? cap(r.view)} · ${base}`;
 }
 
 // Free plan: Light and Regular. Bold, Fill and Duotone are Pro (marked in the style chips).
@@ -120,7 +121,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
   const [motionKind, setMotionKind] = useState<MotionKind>('all');
   // Animated tiles always play (no Autoplay toggle, per Abdur).
   const autoplay = true;
-  const [format, setFormat] = useState<AnimFormat>('lottie');
+  const [format, setFormat] = useState<AnimFormat>('svg');
   const [colour, setColour] = useState('ink');
   const [custom, setCustom] = useState('#3A57FF');
   const [size, setSize] = useState<number>(24);
