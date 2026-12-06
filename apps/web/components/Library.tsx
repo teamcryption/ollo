@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ICON_SIZES,
   ICON_STYLES,
@@ -10,6 +10,7 @@ import {
   loadIndex,
   loadMotion,
   loadIcons,
+  loadIllustrationTemplates,
   loadSummary,
   searchIcons,
   svgDataUrl,
@@ -18,9 +19,13 @@ import {
   type Index,
   type MotionSpec,
   type Summary,
+  isPreviewSvg,
+  ssrIcons,
 } from '@/lib/data';
+import { allow } from '@/lib/gate';
 import { useFavourites, useLocalList, useTheme } from '@/lib/hooks';
 import { warmSearch } from '@/lib/search';
+import { useAssetEpoch } from '@/lib/libraryIcons';
 import { Logo } from './Logo';
 import { UiIcon } from './ui-icons';
 import { IllustrationFilters, IllustrationSidebar, Illustrations, useIllustrationState } from './Illustrations';
@@ -28,6 +33,9 @@ import { DownloadModal, type DownloadTarget } from './DownloadModal';
 import { Landing } from './Landing';
 import { PricingBlock } from './Pricing';
 import { AccountScreens, isAccountView, type AccountView } from './Account';
+import { LEGAL_TITLE, LegalPage, NotFound, isLegalView, type LegalView } from './Legal';
+import { GateDialog } from './GateDialog';
+import { interceptLinks, legacyHash, navigate, setParam, useRoute } from '@/lib/router';
 import { initials, useAccount } from '@/lib/account';
 import { IN_FIGMA, figmaInsert, figmaPro, onFigmaPlan, setFigmaPro } from '@/lib/figma';
 import { ANIM_FORMATS, SWATCHES, Select, copyText, type AnimFormat } from './shared';
@@ -46,6 +54,42 @@ const MOTION_KINDS: { id: MotionKind; label: string }[] = [
 ];
 
 
+type View = 'home' | 'library' | 'subscribe' | 'notfound' | LegalView | AccountView;
+type Routed = { view: View; mode: Mode; animated: boolean; item: string | null };
+const NAME = /^[a-z0-9-]{1,80}$/;
+/** Path → screen. Unknown paths are a real 404 (the Worker also answers them with status 404). */
+function routeOf(path: string): Routed {
+  const seg = path.split('/').filter(Boolean);
+  const r: Routed = { view: 'library', mode: 'icons', animated: false, item: null };
+  const [a, b] = seg;
+  if (!a) {
+    const o = typeof window === 'undefined' ? undefined : (window as unknown as { __OLLO__?: { preview?: boolean; figma?: boolean } }).__OLLO__;
+    return o?.preview || o?.figma ? r : { ...r, view: 'home' };
+  }
+  if (a === 'pricing' && seg.length === 1) return { ...r, view: 'subscribe' };
+  if (a === 'icons' && seg.length <= 2) {
+    if (b === 'animated') return { ...r, animated: true };
+    if (!b || NAME.test(b)) return { ...r, item: b ?? null };
+  }
+  if (a === 'illustrations' && seg.length <= 2 && (!b || NAME.test(b))) return { ...r, mode: 'illustrations', item: b ?? null };
+  if (seg.length === 1 && isLegalView(a)) return { ...r, view: a };
+  if (seg.length === 1 && isAccountView(a)) return { ...r, view: a };
+  return { ...r, view: 'notfound' };
+}
+const cap = (s: string) => s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+function titleOf(r: Routed): string {
+  const base = 'ollo';
+  if (r.view === 'home') return 'ollo · Icons & Illustrations';
+  if (r.view === 'subscribe') return `Pricing · ${base}`;
+  if (r.view === 'notfound') return `Page not found · ${base}`;
+  if (r.view === 'library') {
+    if (r.mode === 'illustrations') return r.item ? `${cap(r.item)} illustration · ${base}` : `Isometric illustrations · ${base}`;
+    if (r.animated) return `Animated icons · ${base}`;
+    return r.item ? `${cap(r.item)} icon · ${base}` : `Icons · ${base}`;
+  }
+  return `${LEGAL_TITLE[r.view as LegalView] ?? cap(r.view)} · ${base}`;
+}
+
 // Free plan: Light and Regular. Bold, Fill and Duotone are Pro (marked in the style chips).
 const PRO_STYLES = new Set<IconStyle>(['bold', 'fill', 'duotone']);
 
@@ -56,13 +100,16 @@ const AUTO_LOADS = Infinity;
 /** How far below the viewport the next page starts loading, so tiles are ready before they show. */
 const PRELOAD_MARGIN = '0px 0px 1200px 0px';
 
-export function Library() {
+export function Library({ initial = '/' }: { initial?: string }) {
   const [theme, toggleTheme] = useTheme();
   const [mode, setMode] = useState<Mode>('icons');
   const [index, setIndex] = useState<Index | null>(null);
   const [summary, setSummary] = useState<Summary | null>(null);
   // false until the URL hash has been read, so the landing page doesn't start the library's index download
   const [routed, setRouted] = useState(false);
+  // true right after hydration: data the Worker put in the page may be used from here on
+  const [hydrated, setHydrated] = useState(false);
+  useLayoutEffect(() => setHydrated(true), []);
   const [svgs, setSvgs] = useState<Record<string, string> | null>(null);
   const [motion, setMotion] = useState<Record<string, MotionSpec> | null>(null);
   // The library always opens on All icons.
@@ -91,47 +138,54 @@ export function Library() {
   const recent = useLocalList('ollo-recent', 60);
   const favourites = useFavourites('ollo-favourites', 500);
   const deferredQuery = useDeferredValue(query);
-  // Views by URL hash so they also work on the published preview page and in the Figma plugin:
-  // #home (landing), #library (?q=…&mode=icons|illustrations|animated), #subscribe / #pro (pricing),
-  // and the account screens (#signin, #signup, #welcome, #checkout, #account…).
-  // With no hash the site opens on the landing page; the batch preview and the Figma plugin open on the library.
-  const [view, setView] = useState<'home' | 'library' | 'subscribe' | 'pro' | AccountView>('library');
+  // Every screen has its own URL (lib/router.ts). Each page file prerenders its own screen
+  // (`initial`), then the real address decides: /icons/animated, /illustrations/<name>, ?q=…
+  const [view, setView] = useState<View>(() => routeOf(initial).view);
   const acct = useAccount();
+  const route = useRoute();
+  const [openIll, setOpenIll] = useState<string | null>(null);
+  useEffect(() => interceptLinks(), []);
   useEffect(() => {
-    const ollo = (window as unknown as { __OLLO__?: { preview?: boolean; figma?: boolean } }).__OLLO__;
-    const read = () => {
-      const [h, qs] = location.hash.slice(1).split('?');
-      const params = new URLSearchParams(qs ?? '');
-      const next =
-        h === 'home' || (!h && !ollo?.preview && !ollo?.figma)
-          ? 'home'
-          : h === 'subscribe' || h === 'pro'
-            ? h
-            : isAccountView(h)
-              ? h
-              : 'library';
-      setView(next);
-      setRouted(true);
-      setSheet(null);
-      if (next === 'library') {
-        const m = params.get('mode');
-        if (m === 'illustrations') (setMode('illustrations'), setAnimated(false));
-        else if (m === 'animated') (setMode('icons'), setAnimated(true));
-        else if (m === 'icons') (setMode('icons'), setAnimated(false));
-        const q = params.get('q');
-        if (q !== null) setQuery(q);
-      }
-      if (next !== 'library' || h === 'library') window.scrollTo(0, 0);
-    };
-    read();
-    window.addEventListener('hashchange', read);
-    return () => window.removeEventListener('hashchange', read);
+    // bookmarks and emailed links from the #hash days land on their page
+    const old = legacyHash(location.hash);
+    if (old && !/^#\/?$/.test(location.hash)) navigate(old, true);
   }, []);
-  const toLibrary = () => {
-    history.replaceState(null, '', location.pathname + location.search + '#library');
-    setView('library');
-  };
+  useEffect(() => {
+    const r = routeOf(route.path);
+    setView((v) => {
+      if (v !== r.view || r.view !== 'library') window.scrollTo(0, 0);
+      return r.view;
+    });
+    setRouted(true);
+    setSheet(null);
+    if (r.view === 'library') {
+      setMode(r.mode);
+      setAnimated(r.animated);
+      setOpenIll(r.mode === 'illustrations' ? r.item : null);
+      const q = route.params.get('q') ?? (r.mode === 'icons' && r.item ? r.item.replace(/-/g, ' ') : null);
+      setQuery(q ?? '');
+    }
+    // set again after hydration: the prerendered page's own <title> (one per route file) is restored by React
+    const title = titleOf(r);
+    document.title = title;
+    const t = setTimeout(() => (document.title = title), 50);
+    return () => clearTimeout(t);
+  }, [route]);
+  const libraryPath = (m: Mode, anim = false) => (m === 'illustrations' ? '/illustrations' : anim ? '/icons/animated' : '/icons');
+  const toLibrary = (m: Mode) => navigate(libraryPath(m));
   const ill = useIllustrationState();
+  // /illustrations/<name> opens that illustration's details once the list is in
+  useEffect(() => {
+    const item = openIll && ill.items?.find((i) => i.n === openIll);
+    if (!item) return;
+    let live = true;
+    loadIllustrationTemplates([item.n])
+      .catch(() => {})
+      .then(() => live && setDownload({ kind: 'illustration', item, list: ill.items ?? [], categories: ill.categories }));
+    return () => {
+      live = false;
+    };
+  }, [openIll, ill.items, ill.categories]);
 
   // The landing page needs only a few numbers (/v1/summary); the full index (~1.3 MB) loads for the
   // library, or in the background once the landing page has settled so "Browse" opens instantly.
@@ -223,7 +277,12 @@ export function Library() {
   // whole library (each result keeps its real category); otherwise it reports matches elsewhere.
   const searched = useMemo(() => {
     const none = { items: [] as IconEntry[], fallback: false, elsewhere: [] as IconEntry[] };
-    if (!index) return none;
+    if (!index) {
+      // before the index arrives, the default view paints from the page's own first screen
+      const first = hydrated ? ssrIcons() : null;
+      const plain = collection === 'all' && !deferredQuery.trim() && !animated && sort === 'popular';
+      return first && plain ? { ...none, items: first } : none;
+    }
     const scoped = collection !== 'all' && collection !== 'favourites' && collection !== 'recent';
     const q = deferredQuery.trim();
     let items = index.icons;
@@ -251,7 +310,7 @@ export function Library() {
     if (!items.length) return { items: global, fallback: global.length > 0, elsewhere: [] };
     const here = new Set(items.map((i) => i.n));
     return { items, fallback: false, elsewhere: global.filter((i) => !here.has(i.n)) };
-  }, [index, collection, deferredQuery, catTitles, sort, animated, motionKind, favourites.items, recent.items]);
+  }, [index, hydrated, collection, deferredQuery, catTitles, sort, animated, motionKind, favourites.items, recent.items]);
   const list = searched.items;
   // Category counts for a search note: "Brands & Platforms (3), Social (1)".
   const topCats = (items: IconEntry[]) => {
@@ -295,13 +354,14 @@ export function Library() {
   };
 
   const onTile = async (icon: IconEntry) => {
-    if (!svgs || !index) return;
+    if (!svgs) return;
     if (IN_FIGMA) return insertIntoFigma(icon);
     if (animated && motion?.[icon.n]) {
       setDownload({ kind: 'icon', icon, list, format });
       return;
     }
-    const out = exportIconSvg(svgs[icon.n], size, copyHex, index.tokens.icon.opticalStroke, icon.n);
+    if (!allow(isPreviewSvg(svgs[icon.n]), `copy ${icon.t}`)) return;
+    const out = exportIconSvg(svgs[icon.n], size, copyHex, index?.tokens.icon.opticalStroke ?? {}, icon.n);
     if (await copyText(out)) {
       setCopied(icon.n);
       recent.push(icon.n);
@@ -333,12 +393,15 @@ export function Library() {
   const svgStyle = useRef(style);
   // The `visible` list whose SVGs have been answered (gates the next page).
   const [drawnFor, setDrawnFor] = useState<IconEntry[] | null>(null);
+  const epoch = useAssetEpoch();
+  const svgEpoch = useRef(epoch);
   useEffect(() => {
     let live = true;
     loadIcons(visible, style).then((d) => {
       if (!live) return;
-      const switched = svgStyle.current !== style;
+      const switched = svgStyle.current !== style || svgEpoch.current !== epoch;
       svgStyle.current = style;
+      svgEpoch.current = epoch;
       setSvgs((prev) => (switched ? d : { ...(prev ?? {}), ...d }));
       setDrawnFor(visible);
       // Warm the next page in the background so scrolling never waits on the network.
@@ -349,7 +412,7 @@ export function Library() {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, style]);
+  }, [visible, style, epoch]);
   const more = visible.length < list.length;
   // Scrolling near the end adds a page, up to AUTO_LOADS times; then "Load more" takes over.
   // Only add a page once the grid is really drawn (index + this page's SVGs in). While the grid shows
@@ -382,11 +445,7 @@ export function Library() {
           role="tab"
           aria-selected={view === 'library' && mode === m}
           className="seg seg-md"
-          onClick={() => {
-            setMode(m);
-            toLibrary();
-            setQuery('');
-          }}
+          onClick={() => toLibrary(m)}
         >
           <UiIcon name={m === 'icons' ? 'shapes' : 'image'} size={18} />
           <span>{m === 'icons' ? 'Icons' : 'Illustrations'}</span>
@@ -402,12 +461,12 @@ export function Library() {
         data-search
         type="search"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => (setQuery(e.target.value), setParam('q', e.target.value.trim() || null))}
         placeholder={searchPlaceholder}
         aria-label={mode === 'icons' ? 'Search icons' : 'Search illustrations'}
       />
       {query ? (
-        <button className="search-clear" aria-label="Clear search" onClick={() => setQuery('')}>
+        <button className="search-clear" aria-label="Clear search" onClick={() => (setQuery(''), setParam('q', null))}>
           <UiIcon name="close" size={16} />
         </button>
       ) : (
@@ -447,7 +506,7 @@ export function Library() {
       className="switch"
       role="switch"
       aria-checked={animated}
-      onClick={() => setAnimated((a) => !a)}
+      onClick={() => navigate(libraryPath('icons', !animated))}
       title={animated ? 'Back to flat (static) icons' : 'Show animated icons'}
     >
       <span className="track" aria-hidden="true">
@@ -568,15 +627,13 @@ export function Library() {
           illustrations={ill.items}
           industries={ill.categories}
           onToast={showToast}
-          onSearch={(q, m) => {
-            location.hash = `library?mode=${m}${q ? `&q=${encodeURIComponent(q)}` : ''}`;
-          }}
+          onSearch={(q, m) => navigate(`${m === 'illustrations' ? '/illustrations' : m === 'animated' ? '/icons/animated' : '/icons'}${q ? `?q=${encodeURIComponent(q)}` : ''}`)}
         />
       )}
       {view !== 'home' && (!isAccountView(view) || view === 'account') && (
       <header className="header">
         <div className="header-left">
-          <a href="#home" className="logo-link" aria-label="ollo home">
+          <a href="/" className="logo-link" aria-label="ollo home">
             <Logo />
           </a>
           {modeSwitch('only-wide')}
@@ -584,13 +641,10 @@ export function Library() {
         <div className="header-center only-desktop">{searchField('search-header')}</div>
         <div className="header-spacer only-compact" />
         <nav className="header-right">
-          <a className="btn btn-ghost btn-sm only-desktop" href="#subscribe" aria-current={view === 'subscribe' ? 'page' : undefined}>
+          <a className="btn btn-ghost btn-sm only-desktop" href="/pricing" aria-current={view === 'subscribe' ? 'page' : undefined}>
             Pricing
           </a>
-          <a className="btn btn-ghost btn-sm only-desktop" href="#docs">
-            Docs
-          </a>
-          <a className="btn btn-ghost btn-sm only-desktop" href="#figma">
+          <a className="btn btn-ghost btn-sm only-desktop" href="/connect-figma">
             Figma plugin
           </a>
           <button
@@ -602,16 +656,16 @@ export function Library() {
           </button>
           <span className="header-gap only-desktop" />
           {acct ? (
-            <a className="avatar header-avatar" href="#account" aria-label={`Account: ${acct.name}`} title={acct.name}>
+            <a className="avatar header-avatar" href="/account" aria-label={`Account: ${acct.name}`} title={acct.name}>
               {initials(acct.name)}
             </a>
           ) : (
-            <a className="btn btn-outline btn-md only-desktop" href="#signin">
+            <a className="btn btn-outline btn-md only-desktop" href="/signin">
               Sign in
             </a>
           )}
           {acct?.plan !== 'lifetime' && (
-            <a className="btn btn-primary btn-md only-wide" href="#subscribe" aria-current={view === 'pro' || view === 'subscribe' ? 'page' : undefined}>
+            <a className="btn btn-primary btn-md only-wide" href="/pricing" aria-current={view === 'subscribe' ? 'page' : undefined}>
               <UiIcon name="sparkle" size={20} />
               Get Pro
             </a>
@@ -631,14 +685,18 @@ export function Library() {
           illustrationCount={ill.items?.length ?? 0}
           onToast={showToast}
         />
+      ) : view === 'notfound' ? (
+        <NotFound />
+      ) : isLegalView(view) ? (
+        <LegalPage view={view} />
       ) : view !== 'library' ? (
         <main className="pricing-page" id="main">
           <PricingBlock
             as="h1"
             actions={{
-              free: { onClick: () => (location.hash = 'library'), current: acct?.plan === 'free' },
-              pro: { onClick: () => (location.hash = acct ? 'checkout?plan=pro' : 'signup'), current: acct?.plan === 'pro' || acct?.plan === 'lifetime' },
-              lifetime: { onClick: () => (location.hash = acct ? 'checkout?plan=lifetime' : 'signup'), current: acct?.plan === 'lifetime' },
+              free: { onClick: () => navigate('/icons'), current: acct?.plan === 'free' },
+              pro: { onClick: () => navigate(acct ? '/checkout?plan=pro' : '/signup'), current: acct?.plan === 'pro' || acct?.plan === 'lifetime' },
+              lifetime: { onClick: () => navigate(acct ? '/checkout?plan=lifetime' : '/signup'), current: acct?.plan === 'lifetime' },
             }}
           />
         </main>
@@ -675,7 +733,7 @@ export function Library() {
               <p className="promo-title">Use it inside Figma</p>
               <p className="promo-text">Drag any icon or illustration straight onto your canvas.</p>
             </div>
-            <a className="btn btn-primary btn-sm" href="#figma">
+            <a className="btn btn-primary btn-sm" href="/connect-figma">
               <UiIcon name="arrow-up-right" size={16} />
               Install plugin
             </a>
@@ -814,7 +872,7 @@ export function Library() {
                 copied={copied}
                 onTile={onTile}
                 catTitle={(c) => catTitles.get(c) ?? c}
-                loading={!index || !svgs}
+                loading={!svgs || (!index && !list.length)}
                 emptyLabel={
                   collection === 'favourites'
                     ? 'No favourites yet.'
@@ -911,13 +969,10 @@ export function Library() {
                   Pro plan (testing until sign-in exists)
                 </button>
               )}
-              <a className="btn btn-ghost btn-md" href="#subscribe" aria-current={view === 'subscribe' ? 'page' : undefined}>
+              <a className="btn btn-ghost btn-md" href="/pricing" aria-current={view === 'subscribe' ? 'page' : undefined}>
                 Pricing
               </a>
-              <a className="btn btn-ghost btn-md" href="#docs">
-                Docs
-              </a>
-              <a className="btn btn-ghost btn-md" href="#figma">
+              <a className="btn btn-ghost btn-md" href="/connect-figma">
                 Figma plugin
               </a>
               {mode === 'icons' && (
@@ -932,7 +987,7 @@ export function Library() {
                   {acct ? 'Account' : 'Sign in'}
                 </a>
                 {acct?.plan !== 'lifetime' && (
-                  <a className="btn btn-primary btn-md" href="#subscribe" aria-current={view === 'pro' ? 'page' : undefined}>
+                  <a className="btn btn-primary btn-md" href="/pricing" aria-current={view === 'subscribe' ? 'page' : undefined}>
                     <UiIcon name="sparkle" size={20} />
                     Get Pro
                   </a>
@@ -948,13 +1003,17 @@ export function Library() {
           target={download}
           theme={theme}
           opticalStroke={index?.tokens.icon.opticalStroke ?? {}}
-          onClose={() => setDownload(null)}
+          onClose={() => {
+            setDownload(null);
+            if (openIll) navigate('/illustrations', true);
+          }}
           onToast={showToast}
           onFavourite={(n) => favourites.toggle(n)}
           isFavourite={(n) => favourites.items.includes(n)}
         />
       )}
 
+      <GateDialog navigate={navigate} />
       <div className="toast-region" role="status" aria-live="polite">
         {toast && (
           <div className="toast" key={toast.id}>
@@ -1061,13 +1120,14 @@ const IconTile = memo(function IconTile({
   // Building the animated SVG is costly; do it once per icon/colour/size, not on every render.
   const animated = useMemo(() => (svg && spec && playing ? svgDataUrl(animatedIconSvg(svg, spec, colourHex, px)) : null), [svg, spec, playing, colourHex, px]);
   const inner = useMemo(() => (svg ? { __html: svg } : null), [svg]);
+  const locked = isPreviewSvg(svg);
   return (
     <li>
       <button
         className={`icon-tile${copied ? ' is-copied' : ''}`}
         onClick={() => onTile(i)}
         title={title}
-        aria-label={spec ? `${i.t}, open download options` : `Copy ${i.t} SVG`}
+        aria-label={spec ? `${i.t}, open download options` : locked ? `${i.t}, Pro` : `Copy ${i.t} SVG`}
         style={{ color: colourHex, ['--px' as string]: `${px}px` }}
         onMouseEnter={spec ? () => onHover(i.n) : undefined}
         onMouseLeave={spec ? () => onHover(null) : undefined}
@@ -1079,6 +1139,11 @@ const IconTile = memo(function IconTile({
         ) : inner ? (
           <span className="icon-svg" dangerouslySetInnerHTML={inner} />
         ) : null}
+        {locked && !copied && (
+          <span className="tile-lock" aria-hidden="true">
+            <UiIcon name="lock" size={12} />
+          </span>
+        )}
         {copied && (
           <span className="tile-check" aria-hidden="true">
             <UiIcon name="check" size={14} strokeWidth={2} />

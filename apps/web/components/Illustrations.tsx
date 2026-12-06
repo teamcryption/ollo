@@ -1,7 +1,10 @@
 'use client';
 // Illustrations screen (Figma 33:4883 desktop, 38:11748 tablet, 36:8623 phone).
-import { useEffect, useMemo, useState } from 'react';
-import { fmt, loadIllustrations, loadIllustrationTemplates, searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { useAccount } from '@/lib/account';
+import { isPaidPlan } from '@/lib/gate';
+import { useAssetEpoch } from '@/lib/libraryIcons';
+import { fmt, isPreviewSvg, ssrIllustrations, loadIllustrations, loadIllustrationTemplates, searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
 import { useIllustrationTemplates, useNearViewport } from '@/lib/lazy';
 import { illustrationSvg, type IllTheme } from '@/lib/illustration';
 import type { LiveMode } from '@/lib/hairline';
@@ -16,14 +19,12 @@ import { CreateConcept } from './CreateConcept';
 import { Roll } from '@/lib/motion';
 
 type IllType = 'stroke' | 'fill' | 'duotone';
-type Kind = 'all' | 'static' | 'interactive' | 'scroll' | 'pages' | 'empty';
+type Kind = 'all' | 'static' | 'interactive' | 'scroll';
 const KINDS: { id: Kind; label: string; short?: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'static', label: 'Static' },
   { id: 'interactive', label: 'Interactive' },
   { id: 'scroll', label: 'Scroll' },
-  { id: 'pages', label: 'Pre-built pages' },
-  { id: 'empty', label: 'Empty states' },
 ];
 const COLOURS = [
   { id: 'ink', label: 'Ink', hex: '' },
@@ -69,6 +70,9 @@ const INDUSTRY: Record<string, string> = {
   space: 'Space',
   outdoors: 'Outdoors',
 };
+/** Tiles added per page as the grid scrolls (plus their templates, in one request). */
+const ILL_PAGE = 24;
+
 /** Kinds that run the illustration live instead of showing its still. */
 const isLive = (k: Kind): k is 'interactive' | 'scroll' => k === 'interactive' || k === 'scroll';
 
@@ -82,9 +86,12 @@ export function useIllustrationState() {
   const [theme, setTheme] = useState<'auto' | IllTheme>('auto');
   const [sort, setSort] = useState<'popular' | 'az'>('popular');
   const [creating, setCreating] = useState(false);
+  const epoch = useAssetEpoch();
   useEffect(() => {
+    // the first page the server put in the page paints at once; the full list replaces it
+    if (epoch === 0) setItems((cur) => cur ?? ssrIllustrations());
     loadIllustrations().then(setItems);
-  }, []);
+  }, [epoch]);
   const categories: Category[] = useMemo(() => {
     const c = new Map<string, number>();
     for (const i of items ?? []) c.set(i.c, (c.get(i.c) ?? 0) + 1);
@@ -206,7 +213,6 @@ export function Illustrations({
       let l = s.items ?? [];
       if (inIndustry && s.collection !== 'all') l = l.filter((i) => i.c === s.collection);
       if (isLive(s.kind)) l = l.filter((i) => i.live);
-      else if (s.kind !== 'all' && s.kind !== 'static') l = [];
       // Same relevance search as icons: names, titles, tags, industry, plurals and synonyms.
       if (query.trim()) l = searchIcons(l, query, titles);
       else if (s.sort === 'az') l = [...l].sort((a, b) => a.t.localeCompare(b.t));
@@ -219,6 +225,38 @@ export function Illustrations({
     return { list: here, fallback: false, elsewhere: everywhere.length - here.length };
   }, [s.items, s.collection, s.kind, s.sort, s.categories, query]);
   const list = searched.list;
+
+  // Page by page: a filter change starts over at one page; scrolling near the end adds the next.
+  const listKey = `${s.collection}|${s.kind}|${s.sort}|${query}|${s.items ? s.items.length : 0}`;
+  const [shown, setShown] = useState(ILL_PAGE);
+  const [lastKey, setLastKey] = useState(listKey);
+  if (lastKey !== listKey) {
+    setLastKey(listKey);
+    setShown(ILL_PAGE);
+  }
+  const visible = useMemo(() => list.slice(0, shown), [list, shown]);
+  const more = visible.length < list.length;
+  // this page's templates and the next page's, in one request
+  useEffect(() => {
+    if (!s.items) return;
+    loadIllustrationTemplates(list.slice(0, shown + ILL_PAGE).map((i) => i.n)).catch(() => {});
+  }, [list, shown, s.items]);
+  const sentinel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || !more) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        setShown((v) => v + ILL_PAGE);
+      },
+      { rootMargin: '0px 0px 900px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [more, shown, listKey]);
+  const paid = isPaidPlan(useAccount());
 
   const effTheme: IllTheme = s.theme === 'auto' ? theme : s.theme;
   const hex = s.colour === 'ink' ? null : s.colour === 'custom' ? s.custom : COLOURS.find((c) => c.id === s.colour)!.hex;
@@ -326,11 +364,13 @@ export function Illustrations({
         </div>
       ) : list.length ? (
         <ul className={`ill-grid tile-${tile}`} role="list">
-          {list.map((item) => (
+          {visible.map((item) => (
             <li key={item.n}>
               <IllCard
                 item={item}
-                live={isLive(s.kind) && item.live ? s.kind : null}
+                // a live figure is the asset itself: free ones for everyone, the rest with a plan
+                live={isLive(s.kind) && item.live && (paid || item.f) ? s.kind : null}
+                canPlay={paid || !!item.f}
                 animate={s.kind !== 'static'}
                 type={s.type}
                 theme={effTheme}
@@ -357,14 +397,19 @@ export function Illustrations({
           ))}
         </ul>
       ) : (
-        <p className="empty">{s.kind === 'pages' || s.kind === 'empty' ? 'This kind of illustration is coming soon.' : 'No illustrations match.'}</p>
+        <p className="empty">No illustrations match.</p>
       )}
 
       {list.length > 0 && (
-        <div className="load-more">
+        <div className="load-more" ref={sentinel}>
           <span>
-            Showing {fmt(list.length)} of {fmt(list.length)} illustrations
+            Showing {fmt(visible.length)} of {fmt(list.length)} illustrations
           </span>
+          {more && (
+            <button className="btn btn-outline btn-sm" onClick={() => setShown((v) => v + ILL_PAGE)}>
+              Load more
+            </button>
+          )}
         </div>
       )}
     </>
@@ -372,10 +417,28 @@ export function Illustrations({
 }
 
 /** A live tile (Interactive, Scroll): the figure itself, answering the pointer or the page's scroll. */
-function IllCard({ item, live, animate, type, theme, colour, onOpen }: { item: Illustration; live: LiveMode | null; animate: boolean; type: IllType; theme: IllTheme; colour: string | null; onOpen: () => void }) {
+const IllCard = memo(function IllCard({
+  item,
+  live,
+  canPlay,
+  animate,
+  type,
+  theme,
+  colour,
+  onOpen,
+}: {
+  item: Illustration;
+  live: LiveMode | null;
+  canPlay: boolean;
+  animate: boolean;
+  type: IllType;
+  theme: IllTheme;
+  colour: string | null;
+  onOpen: () => void;
+}) {
   if (live) return <LiveCard item={item} live={live} type={type} theme={theme} colour={colour} onOpen={onOpen} />;
-  return <StillCard item={item} animate={animate} type={type} theme={theme} colour={colour} onOpen={onOpen} />;
-}
+  return <StillCard item={item} animate={animate} canPlay={canPlay} type={type} theme={theme} colour={colour} onOpen={onOpen} />;
+});
 
 /** The figure (and its code) loads once the tile nears the viewport. */
 function LiveCard({ item, live, type, theme, colour, onOpen }: { item: Illustration; live: LiveMode; type: IllType; theme: IllTheme; colour: string | null; onOpen: () => void }) {
@@ -393,7 +456,7 @@ function LiveCard({ item, live, type, theme, colour, onOpen }: { item: Illustrat
 }
 
 /** A still tile; a live illustration plays its animation while the pointer is over it. */
-function StillCard({ item, animate, type, theme, colour, onOpen }: { item: Illustration; animate: boolean; type: IllType; theme: IllTheme; colour: string | null; onOpen: () => void }) {
+function StillCard({ item, animate, canPlay, type, theme, colour, onOpen }: { item: Illustration; animate: boolean; canPlay: boolean; type: IllType; theme: IllTheme; colour: string | null; onOpen: () => void }) {
   const [hover, setHover] = useState(false);
   // the template loads as the tile nears the viewport; until then the tile shows its loading state
   const [ref, near] = useNearViewport<HTMLButtonElement>();
@@ -403,7 +466,8 @@ function StillCard({ item, animate, type, theme, colour, onOpen }: { item: Illus
     () => (ready && animate && hover && item.motion ? illustrationSvg(item, { type, theme, colour, motion: 'float' }) : null),
     [ready, animate, hover, item, type, theme, colour],
   );
-  const playing = animate && hover && !!item.live;
+  const playing = animate && hover && !!item.live && canPlay;
+  const locked = ready && isPreviewSvg(item.types[type]);
   return (
     <button
       ref={ref}
@@ -422,6 +486,11 @@ function StillCard({ item, animate, type, theme, colour, onOpen }: { item: Illus
           /* eslint-disable-next-line @next/next/no-img-element */
           <img src={svgDataUrl(moving ?? still)} alt="" />
         ) : null}
+        {locked && (
+          <span className="tile-lock" title="Pro">
+            <UiIcon name="lock" size={12} />
+          </span>
+        )}
       </span>
       <span className="ill-name">{item.t}</span>
     </button>

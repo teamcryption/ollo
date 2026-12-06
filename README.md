@@ -1,25 +1,43 @@
-# Library
+# ollo
 
 Icons + illustrations (static and animated), one source of truth, three outputs: website, Figma plugin, developer packages. See `CLAUDE.md` for the product brief.
+
+**Live site:** https://ollo-web.resentric.workers.dev (Cloudflare Worker `ollo-web`).
+
+## Where to start
+
+| I want to… | Read |
+|---|---|
+| Add or publish icons / illustrations, mark Free vs Pro, give someone a plan | [`docs/UPLOAD.md`](docs/UPLOAD.md) |
+| Ship an icon batch with the generator | [`docs/cloud-batch-runbook.md`](docs/cloud-batch-runbook.md) |
+| Understand the backend (D1, R2, `/api/v1`, access rules, previews) | [`docs/backend/ARCHITECTURE.md`](docs/backend/ARCHITECTURE.md) |
+| Run the site locally for the Figma plugin | `tools/start-local.cmd` (or `node apps/web/scripts/dev.mjs`) |
+
+Old handoff notes are kept for history in `docs/archive/`.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `packages/assets` | Source of truth. `icons/<name>/{light,regular,bold,duotone,fill}.svg + meta.json`, `illustrations/<name>/{stroke,fill,duotone}.svg + meta.json`, `tokens.json`, JSON schemas, raw Figma exports. |
-| `packages/forge` | Icon source definitions + generator: one drawing per icon -> 5 styles, badge/direction variants, motion presets, QA. See its README. |
-| `packages/build` | The pipeline. Outputs `dist/` (the CDN bundle + `manifest.json` + `preview.html`) and generates `packages/react/src/generated`. |
-| `packages/react` | `@library/react` - tree-shakeable components (`<HomeIcon variant size color strokeWidth />`, `<ServerStackIllustration type primary secondary />`). |
-| `apps/web` | Next.js site (step 2). |
-| `apps/figma-plugin` | Figma plugin (step 4). Will read `dist/manifest.json`. |
+| `packages/assets` | Source of truth. `icons/<name>/{light,regular,bold,duotone,fill}.svg + meta.json`, `illustrations/<name>/{stroke,fill,duotone}.svg + meta.json`, `tokens.json`, `access.json` (Free rules), JSON schemas, raw Figma exports. |
+| `packages/hairline-figures` | The live isometric illustrations (one `.js` per figure, `figures.json` lists what ships). |
+| `packages/forge` | Icon source definitions + generator: one drawing per icon -> 5 styles, variants, motion presets, QA. |
+| `packages/build` | Asset pipeline: CDN bundle, `manifest.json`, React component generation. |
+| `packages/react` | `@library/react` components (not published to npm yet). |
+| `apps/web` | The website: Next.js static export + Cloudflare Worker (pages with server data, `/api/v1` assets by plan, accounts on D1 `ollo-auth`). |
+| `apps/api` | Public read API Worker `ollo-api` (D1 `ollo-db`, R2 `ollo-assets`), also used by the website worker as a library. |
+| `apps/figma-plugin` | Figma plugin. |
+| `tools/backend` | `sync.mjs`: built data -> D1/R2. `tools/admin/plan.mjs`: set a user's plan. `tools/batch`: icon batch helpers. |
 
 ## Commands
 
 ```bash
 pnpm install
+pnpm assets:publish     # rebuild site data + sync changed rows to D1/R2 (see docs/UPLOAD.md)
+pnpm plan set <email> <free|pro|lifetime> [YYYY-MM-DD]
 pnpm build              # turbo: assets pipeline -> React package
 pnpm assets:validate    # check every meta.json + svg
-pnpm assets:import      # re-import packages/assets/figma-export/*.json into source files
+pnpm --filter @library/web deploy   # deploy the website worker
 ```
 
 ## Asset format

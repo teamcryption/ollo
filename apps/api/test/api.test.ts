@@ -1,6 +1,6 @@
 import { applyD1Migrations, createExecutionContext, env, waitOnExecutionContext } from 'cloudflare:test';
 import { beforeAll, describe, expect, it } from 'vitest';
-import worker from '../src/index';
+import worker, { handleApi, type Access } from '../src/index';
 import fixtureSql from './fixture.sql?raw';
 import currentJson from './fixture/r2/current.json?raw';
 import indexJson from './fixture/r2/v/test-1/index.json?raw';
@@ -19,8 +19,16 @@ async function call(path: string, init?: RequestInit): Promise<Response> {
   await waitOnExecutionContext(ctx);
   return res;
 }
-async function get<T = any>(path: string): Promise<{ res: Response; body: T }> {
-  const res = await call(path);
+const LIFETIME: Access = { plan: 'lifetime' };
+/** The website's /api/v1 mount with a signed-in plan (default: Lifetime = every vector). */
+async function callAs(path: string, access: Access = LIFETIME): Promise<Response> {
+  const ctx = createExecutionContext();
+  const res = await handleApi(new Request(`https://site.test/api${path}`), env, ctx, { prefix: '/api', access });
+  await waitOnExecutionContext(ctx);
+  return res;
+}
+async function get<T = any>(path: string, access?: Access | 'anon'): Promise<{ res: Response; body: T }> {
+  const res = access === 'anon' ? await call(path) : await callAs(path, access);
   const text = await res.text();
   let body: any = text;
   if ((res.headers.get('content-type') ?? '').includes('json')) body = JSON.parse(text);
@@ -34,6 +42,50 @@ beforeAll(async () => {
   await env.ASSETS.put(`v/${V}/index.json`, indexJson);
   await env.ASSETS.put(`v/${V}/motion.json`, motionJson);
   await env.ASSETS.put(`v/${V}/illustrations.json`, illustrationsJson);
+  await env.DB.prepare("UPDATE illustrations SET free = 1 WHERE n = 'envelopemoist'").run();
+});
+
+describe('access: Free and signed out get previews of Pro assets', () => {
+  const isPreview = (svg: string) => svg.includes('data-ollo-preview') && !svg.includes('<path');
+  it('icons: Light and Regular are vectors, Bold/Fill/Duotone are raster previews', async () => {
+    const names = expected.names.join(',');
+    for (const style of STYLES) {
+      const { body } = await get(`/v1/icons/svg?style=${style}&names=${names}`, 'anon');
+      for (const n of expected.names) {
+        if (!svgs[n]![style]) continue;
+        if (style === 'light' || style === 'regular') expect(body[n]).toBe(svgs[n]![style]);
+        else expect(isPreview(body[n]), `${n} ${style}`).toBe(true);
+      }
+    }
+  });
+  it('icon detail locks the Pro styles too', async () => {
+    const { body } = await get('/v1/icons/home', { plan: 'free' });
+    expect(body.svg.regular).toBe(svgs.home!.regular);
+    expect(isPreview(body.svg.bold)).toBe(true);
+  });
+  it('Pro opens batches released until batchesUntil', async () => {
+    const pro = await get('/v1/icons/svg?style=bold&names=home', { plan: 'pro', batchesUntil: '2999-01-01' });
+    expect(pro.body.home).toBe(svgs.home!.bold);
+    expect(pro.res.headers.get('cache-control')).toBe('private, max-age=300');
+    expect(pro.res.headers.get('etag')).toContain('-pro-');
+  });
+  it('illustrations: free ones open in Stroke only, the rest are preview templates', async () => {
+    const { body: list } = await get('/v1/illustrations', 'anon');
+    expect(list.find((i: { n: string }) => i.n === 'envelopemoist').f).toBe(1);
+    const names = Object.keys(expected.templates);
+    const { body } = await get(`/v1/illustrations/templates?names=${names.join(',')}`, 'anon');
+    for (const n of names) {
+      for (const [t, tpl] of Object.entries(body[n] as Record<string, string>)) {
+        if (n === 'envelopemoist' && t === 'stroke') expect(tpl).toBe((expected.templates as any)[n].stroke);
+        else expect(isPreview(tpl), `${n} ${t}`).toBe(true);
+        expect(tpl).toContain('{{background}}');
+      }
+    }
+  });
+  it('hairline figures: none of these are free', async () => {
+    const { body } = await get('/v1/hairline/figures?names=petscale,magnet', 'anon');
+    expect(body).toEqual({});
+  });
 });
 
 describe('version + snapshots', () => {
@@ -48,7 +100,6 @@ describe('version + snapshots', () => {
   it.each([
     ['/v1/index', indexJson],
     ['/v1/motion', motionJson],
-    ['/v1/illustrations', illustrationsJson],
   ])('%s streams the R2 snapshot byte-for-byte', async (path, raw) => {
     const res = await call(path);
     expect(res.status).toBe(200);
@@ -63,6 +114,12 @@ describe('version + snapshots', () => {
     expect(body.length).toBe(43);
     expect(body[0]).toEqual({ id: 'interface', title: 'Interface', count: 1665 });
   });
+});
+
+it('/v1/illustrations is the snapshot plus f: 1 on free items', async () => {
+  const { body } = await get('/v1/illustrations', 'anon');
+  const want = JSON.parse(illustrationsJson).map((i: { n: string }) => (i.n === 'envelopemoist' ? { ...i, f: 1 } : i));
+  expect(body).toEqual(want);
 });
 
 describe('/v1/icons/svg', () => {

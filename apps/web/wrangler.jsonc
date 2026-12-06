@@ -11,7 +11,8 @@
     "directory": "./out",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    // the Worker answers the API and the pages that carry data (worker/pages.ts); other files are static
+    "run_worker_first": ["/api/*", "/", "/icons", "/icons/*", "/illustrations", "/illustrations/*"]
   },
   "d1_databases": [
     {
@@ -19,8 +20,16 @@
       "database_name": "ollo-auth",
       "database_id": "fddba489-7dcb-48ba-a406-ad93860f5c08",
       "migrations_dir": "migrations/auth"
+    },
+    // Icon and illustration data (read-only here; written by tools/backend/sync.mjs). Served at
+    // /api/v1/* with the visitor's plan applied (worker/assets.ts).
+    {
+      "binding": "OLLO_DB",
+      "database_name": "ollo-db",
+      "database_id": "b8f3318c-4ea3-4c5f-b356-6d81ba351382"
     }
   ],
+  "r2_buckets": [{ "binding": "OLLO_R2", "bucket_name": "ollo-assets" }],
   "vars": {
     "BETTER_AUTH_URL": "https://ollo-web.resentric.workers.dev",
     // Public OAuth client id (Google Cloud project "ollo"); empty = Google sign-in off.

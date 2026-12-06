@@ -17,5 +17,8 @@
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "wrangler": "^4.170.0"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "2.6.2"
   }
 }

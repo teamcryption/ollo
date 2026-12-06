@@ -10,6 +10,7 @@ import {
   loadMotion,
   loadIcons,
   loadIllustrationTemplates,
+  isPreviewSvg,
   nameSvg,
   svgDataUrl,
   type Category,
@@ -32,6 +33,9 @@ import { ANIM_FORMATS, SWATCHES, copyText, type AnimFormat } from './shared';
 import { LiveIllustration } from './LiveIllustration';
 import type { LiveMode } from '@/lib/hairline';
 import { useIllustrationTemplates } from '@/lib/lazy';
+import { useAssetEpoch } from '@/lib/libraryIcons';
+import { allow, isPaidPlan } from '@/lib/gate';
+import { useAccount } from '@/lib/account';
 
 export type DownloadTarget =
   | { kind: 'icon'; icon: IconEntry; list: IconEntry[]; format: AnimFormat }
@@ -46,7 +50,6 @@ type Common = {
 };
 
 const ILL_SWATCHES = [...SWATCHES.map((s) => (s.id === 'ink' ? { ...s, hex: '#141416' } : s)), { id: 'violet', label: 'Violet', hex: '#8E4EC6' }];
-const pascal = (s: string) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
 
 export function DownloadModal({ target, ...rest }: { target: DownloadTarget; opticalStroke: Record<string, number | string> } & Common) {
   const [i, setI] = useState(() =>
@@ -348,13 +351,14 @@ function IconPanel({
   const [playKey, setPlayKey] = useState(0);
   const [hovering, setHovering] = useState(false);
 
+  const epoch = useAssetEpoch();
   useEffect(() => {
     let live = true;
     loadIcons([icon], stroke).then((d) => live && setSvgs(d));
     return () => {
       live = false;
     };
-  }, [stroke, icon]);
+  }, [stroke, icon, epoch]);
   useEffect(() => {
     loadMotion().then(setMotion);
     loadIndex().then((d) => setCats(new Map(d.categories.map((c) => [c.id, c.title]))));
@@ -397,19 +401,22 @@ function IconPanel({
     return { src: svgDataUrl(animatedIconSvg(base, timed, hex)), still: false };
   }, [base, timed, hex, trigger, hovering]);
 
-  const comp = `${pascal(icon.n)}Icon`;
-  const react = `import { ${comp} } from '@library/react';\n\n<${comp} variant="${stroke}" size={${size}} color="${exportHex}" />`;
   const fmtLabel = ANIM_FORMATS.find((f) => f.id === format)!.label;
   const [busy, setBusy] = useState(false);
   const bgHex = BACKGROUNDS[bg]?.light ?? null;
   const lottie = () => toLottie(base!, spec!, { colour: exportHex, size, background: bgHex, speed, name: icon.n });
   const canCopy = format === 'svg' || format === 'lottie';
+  const acct = useAccount();
+  // Free: animated SVG of Light / Regular. Lottie, .lottie and GIF (and the Pro styles) need Pro.
+  const locked = isPreviewSvg(base) || (format !== 'svg' && !isPaidPlan(acct));
   const doCopy = async () => {
+    if (!allow(locked, `copy ${icon.t}`)) return;
     const text = format === 'svg' ? exportSvg() : JSON.stringify(lottie());
     onToast((await copyText(text)) ? `${format === 'svg' ? 'Animated SVG' : 'Lottie JSON'} copied to clipboard` : 'Copy failed');
   };
   const doDownload = async () => {
     if (!base || !spec) return;
+    if (!allow(locked, `download ${icon.t}`)) return;
     let msg = '';
     if (format === 'svg') msg = await save(`${icon.n}-animated.svg`, exportSvg(), 'image/svg+xml');
     else if (format === 'lottie') msg = await save(`${icon.n}.json`, JSON.stringify(lottie()), 'application/json');
@@ -500,17 +507,13 @@ function IconPanel({
             <UiIcon name={fav ? 'check' : 'folder'} size={20} />
             {fav ? 'In collection' : 'Add to collection'}
           </button>
-          <button className="btn btn-outline btn-md" onClick={async () => onToast((await copyText(react)) ? 'React code copied' : 'Copy failed')}>
-            <UiIcon name="code" size={20} />
-            Copy React code
-          </button>
         </div>
         <div className="modal-grow" />
         <div className="modal-download">
           <Seg
             label="Format"
             value={format}
-            options={ANIM_FORMATS}
+            options={ANIM_FORMATS.map((f) => ({ ...f, label: f.id !== 'svg' && !isPaidPlan(acct) ? `${f.label} · Pro` : f.label }))}
             onChange={setFormat}
           />
           <div className="modal-actions">
@@ -525,6 +528,7 @@ function IconPanel({
             </button>
             <button className="btn btn-primary btn-lg" disabled={busy || !base || !spec} onClick={doDownload}>
               <UiIcon name="download" size={20} />
+              {locked && <UiIcon name="lock" size={18} />}
               {busy ? 'Rendering GIF…' : `Download ${fmtLabel}`}
             </button>
           </div>
@@ -582,9 +586,8 @@ function IllustrationPanel({
   const exportSvg = () => nameSvg(illustrationSvg(item, { ...opts, motion: format === 'png' ? 'still' : motion }), item.n);
   const cat = categories.find((c) => c.id === item.c)?.title ?? item.c;
   const fav = isFavourite(`ill:${item.n}`);
-  const comp = `${pascal(item.n)}Illustration`;
-  const ink = hex ?? (theme === 'dark' ? '#F4F4F5' : '#141416');
-  const react = `import { ${comp} } from '@library/react';\n\n<${comp} type="${type}" ink="${ink}" primary="${ink}" />`;
+  // a type the plan doesn't open came as a raster preview template
+  const locked = isPreviewSvg(item.types[type]);
   const fmtLabel = format === 'svg' ? 'SVG' : format === 'png' ? 'PNG' : 'Lottie';
   const illLottie = () => {
     const svg = illustrationSvg(item, { ...opts, motion: 'still' });
@@ -595,6 +598,7 @@ function IllustrationPanel({
 
   const doDownload = async () => {
     await ensure();
+    if (!allow(isPreviewSvg(item.types[type]), `download ${item.t}`)) return;
     if (format === 'lottie') {
       onToast(await save(`${item.n}.json`, JSON.stringify(illLottie()), 'application/json'));
     } else if (format === 'png') {
@@ -605,6 +609,7 @@ function IllustrationPanel({
   };
   const doCopy = async () => {
     await ensure();
+    if (!allow(isPreviewSvg(item.types[type]), `copy ${item.t}`)) return;
     if (format === 'lottie') {
       onToast((await copyText(JSON.stringify(illLottie()))) ? 'Lottie JSON copied to clipboard' : 'Copy failed');
       return;
@@ -706,10 +711,6 @@ function IllustrationPanel({
             <UiIcon name={fav ? 'check' : 'folder'} size={20} />
             {fav ? 'In collection' : 'Add to collection'}
           </button>
-          <button className="btn btn-outline btn-md" onClick={async () => onToast((await copyText(react)) ? 'React code copied' : 'Copy failed')}>
-            <UiIcon name="code" size={20} />
-            Copy React code
-          </button>
         </div>
         <div className="modal-grow" />
         <div className="modal-download">
@@ -752,7 +753,7 @@ function IllustrationPanel({
               Copy
             </button>
             <button className="btn btn-primary btn-lg" onClick={doDownload}>
-              <UiIcon name="download" size={20} />
+              <UiIcon name={locked ? 'lock' : 'download'} size={20} />
               Download {fmtLabel}
             </button>
           </div>

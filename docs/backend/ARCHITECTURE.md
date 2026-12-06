@@ -137,3 +137,29 @@ Accounts (like clyro): Better Auth runs inside `ollo-web` at `/api/auth/*`; acco
 Secrets: `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_SECRET`, `RESEND_API_KEY`; vars `GOOGLE_CLIENT_ID`,
 `OLLO_AUTH_EMAIL_FROM`. Email codes and reset links switch on once Resend + a sender domain exist.
 Google OAuth client: Google Cloud project `ollo`, redirect URI `<site>/api/auth/callback/google`.
+
+## Access by plan (Free / Pro / Lifetime)
+Rules: `apps/api/src/access.ts` (icons) + D1 `illustrations.free` (set by `sync.mjs` from
+`packages/assets/access.json`, migration `0002_free.sql`). Every asset route takes an `Access`
+(`plan`, `batchesUntil`):
+- Free and signed out: every icon in Light + Regular; illustrations with `free = 1` in Stroke.
+- Pro: + Bold / Fill / Duotone of batches whose `meta.batchDate` ≤ `batchesUntil` (null = all), every illustration.
+- Lifetime: everything.
+
+A locked asset is never sent as vectors: `apps/api/src/raster.ts` renders it with resvg-wasm into a
+PNG mask (`<svg data-ollo-preview>`, still recolourable). Illustration previews are cached in R2 at
+`previews/ill/<name>.<type>.<content hash>.svg` (kept across syncs; warm with `node tools/backend/warm-previews.mjs`). Paid tiers are answered `private` with `Vary: Cookie` and
+an ETag suffixed with the tier; the public `ollo-api` always answers as signed out.
+
+## Website worker (`apps/web/worker`)
+Routes in order: `/api/auth/*` Better Auth → `/api/v1/*` the same API with the visitor's plan
+(`assets.ts`, bindings `OLLO_DB` / `OLLO_R2`) → `/api/me`, `/api/favourites`, `/api/waitlist`
+(`account.ts`) → data pages (`pages.ts`) → static files.
+
+Data pages `/`, `/icons`, `/icons/<name>`, `/illustrations`, `/illustrations/<name>` get their title,
+description, canonical/og tags and first screen of data (`<script id="ollo-ssr">`, free data only, so
+the HTML is cached publicly for 60 s). Unknown names answer 404. Other routes (`/pricing`, `/signin`,
+`/signup`, `/licence`, `/terms`, `/privacy`, `/refunds`, account screens) are prerendered pages.
+
+Checkout is closed: Pro / Lifetime buttons add the signed-in user to `waitlist` (D1 `ollo-auth`).
+Plans are set with `pnpm plan set <email> <plan> [date]` (`tools/admin/plan.mjs`); see `docs/UPLOAD.md`.

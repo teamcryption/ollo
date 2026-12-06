@@ -2,10 +2,18 @@
 // Real library icons in chosen styles (home Light, bell Regular…) for marketing surfaces:
 // the auth panel, welcome screen, landing page and pricing cards.
 import { useEffect, useState } from 'react';
-import { loadIconsByName, type IconStyle } from './data';
+import { assetEpoch, loadIconsByName, onAssetEpoch, type IconStyle } from './data';
+
+/** Changes when the visitor's plan changes; put it in the deps of any effect that loads assets. */
+export function useAssetEpoch() {
+  const [e, setE] = useState(assetEpoch);
+  useEffect(() => onAssetEpoch(setE), []);
+  return e;
+}
 
 export function useLibraryIcons(want: [string, IconStyle][]) {
   const key = want.map((w) => w.join(':')).join(',');
+  const epoch = useAssetEpoch();
   const [svgs, setSvgs] = useState<Record<string, string>>({});
   useEffect(() => {
     let live = true;
@@ -23,7 +31,7 @@ export function useLibraryIcons(want: [string, IconStyle][]) {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, epoch]);
   return svgs;
 }
 
