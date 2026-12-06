@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders every locked illustration preview once, so no visitor waits for one to be drawn.
-// Previews are stored in R2 under previews/ill/<name>.<type>.<content hash>.svg, so this only
+// Previews are stored in D1 (ill_previews) with the drawing's hash, so this only
 // does real work for new or changed illustrations. Runs at the end of `pnpm assets:publish`.
 //
 //   node tools/backend/warm-previews.mjs [api origin]     (default: the public ollo-api)

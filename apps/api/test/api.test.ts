@@ -80,7 +80,21 @@ describe('access: Free and signed out get previews of Pro assets', () => {
         else expect(isPreview(tpl), `${n} ${t}`).toBe(true);
         expect(tpl).toContain('{{background}}');
       }
+      expect(Object.keys(body[n]).sort()).toEqual(['duotone', 'fill', 'stroke']);
     }
+    // previews are stored in D1 once and served from there (same bytes next time)
+    const { n: stored } = (await env.DB.prepare('SELECT count(*) AS n FROM ill_previews').first<{ n: number }>())!;
+    expect(stored).toBe(names.length * 3 - 1);
+    const again = await get(`/v1/illustrations/templates?names=${names.join(',')}&x=2`, 'anon');
+    expect(again.body).toEqual(body);
+  });
+  it('illustrations: types= returns only the asked types', async () => {
+    const names = Object.keys(expected.templates);
+    const { body } = await get(`/v1/illustrations/templates?types=fill&names=${names.join(',')}`, 'anon');
+    for (const n of names) expect(Object.keys(body[n])).toEqual(['fill']);
+    const paid = await get(`/v1/illustrations/templates?types=fill&names=${names.join(',')}`);
+    for (const n of names) expect(paid.body[n]).toEqual({ fill: 'derive', stroke: (expected.templates as any)[n].stroke });
+    expect((await call('/v1/illustrations/templates?types=bold&names=cajon')).status).toBe(400);
   });
   it('hairline figures: none of these are free', async () => {
     const { body } = await get('/v1/hairline/figures?names=petscale,magnet', 'anon');
@@ -234,7 +248,9 @@ describe('illustrations + hairline', () => {
   it('/v1/illustrations/templates', async () => {
     const names = Object.keys(expected.templates);
     const { body } = await get(`/v1/illustrations/templates?names=${names.join(',')},unknown-one`);
-    expect(body).toEqual(expected.templates);
+    // live figures store Stroke only; their Fill / Duotone are drawn in the browser
+    const want = Object.fromEntries(Object.entries(expected.templates).map(([n, t]) => [n, { ...t, fill: 'derive', duotone: 'derive' }]));
+    expect(body).toEqual(want);
   });
   it('/v1/hairline/figures', async () => {
     const { body } = await get('/v1/hairline/figures?names=petscale,magnet,nope');

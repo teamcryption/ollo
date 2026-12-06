@@ -239,8 +239,8 @@ export function Illustrations({
   // this page's templates and the next page's, in one request
   useEffect(() => {
     if (!s.items) return;
-    loadIllustrationTemplates(list.slice(0, shown + ILL_PAGE).map((i) => i.n)).catch(() => {});
-  }, [list, shown, s.items]);
+    loadIllustrationTemplates(list.slice(0, shown + ILL_PAGE).map((i) => i.n), [s.type]).catch(() => {});
+  }, [list, shown, s.items, s.type]);
   const sentinel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = sentinel.current;
@@ -455,12 +455,14 @@ function LiveCard({ item, live, type, theme, colour, onOpen }: { item: Illustrat
   );
 }
 
+const TYPE_ONLY: Record<IllType, IllType[]> = { stroke: ['stroke'], fill: ['fill'], duotone: ['duotone'] };
+
 /** A still tile; a live illustration plays its animation while the pointer is over it. */
 function StillCard({ item, animate, canPlay, type, theme, colour, onOpen }: { item: Illustration; animate: boolean; canPlay: boolean; type: IllType; theme: IllTheme; colour: string | null; onOpen: () => void }) {
   const [hover, setHover] = useState(false);
   // the template loads as the tile nears the viewport; until then the tile shows its loading state
   const [ref, near] = useNearViewport<HTMLButtonElement>();
-  const ready = useIllustrationTemplates([item], near);
+  const ready = useIllustrationTemplates([item], near, TYPE_ONLY[type]);
   const still = useMemo(() => (ready ? illustrationSvg(item, { type, theme, colour }) : ''), [ready, item, type, theme, colour]);
   const moving = useMemo(
     () => (ready && animate && hover && item.motion ? illustrationSvg(item, { type, theme, colour, motion: 'float' }) : null),

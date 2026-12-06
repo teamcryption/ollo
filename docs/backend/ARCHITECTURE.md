@@ -147,8 +147,11 @@ Rules: `apps/api/src/access.ts` (icons) + D1 `illustrations.free` (set by `sync.
 - Lifetime: everything.
 
 A locked asset is never sent as vectors: `apps/api/src/raster.ts` renders it with resvg-wasm into a
-PNG mask (`<svg data-ollo-preview>`, still recolourable). Illustration previews are cached in R2 at
-`previews/ill/<name>.<type>.<content hash>.svg` (kept across syncs; warm with `node tools/backend/warm-previews.mjs`). Paid tiers are answered `private` with `Vary: Cookie` and
+PNG mask (`<svg data-ollo-preview>`, still recolourable). Illustration previews are stored in D1
+`ill_previews` (migration 0003; one query per request, redrawn only when the drawing's hash changes;
+pre-rendered by `node tools/backend/warm-previews.mjs`). `/v1/illustrations/templates?types=stroke` returns
+only the asked types (the grid asks for the one it shows); a live figure's open Fill / Duotone come back
+as `"derive"` and are drawn in the browser from its Stroke. Paid tiers are answered `private` with `Vary: Cookie` and
 an ETag suffixed with the tier; the public `ollo-api` always answers as signed out.
 
 ## Website worker (`apps/web/worker`)

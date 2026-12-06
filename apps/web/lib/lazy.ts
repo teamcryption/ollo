@@ -2,21 +2,25 @@
 // On-demand loading for heavy per-item data: illustration templates arrive when a tile nears the
 // viewport (or a panel shows the item); the API serves them per name (lib/data.ts).
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { hasTemplates, loadIllustrationTemplates, type Illustration } from './data';
+import { hasTemplates, loadIllustrationTemplates, type Illustration, type IllustrationType } from './data';
 
 /**
  * Loads the templates (`item.types`) of the given illustrations; true once they are all in.
- * `enabled = false` waits (e.g. until the tile is near the viewport).
+ * `enabled = false` waits (e.g. until the tile is near the viewport). `types`: only these (default all three).
  */
-export function useIllustrationTemplates(items: (Illustration | null | undefined)[] | null | undefined, enabled = true): boolean {
+export function useIllustrationTemplates(
+  items: (Illustration | null | undefined)[] | null | undefined,
+  enabled = true,
+  types?: IllustrationType[],
+): boolean {
   const list = (items ?? []).filter(Boolean) as Illustration[];
-  const key = list.map((i) => i.n).join(',');
-  const ready = list.every(hasTemplates);
+  const key = list.map((i) => i.n).join(',') + '|' + (types ?? []).join(',');
+  const ready = list.every((i) => hasTemplates(i, types));
   const [, bump] = useState(0);
   useEffect(() => {
     if (!enabled || ready || !list.length) return;
     let live = true;
-    loadIllustrationTemplates(list.map((i) => i.n)).then(
+    loadIllustrationTemplates(list.map((i) => i.n), types).then(
       () => live && bump((x) => x + 1),
       () => {},
     );

@@ -230,7 +230,7 @@ function AuthShowcase({ theme, iconCount, illustrationCount }: Pick<Props, 'them
       // only Free content before sign-up: a free illustration in its free Stroke type
       const item = list.find((i) => i.f);
       if (!item) return;
-      await loadIllustrationTemplates([item.n]);
+      await loadIllustrationTemplates([item.n], ['stroke']);
       if (live) setIll(illustrationSvg(item, { type: 'stroke', theme, colour: null, background: 'white' }));
     }).catch(() => {});
     return () => {

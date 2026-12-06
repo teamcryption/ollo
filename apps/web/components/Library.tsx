@@ -192,13 +192,15 @@ export function Library({ initial = '/' }: { initial?: string }) {
   // The landing page needs only a few numbers (/v1/summary); the full index (~1.3 MB) loads for the
   // library, or in the background once the landing page has settled so "Browse" opens instantly.
   const onHome = view === 'home';
+  // the illustrations page doesn't need it either: it waits until the page is idle
+  const later = onHome || (view === 'library' && mode === 'illustrations');
   useEffect(() => {
     if (!routed || index) return;
-    if (!onHome) {
+    if (!later) {
       loadIndex().then(setIndex);
       return;
     }
-    loadSummary().then(setSummary, () => {});
+    if (onHome) loadSummary().then(setSummary, () => {});
     let idle = 0;
     const timer = window.setTimeout(() => {
       const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
@@ -209,7 +211,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
       const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
       if (idle) (cic ?? window.clearTimeout)(idle);
     };
-  }, [routed, onHome, index]);
+  }, [routed, onHome, later, index]);
   useEffect(() => {
     if (animated && !motion) loadMotion().then(setMotion);
   }, [animated, motion]);

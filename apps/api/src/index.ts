@@ -306,57 +306,93 @@ const search: Handler = async ({ url, env, version }) => {
 };
 
 /**
- * `{ "<name>": { stroke, fill?, duotone? } }`. Types the caller has no plan for come back as
- * raster preview templates (same {{tokens}}), cached in R2 per data version.
+ * `{ "<name>": { <type>: template } }` for `types` (default all three). A type the caller has no plan
+ * for comes back as a raster preview template (same {{tokens}}). A live figure stores Stroke only:
+ * its open Fill / Duotone come back as "derive" (with Stroke), drawn in the browser from Stroke.
  */
 const templates: Handler = async ({ url, env, version, access, ctx }) => {
   const names = parseNames(url, MAX_ASSET_NAMES);
+  const want = parseIllTypes(url);
   const [free, rows] = await Promise.all([
     getFreeIllustrations(env, version),
     selectByNames<{ n: string; live: number | null; stroke: string | null; fill: string | null; duotone: string | null }>(
       env,
-      (p) => `SELECT n, live, stroke, fill, duotone FROM illustrations WHERE n IN (${p})`,
+      (p) => `SELECT n, live, stroke${want.includes('fill') ? ', fill' : ''}${want.includes('duotone') ? ', duotone' : ''} FROM illustrations WHERE n IN (${p})`,
       names,
     ),
   ]);
-  const byName = new Map(rows.map((r) => [r.n, r]));
   const out: Record<string, Partial<Record<IllType, string>>> = {};
-  const jobs: Promise<void>[] = [];
-  for (const n of names) {
-    const r = byName.get(n);
-    if (!r) continue;
-    const isFree = free.has(n);
+  const locked: { n: string; type: IllType; source: string; draw: () => string; hash?: string }[] = [];
+  for (const r of rows) {
+    const isFree = free.has(r.n);
     const types: Partial<Record<IllType, string>> = {};
-    if (r.stroke != null) types.stroke = r.stroke;
-    if (r.fill != null) types.fill = r.fill;
-    if (r.duotone != null) types.duotone = r.duotone;
-    const locked = ILL_TYPES.filter((t) => !illustrationOpen(access, isFree, t));
-    // a live figure ships Stroke only and the site derives the rest; a preview must hold all three
-    if (locked.length && r.live && types.stroke && !types.fill) Object.assign(types, hairlineStyles(types.stroke));
-    for (const t of locked) {
-      const tpl = types[t];
-      if (tpl != null) jobs.push(previewTemplate(env, ctx, n, t, tpl).then((svg) => void (types[t] = svg)));
+    for (const t of want) {
+      const own = r[t] ?? null;
+      const derived = !own && t !== 'stroke' && !!r.live && !!r.stroke;
+      if (!own && !derived) continue;
+      if (illustrationOpen(access, isFree, t)) {
+        if (own) types[t] = own;
+        else (types[t] = 'derive'), (types.stroke = r.stroke!);
+      } else {
+        const stroke = r.stroke!;
+        locked.push({ n: r.n, type: t, source: own ?? stroke, draw: () => own ?? hairlineStyles(stroke)[t as 'fill' | 'duotone'] });
+      }
     }
-    out[n] = types;
+    out[r.n] = types;
   }
-  // R2 reads run together; a cold preview (not yet rendered) costs ~0.1-0.3 s of CPU each
-  await Promise.all(jobs);
+  if (locked.length) for (const p of await previews(env, ctx, locked)) out[p.n]![p.type] = p.svg;
   return json(out);
 };
 
-/** Keyed by the template's content hash, so previews survive data syncs that don't change the drawing. */
-async function previewTemplate(env: ApiEnv, ctx: ExecutionContext, name: string, type: IllType, tpl: string): Promise<string> {
-  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(tpl)))]
+function parseIllTypes(url: URL): IllType[] {
+  const raw = url.searchParams.get('types');
+  if (!raw) return [...ILL_TYPES];
+  const list = raw.split(',').filter(Boolean);
+  if (!list.length || list.some((t) => !(ILL_TYPES as readonly string[]).includes(t))) throw new HttpError(400, `types must be a list of ${ILL_TYPES.join('|')}`);
+  return [...new Set(list)] as IllType[];
+}
+
+const sha1 = async (s: string) =>
+  [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)))]
     .slice(0, 8)
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
-  const key = `previews/ill/${name}.${type}.${hash}.svg`;
-  const hit = await env.ASSETS.get(key);
-  if (hit) return hit.text();
-  await rasterReady();
-  const svg = lockedTemplate(tpl, `pv-${type}-${name}`);
-  ctx.waitUntil(env.ASSETS.put(key, svg, { httpMetadata: { contentType: 'image/svg+xml' } }));
-  return svg;
+
+/**
+ * Preview templates for locked types, from D1 `ill_previews` in one query per type; missing or
+ * outdated ones (source hash changed) are rendered now and stored after the response.
+ */
+async function previews(
+  env: ApiEnv,
+  ctx: ExecutionContext,
+  jobs: { n: string; type: IllType; source: string; draw: () => string; hash?: string }[],
+): Promise<{ n: string; type: IllType; svg: string }[]> {
+  await Promise.all(jobs.map(async (j) => void (j.hash = await sha1(j.source))));
+  const stored = new Map<string, { hash: string; svg: string }>();
+  for (const type of new Set(jobs.map((j) => j.type))) {
+    const names = jobs.filter((j) => j.type === type).map((j) => j.n);
+    const rows = await selectByNames<{ n: string; hash: string; svg: string }>(
+      env,
+      (p) => `SELECT n, hash, svg FROM ill_previews WHERE type = '${type}' AND n IN (${p})`,
+      names,
+    );
+    for (const r of rows) stored.set(`${r.n}:${type}`, r);
+  }
+  const fresh: D1PreparedStatement[] = [];
+  const out: { n: string; type: IllType; svg: string }[] = [];
+  for (const j of jobs) {
+    const hit = stored.get(`${j.n}:${j.type}`);
+    if (hit && hit.hash === j.hash) {
+      out.push({ n: j.n, type: j.type, svg: hit.svg });
+      continue;
+    }
+    await rasterReady();
+    const svg = lockedTemplate(j.draw(), `pv-${j.type}-${j.n}`);
+    out.push({ n: j.n, type: j.type, svg });
+    fresh.push(env.DB.prepare('INSERT OR REPLACE INTO ill_previews (n, type, hash, svg) VALUES (?, ?, ?, ?)').bind(j.n, j.type, j.hash!, svg));
+  }
+  if (fresh.length) ctx.waitUntil(env.DB.batch(fresh).then(() => undefined, (e) => console.error('[previews] store', e)));
+  return out;
 }
 
 /** The illustration list with `f: 1` on the free ones (snapshot + D1 free set, per version). */
