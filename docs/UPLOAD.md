@@ -1,0 +1,100 @@
+# Adding icons and illustrations to ollo
+
+The website never reads files from this repo at runtime. It reads **D1 `ollo-db`** (names, tags,
+SVGs, templates) and **R2 `ollo-assets`** (JSON snapshots). Publishing = put the source files in the
+right folder, then run one command that rebuilds the data and syncs only what changed.
+
+```
+pnpm assets:publish        # = rebuild data  +  sync to D1/R2  +  pre-render Pro previews
+```
+
+New items show on the live site within about a minute (pages cache for 60 s). No deploy is needed
+for new assets; deploy only when code changes (see the end of this file).
+
+## 1. Icons
+
+One folder per icon in `packages/assets/icons/<name>/`:
+
+| File | What |
+|---|---|
+| `light.svg`, `regular.svg`, `bold.svg` | 24 × 24, stroke 0.75 / 1 / 1.5 px, colour `#171729` (becomes `currentColor`) |
+| `duotone.svg` | 1 px outline + main shape in the same colour at 25 % opacity |
+| `fill.svg` | solid, inner details as ~1.3 px knocked-out gaps |
+| `meta.json` | `name`, `title`, `category` (an id from `packages/forge/taxonomy.json`), `tags`, `styles`, optional `animation` |
+
+Most icons are drawn by the forge generator in batches; follow `docs/cloud-batch-runbook.md`
+(spec → `generate.mjs` → contact-sheet review → commit). The batch number in the commit subject
+(`Icons batch N: ...`) becomes the icon's release batch, which the Pro plan date is checked against.
+
+## 2. Illustrations
+
+**Live (Hairline) figures**, the main set: one `packages/hairline-figures/<name>.js` per figure, listed in
+`packages/hairline-figures/figures.json` with `c` (category), `t` (title) and `g` (tags). Then:
+
+```
+cd packages/hairline-figures && node export.mjs     # renders dist/<name>.svg + dist/hairline.json
+```
+
+Only the Stroke type is drawn; Fill and Duotone are derived from it automatically.
+
+**Static scenes**: `packages/assets/illustrations/<name>/{stroke,fill,duotone}.svg` + `meta.json`
+(isometric, 260 × 260, colours as tokens `{{primary}}`, `{{secondary}}`, `{{background}}`, `{{ink}}`).
+
+## 3. What is Free and what is Pro
+
+| | Free account | Pro | Lifetime |
+|---|---|---|---|
+| Icons, Light + Regular | every icon | every icon | every icon |
+| Icons, Bold / Fill / Duotone | preview only | batches released up to the plan's date | everything |
+| Animated icon exports (Lottie, GIF) and PNG | — | yes | yes |
+| Illustrations marked Free, Stroke | yes | yes | yes |
+| Other illustrations and types | preview only | yes | yes |
+
+Signed-out visitors can browse everything, but copying or downloading needs an account.
+
+The rules are in **`packages/assets/access.json`**:
+
+```json
+"illustrations": { "freeFirst": 200, "include": ["some-name"], "exclude": ["other-name"] }
+```
+
+- `freeFirst`: the first N illustrations (in the library's order) are Free.
+- `include` / `exclude`: force a name Free or Pro. Run `pnpm assets:publish` after editing.
+
+The icon rule (Light + Regular free) is enforced by the server in `apps/api/src/access.ts`.
+Locked assets never leave the server as vectors: visitors without access get a low-resolution
+picture (`data-ollo-preview`), so nothing Pro can be copied from the page or the network tab.
+
+## 4. Giving someone a plan
+
+Checkout is closed (Pro / Lifetime buttons collect a waitlist). Plans are set only on the server:
+
+```
+pnpm plan waitlist                                   # who asked for Pro / Lifetime
+pnpm plan set someone@example.com pro 2027-12-06     # Pro: batches released up to that date
+pnpm plan set someone@example.com lifetime           # everything, forever
+pnpm plan set someone@example.com free
+pnpm plan show someone@example.com
+```
+
+The person must have signed up first. Their plan applies on their next page load.
+
+## 5. One-time setup on a new machine
+
+```
+pnpm install
+cd apps/api && npx wrangler login        # the Cloudflare account that owns ollo-db / ollo-assets
+```
+
+## 6. Deploying code (not needed for new assets)
+
+```
+cd apps/api && npx wrangler d1 migrations apply ollo-db --remote && npx wrangler deploy   # public API (Figma plugin)
+pnpm --filter @library/web deploy                                                        # website + /api/v1 + accounts
+```
+
+## Checks before publishing
+
+- `pnpm assets:validate` (icon files and meta).
+- `node tools/backend/sync.mjs --dry-run` writes the SQL to `tools/backend/.out/` without sending it.
+- After publishing, open `/icons/<new-name>` on the site: it should show the icon, and a wrong name gives a 404.

@@ -17,7 +17,9 @@ import {
   type IllustrationType,
   type MotionSpec,
   type Summary,
+  isPreviewSvg,
 } from '@/lib/data';
+import { allow } from '@/lib/gate';
 import { usePhone, type Theme } from '@/lib/hooks';
 import { illustrationSvg } from '@/lib/illustration';
 import { useIllustrationTemplates } from '@/lib/lazy';
@@ -28,6 +30,7 @@ import { LiveIllustration } from './LiveIllustration';
 import { Logo } from './Logo';
 import { PricingBlock, type PlanAction } from './Pricing';
 import { copyText } from './shared';
+import { navigate } from '@/lib/router';
 import { UiIcon, type UiIconName } from './ui-icons';
 
 type Props = {
@@ -50,7 +53,6 @@ const STYLES: [IconStyle, string][] = [
 const SHOW = ['home', 'user', 'bell', 'search', 'heart', 'mail', 'lock', 'folder', 'calendar', 'chat'];
 const PRO_STYLE = new Set<IconStyle>(['bold', 'fill', 'duotone']);
 
-const hash = (h: string) => (location.hash = h);
 
 export function Landing(p: Props) {
   const a = useAccount();
@@ -61,9 +63,9 @@ export function Landing(p: Props) {
   const allSvgs = useLibraryIcons(SHOW.flatMap((n) => STYLES.map(([s]) => [n, s] as [string, IconStyle])));
   const plan = (id: Plan): PlanAction =>
     id === 'free'
-      ? { onClick: () => hash('library'), current: a?.plan === 'free' }
+      ? { onClick: () => navigate('/icons'), current: a?.plan === 'free' }
       : {
-          onClick: () => hash(a ? `checkout?plan=${id}` : 'signup'),
+          onClick: () => navigate(a ? `/checkout?plan=${id}` : '/signup'),
           current: a?.plan === id || (id === 'pro' && a?.plan === 'lifetime'),
         };
 
@@ -76,7 +78,7 @@ export function Landing(p: Props) {
 
   return (
     <div className="landing" ref={root}>
-      <a className="lp-bar" href="#library">
+      <a className="lp-bar" href="/icons">
         {latest > 0 && <span className="badge-new">BATCH {latest}</span>}
         {phone ? (
           <span className="lp-bar-short">{latestCount ? `${fmt(latestCount)} new icons this week` : `${fmt(icons)} icons in the library`}</span>
@@ -93,7 +95,7 @@ export function Landing(p: Props) {
       </a>
 
       <nav className="lp-nav" aria-label="Main">
-        <a href="#home" className="logo-link" aria-label="ollo home">
+        <a href="/" className="logo-link" aria-label="ollo home">
           <Logo />
         </a>
         <div className="lp-links only-desktop">
@@ -106,14 +108,14 @@ export function Landing(p: Props) {
             ['Pricing', 'pricing'],
             ['FAQ', 'faq'],
           ].map(([l, id]) => (
-            <a key={l} className="btn btn-ghost btn-sm" href={`#home`} onClick={(e) => (e.preventDefault(), toSection(id))}>
+            <a key={l} className="btn btn-ghost btn-sm" href="/" onClick={(e) => (e.preventDefault(), toSection(id))}>
               <Roll text={l} />
             </a>
           ))}
         </div>
         {phone ? (
           <div className="lp-actions">
-            <a className="btn btn-primary btn-sm" href="#library">
+            <a className="btn btn-primary btn-sm" href="/icons">
               Browse
             </a>
             <button className="icon-btn" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
@@ -126,15 +128,15 @@ export function Landing(p: Props) {
             <UiIcon name={p.theme === 'dark' ? 'sun' : 'moon'} size={20} />
           </button>
           {a ? (
-            <a className="avatar header-avatar" href="#account" aria-label={`Account: ${a.name}`}>
+            <a className="avatar header-avatar" href="/account" aria-label={`Account: ${a.name}`}>
               {initials(a.name)}
             </a>
           ) : (
-            <a className="btn btn-ghost btn-md only-wide" href="#signin">
+            <a className="btn btn-ghost btn-md only-wide" href="/signin">
               Sign in
             </a>
           )}
-          <a className="btn btn-primary btn-md" href="#library">
+          <a className="btn btn-primary btn-md" href="/icons">
             <UiIcon name="arrow-up-right" size={18} />
             <span className="only-wide">
               <Roll text="Browse library" />
@@ -154,7 +156,7 @@ export function Landing(p: Props) {
             ['Pricing', 'pricing'],
             ['FAQ', 'faq'],
           ].map(([l, id]) => (
-            <a key={id} role="menuitem" href="#home" onClick={(e) => (e.preventDefault(), setMenu(false), requestAnimationFrame(() => requestAnimationFrame(() => toSection(id))))}>
+            <a key={id} role="menuitem" href="/" onClick={(e) => (e.preventDefault(), setMenu(false), requestAnimationFrame(() => requestAnimationFrame(() => toSection(id))))}>
               {l}
               <UiIcon name="chevron-right" size={16} />
             </a>
@@ -165,11 +167,11 @@ export function Landing(p: Props) {
               {p.theme === 'dark' ? 'Light mode' : 'Dark mode'}
             </button>
             {a ? (
-              <a className="btn btn-primary btn-md" href="#account">
+              <a className="btn btn-primary btn-md" href="/account">
                 Account
               </a>
             ) : (
-              <a className="btn btn-primary btn-md" href="#signin">
+              <a className="btn btn-primary btn-md" href="/signin">
                 Sign in
               </a>
             )}
@@ -263,13 +265,13 @@ export function Landing(p: Props) {
           <p>Hand-drawn icons and isometric illustrations for Figma, code and every screen in between.</p>
           <div className="lp-pfooter-cols">
             {[
-              ['PRODUCT', [['Icons', 'library'], ['Illustrations', 'library?mode=illustrations'], ['Figma plugin', 'figma'], ['Pricing', 'subscribe']]],
-              ['COMPANY', [['About', 'about'], ['Contact', 'contact'], ['Terms', 'terms'], ['Privacy', 'privacy']]],
+              ['PRODUCT', [['Icons', '/icons'], ['Illustrations', '/illustrations'], ['Figma plugin', '/connect-figma'], ['Pricing', '/pricing']]],
+              ['LEGAL', [['Licence', '/licence'], ['Terms', '/terms'], ['Privacy', '/privacy'], ['Refunds', '/refunds']]],
             ].map(([h, items]) => (
               <div key={h as string} className="lp-footer-col">
                 <span>{h as string}</span>
                 {(items as string[][]).map(([l, href]) => (
-                  <a key={l} href={`#${href}`}>
+                  <a key={l} href={href}>
                     {l}
                   </a>
                 ))}
@@ -286,15 +288,14 @@ export function Landing(p: Props) {
             <p>Hand-drawn icons and isometric illustrations, still, animated and live. For Figma, code and every screen in between.</p>
           </div>
           {[
-            ['PRODUCT', [['Icons', 'library'], ['Illustrations', 'library?mode=illustrations'], ['Animated icons', 'library?mode=animated'], ['Figma plugin', 'figma'], ['Pricing', 'subscribe'], ['Changelog', 'library']]],
-            ['DEVELOPERS', [['Docs', 'docs'], ['React', 'docs'], ['SVG and CDN', 'docs'], ['Licence', 'licence']]],
-            ['COMPANY', [['About', 'about'], ['Contact', 'contact'], ['Affiliates', 'affiliates'], ['Blog', 'blog']]],
-            ['LEGAL', [['Terms', 'terms'], ['Privacy', 'privacy'], ['Refund policy', 'refunds'], ['Licence', 'licence']]],
+            ['PRODUCT', [['Icons', '/icons'], ['Illustrations', '/illustrations'], ['Animated icons', '/icons/animated'], ['Figma plugin', '/connect-figma']]],
+            ['ACCOUNT', [['Pricing', '/pricing'], ['Sign in', '/signin'], ['Create account', '/signup']]],
+            ['LEGAL', [['Licence', '/licence'], ['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refunds']]],
           ].map(([h, items]) => (
             <div key={h as string} className="lp-footer-col">
               <span>{h as string}</span>
               {(items as string[][]).map(([l, href]) => (
-                <a key={l} href={`#${href}`}>
+                <a key={l} href={href}>
                   {l}
                 </a>
               ))}
@@ -370,7 +371,7 @@ function Hero({ icons, ills, onSearch, phone }: { icons: number; ills: number; o
   };
   return (
     <section className="lp-hero">
-      <a className="lp-pill-new rv" data-reveal="" href="#library?mode=illustrations">
+      <a className="lp-pill-new rv" data-reveal="" href="/illustrations">
         <span className="badge-new">NEW</span>
         {phone ? 'Live illustrations' : 'Live illustrations that follow the pointer and play as you scroll'}
         <UiIcon name="chevron-right" size={16} />
@@ -416,11 +417,11 @@ function Hero({ icons, ills, onSearch, phone }: { icons: number; ills: number; o
         ))}
       </div>
       <div className="lp-ctas rv" data-reveal="" style={{ ['--i' as string]: 7 }}>
-        <a className="btn btn-primary btn-lg btn-shine" href="#library">
+        <a className="btn btn-primary btn-lg btn-shine" href="/icons">
           <UiIcon name="arrow-up-right" size={18} />
           <Roll text={`Browse ${fmt(Math.floor(icons / 1000) * 1000)}+ free icons`} />
         </a>
-        <a className="btn btn-outline btn-lg" href="#home" onClick={(e) => (e.preventDefault(), toSection('pricing'))}>
+        <a className="btn btn-outline btn-lg" href="/" onClick={(e) => (e.preventDefault(), toSection('pricing'))}>
           <Roll text="See plans · pay once from $49" />
         </a>
       </div>
@@ -498,6 +499,7 @@ function Showcase({
   const copy = async (n: string) => {
     const svg = svgs[`${n}:${style}`];
     if (!svg) return;
+    if (!allow(isPreviewSvg(svg), 'copy this icon')) return;
     const ok = await copyText(exportIconSvg(svg, size, '#171729', {}, n));
     setCopied(n);
     onToast(ok ? 'SVG copied to clipboard' : 'Copy failed: clipboard is blocked in this browser');
@@ -614,7 +616,7 @@ function Showcase({
             </span>
             <b>Figma plugin</b>
             <p>Insert any icon as a real component with every style as a variant.</p>
-            <a className="btn btn-outline btn-sm" href="#figma">
+            <a className="btn btn-outline btn-sm" href="/connect-figma">
               <FigmaMark size={16} />
               Get the plugin
             </a>
@@ -667,7 +669,7 @@ function IconsSection({ svgs, icons, phone }: { svgs: Record<string, string>; ic
             </div>
           ))}
         </div>
-        <a className="btn btn-outline btn-lg btn-block" href="#library">
+        <a className="btn btn-outline btn-lg btn-block" href="/icons">
           <UiIcon name="arrow-up-right" size={18} />
           <Roll text="Browse all icons" />
         </a>
@@ -688,7 +690,7 @@ function IconsSection({ svgs, icons, phone }: { svgs: Record<string, string>; ic
             ['One colour, every shade', 'Recolour once. Duotone tints follow the same colour automatically.'],
           ]}
         />
-        <a className="btn btn-outline btn-lg" href="#library">
+        <a className="btn btn-outline btn-lg" href="/icons">
           <UiIcon name="arrow-up-right" size={18} />
           <Roll text={`Browse all ${fmt(icons)} icons`} />
         </a>
@@ -736,7 +738,7 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
           {picks.slice(0, 2).map((it, i) => {
             const t: IllustrationType = i ? 'duotone' : 'fill';
             return (
-              <a key={it.n} className="lp-pcard rv" data-reveal="" style={{ ['--i' as string]: i }} href="#library?mode=illustrations">
+              <a key={it.n} className="lp-pcard rv" data-reveal="" style={{ ['--i' as string]: i }} href="/illustrations">
                 <span className="lp-pcard-preview">
                   {it.live ? (
                     <LiveIllustration name={it.n} mode="scroll" style={t} theme={theme} colour={null} tags={false} />
@@ -754,12 +756,12 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
         </div>
         <div className="lp-industries rv" data-reveal="">
           {[...industries].sort((x, y) => y.count - x.count).slice(0, 8).map((c) => (
-            <a key={c.id} className="chip" href="#library?mode=illustrations">
+            <a key={c.id} className="chip" href="/illustrations">
               {c.title}
             </a>
           ))}
         </div>
-        <a className="btn btn-primary btn-lg btn-block" href="#library?mode=illustrations">
+        <a className="btn btn-primary btn-lg btn-block" href="/illustrations">
           <UiIcon name="arrow-up-right" size={18} />
           <Roll text={`Browse ${fmt(ills)} illustrations`} />
         </a>
@@ -782,7 +784,7 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
       />
       <div className="lp-ill-cards">
         {picks.map((it, i) => (
-          <a key={it.n} className="lp-ill-item rv" data-reveal="" style={{ ['--i' as string]: i }} href="#library?mode=illustrations">
+          <a key={it.n} className="lp-ill-item rv" data-reveal="" style={{ ['--i' as string]: i }} href="/illustrations">
             <span className="lp-ill-frame">
               {it.live ? (
                 <LiveIllustration
@@ -807,12 +809,12 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
       </div>
       <div className="lp-industries rv" data-reveal="">
         {[...industries].sort((x, y) => y.count - x.count).slice(0, 16).map((c) => (
-          <a key={c.id} className="chip" href="#library?mode=illustrations">
+          <a key={c.id} className="chip" href="/illustrations">
             {c.title}
           </a>
         ))}
       </div>
-      <a className="btn btn-primary btn-lg" href="#library?mode=illustrations">
+      <a className="btn btn-primary btn-lg" href="/illustrations">
         <UiIcon name="arrow-up-right" size={18} />
         <Roll text={`Browse ${fmt(ills)} illustrations`} />
       </a>
@@ -916,7 +918,7 @@ function MotionSection({ svgs, illustrations, phone }: { svgs: Record<string, st
           </div>
         ))}
       </div>
-      <a className="btn btn-outline btn-lg" href="#library?mode=animated">
+      <a className="btn btn-outline btn-lg" href="/icons/animated">
         <UiIcon name="arrow-up-right" size={18} />
         <Roll text="See motion in the library" />
       </a>
@@ -951,7 +953,7 @@ function PluginSection({ svgs, icons, phone }: { svgs: Record<string, string>; i
             </li>
           ))}
         </ul>
-        <a className="btn btn-primary btn-lg btn-block" href="#figma">
+        <a className="btn btn-primary btn-lg btn-block" href="/connect-figma">
           <FigmaMark size={18} />
           <Roll text="Get the Figma plugin" />
         </a>
@@ -1018,7 +1020,7 @@ function PluginSection({ svgs, icons, phone }: { svgs: Record<string, string>; i
           ]}
         />
         <div className="lp-inline">
-          <a className="btn btn-primary btn-lg" href="#figma">
+          <a className="btn btn-primary btn-lg" href="/connect-figma">
             <FigmaMark size={18} />
             <Roll text="Get the Figma plugin" />
           </a>
@@ -1083,10 +1085,6 @@ function DevelopersSection({ svgs }: { svgs: Record<string, string> }) {
             ['SVG sprite and CDN', 'Drop-in for any stack, no build step.'],
           ]}
         />
-        <a className="btn btn-outline btn-lg" href="#docs">
-          <UiIcon name="arrow-up-right" size={18} />
-          <Roll text="Read the docs" />
-        </a>
       </div>
       <div className="lp-code force-dark rv" data-reveal="">
         <div className="lp-code-tabs">
@@ -1177,9 +1175,6 @@ function Faq({ phone }: { phone: boolean }) {
     <section className="lp-section lp-faq" id="faq">
       <div className="lp-copy">
         <Head eyebrow="FAQ" title="Questions, answered." sub="Something else? Write to us and a real person replies within a day." />
-        <a className="btn btn-outline btn-md" href="#contact">
-          <Roll text="Contact support" />
-        </a>
       </div>
       <div className="lp-faq-list">
         {QA.map(([q, ans], i) => (
@@ -1272,11 +1267,11 @@ function FinalCta({ theme, phone }: { theme: Theme; phone: boolean }) {
       <Words text="Ship screens that look finished." />
       <p>{phone ? 'Every icon in Light and Regular, free forever.' : 'Start with every icon in Light and Regular, free forever. Upgrade for motion, every style and every illustration type.'}</p>
       <div className="lp-ctas">
-        <a className="btn btn-primary btn-lg lp-final-btn" href="#library">
+        <a className="btn btn-primary btn-lg lp-final-btn" href="/icons">
           <UiIcon name="arrow-up-right" size={20} />
           <Roll text="Browse the library" />
         </a>
-        <a className={`btn ${phone ? 'btn-outline' : 'btn-muted'} btn-lg lp-final-btn`} href="#home" onClick={(e) => (e.preventDefault(), toSection('pricing'))}>
+        <a className={`btn ${phone ? 'btn-outline' : 'btn-muted'} btn-lg lp-final-btn`} href="/" onClick={(e) => (e.preventDefault(), toSection('pricing'))}>
           <Roll text="See pricing" />
         </a>
       </div>

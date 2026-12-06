@@ -15,6 +15,8 @@
 //   Pro       $49 once (was $79): every style and type, plus the next 12 weekly batches (3 months)
 //   Lifetime  $99 once (was $149): everything in Pro, every weekly batch forever, up to 5 people
 import { useEffect, useState } from 'react';
+import { clearAssetCache } from './data';
+import { legacyHash } from './router';
 
 export type Plan = 'free' | 'pro' | 'lifetime';
 export type PaidPlan = Exclude<Plan, 'free'>;
@@ -67,14 +69,13 @@ type Capabilities = { ready: boolean; emailPassword: boolean; google: boolean; p
 type Me = { user: User | null; profile?: Profile; invoices?: Invoice[]; capabilities?: Capabilities };
 /** Signed up, waiting for the email code (no session yet). Kept for this tab only. */
 type Pending = { name: string; email: string };
-/** TODO(payments): stand-in checkout result, kept in this browser per user id until the payment
- *  provider's webhook writes profile.plan / purchased / batches_until and invoices server-side.
- *  The API never lets the site write those columns, so it is merged over the server plan. */
-type Overlay = { plan: PaidPlan; purchased: string; batchesUntil?: string; invoices: Invoice[] };
 
 const OLD_KEY = 'ollo-account';
 const PENDING_KEY = 'ollo-pending-signup';
-const overlayKey = (uid: string) => `ollo-plan-overlay:${uid}`;
+/** The old browser-only stand-in checkout stored a fake plan here; it is wiped on load. */
+const OVERLAY_PREFIX = 'ollo-plan-overlay:';
+/** Checkout opens when a payment provider is connected; until then Pro and Lifetime take a waitlist. */
+export const CHECKOUT_OPEN = false;
 
 const listeners = new Set<(a: Account | null) => void>();
 const readyListeners = new Set<(r: boolean) => void>();
@@ -88,7 +89,7 @@ let caps: Capabilities | null = null;
 let pending: Pending | null = null;
 let current: Account | null = null;
 let notice: string | null = null;
-/** Password-reset token from the email link (?token=…#reset), used by updatePassword. */
+/** Password-reset token from the email link (/reset?token=…), used by updatePassword. */
 let resetToken: string | null = null;
 /** Bumped on every refresh so a slow answer for an older state is dropped. */
 let loadSeq = 0;
@@ -119,30 +120,35 @@ const asUses = (u: unknown): Use[] =>
 
 function compute(): Account | null {
   if (user) {
-    const overlay = store.get<Overlay>(ls(), overlayKey(user.id));
-    const dbPlan: Plan = profile?.plan ?? 'free';
-    const useOverlay = !!overlay && RANK[overlay.plan] > RANK[dbPlan];
     return {
       name: user.name || user.email.split('@')[0] || '',
       email: user.email,
       // Until verification emails are switched on, a signed-in account counts as verified.
       verified: user.emailVerified || !caps?.emailVerification,
-      plan: useOverlay ? overlay!.plan : dbPlan,
-      purchased: (useOverlay ? overlay!.purchased : profile?.purchased) ?? undefined,
-      batchesUntil: (useOverlay ? overlay!.batchesUntil : profile?.batches_until) ?? undefined,
+      // plan, purchase and batch window come from the server only (a payment webhook or ollo admin)
+      plan: profile?.plan ?? 'free',
+      purchased: profile?.purchased ?? undefined,
+      batchesUntil: profile?.batches_until ?? undefined,
       role: asRole(profile?.role),
       uses: asUses(profile?.uses),
       onboarded: profile?.onboarded ?? false,
       figma: profile?.figma_connected ? { connected: profile.figma_connected } : undefined,
-      invoices: [...(overlay?.invoices ?? []), ...invoices].sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0)),
+      invoices: [...invoices].sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0)),
     };
   }
   if (pending) return { name: pending.name, email: pending.email, verified: false, plan: 'free', uses: [], onboarded: false, invoices: [] };
   return null;
 }
 
+/** user + plan: when it changes after the first load, plan-dependent assets are fetched again. */
+let planKey: string | null = null;
 function emit() {
   current = compute();
+  const key = user ? `${user.id}:${current?.plan}:${current?.batchesUntil ?? ''}` : 'anon';
+  if (ready) {
+    if (planKey !== null && planKey !== key) clearAssetCache();
+    planKey = key;
+  }
   listeners.forEach((f) => f(current));
   readyListeners.forEach((f) => f(ready));
 }
@@ -231,6 +237,9 @@ async function refresh() {
     ready = true;
     // The pre-backend stand-in kept a fake account here; it never had a real login.
     if (!user) store.set(ls(), OLD_KEY, null);
+    try {
+      for (const k of Object.keys(ls() ?? {})) if (k.startsWith(OVERLAY_PREFIX)) ls()!.removeItem(k);
+    } catch {}
   }
   emit();
 }
@@ -240,16 +249,17 @@ function readUrl() {
   if (typeof location === 'undefined') return;
   const q = new URLSearchParams(location.search);
   if (![...q.keys()].some((k) => k === 'auth' || k === 'token' || k === 'error')) return;
-  const h = location.hash.slice(1);
-  let to = h || 'library';
-  if (h.startsWith('reset')) {
+  const path = location.pathname.replace(/\/+$/, '');
+  // links sent before the move to real URLs carry the screen in the hash
+  let to = path || legacyHash(location.hash) || '/icons';
+  if (to.startsWith('/reset')) {
     if (q.get('token')) resetToken = q.get('token');
     else {
-      to = 'forgot';
+      to = '/forgot';
       say('That reset link has expired or was already used. Send a new one.');
     }
   } else if (q.get('auth') === 'error' || q.get('error')) {
-    to = 'signin';
+    to = '/signin';
     const err = q.get('error') ?? '';
     say(
       /account_not_linked/i.test(err)
@@ -257,8 +267,9 @@ function readUrl() {
         : 'Google sign-in didn’t finish. Try again.',
     );
   }
-  history.replaceState(history.state, '', location.pathname + '#' + to);
-  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  // drop ?auth / ?token / ?error from the address
+  history.replaceState(history.state, '', to);
+  window.dispatchEvent(new Event('ollo:navigate'));
 }
 
 function start() {
@@ -380,7 +391,7 @@ const sendCode = (email: string) => api('/api/auth/email-otp/send-verification-o
 export const account = {
   /** New account. With verification email on, a 6-digit code is emailed and the screen asks for it. */
   async signUp(name: string, email: string, password: string, _opts: { news?: boolean } = {}): Promise<Result> {
-    const r = await api<{ user?: User }>('/api/auth/sign-up/email', { body: { name, email, password, callbackURL: `${origin()}/#welcome` } });
+    const r = await api<{ user?: User }>('/api/auth/sign-up/email', { body: { name, email, password, callbackURL: `${origin()}/welcome` } });
     if (r.error) return { error: friendly(r.error) };
     await refresh();
     if (!user) {
@@ -427,9 +438,9 @@ export const account = {
       body: {
         provider: 'google',
         disableRedirect: true,
-        callbackURL: `${origin()}/?auth=continue#library`,
-        newUserCallbackURL: `${origin()}/?auth=continue#welcome`,
-        errorCallbackURL: `${origin()}/?auth=error#signin`,
+        callbackURL: `${origin()}/icons?auth=continue`,
+        newUserCallbackURL: `${origin()}/welcome?auth=continue`,
+        errorCallbackURL: `${origin()}/signin?auth=error`,
       },
     });
     if (r.error) return { error: friendly(r.error) };
@@ -442,9 +453,9 @@ export const account = {
       return { error: 'Google sign-in didn’t start. Try again.' };
     }
   },
-  /** Emails a reset link that opens #reset with a one-time token. */
+  /** Emails a reset link that opens /reset with a one-time token. */
   async forgot(email: string): Promise<Result> {
-    const r = await api('/api/auth/request-password-reset', { body: { email, redirectTo: `${origin()}/#reset` } });
+    const r = await api('/api/auth/request-password-reset', { body: { email, redirectTo: `${origin()}/reset` } });
     return { error: friendly(r.error) };
   },
   /** New password, using the token from the reset link. */
@@ -474,27 +485,10 @@ export const account = {
   finishOnboarding() {
     return updateProfile({ onboarded: true });
   },
-  /** Paid plan after a successful checkout (pay once). Pro → Lifetime charges the difference.
-   *  TODO(payments): replace with the payment provider's checkout + webhook writing profile/invoice.
-   *  Until then the result is a local overlay for this user in this browser only. */
-  async buy(plan: PaidPlan): Promise<Result> {
-    const a = current;
-    const id = uid();
-    if (!a || !id) return { error: 'Sign in first' };
-    const upgrade = a.plan === 'pro' && plan === 'lifetime';
-    const amount = upgrade ? lifetimeUpgrade() : PRICE[plan].now;
-    const today = new Date();
-    const old = store.get<Overlay>(ls(), overlayKey(id));
-    const next: Overlay = {
-      plan,
-      purchased: iso(today),
-      batchesUntil: plan === 'pro' ? iso(proBatchesEnd(today)) : undefined,
-      invoices: [{ date: iso(today), label: upgrade ? 'ollo Lifetime · upgrade from Pro' : `ollo ${PLAN_NAME[plan]} · one-time`, amount }, ...(old?.invoices ?? [])],
-    };
-    store.set(ls(), overlayKey(id), next);
-    emit();
-    if (!a.onboarded) void updateProfile({ onboarded: true });
-    return {};
+  /** Pro / Lifetime waitlist while checkout is closed (CHECKOUT_OPEN), for the signed-in account. */
+  async joinWaitlist(plan: PaidPlan): Promise<Result> {
+    const r = await api('/api/waitlist', { body: { plan } });
+    return { error: friendly(r.error) };
   },
   connectFigma() {
     return updateProfile({ figma_connected: iso(new Date()) });

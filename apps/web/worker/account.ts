@@ -3,7 +3,9 @@
 //   PATCH /api/me          { name?, role?, uses?, onboarded?, figma_connected?, news? }
 //   GET   /api/favourites  { names }  newest first
 //   POST  /api/favourites  { add?: string[], remove?: string[] }
+//   POST  /api/waitlist    { plan: 'pro' | 'lifetime' }  Pro / Lifetime waitlist while checkout is closed
 // Plan / billing columns are never writable from here (future payment webhook only).
+import { hasSessionCookie } from './assets';
 import { AuthAccessError, createAuth, getAuthCapabilities, readSession, validateRequestOrigin, type AuthEnv } from './auth';
 
 const ROLES = new Set(['designer', 'developer', 'marketing', 'founder', 'student']);
@@ -49,12 +51,11 @@ function assertSameAccount(req: Request, userId: string) {
 
 export async function handleAccount(req: Request, env: AuthEnv): Promise<Response> {
   const path = new URL(req.url).pathname.replace(/\/+$/, '');
-  if (path !== '/api/me' && path !== '/api/favourites') throw new AuthAccessError(404, 'NOT_FOUND', 'Not found');
+  if (path !== '/api/me' && path !== '/api/favourites' && path !== '/api/waitlist') throw new AuthAccessError(404, 'NOT_FOUND', 'Not found');
   validateRequestOrigin(req, env);
   const db = env.OLLO_AUTH_DB!;
   // No session cookie = signed out: skip Better Auth and the D1 lookup (most landing visits).
-  const hasCookie = /(?:^|;\s*)(?:__Secure-)?ollo\.session_token=/.test(req.headers.get('Cookie') ?? '');
-  const session = hasCookie ? await readSession(req, createAuth(env)) : null;
+  const session = hasSessionCookie(req) ? await readSession(req, createAuth(env)) : null;
 
   if (path === '/api/me' && req.method === 'GET') {
     const capabilities = getAuthCapabilities(env);
@@ -83,6 +84,18 @@ export async function handleAccount(req: Request, env: AuthEnv): Promise<Respons
       invoices: inv!.results,
       capabilities,
     });
+  }
+
+  if (path === '/api/waitlist' && req.method === 'POST') {
+    // signed in only: the account's own email, so nobody can sign up someone else
+    if (!session) throw new AuthAccessError(401, 'AUTH_SIGN_IN_REQUIRED', 'Sign in to join the list.');
+    const b = await body(req);
+    if (b.plan !== 'pro' && b.plan !== 'lifetime') throw bad('Unknown plan');
+    await db
+      .prepare('INSERT OR IGNORE INTO waitlist (email, plan, user_id, created_at) VALUES (?, ?, ?, ?)')
+      .bind(session.user.email.toLowerCase(), b.plan, session.user.id, Date.now())
+      .run();
+    return json({ ok: true });
   }
 
   if (!session) throw new AuthAccessError(401, 'AUTH_SIGN_IN_REQUIRED', 'Sign in to continue.');

@@ -22,41 +22,28 @@ import {
   useAuthReady,
   type PaidPlan,
   type Plan,
+  CHECKOUT_OPEN,
   type Role,
   type Use,
 } from '@/lib/account';
 import { PriceCards, type PlanAction } from './Pricing';
 import { fmt, loadIcons, loadIllustrations, loadIllustrationTemplates, loadIndex, type IconStyle } from '@/lib/data';
 import { IN_FIGMA } from '@/lib/figma';
+import { navigate, readRoute } from '@/lib/router';
 import { illustrationSvg } from '@/lib/illustration';
 import type { Theme } from '@/lib/hooks';
 import { Logo } from './Logo';
 import { LibIcon, useLibraryIcons } from '@/lib/libraryIcons';
 import { UiIcon, type UiIconName } from './ui-icons';
 
-export const ACCOUNT_VIEWS = [
-  'signin',
-  'signup',
-  'verify',
-  'forgot',
-  'reset',
-  'welcome',
-  'setup-role',
-  'setup-use',
-  'setup-plan',
-  'checkout',
-  'done',
-  'account',
-  'connect-figma',
-] as const;
-export type AccountView = (typeof ACCOUNT_VIEWS)[number];
-export const isAccountView = (h: string): h is AccountView => (ACCOUNT_VIEWS as readonly string[]).includes(h);
+import { isAccountView, type AccountView } from '@/lib/views';
+export { ACCOUNT_VIEWS, isAccountView, type AccountView } from '@/lib/views';
 
-/** Go to a view (#hash) or back to the library (''). */
+/** Go to an account screen, the library or the landing page. */
 export function go(view: AccountView | 'library' | 'home') {
-  location.hash = view;
+  navigate(view === 'library' ? '/icons' : view === 'home' ? '/' : `/${view}`);
 }
-const hashParam = (k: string) => new URLSearchParams(location.hash.split('?')[1] ?? '').get(k);
+const hashParam = (k: string) => readRoute().params.get(k);
 
 type Props = {
   view: AccountView;
@@ -224,23 +211,24 @@ function AuthShowcase({ theme, iconCount, illustrationCount }: Pick<Props, 'them
   const cells: [string, IconStyle, string?][] = [
     ['home', 'regular'],
     ['bell', 'regular'],
-    ['heart', 'fill', 'brand'],
+    ['heart', 'regular', 'brand'],
     ['search', 'light'],
-    ['user', 'bold'],
-    ['mail', 'bold'],
+    ['user', 'regular'],
+    ['mail', 'light'],
     ['lock', 'regular', 'copied'],
-    ['folder', 'fill'],
-    ['calendar', 'regular'],
-    ['chat', 'bold'],
+    ['folder', 'regular'],
+    ['calendar', 'light'],
+    ['chat', 'regular'],
     ['heart', 'light'],
-    ['user', 'fill'],
+    ['user', 'light'],
   ];
   const svgs = useLibraryIcons(cells.map(([n, s]) => [n, s]));
   const [ill, setIll] = useState('');
   useEffect(() => {
     let live = true;
     loadIllustrations().then(async (list) => {
-      const item = list.find((i) => i.n === 'server-stack') ?? list[0];
+      // only Free content before sign-up: a free illustration in its free Stroke type
+      const item = list.find((i) => i.f);
       if (!item) return;
       await loadIllustrationTemplates([item.n]);
       if (live) setIll(illustrationSvg(item, { type: 'stroke', theme, colour: null, background: 'white' }));
@@ -303,7 +291,7 @@ function AuthLayout({
     <div className="auth">
       <div className="auth-col">
         <div className="auth-top">
-          <a href="#" className="logo-link" aria-label="ollo home" onClick={(e) => (e.preventDefault(), go('library'))}>
+          <a href="/icons" className="logo-link" aria-label="ollo home" onClick={(e) => (e.preventDefault(), go('library'))}>
             <Logo />
           </a>
           <div className="auth-switch">
@@ -319,9 +307,9 @@ function AuthLayout({
         <footer className="auth-foot">
           <span>© {new Date().getFullYear()} ollo</span>
           <span className="auth-links">
-            <a href="#terms">Terms</a>
-            <a href="#privacy">Privacy</a>
-            <a href="#help">Help</a>
+            <a href="/terms">Terms</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/licence">Licence</a>
           </span>
         </footer>
       </div>
@@ -344,7 +332,7 @@ function FlowLayout({
   return (
     <div className="flow">
       <div className="flow-top">
-        <a href="#" className="logo-link" aria-label="ollo home" onClick={(e) => (e.preventDefault(), go('library'))}>
+        <a href="/icons" className="logo-link" aria-label="ollo home" onClick={(e) => (e.preventDefault(), go('library'))}>
           <Logo />
         </a>
         <div className="flow-actions">{right}</div>
@@ -429,7 +417,7 @@ function SignIn(p: Props) {
         <Field label="Password" type="password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => (setPassword(e.target.value), setServerErr(undefined))} error={pwErr} />
         <div className="form-row">
           <Checkbox label="Keep me signed in" checked={keep} onChange={setKeep} />
-          <a className="text-link" href="#forgot">
+          <a className="text-link" href="/forgot">
             Forgot password?
           </a>
         </div>
@@ -504,7 +492,7 @@ function SignUp(p: Props) {
         </button>
       </form>
       <p className="form-note">
-        By creating an account you agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>.
+        By creating an account you agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.
       </p>
     </AuthLayout>
   );
@@ -655,7 +643,7 @@ function Forgot(p: Props) {
           {/* The real link is in the email (it signs this browser in for recovery and opens #reset). */}
           <a
             className="btn btn-primary btn-lg btn-block"
-            href="#reset"
+            href="/reset"
             onClick={(e) => (e.preventDefault(), p.onToast('Open the link in the email we just sent you'))}
           >
             Open reset link
@@ -767,8 +755,8 @@ function Welcome(p: Props) {
   const svgs = useLibraryIcons([
     ['home', 'light'],
     ['bell', 'regular'],
-    ['heart', 'fill'],
-    ['folder', 'bold'],
+    ['heart', 'regular'],
+    ['folder', 'light'],
     ['chat', 'regular'],
   ]);
   return (
@@ -782,8 +770,8 @@ function Welcome(p: Props) {
     >
       <div className="welcome">
         <div className="welcome-icons" aria-hidden="true">
-          {(['home:light', 'bell:regular', 'heart:fill', 'folder:bold', 'chat:regular'] as const).map((k) => (
-            <span key={k} className={`mosaic-tile${k === 'heart:fill' ? ' is-brand' : ''}`}>
+          {(['home:light', 'bell:regular', 'heart:regular', 'folder:light', 'chat:regular'] as const).map((k) => (
+            <span key={k} className={`mosaic-tile${k === 'heart:regular' ? ' is-brand' : ''}`}>
               <LibIcon svg={svgs[k]} />
             </span>
           ))}
@@ -792,8 +780,8 @@ function Welcome(p: Props) {
           <span className="eyebrow">WELCOME TO OLLO</span>
           <h1>Hi {firstName(a)}, your library is ready</h1>
           <p>
-            {fmt(p.iconCount || 80000)}+ icons and {fmt(p.illustrationCount || 3240)} illustrations are unlocked on your Free
-            plan. Answer two quick questions and we’ll put what you need first.
+            Every one of the {fmt(p.iconCount || 80000)}+ icons in Light and Regular, plus the illustrations marked Free, is
+            yours on the Free plan. Answer two quick questions and we’ll put what you need first.
           </p>
         </div>
         <ul className="feature-list" role="list">
@@ -900,7 +888,7 @@ const planParam = (): PaidPlan => (hashParam('plan') === 'lifetime' ? 'lifetime'
 function SetupPlan() {
   const [tab, setTab] = useState<Plan>('pro');
   const free = () => (account.finishOnboarding(), go('library'));
-  const buy = (plan: PaidPlan) => (location.hash = `checkout?plan=${plan}`);
+  const buy = (plan: PaidPlan) => navigate(`/checkout?plan=${plan}`);
   const actions: Record<Plan, PlanAction> = {
     free: { label: 'Continue with Free', onClick: free },
     pro: { label: 'Continue with Pro', onClick: () => buy('pro') },
@@ -944,6 +932,7 @@ function Checkout(p: Props) {
   const [receipt, setReceipt] = useState(true);
   const [promo, setPromo] = useState('');
   const [paying, setPaying] = useState(false);
+  const [joined, setJoined] = useState(false);
   const upgrade = a?.plan === 'pro' && plan === 'lifetime';
   const list = upgrade ? PRICE.lifetime.now : PRICE[plan].was;
   const discount = upgrade ? PRICE.pro.now : PRICE[plan].was - PRICE[plan].now;
@@ -952,15 +941,16 @@ function Checkout(p: Props) {
   const pay = (e: React.FormEvent) => {
     e.preventDefault();
     if (!a || !a.verified) return go(a ? 'verify' : 'signin');
-    if (owned) return;
-    // TODO(payments): open the payment provider's secure checkout here. Until then account.buy()
-    // records the plan for this account in this browser only. Card fields below are never read or stored.
+    if (owned || joined) return;
+    // TODO(payments): with a payment provider connected (CHECKOUT_OPEN), open its secure checkout
+    // here; its webhook writes profile.plan / purchased / batches_until and the invoice.
     setPaying(true);
-    setTimeout(async () => {
-      const r = await account.buy(plan);
-      if (r.error) return setPaying(false), p.onToast(r.error);
-      go('done');
-    }, 900);
+    void account.joinWaitlist(plan).then((r) => {
+      setPaying(false);
+      if (r.error) return p.onToast(r.error);
+      setJoined(true);
+      p.onToast(`You’re on the ${PLAN_NAME[plan]} list. We’ll email ${a.email} when it opens.`);
+    });
   };
   return (
     <FlowLayout
@@ -987,17 +977,27 @@ function Checkout(p: Props) {
               <Field label="Email" value={a.email} disabled readOnly helper={`${PLAN_NAME[plan]} is added to this account. Receipts go here too.`} />
             ) : (
               <p className="card-text">
-                <a className="text-link" href="#signin">
+                <a className="text-link" href="/signin">
                   Sign in
                 </a>{' '}
                 or{' '}
-                <a className="text-link" href="#signup">
+                <a className="text-link" href="/signup">
                   create a free account
                 </a>{' '}
                 to upgrade.
               </p>
             )}
           </section>
+          {!CHECKOUT_OPEN && (
+            <section className="card">
+              <h2 className="card-title">{PLAN_NAME[plan]} opens soon</h2>
+              <p className="card-text">
+                Payments aren’t switched on yet. Join the list and we’ll email you the moment {PLAN_NAME[plan]} opens, at this
+                launch price. Nothing is charged today.
+              </p>
+            </section>
+          )}
+          {CHECKOUT_OPEN && (
           <section className="card">
             <h2 className="card-title">Payment method</h2>
             <div className="mode-switch is-full" role="radiogroup" aria-label="Payment method">
@@ -1051,13 +1051,26 @@ function Checkout(p: Props) {
               </p>
             )}
           </section>
-          <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={paying || !a || owned}>
-            {owned ? `You already have ${PLAN_NAME[a!.plan]}` : paying ? 'Processing…' : `Pay ${money(due)} once`}
+          )}
+          <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={paying || !a || owned || joined}>
+            {owned
+              ? `You already have ${PLAN_NAME[a!.plan]}`
+              : !CHECKOUT_OPEN
+                ? joined
+                  ? 'You’re on the list'
+                  : paying
+                    ? 'Joining…'
+                    : `Join the ${PLAN_NAME[plan]} waitlist`
+                : paying
+                  ? 'Processing…'
+                  : `Pay ${money(due)} once`}
           </button>
-          <p className="form-note">
-            Payments are processed securely by our payment partner, who also handles tax and receipts. Card details never touch
-            ollo’s servers.
-          </p>
+          {CHECKOUT_OPEN && (
+            <p className="form-note">
+              Payments are processed securely by our payment partner, who also handles tax and receipts. Card details never touch
+              ollo’s servers.
+            </p>
+          )}
         </div>
         <aside className="checkout-side">
           <section className="card">
@@ -1141,7 +1154,7 @@ function Done() {
       center
       wide="plan"
       right={
-        <a className="btn btn-ghost btn-sm" href="#account">
+        <a className="btn btn-ghost btn-sm" href="/account">
           Account
         </a>
       }
@@ -1175,21 +1188,20 @@ function Done() {
         </dl>
         <div className="next-steps">
           {[
-            [<Ic key="g" name="grid" />, 'Browse Pro styles', 'Bold, Fill and Duotone are now live across the library.', 'Open library', 'library'],
-            [<FigmaMark key="f" />, 'Connect the Figma plugin', 'Sign in from the plugin to insert every variant.', 'Get the plugin', 'figma'],
-            [<Ic key="c" name="code" />, 'Use ollo in code', 'Install the React package and import any icon.', 'Read the docs', 'docs'],
+            [<Ic key="g" name="grid" />, 'Browse Pro styles', 'Bold, Fill and Duotone are now live across the library.', 'Open library', '/icons'],
+            [<FigmaMark key="f" />, 'Connect the Figma plugin', 'Sign in from the plugin to insert every variant.', 'Get the plugin', '/connect-figma'],
           ].map(([icon, t, d, cta, href]) => (
             <div key={t as string} className="card next-card">
               <Tile>{icon}</Tile>
               <b>{t}</b>
               <p>{d}</p>
-              <a className="btn btn-outline btn-sm" href={`#${href}`}>
+              <a className="btn btn-outline btn-sm" href={href as string}>
                 {cta}
               </a>
             </div>
           ))}
         </div>
-        <a className="btn btn-primary btn-lg" href="#library">
+        <a className="btn btn-primary btn-lg" href="/icons">
           Go to the library
         </a>
       </div>
@@ -1212,10 +1224,10 @@ function AccountBilling(p: Props) {
           <h1 className="card-title">Sign in to see your account</h1>
           <p className="card-text">Your plan, invoices and Figma connection live here.</p>
           <div className="row-gap">
-            <a className="btn btn-primary btn-md" href="#signin">
+            <a className="btn btn-primary btn-md" href="/signin">
               Sign in
             </a>
-            <a className="btn btn-outline btn-md" href="#signup">
+            <a className="btn btn-outline btn-md" href="/signup">
               Create account
             </a>
           </div>
@@ -1282,10 +1294,10 @@ function AccountBilling(p: Props) {
                 <span className="card-text">You own everything, including every future batch.</span>
               ) : a.plan === 'pro' ? (
                 <>
-                  <a className="btn btn-outline btn-md" href="#checkout?plan=lifetime">
+                  <a className="btn btn-outline btn-md" href="/checkout?plan=lifetime">
                     Upgrade to Lifetime · ${lifetimeUpgrade()}
                   </a>
-                  <a className="btn btn-ghost btn-md" href="#subscribe">
+                  <a className="btn btn-ghost btn-md" href="/pricing">
                     Compare plans
                   </a>
                   <span className="grow" />
@@ -1293,11 +1305,11 @@ function AccountBilling(p: Props) {
                 </>
               ) : (
                 <>
-                  <a className="btn btn-primary btn-md" href="#setup-plan">
+                  <a className="btn btn-primary btn-md" href="/setup-plan">
                     <UiIcon name="sparkle" size={20} />
                     Get Pro or Lifetime
                   </a>
-                  <a className="btn btn-ghost btn-md" href="#subscribe">
+                  <a className="btn btn-ghost btn-md" href="/pricing">
                     Compare plans
                   </a>
                 </>
@@ -1338,7 +1350,7 @@ function AccountBilling(p: Props) {
                   Disconnect
                 </button>
               ) : (
-                <a className="btn btn-outline btn-sm" href="#figma">
+                <a className="btn btn-outline btn-sm" href="/connect-figma">
                   Get the plugin
                 </a>
               )}
@@ -1449,7 +1461,7 @@ function PluginSignIn() {
   return (
     <div className="plugin-auth">
       <div className="plugin-auth-top">
-        <a href="#" className="logo-link" aria-label="Back to the library" onClick={(e) => (e.preventDefault(), go('library'))}>
+        <a href="/icons" className="logo-link" aria-label="Back to the library" onClick={(e) => (e.preventDefault(), go('library'))}>
           <Logo />
         </a>
         <button className="btn btn-ghost btn-sm" onClick={() => go('library')}>
@@ -1534,7 +1546,7 @@ function ConnectFigma(p: Props) {
   const [done, setDone] = useState(false);
   const [connecting, setConnecting] = useState(false);
   return (
-    <FlowLayout center right={<a className="btn btn-ghost btn-sm" href="#help">Help</a>}>
+    <FlowLayout center>
       <div className="connect card">
         {done ? (
           <>
@@ -1598,10 +1610,10 @@ function ConnectFigma(p: Props) {
               </>
             ) : (
               <div className="row-gap is-fill">
-                <a className="btn btn-outline btn-lg" href="#signup">
+                <a className="btn btn-outline btn-lg" href="/signup">
                   Create account
                 </a>
-                <a className="btn btn-primary btn-lg" href="#signin">
+                <a className="btn btn-primary btn-lg" href="/signin">
                   Sign in to continue
                 </a>
               </div>

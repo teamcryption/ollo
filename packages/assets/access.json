@@ -1,0 +1,11 @@
+{
+  "$comment": "Which assets are Free. Everything else is Pro. Read by tools/backend/sync.mjs (illustrations.free in D1); the icon rule is enforced in apps/api/src/access.ts. See docs/UPLOAD.md.",
+  "icons": {
+    "freeStyles": ["light", "regular"]
+  },
+  "illustrations": {
+    "freeFirst": 200,
+    "include": [],
+    "exclude": []
+  }
+}

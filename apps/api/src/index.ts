@@ -2,7 +2,12 @@
 import { searchIcons } from '../../web/lib/search';
 import { decode, decodeFill, decodeOutline, ICON_STYLES, type FillRecord, type IconStyle, type OutlineRecord } from './decode';
 import { CORS, HttpError, intParam, json, JSON_TYPE, NAME_RE, errorResponse, parseNames, withCors } from './http';
-import { currentVersion, getAttrs, getSearchData, metaValue } from './state';
+import { currentVersion, getAttrs, getBatchDates, getFreeIllustrations, getSearchData, metaValue } from './state';
+import { ANON, figureOpen, iconOpen, illustrationOpen, ILL_TYPES, tier, type Access, type IllType } from './access';
+import { lockedIcon, lockedTemplate, rasterReady } from './raster';
+import { hairlineStyles } from '../../web/lib/hairline-styles';
+
+export { ANON, type Access } from './access';
 
 const MAX_ICON_NAMES = 200;
 const MAX_ASSET_NAMES = 100;
@@ -10,22 +15,31 @@ const MAX_ASSET_NAMES = 100;
 const D1_PARAMS = 100;
 const EDGE_TTL = 'public, max-age=31536000';
 
-type Ctx = { req: Request; url: URL; env: Env; version: string };
+/** The data bindings the API reads (the website Worker passes its own under these names). */
+export type ApiEnv = { DB: D1Database; ASSETS: R2Bucket };
+type Ctx = { req: Request; url: URL; env: ApiEnv; version: string; access: Access; ctx: ExecutionContext };
 type Handler = (c: Ctx) => Promise<Response>;
 
+/** Public API (ollo-api Worker): signed-out access, so Pro assets come back as previews only. */
 export default {
-  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    try {
-      return await handle(req, env, ctx);
-    } catch (err) {
-      if (err instanceof HttpError) return errorResponse(err.status, err.message);
-      console.error('unhandled', err instanceof Error ? (err.stack ?? err.message) : err);
-      return errorResponse(500, 'internal error');
-    }
-  },
-} satisfies ExportedHandler<Env>;
+  fetch: (req: Request, env: ApiEnv, ctx: ExecutionContext) => handleApi(req, env, ctx),
+} satisfies ExportedHandler<ApiEnv>;
 
-async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+/**
+ * The whole API. `prefix` is stripped first (the website serves it at /api/v1/…), `access` is
+ * what the caller may have as vectors (access.ts).
+ */
+export async function handleApi(req: Request, env: ApiEnv, ctx: ExecutionContext, opts: { prefix?: string; access?: Access } = {}): Promise<Response> {
+  try {
+    return await handle(req, env, ctx, opts.prefix ?? '', opts.access ?? ANON);
+  } catch (err) {
+    if (err instanceof HttpError) return errorResponse(err.status, err.message);
+    console.error('unhandled', err instanceof Error ? (err.stack ?? err.message) : err);
+    return errorResponse(500, 'internal error');
+  }
+}
+
+async function handle(req: Request, env: ApiEnv, ctx: ExecutionContext, prefix: string, access: Access): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...CORS, Vary: 'Accept-Encoding' } });
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     const res = errorResponse(405, 'method not allowed');
@@ -33,7 +47,8 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     return res;
   }
   const url = new URL(req.url);
-  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
+  let path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
+  if (prefix && path.startsWith(prefix)) path = path.slice(prefix.length) || '/';
 
   if (path === '/' || path === '/v1') return finish(req, json(ROOT, 200, { 'Cache-Control': 'public, max-age=3600' }));
   if (path === '/v1/version') return finish(req, await versionInfo(env));
@@ -41,7 +56,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
   const handler = route(path);
   if (!handler) throw new HttpError(404, 'not found');
   const version = await currentVersion(env);
-  return finish(req, await cached({ req, url, env, version }, ctx, handler));
+  return finish(req, await cached({ req, url, env, version, access, ctx }, ctx, handler));
 }
 
 function route(path: string): Handler | null {
@@ -51,7 +66,7 @@ function route(path: string): Handler | null {
     case '/v1/motion':
       return snapshot('motion.json');
     case '/v1/illustrations':
-      return snapshot('illustrations.json');
+      return illustrationList;
     case '/v1/categories':
       return categories;
     case '/v1/icons/svg':
@@ -106,10 +121,18 @@ function finish(req: Request, res: Response): Response {
  * the caller pinned the current version (?v=), pinned a stale one, or pinned none.
  */
 async function cached(c: Ctx, ctx: ExecutionContext, handler: Handler): Promise<Response> {
-  const etag = `"${c.version}"`;
+  // a paid plan's responses hold vectors: never shared, never served to another plan
+  const t = tier(c.access);
+  const open = t === 'open';
+  const etag = open ? `"${c.version}"` : `"${c.version}-${t}"`;
   const asked = c.url.searchParams.get('v');
-  const cacheControl =
-    asked === c.version ? 'public, max-age=31536000, immutable' : asked ? 'public, max-age=60' : 'public, max-age=300, s-maxage=31536000';
+  const cacheControl = !open
+    ? 'private, max-age=300'
+    : asked === c.version
+      ? 'public, max-age=31536000, immutable'
+      : asked
+        ? 'public, max-age=60'
+        : 'public, max-age=300, s-maxage=31536000';
 
   const inm = c.req.headers.get('If-None-Match');
   if (inm && inm.split(',').some((t) => t.trim().replace(/^W\//, '') === etag)) {
@@ -120,6 +143,7 @@ async function cached(c: Ctx, ctx: ExecutionContext, handler: Handler): Promise<
   keyUrl.searchParams.delete('v');
   keyUrl.searchParams.sort();
   keyUrl.searchParams.set('v', c.version);
+  keyUrl.searchParams.set('tier', t);
   const key = new Request(keyUrl.toString(), { method: 'GET' });
   const cache = caches.default;
 
@@ -141,7 +165,7 @@ async function cached(c: Ctx, ctx: ExecutionContext, handler: Handler): Promise<
 
 // ---------- handlers ----------
 
-async function versionInfo(env: Env): Promise<Response> {
+async function versionInfo(env: ApiEnv): Promise<Response> {
   const version = await currentVersion(env);
   const { results } = await env.DB.prepare("SELECT key, value FROM meta WHERE key IN ('counts', 'updated_at')").all<{ key: string; value: string }>();
   const meta = Object.fromEntries(results.map((r) => [r.key, safeJson(r.value)]));
@@ -163,7 +187,7 @@ const categories: Handler = async ({ env }) => {
 };
 
 /** Run `SELECT <cols> FROM <table> WHERE n IN (...)` in ≤100-param statements, one DB.batch round trip. */
-async function selectByNames<T>(env: Env, sql: (placeholders: string) => string, names: string[]): Promise<T[]> {
+async function selectByNames<T>(env: ApiEnv, sql: (placeholders: string) => string, names: string[]): Promise<T[]> {
   const stmts: D1PreparedStatement[] = [];
   for (let i = 0; i < names.length; i += D1_PARAMS) {
     const part = names.slice(i, i + D1_PARAMS);
@@ -179,21 +203,28 @@ function parseStyle(url: URL): IconStyle {
   return s as IconStyle;
 }
 
-const iconSvgs: Handler = async ({ url, env, version }) => {
+/** `{ "<name>": "<svg>" }`; icons the caller has no plan for come back as raster previews. */
+const iconSvgs: Handler = async ({ url, env, version, access }) => {
   const style = parseStyle(url);
   const names = parseNames(url, MAX_ICON_NAMES);
   const col = style === 'fill' ? 'f' : 'o';
-  const [attrs, rows] = await Promise.all([
+  const [attrs, dates, rows] = await Promise.all([
     getAttrs(env, version),
-    selectByNames<{ n: string; r: string | null }>(env, (p) => `SELECT n, ${col} AS r FROM icons WHERE n IN (${p})`, names),
+    getBatchDates(env, version),
+    selectByNames<{ n: string; b: number | null; r: string | null }>(env, (p) => `SELECT n, b, ${col} AS r FROM icons WHERE n IN (${p})`, names),
   ]);
-  const byName = new Map(rows.map((r) => [r.n, r.r]));
+  const byName = new Map(rows.map((r) => [r.n, r]));
   const out: Record<string, string> = {};
   for (const n of names) {
-    const raw = byName.get(n);
-    if (raw == null) continue;
-    const svg = style === 'fill' ? decodeFill(JSON.parse(raw) as FillRecord, attrs) : decodeOutline(JSON.parse(raw) as OutlineRecord, style, attrs);
-    if (svg) out[n] = svg;
+    const row = byName.get(n);
+    if (row?.r == null) continue;
+    const svg = style === 'fill' ? decodeFill(JSON.parse(row.r) as FillRecord, attrs) : decodeOutline(JSON.parse(row.r) as OutlineRecord, style, attrs);
+    if (!svg) continue;
+    if (iconOpen(access, style, row.b, dates)) out[n] = svg;
+    else {
+      await rasterReady();
+      out[n] = lockedIcon(svg, `pv-${style}-${n}`);
+    }
   }
   return json(out);
 };
@@ -226,10 +257,11 @@ const summary: Handler = async ({ env, version }) => {
 };
 
 function iconDetail(name: string): Handler {
-  return async ({ env, version }) => {
+  return async ({ env, version, access }) => {
     if (!NAME_RE.test(name)) throw new HttpError(400, 'invalid icon name (allowed: [a-z0-9-], 1-80 chars)');
-    const [attrs, row] = await Promise.all([
+    const [attrs, dates, row] = await Promise.all([
       getAttrs(env, version),
+      getBatchDates(env, version),
       env.DB.prepare('SELECT i.n, i.t, i.c, i.g, i.m, i.b, i.o, i.f, m.spec FROM icons i LEFT JOIN motion m ON m.id = i.mi WHERE i.n = ?')
         .bind(name)
         .first<{ n: string; t: string; c: string; g: string; m: string | null; b: number | null; o: string | null; f: string | null; spec: string | null }>(),
@@ -238,7 +270,13 @@ function iconDetail(name: string): Handler {
     const o = row.o ? (JSON.parse(row.o) as OutlineRecord) : null;
     const f = row.f ? (JSON.parse(row.f) as FillRecord) : null;
     const svg: Partial<Record<IconStyle, string | null>> = {};
-    for (const s of ICON_STYLES) svg[s] = decode(s, attrs, o, f) ?? null;
+    for (const s of ICON_STYLES) {
+      const v = decode(s, attrs, o, f) ?? null;
+      if (v && !iconOpen(access, s, row.b, dates)) {
+        await rasterReady();
+        svg[s] = lockedIcon(v, `pv-${s}-${row.n}`, 192);
+      } else svg[s] = v;
+    }
     return json({
       n: row.n,
       t: row.t,
@@ -267,25 +305,67 @@ const search: Handler = async ({ url, env, version }) => {
   });
 };
 
-const templates: Handler = async ({ url, env }) => {
+/**
+ * `{ "<name>": { stroke, fill?, duotone? } }`. Types the caller has no plan for come back as
+ * raster preview templates (same {{tokens}}), cached in R2 per data version.
+ */
+const templates: Handler = async ({ url, env, version, access, ctx }) => {
   const names = parseNames(url, MAX_ASSET_NAMES);
-  const rows = await selectByNames<{ n: string; stroke: string | null; fill: string | null; duotone: string | null }>(
-    env,
-    (p) => `SELECT n, stroke, fill, duotone FROM illustrations WHERE n IN (${p})`,
-    names,
-  );
+  const [free, rows] = await Promise.all([
+    getFreeIllustrations(env, version),
+    selectByNames<{ n: string; live: number | null; stroke: string | null; fill: string | null; duotone: string | null }>(
+      env,
+      (p) => `SELECT n, live, stroke, fill, duotone FROM illustrations WHERE n IN (${p})`,
+      names,
+    ),
+  ]);
   const byName = new Map(rows.map((r) => [r.n, r]));
-  const out: Record<string, { stroke?: string; fill?: string; duotone?: string }> = {};
+  const out: Record<string, Partial<Record<IllType, string>>> = {};
+  const jobs: Promise<void>[] = [];
   for (const n of names) {
     const r = byName.get(n);
     if (!r) continue;
-    out[n] = {
-      ...(r.stroke != null && { stroke: r.stroke }),
-      ...(r.fill != null && { fill: r.fill }),
-      ...(r.duotone != null && { duotone: r.duotone }),
-    };
+    const isFree = free.has(n);
+    const types: Partial<Record<IllType, string>> = {};
+    if (r.stroke != null) types.stroke = r.stroke;
+    if (r.fill != null) types.fill = r.fill;
+    if (r.duotone != null) types.duotone = r.duotone;
+    const locked = ILL_TYPES.filter((t) => !illustrationOpen(access, isFree, t));
+    // a live figure ships Stroke only and the site derives the rest; a preview must hold all three
+    if (locked.length && r.live && types.stroke && !types.fill) Object.assign(types, hairlineStyles(types.stroke));
+    for (const t of locked) {
+      const tpl = types[t];
+      if (tpl != null) jobs.push(previewTemplate(env, ctx, n, t, tpl).then((svg) => void (types[t] = svg)));
+    }
+    out[n] = types;
   }
+  // R2 reads run together; a cold preview (not yet rendered) costs ~0.1-0.3 s of CPU each
+  await Promise.all(jobs);
   return json(out);
+};
+
+/** Keyed by the template's content hash, so previews survive data syncs that don't change the drawing. */
+async function previewTemplate(env: ApiEnv, ctx: ExecutionContext, name: string, type: IllType, tpl: string): Promise<string> {
+  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(tpl)))]
+    .slice(0, 8)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  const key = `previews/ill/${name}.${type}.${hash}.svg`;
+  const hit = await env.ASSETS.get(key);
+  if (hit) return hit.text();
+  await rasterReady();
+  const svg = lockedTemplate(tpl, `pv-${type}-${name}`);
+  ctx.waitUntil(env.ASSETS.put(key, svg, { httpMetadata: { contentType: 'image/svg+xml' } }));
+  return svg;
+}
+
+/** The illustration list with `f: 1` on the free ones (snapshot + D1 free set, per version). */
+const illustrationList: Handler = async ({ env, version }) => {
+  const [obj, free] = await Promise.all([env.ASSETS.get(`v/${version}/illustrations.json`), getFreeIllustrations(env, version)]);
+  if (!obj) throw new HttpError(503, `snapshot illustrations.json missing for version ${version}`);
+  const items = (await obj.json()) as { n: string; f?: 1 }[];
+  for (const it of items) if (free.has(it.n)) it.f = 1;
+  return json(items);
 };
 
 const kernel: Handler = async ({ env }) => {
@@ -294,8 +374,10 @@ const kernel: Handler = async ({ env }) => {
   return new Response(code, { headers: { 'Content-Type': 'application/javascript; charset=utf-8' } });
 };
 
-const figures: Handler = async ({ url, env }) => {
-  const names = parseNames(url, MAX_ASSET_NAMES);
+const figures: Handler = async ({ url, env, version, access }) => {
+  const freeSet = await getFreeIllustrations(env, version);
+  const names = parseNames(url, MAX_ASSET_NAMES).filter((n) => figureOpen(access, freeSet.has(n)));
+  if (!names.length) return json({});
   const rows = await selectByNames<{ n: string; code: string }>(env, (p) => `SELECT n, code FROM hairline_figures WHERE n IN (${p})`, names);
   const byName = new Map(rows.map((r) => [r.n, r.code]));
   const out: Record<string, string> = {};

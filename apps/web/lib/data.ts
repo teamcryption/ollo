@@ -1,5 +1,7 @@
-// Client-side data access for the static files written by scripts/build-data.mjs.
+// Client-side data access: the ollo API (same origin on the site) or the legacy static files.
 import { animateSvg } from '@library/build/src/motion.mjs';
+import { hairlineStyles } from './hairline-styles';
+export { hairlineStyles };
 
 export type IconStyle = 'light' | 'regular' | 'bold' | 'duotone' | 'fill';
 export const ICON_STYLES: { id: IconStyle; label: string }[] = [
@@ -54,6 +56,8 @@ export type Illustration = {
   live?: 1;
   /** Creation order of the live figures (higher = newer); absent on the older samples. */
   a?: number;
+  /** 1 = free (Stroke, still and live); every other illustration and type needs Pro. */
+  f?: 1;
 };
 
 /* Two data sources:
@@ -61,7 +65,7 @@ export type Illustration = {
      heavy payloads (icon SVGs, illustration templates, Hairline figures) per item, on demand.
    - Legacy static mode: when window.__OLLO__.data is set (the published preview page, the Figma
      plugin), the static JSON written by scripts/build-data.mjs is read from there, as before. */
-type OlloGlobal = { data?: string; api?: string };
+type OlloGlobal = { data?: string; api?: string; figma?: boolean };
 const OLLO = typeof window !== 'undefined' ? (window as unknown as { __OLLO__?: OlloGlobal }).__OLLO__ : undefined;
 /** The deployed API Worker; NEXT_PUBLIC_OLLO_API or window.__OLLO__.api override it. */
 export const DEFAULT_API = 'https://ollo-api.resentric.workers.dev';
@@ -77,7 +81,16 @@ function envApi(): string | undefined {
     return undefined;
   }
 }
-export const API = (OLLO?.api ?? envApi() ?? DEFAULT_API).replace(/\/+$/, '');
+/** On the site the API runs on the same origin (/api/v1, with the visitor's plan applied); the
+ *  Figma plugin and next dev (no Worker) use the public API Worker. */
+function siteApi(): string | undefined {
+  if (typeof location === 'undefined' || OLLO?.figma) return undefined;
+  return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port === '3100' ? undefined : '/api';
+}
+export const API = (OLLO?.api ?? envApi() ?? siteApi() ?? DEFAULT_API).replace(/\/+$/, '');
+
+/** A raster preview the API sent instead of vectors (the visitor's plan doesn't include it). */
+export const isPreviewSvg = (svg: string | null | undefined) => !!svg && svg.includes('data-ollo-preview');
 
 const cache = new Map<string, Promise<unknown>>();
 function get(url: string) {
@@ -139,6 +152,35 @@ type OutlineChunk = Record<string, { d?: string[]; s?: Partial<Record<IconStyle,
 type FillChunk = Record<string, [string, number][] | string>;
 const SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">';
 const rendered = new Map<string, string>(); // `${style}:${name}` -> svg
+
+/* The first screen of data the Worker put into the page (worker/pages.ts): it paints before any
+   API call. Plan-independent only (Regular SVGs, free Stroke templates). */
+type Ssr = {
+  summary?: Summary;
+  icons?: { style: IconStyle; items: Omit<IconEntry, 'a' | 'k'>[]; svg: Record<string, string> };
+  illustrations?: Illustration[];
+};
+const SSR: Ssr = (() => {
+  try {
+    const el = typeof document === 'undefined' ? null : document.getElementById('ollo-ssr');
+    return el ? (JSON.parse(el.textContent || '{}') as Ssr) : {};
+  } catch {
+    return {};
+  }
+})();
+if (SSR.icons) for (const [n, svg] of Object.entries(SSR.icons.svg)) rendered.set(`${SSR.icons.style}:${n}`, svg);
+let ssrIconList: IconEntry[] | null = null;
+/** The first page of "All icons, Most popular" from the page itself, until the index arrives. */
+export function ssrIcons(): IconEntry[] | null {
+  if (!SSR.icons) return null;
+  return (ssrIconList ??= SSR.icons.items.map((i) => ({ ...i, a: i.mi === undefined ? 0 : 1, k: 0 }) as IconEntry));
+}
+/** The first illustrations (with free Stroke templates) from the page itself, until the list arrives. */
+export function ssrIllustrations(): Illustration[] | null {
+  if (!SSR.illustrations?.length) return null;
+  for (const it of SSR.illustrations) if (Object.keys(it.types).length) tplDone.add(it.n);
+  return SSR.illustrations;
+}
 
 function decode(name: string, style: IconStyle, attrs: string[], o: OutlineChunk, f: FillChunk | null) {
   if (style === 'fill') {
@@ -248,24 +290,12 @@ export const loadSummary = () =>
   (summaryPromise ??= retryable(
     STATIC_DATA
       ? loadIndex().then((d) => ({ total: d.total, latest: d.latest, latestCount: d.icons.filter((i) => i.b === d.latest).length }))
-      : load<Summary>(`${API}/v1/summary`),
+      : SSR.summary
+        ? Promise.resolve(SSR.summary)
+        : load<Summary>(`${API}/v1/summary`),
     () => (summaryPromise = null),
   ));
 
-/** Fill and Duotone of a live (Hairline) illustration, derived from its Stroke still — the data
- *  ships Stroke only to keep illustrations.json small. Mirrors hlStyles in scripts/build-data.mjs:
- *  Fill = faces in {{primary}}, lines and dots knocked out in {{background}};
- *  Duotone = faces tinted {{secondary}}, ink lines kept. The card rect (first element) keeps the ground. */
-export function hairlineStyles(stroke: string): { fill: string; duotone: string } {
-  const i = stroke.indexOf('/>') + 2, head = stroke.slice(0, i), body = stroke.slice(i);
-  const fill = body
-    .replace(/fill="\{\{ink\}\}"( fill-opacity="[^"]*")?/g, 'fill="@BG@"')
-    .replace(/fill="\{\{background\}\}"/g, 'fill="{{primary}}"')
-    .replace(/fill="@BG@"/g, 'fill="{{background}}"')
-    .replace(/stroke="\{\{ink\}\}"( stroke-opacity="[^"]*")?/g, 'stroke="{{background}}"');
-  const duotone = body.replace(/fill="\{\{background\}\}"/g, 'fill="{{secondary}}"');
-  return { fill: head + fill, duotone: head + duotone };
-}
 /** Stroke → derived Fill and Duotone for live figures, as the list has always done. */
 function completeTypes(it: Illustration) {
   if (it.live && it.types.stroke && !it.types.fill) Object.assign(it.types, hairlineStyles(it.types.stroke));
@@ -287,7 +317,17 @@ export const loadIllustrations = () =>
         return items;
       })
     : load<Illustration[]>(`${API}/v1/illustrations`).then((items) => {
-        for (const it of items) it.types ??= {};
+        // templates the page already carried (free Stroke) are kept, not asked for again
+        const early = new Map((SSR.illustrations ?? []).map((it) => [it.n, it.types]));
+        for (const it of items) {
+          it.types ??= {};
+          const t = early.get(it.n);
+          if (t && Object.keys(t).length) {
+            Object.assign(it.types, t);
+            completeTypes(it);
+            tplDone.add(it.n);
+          }
+        }
         return items;
       }), () => (illPromise = null)));
 
@@ -340,6 +380,28 @@ export async function loadIllustrationTemplates(names: string[]): Promise<void> 
 
 /** The live illustrations' engine (the Hairline kernel) and each figure's code (static mode). */
 export const loadHairline = () => load<{ kernel: string; figures: Record<string, { code: string }> }>(`${DATA}hairline.json`);
+
+/* Plan epoch: bumped when the visitor's plan changes (sign in / out, upgrade), so screens fetch
+   their assets again and locked previews turn into vectors (or back). */
+let epoch = 0;
+const epochListeners = new Set<(n: number) => void>();
+export const assetEpoch = () => epoch;
+export function onAssetEpoch(f: (n: number) => void) {
+  epochListeners.add(f);
+  return () => {
+    epochListeners.delete(f);
+  };
+}
+
+/** Forget every plan-dependent asset (icon SVGs, templates, figures) after the plan changes. */
+export function clearAssetCache() {
+  rendered.clear();
+  for (const k of [...cache.keys()]) if (/\/v1\/(illustrations|hairline)/.test(k)) cache.delete(k);
+  illPromise = null;
+  tplDone.clear();
+  epoch++;
+  epochListeners.forEach((f) => f(epoch));
+}
 
 /** Relevance search (lib/search.ts). */
 export { searchIcons } from './search';

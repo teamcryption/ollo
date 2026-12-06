@@ -96,3 +96,18 @@
 .btn-ghost[aria-current='page'] { background: var(--color-bg-hover); }
 /* "Yearly · 2 months free": (36 - 20) / 2 = 8 px inset on the right, same as top and bottom. */
 .sub-billing .seg:has(> .badge-new:last-child) { padding-right: 8px; }
+
+/* ---------- legal pages + 404 (components/Legal.tsx) ---------- */
+.legal { width: min(720px, 100% - 32px); margin: 0 auto; padding: 56px 0 96px; color: var(--color-text-primary); }
+.legal h1 { font: 600 40px/48px var(--font-heading); margin: 8px 0 12px; letter-spacing: -0.02em; }
+.legal h2 { font: 600 20px/28px var(--font-heading); margin: 32px 0 8px; }
+.legal p, .legal li { font-size: 16px; line-height: 26px; color: var(--color-text-secondary); }
+.legal ul { padding-left: 20px; margin: 0; }
+.legal-kicker { font: 500 12px/16px var(--font-mono); letter-spacing: .08em; color: var(--color-text-tertiary) !important; margin: 0; }
+.legal-intro { font-size: 18px !important; }
+.legal-updated { margin-top: 40px; font-size: 14px !important; color: var(--color-text-tertiary) !important; }
+.legal-nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border-subtle); }
+.legal-nav a { color: var(--color-text-secondary); text-decoration: none; font-size: 14px; }
+.legal-nav a[aria-current='page'] { color: var(--color-text-primary); font-weight: 600; }
+.not-found p:last-child { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 599.98px) { .legal h1 { font-size: 32px; line-height: 40px; } .legal { padding-top: 32px; } }

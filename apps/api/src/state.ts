@@ -1,12 +1,15 @@
 // Per-isolate memoisation. Only resolved plain values are shared between requests (never
 // promises or streams, which belong to the request that created them).
 import { HttpError } from './http';
+import type { BatchDates } from './access';
+
+type ApiEnv = { DB: D1Database; ASSETS: R2Bucket };
 
 const VERSION_TTL_MS = 30_000;
 let current: { version: string; at: number } | null = null;
 
 /** Current data version: R2 current.json (flipped last by the importer), falling back to D1 meta. */
-export async function currentVersion(env: Env): Promise<string> {
+export async function currentVersion(env: ApiEnv): Promise<string> {
   const now = Date.now();
   if (current && now - current.at < VERSION_TTL_MS) return current.version;
   let version: string | undefined;
@@ -25,7 +28,7 @@ export async function currentVersion(env: Env): Promise<string> {
 }
 
 /** One meta row, JSON-decoded (meta values are JSON). */
-export async function metaValue<T>(env: Env, key: string): Promise<T | null> {
+export async function metaValue<T>(env: ApiEnv, key: string): Promise<T | null> {
   const raw = await env.DB.prepare('SELECT value FROM meta WHERE key = ?').bind(key).first<string>('value');
   if (raw == null) return null;
   try {
@@ -36,9 +39,9 @@ export async function metaValue<T>(env: Env, key: string): Promise<T | null> {
 }
 
 /** Memoise a value per data version (one version kept at a time). */
-function perVersion<T>(load: (env: Env, version: string) => Promise<T>) {
+function perVersion<T>(load: (env: ApiEnv, version: string) => Promise<T>) {
   let memo: { version: string; value: T } | null = null;
-  return async (env: Env, version: string): Promise<T> => {
+  return async (env: ApiEnv, version: string): Promise<T> => {
     if (memo && memo.version === version) return memo.value;
     const value = await load(env, version);
     memo = { version, value };
@@ -68,6 +71,15 @@ export const getSearchData = perVersion(async (env, version): Promise<SearchData
     list.push(i);
   }
   return { icons: index.icons, catTitles, byCategory };
+});
+
+/** Batch number → release date (meta.batchDate), for the Pro batch window (access.ts). */
+export const getBatchDates = perVersion(async (env) => (await metaValue<BatchDates>(env, 'batchDate')) ?? {});
+
+/** Names of the free illustrations (illustrations.free = 1). */
+export const getFreeIllustrations = perVersion(async (env) => {
+  const { results } = await env.DB.prepare('SELECT n FROM illustrations WHERE free = 1').all<{ n: string }>();
+  return new Set(results.map((r) => r.n));
 });
 
 /** Test hook: forget memoised state. */

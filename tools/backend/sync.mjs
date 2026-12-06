@@ -68,6 +68,13 @@ log(`Loading ${path.relative(ROOT, DATA)} ...`);
 const index = readJson('index.json');
 const motion = readJson('motion.json');
 const illustrations = readJson('illustrations.json');
+// Free vs Pro illustrations: packages/assets/access.json (docs/UPLOAD.md)
+const ACCESS = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/assets/access.json'), 'utf8')).illustrations;
+const freeInclude = new Set(ACCESS.include ?? []);
+const freeExclude = new Set(ACCESS.exclude ?? []);
+for (const n of [...freeInclude, ...freeExclude])
+  if (!illustrations.some((i) => i.n === n)) console.warn(`access.json: no illustration named "${n}"`);
+const isFree = (n, ord) => !freeExclude.has(n) && (ord < (ACCESS.freeFirst ?? 0) || freeInclude.has(n));
 const hairline = readJson('hairline.json');
 const source = fs.readFileSync(path.join(DATA, '.source'), 'utf8').trim();
 const sha = (source.split('@').pop() || '').trim();
@@ -119,11 +126,12 @@ index.icons.forEach((i, ord) => {
 });
 if (missing) throw new Error(`${missing} icons have no outline/fill chunk entry`);
 
-table('illustrations', ['n', 'ord', 't', 'c', 'g', 'live', 'a', 'motion', 'stroke', 'fill', 'duotone'], 'n');
+table('illustrations', ['n', 'ord', 't', 'c', 'g', 'live', 'a', 'motion', 'stroke', 'fill', 'duotone', 'free'], 'n');
 illustrations.forEach((it, ord) =>
   row('illustrations', {
     n: it.n, ord, t: it.t, c: it.c, g: it.g ?? '', live: it.live, a: it.a,
     motion: json(it.motion), stroke: it.types?.stroke, fill: it.types?.fill, duotone: it.types?.duotone,
+    free: isFree(it.n, ord) ? 1 : 0,
   }),
 );
 

@@ -74,6 +74,7 @@ const P: Record<string, string[]> = {
     'M8 11H8.01M11 7.5H11.01M15.5 8.5H15.51',
   ],
   clock: ['M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Z', 'M12 7.5V12l3 2'],
+  lock: ['M6.5 10.5h11a2 2 0 0 1 2 2V18a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 18v-5.5a2 2 0 0 1 2-2Z', 'M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2'],
 };
 
 export type UiIconName = keyof typeof P;
