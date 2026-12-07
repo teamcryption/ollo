@@ -13,7 +13,10 @@ import { execFileSync } from 'node:child_process';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.join(os.homedir(), '.claude/skills/hairline-create');
 const CACHE = process.env.HAIRLINE_LOOK_CACHE ?? path.join(process.env.LOCALAPPDATA ?? path.join(os.homedir(), '.cache'), 'hairline-look');
-const { chromium } = createRequire(path.join(CACHE, 'package.json'))('playwright-core');
+// playwright-core from the hairline-look cache, else a globally installed playwright (cloud sessions)
+const { chromium } = (() => { try { return createRequire(path.join(CACHE, 'package.json'))('playwright-core'); } catch { return createRequire(import.meta.url)('playwright'); } })();
+// the skill's build.mjs when installed, else the stand-in next to this file
+const BUILD = fs.existsSync(path.join(SKILL, 'build.mjs')) ? path.join(SKILL, 'build.mjs') : path.join(here, 'build.mjs');
 const figs = JSON.parse(fs.readFileSync(path.join(here, 'figures.json'), 'utf8'));
 const kernel = fs.readFileSync(path.join(here, 'kernel.js'), 'utf8');
 const DIST = path.join(here, 'dist');
@@ -34,7 +37,7 @@ for (const f of figs) {
     bundle.figures[name] = { code: fs.readFileSync(path.join(here, f.file), 'utf8') };
     continue;
   }
-  execFileSync(process.execPath, [path.join(SKILL, 'build.mjs'), f.file], { cwd: here, stdio: 'ignore' });
+  execFileSync(process.execPath, [BUILD, f.file], { cwd: here, stdio: 'ignore' });
   await page.goto(pathToFileURL(path.join(here, `hairline-${name}.html`)).href + '?theme=light');
   await page.waitForTimeout(2200);
   const svg = await page.evaluate(({ PLATE, INKS }) => {

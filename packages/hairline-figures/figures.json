@@ -14152,5 +14152,41 @@
     "c": "vehicle",
     "t": "Knuckle boom crane truck",
     "g": "knuckle boom loader crane truck fold unfold"
+  },
+  {
+    "file": "raingauge.js",
+    "c": "weather",
+    "t": "Rain gauge",
+    "g": "rain gauge weather rainfall measure tube funnel meteorology"
+  },
+  {
+    "file": "washingline.js",
+    "c": "laundry",
+    "t": "Washing line",
+    "g": "washing line clothesline laundry drying wind pegs cloths"
+  },
+  {
+    "file": "sandcastle.js",
+    "c": "beach",
+    "t": "Sandcastle",
+    "g": "sandcastle beach sand castle flag summer holiday"
+  },
+  {
+    "file": "glassescase.js",
+    "c": "optician",
+    "t": "Glasses case",
+    "g": "glasses case spectacles eyewear optician lid open"
+  },
+  {
+    "file": "lenscase.js",
+    "c": "optician",
+    "t": "Contact lens case",
+    "g": "contact lens case eye care optician cap wells"
+  },
+  {
+    "file": "flowervases.js",
+    "c": "florist",
+    "t": "Flower vases",
+    "g": "flower vases bloom florist stems bouquet decor"
   }
 ]
