@@ -132,6 +132,7 @@ ul[role='list'] { list-style: none; margin: 0; padding: 0; }
 .switch[aria-checked='true'] .track { background: var(--color-brand-primary); }
 .switch[aria-checked='true'] .thumb { transform: translateX(16px); }
 .switch:focus-visible { box-shadow: none; }
+.switch:disabled { opacity: .45; cursor: not-allowed; }
 .switch:focus-visible .track { box-shadow: 0 0 0 1px var(--color-border-focus), 0 0 0 4px var(--color-effect-focus-ring); }
 
 .swatches { display: flex; align-items: center; gap: 2px; }
