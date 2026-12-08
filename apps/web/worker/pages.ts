@@ -60,7 +60,8 @@ export async function handlePage(req: Request, env: Env, ctx: ExecutionContext):
   const res = new Response(out.body, out);
   res.headers.set('Content-Type', 'text/html; charset=utf-8');
   // same HTML for every visitor (no plan-dependent data inside); short so new batches show quickly
-  res.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=600');
+  // a short stale window: after a deploy, old HTML (pointing at old scripts) is gone within ~2 minutes
+  res.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=60');
   res.headers.delete('ETag');
   return res;
 }

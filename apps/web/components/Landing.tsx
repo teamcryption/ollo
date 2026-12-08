@@ -454,8 +454,9 @@ function useShowcaseIllustrations(list: Illustration[] | null, n: number) {
     if (!list?.length) return [] as Illustration[];
     const seen = new Set<string>();
     const out: Illustration[] = [];
+    // Free ones only: everyone, signed out too, gets their drawings and live figures (Pro ones would stay blank).
     // Newest first, so every new batch shows up on the landing page; one per category for variety.
-    const newest = [...list].sort((x, y) => (y.a ?? -1) - (x.a ?? -1));
+    const newest = list.filter((i) => i.f).sort((x, y) => (y.a ?? -1) - (x.a ?? -1));
     for (const it of newest) {
       if (seen.has(it.c)) continue;
       seen.add(it.c);
@@ -824,7 +825,7 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
 
 function MotionSection({ svgs, illustrations, phone }: { svgs: Record<string, string>; illustrations: Illustration[] | null; phone: boolean }) {
   const motion = useMotion();
-  const live = useMemo(() => (illustrations ?? []).filter((i) => i.live), [illustrations]);
+  const live = useMemo(() => (illustrations ?? []).filter((i) => i.live && i.f), [illustrations]);
   if (phone)
     return (
       <section className="lp-section lp-motion lp-pstack force-dark" id="animated">
