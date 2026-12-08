@@ -7,6 +7,8 @@
   /* ---------- announcement bar + nav ---------- */
   .lp-bar { min-height: 36px; padding: 8px 16px; gap: 8px; font-size: 12px; line-height: 16px; }
   .lp-bar > span.lp-bar-short { display: inline; }
+  .lp-bar-wrap .lp-bar { padding-left: 16px; padding-right: 44px; }
+  .lp-bar-close { right: 8px; }
   .lp-nav { height: 56px; padding: 8px 8px 8px 16px; gap: 4px; background: var(--color-bg-canvas); }
   .lp-actions { gap: 4px; }
   .lp-actions .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }

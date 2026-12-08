@@ -15,6 +15,16 @@
   display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; padding: 8px 24px;
   background: var(--color-bg-inverse); color: var(--color-text-inverse); font-weight: 500; font-size: 13px; line-height: 16px; text-align: center;
 }
+/* The bar is a link with a separate close button on top; the nav is sticky on its own, so hiding the bar only moves the page up. */
+.lp-bar-wrap { position: relative; }
+html[data-bar-hidden] .lp-bar-wrap { display: none; }
+.lp-bar-wrap .lp-bar { padding-left: 48px; padding-right: 48px; }
+.lp-bar-close {
+  position: absolute; top: 50%; right: 12px; transform: translateY(-50%); width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--color-text-inverse); opacity: .7; cursor: pointer;
+}
+.lp-bar-close:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+.lp-bar-close:focus-visible { opacity: 1; outline: 2px solid currentColor; outline-offset: 1px; }
 .lp-bar-link { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .lp-bar:hover .lp-bar-link { text-decoration: underline; text-underline-offset: 3px; }
 

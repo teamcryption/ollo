@@ -79,6 +79,7 @@ export function Landing(p: Props) {
 
   return (
     <div className="landing" ref={root}>
+      <div className="lp-bar-wrap">
       <a className="lp-bar" href="/icons">
         {latest > 0 && <span className="badge-new">BATCH {latest}</span>}
         {phone ? (
@@ -94,6 +95,10 @@ export function Landing(p: Props) {
           <UiIcon name="chevron-right" size={16} />
         </span>
       </a>
+      <button type="button" className="lp-bar-close" aria-label="Hide this announcement for 7 days" onClick={hideBar}>
+        <UiIcon name="close" size={16} />
+      </button>
+      </div>
 
       <nav className="lp-nav" aria-label="Main">
         <a href="/" className="logo-link" aria-label="ollo home">
@@ -450,6 +455,15 @@ function Animated({ svg, spec, size = 40, colour = '#171729' }: { svg?: string; 
 }
 
 /** Illustration shown in the page theme; picks one that has the asked type. */
+/** Closing the batch bar hides it for 7 days; app/layout.tsx applies this before first paint. */
+export const BAR_HIDE_KEY = 'ollo-bar-closed';
+function hideBar() {
+  try {
+    localStorage.setItem(BAR_HIDE_KEY, String(Date.now()));
+  } catch {}
+  document.documentElement.dataset.barHidden = '';
+}
+
 function useShowcaseIllustrations(list: Illustration[] | null, n: number) {
   return useMemo(() => {
     if (!list?.length) return [] as Illustration[];
