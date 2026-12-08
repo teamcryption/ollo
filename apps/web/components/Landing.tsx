@@ -66,7 +66,8 @@ export function Landing(p: Props) {
       ? { onClick: () => navigate('/icons'), current: a?.plan === 'free' }
       : {
           onClick: () => navigate(a ? `/checkout?plan=${id}` : '/signup'),
-          current: a?.plan === id || (id === 'pro' && a?.plan === 'lifetime'),
+          current: a?.plan === id,
+          included: id === 'pro' && a?.plan === 'lifetime',
         };
 
   const root = useRef<HTMLDivElement>(null);

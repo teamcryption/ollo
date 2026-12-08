@@ -11,7 +11,9 @@ const out = path.join(web, 'out');
 fs.rmSync(out, { recursive: true, force: true });
 
 // In export mode distDir is where the static site lands; using out/ also keeps the dev server's .next intact.
-const r = spawnSync('next', ['build'], {
+// webpack, not Turbopack: its chunk names are content hashes, so the year-long immutable cache on
+// /_next/static (worker/index.ts) is safe. Turbopack reused a name for changed code and browsers kept the old file.
+const r = spawnSync('next', ['build', '--webpack'], {
   cwd: web,
   stdio: 'inherit',
   shell: true,

@@ -699,7 +699,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
             as="h1"
             actions={{
               free: { onClick: () => navigate('/icons'), current: acct?.plan === 'free' },
-              pro: { onClick: () => navigate(acct ? '/checkout?plan=pro' : '/signup'), current: acct?.plan === 'pro' || acct?.plan === 'lifetime' },
+              pro: { onClick: () => navigate(acct ? '/checkout?plan=pro' : '/signup'), current: acct?.plan === 'pro', included: acct?.plan === 'lifetime' },
               lifetime: { onClick: () => navigate(acct ? '/checkout?plan=lifetime' : '/signup'), current: acct?.plan === 'lifetime' },
             }}
           />

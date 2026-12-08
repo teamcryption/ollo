@@ -25,6 +25,16 @@ export default {
       }
     }
     if ((request.method === 'GET' || request.method === 'HEAD') && isDataPage(pathname)) return handlePage(request, env, ctx);
+    if (pathname.startsWith('/_next/static/')) return buildFile(request, env);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;
+
+/** Build files have content-hashed names, so a found file is cached for a year. A missing one (a page
+ *  from the previous deploy, or a request mid-deploy) must not be: cached, it would stay broken. */
+async function buildFile(request: Request, env: Env): Promise<Response> {
+  const res = await env.ASSETS.fetch(request);
+  const out = new Response(res.body, res);
+  out.headers.set('Cache-Control', res.ok || res.status === 304 ? 'public, max-age=31536000, immutable' : 'no-store');
+  return out;
+}
