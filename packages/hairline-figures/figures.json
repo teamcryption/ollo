@@ -17524,5 +17524,329 @@
     "c": "farm",
     "t": "Bale spear",
     "g": "bale spear tractor three point hitch tines round bale"
+  },
+  {
+    "file": "aircrafttug.js",
+    "c": "air",
+    "t": "Pushback tug",
+    "g": "pushback tug aircraft tractor towbar airport ground support apron"
+  },
+  {
+    "file": "ambulift.js",
+    "c": "air",
+    "t": "Ambulift",
+    "g": "ambulift accessible passenger lift truck airport cabin scissor boarding"
+  },
+  {
+    "file": "aircraftjack.js",
+    "c": "air",
+    "t": "Aircraft jack",
+    "g": "aircraft jack tripod hydraulic ram wing maintenance hangar"
+  },
+  {
+    "file": "rescuetripod.js",
+    "c": "security",
+    "t": "Rescue tripod",
+    "g": "rescue tripod confined space winch manhole harness emergency"
+  },
+  {
+    "file": "fireescape.js",
+    "c": "city",
+    "t": "Fire escape ladder",
+    "g": "fire escape drop ladder counterweight balcony building emergency"
+  },
+  {
+    "file": "firepump.js",
+    "c": "security",
+    "t": "Portable fire pump",
+    "g": "portable fire pump engine frame hose outlet firefighting"
+  },
+  {
+    "file": "thermalcamera.js",
+    "c": "security",
+    "t": "Thermal imaging camera",
+    "g": "thermal imaging camera firefighter handheld infrared screen heat"
+  },
+  {
+    "file": "gasdetector.js",
+    "c": "security",
+    "t": "Gas detector",
+    "g": "gas detector multigas monitor handheld clip alarm confined space"
+  },
+  {
+    "file": "floodbarrier.js",
+    "c": "civic",
+    "t": "Flood barrier",
+    "g": "flood barrier demountable stop logs posts panels water defence"
+  },
+  {
+    "file": "liftingairbag.js",
+    "c": "security",
+    "t": "Lifting air cushion",
+    "g": "lifting air cushion rescue bag inflatable hose regulator heavy lift"
+  },
+  {
+    "file": "compactorbin.js",
+    "c": "city",
+    "t": "Solar compactor bin",
+    "g": "solar compactor bin litter hopper panel street smart waste"
+  },
+  {
+    "file": "autotoilet.js",
+    "c": "city",
+    "t": "Automatic public toilet",
+    "g": "automatic public toilet booth self cleaning street kiosk door"
+  },
+  {
+    "file": "bikelocker.js",
+    "c": "city",
+    "t": "Bike locker",
+    "g": "bike locker bicycle storage wedge door secure station"
+  },
+  {
+    "file": "reversevending.js",
+    "c": "commerce",
+    "t": "Reverse vending machine",
+    "g": "reverse vending machine bottle return deposit recycling can"
+  },
+  {
+    "file": "tyreinflator.js",
+    "c": "automotive",
+    "t": "Tyre inflator",
+    "g": "tyre inflator air tower forecourt hose gauge pressure garage"
+  },
+  {
+    "file": "winedispenser.js",
+    "c": "hospitality",
+    "t": "Wine dispenser",
+    "g": "wine dispenser preservation bottles pour spout bar tasting"
+  },
+  {
+    "file": "cakecarousel.js",
+    "c": "food",
+    "t": "Cake display carousel",
+    "g": "cake display carousel rotating case cafe shelves glass"
+  },
+  {
+    "file": "turbocharger.js",
+    "c": "automotive",
+    "t": "Turbocharger",
+    "g": "turbocharger turbo snail housing impeller exhaust boost engine"
+  },
+  {
+    "file": "leafspring.js",
+    "c": "automotive",
+    "t": "Leaf spring",
+    "g": "leaf spring suspension axle shackle truck stack steel"
+  },
+  {
+    "file": "wankel.js",
+    "c": "automotive",
+    "t": "Wankel engine",
+    "g": "wankel rotary engine triangular rotor housing combustion"
+  },
+  {
+    "file": "snowchains.js",
+    "c": "automotive",
+    "t": "Snow chains",
+    "g": "snow chains tyre chains winter grip wheel ladder pattern"
+  },
+  {
+    "file": "cardboardbaler.js",
+    "c": "manufacturing",
+    "t": "Cardboard baler",
+    "g": "cardboard baler vertical recycling platen compress bale"
+  },
+  {
+    "file": "trommel.js",
+    "c": "mining",
+    "t": "Trommel screen",
+    "g": "trommel screen rotating drum sieve recycling gravel sorting"
+  },
+  {
+    "file": "barscreen.js",
+    "c": "energy",
+    "t": "Bar screen",
+    "g": "bar screen rake water intake sewage treatment trash"
+  },
+  {
+    "file": "sewercrawler.js",
+    "c": "civic",
+    "t": "Sewer crawler",
+    "g": "sewer crawler pipe inspection camera robot tracked cable"
+  },
+  {
+    "file": "mineventfan.js",
+    "c": "mining",
+    "t": "Mine ventilation fan",
+    "g": "mine ventilation fan axial duct shaft air flow"
+  },
+  {
+    "file": "sluicebox.js",
+    "c": "mining",
+    "t": "Sluice box",
+    "g": "sluice box riffles gold panning creek mining water"
+  },
+  {
+    "file": "springcoiler.js",
+    "c": "manufacturing",
+    "t": "Spring coiler",
+    "g": "spring coiler wire coiling machine feed rolls factory"
+  },
+  {
+    "file": "shotblast.js",
+    "c": "manufacturing",
+    "t": "Shot blast cabinet",
+    "g": "shot blast cabinet sandblast glove ports window abrasive"
+  },
+  {
+    "file": "sprayboot.js",
+    "c": "manufacturing",
+    "t": "Spray booth",
+    "g": "spray booth paint booth extraction filter car refinish"
+  },
+  {
+    "file": "stacklight.js",
+    "c": "manufacturing",
+    "t": "Stack light",
+    "g": "stack light andon signal tower factory status beacon"
+  },
+  {
+    "file": "rorramp.js",
+    "c": "marine",
+    "t": "Ro-ro ramp",
+    "g": "ro-ro ramp stern ramp ferry vehicle deck hinge cables"
+  },
+  {
+    "file": "annealinglehr.js",
+    "c": "manufacturing",
+    "t": "Annealing lehr",
+    "g": "annealing lehr glass tunnel oven conveyor bottles cooling"
+  },
+  {
+    "file": "jiggerjolley.js",
+    "c": "manufacturing",
+    "t": "Jigger jolley",
+    "g": "jigger jolley pottery plate mould profile arm spinning wheel"
+  },
+  {
+    "file": "bottlekiln.js",
+    "c": "manufacturing",
+    "t": "Bottle kiln",
+    "g": "bottle kiln pottery brick oven chimney hovel firing"
+  },
+  {
+    "file": "inkleloom.js",
+    "c": "textile",
+    "t": "Inkle loom",
+    "g": "inkle loom band weaving frame pegs warp heddle"
+  },
+  {
+    "file": "tanningdrum.js",
+    "c": "craft",
+    "t": "Tanning drum",
+    "g": "tanning drum leather hides wooden barrel rotating tannery"
+  },
+  {
+    "file": "fleshingbeam.js",
+    "c": "craft",
+    "t": "Fleshing beam",
+    "g": "fleshing beam hide scraping curved log tanner tool"
+  },
+  {
+    "file": "possertub.js",
+    "c": "home",
+    "t": "Dolly tub",
+    "g": "dolly tub posser washing laundry ribbed tub plunger"
+  },
+  {
+    "file": "metate.js",
+    "c": "kitchen",
+    "t": "Metate",
+    "g": "metate mano grinding stone corn maize tripod quern"
+  },
+  {
+    "file": "boxiron.js",
+    "c": "home",
+    "t": "Box iron",
+    "g": "box iron charcoal iron chimney lid pressing laundry"
+  },
+  {
+    "file": "rushlight.js",
+    "c": "home",
+    "t": "Rushlight holder",
+    "g": "rushlight holder nip candle clip iron stand lighting"
+  },
+  {
+    "file": "trammelhook.js",
+    "c": "home",
+    "t": "Trammel hook",
+    "g": "trammel hook hearth pot hanger ratchet fireplace"
+  },
+  {
+    "file": "icebox.js",
+    "c": "home",
+    "t": "Ice box",
+    "g": "ice box wooden cabinet ice block chest cooling antique"
+  },
+  {
+    "file": "meatsafe.js",
+    "c": "home",
+    "t": "Meat safe",
+    "g": "meat safe mesh food cabinet ventilated larder"
+  },
+  {
+    "file": "kamado.js",
+    "c": "kitchen",
+    "t": "Kamado stove",
+    "g": "kamado stove japanese clay hearth rice pot fire"
+  },
+  {
+    "file": "knifecleaner.js",
+    "c": "kitchen",
+    "t": "Knife cleaner",
+    "g": "rotary knife cleaner drum crank slots victorian"
+  },
+  {
+    "file": "gofferingiron.js",
+    "c": "home",
+    "t": "Goffering iron",
+    "g": "goffering iron ruffle crimping stand heated barrel laundry"
+  },
+  {
+    "file": "rollingballclock.js",
+    "c": "science",
+    "t": "Rolling ball clock",
+    "g": "rolling ball clock congreve zigzag tray tilting"
+  },
+  {
+    "file": "longcaseclock.js",
+    "c": "home",
+    "t": "Longcase clock",
+    "g": "longcase clock grandfather pendulum weights tall case"
+  },
+  {
+    "file": "anniversaryclock.js",
+    "c": "home",
+    "t": "Anniversary clock",
+    "g": "anniversary clock torsion pendulum glass dome 400 day"
+  },
+  {
+    "file": "harmonograph.js",
+    "c": "science",
+    "t": "Harmonograph",
+    "g": "harmonograph pendulum drawing pen table curves"
+  },
+  {
+    "file": "copypress.js",
+    "c": "office",
+    "t": "Copying press",
+    "g": "copying press letter copy screw press iron wheel"
+  },
+  {
+    "file": "pantelegraph.js",
+    "c": "technology",
+    "t": "Pantelegraph",
+    "g": "pantelegraph caselli telegraph pendulum image transmission"
   }
 ]
