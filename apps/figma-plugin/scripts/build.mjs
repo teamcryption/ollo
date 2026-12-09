@@ -1,7 +1,10 @@
 // Builds the ollo Figma plugin:
-//   dist/code.js  Figma side (src/code.ts)
-//   dist/ui.html  the panel: the ollo website itself (apps/web, Library UI) bundled into one page
-//                 in plugin mode, so it looks and works like the site; clicks insert into Figma.
+//   dist/code.js     Figma side (src/code.ts)
+//   dist/ui.html     the panel: the ollo website itself (apps/web, Library UI) bundled into one page
+//                    in plugin mode, so it looks and works like the site; clicks insert into Figma.
+//   dist/shell.html  ui.html for the Figma-hosted plugin: loads the panel from the live site
+//                    (SITE/plugin/panel.js + panel.css, deployed with ollo-web), so panel updates ship
+//                    with the website and only code.ts / this shell ever need re-uploading to Figma.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,8 +14,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const web = path.resolve(root, '../web');
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
-// Icon data comes from the ollo site. Override with OLLO_DATA=https://<site>/data/ once hosted.
-const DATA = process.env.OLLO_DATA ?? 'http://localhost:3100/data/';
+// The live ollo site: its API (with the signed-in plan), sign-in pages and the served panel.
+const SITE = (process.env.OLLO_SITE ?? 'https://ollo-web.resentric.workers.dev').replace(/\/+$/, '');
+const OLLO = JSON.stringify({ figma: true, site: SITE, start: 'all' });
 
 await build({
   entryPoints: [path.join(root, 'src/code.ts')],
@@ -50,7 +54,13 @@ const css = [
   read('landing.css'),
   read('motion.css'),
   read('landing-phone.css'),
-].join('\n');
+]
+  .join('\n')
+  // The plugin always shows the desktop layout: tablet and phone rules never apply and desktop-only
+  // rules always do (the panel opens 1080 px wide; usePhone() is false in plugin mode too).
+  .replace(/@media \(min-width: 600px\) and \(max-width: 1023\.98px\)/g, '@media not all')
+  .replace(/@media \((?:max-width: (?:1023|599)\.98px)\)/g, '@media not all')
+  .replace(/@media \(min-width: (?:1024|600)px\)/g, '@media all');
 const fonts =
   'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700' +
   '&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap';
@@ -68,16 +78,20 @@ ${css}
 </head>
 <body>
 <div id="root"></div>
-<script>window.__OLLO__ = { data: ${JSON.stringify(DATA)}, figma: true, start: 'all' };</script>
+<script>window.__OLLO__ = ${OLLO};</script>
 <script>${js}</script>
 </body>
 </html>
 `;
 fs.writeFileSync(path.join(dist, 'ui.html'), html);
-// The same panel served by the site, for plugin shells that load it at run time
-// (the Figma-hosted plugin: its ui.html only points at /plugin/panel.js and /plugin/panel.css).
+// The same panel served by the site, for the Figma-hosted plugin's shell (dist/shell.html).
 const served = path.join(web, 'public/plugin');
 fs.mkdirSync(served, { recursive: true });
 fs.writeFileSync(path.join(served, 'panel.js'), ui.outputFiles[0].text);
 fs.writeFileSync(path.join(served, 'panel.css'), css);
-console.log(`figma plugin: dist/code.js ${Math.round(fs.statSync(path.join(dist, 'code.js')).size / 1024)} KB, dist/ui.html ${Math.round(html.length / 1024)} KB (data: ${DATA})`);
+const shell = fs.readFileSync(path.join(root, 'src/shell.html'), 'utf8').replaceAll('__SITE__', SITE).replace('__OLLO__', OLLO);
+fs.writeFileSync(path.join(dist, 'shell.html'), shell);
+console.log(
+  `figma plugin: dist/code.js ${Math.round(fs.statSync(path.join(dist, 'code.js')).size / 1024)} KB, ` +
+    `dist/ui.html ${Math.round(html.length / 1024)} KB, dist/shell.html (site: ${SITE})`,
+);

@@ -4,26 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ollo Icons</title>
-<!-- ui.html of the Figma-hosted plugin (admin@cryptionverse.com, id a5462ac4-5bbc-4c68-82b5-92a24a402d51).
-     The panel is the ollo website itself, served by the site at /plugin/panel.js and /plugin/panel.css
-     (written by scripts/build.mjs). Until the site is hosted it runs at http://localhost:3100. -->
+<!-- ui.html of the Figma-hosted plugin "ollo Icons" (id a5462ac4-5bbc-4c68-82b5-92a24a402d51).
+     The panel is the ollo website itself, served by the site at __SITE__/plugin/panel.js and
+     panel.css (written by scripts/build.mjs, deployed with ollo-web). Built into dist/shell.html. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="http://localhost:3100/plugin/panel.css">
+<link rel="stylesheet" href="__SITE__/plugin/panel.css">
 <style>
-  #offline { display: none; margin: 0; padding: 32px 24px; font: 14px/22px Figtree, Inter, system-ui, sans-serif; color: #4c4c52; background: #fff; min-height: 100vh; }
+  #offline { display: none; margin: 0; padding: 32px 24px; font: 14px/22px Figtree, Inter, system-ui, sans-serif; color: #4c4c52; background: #fff; min-height: 100vh; box-sizing: border-box; }
   html.figma-dark #offline { color: #bcbcc0; background: #141416; }
   #offline h1 { margin: 0 0 8px; font: 600 18px/24px 'Bricolage Grotesque', system-ui, sans-serif; color: #0a0a0b; }
   html.figma-dark #offline h1 { color: #f4f4f5; }
-  #offline b { color: inherit; }
+  #offline button { margin-top: 16px; font: 600 14px Figtree, system-ui, sans-serif; padding: 8px 16px; border-radius: 8px; border: 0; background: #6b54f5; color: #fff; cursor: pointer; }
 </style>
 </head>
 <body>
 <div id="root"></div>
 <div id="offline">
-  <h1>Start the ollo site</h1>
-  On your PC, double-click <b>Start ollo site</b> in the <b>library-web</b> folder and keep that window open. Then close and reopen this plugin.
+  <h1>Can’t reach ollo</h1>
+  Check your internet connection, then try again.
+  <br><button onclick="location.reload()">Try again</button>
 </div>
-<script>window.__OLLO__ = { data: 'http://localhost:3100/data/', figma: true, start: 'all' };</script>
-<script src="http://localhost:3100/plugin/panel.js" onerror="document.getElementById('offline').style.display='block'"></script>
+<script>window.__OLLO__ = __OLLO__;</script>
+<script src="__SITE__/plugin/panel.js" onerror="document.getElementById('offline').style.display='block'"></script>
 </body>
 </html>

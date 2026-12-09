@@ -15,16 +15,22 @@ type InsertMsg = {
 };
 type Msg =
   | InsertMsg
-  | { type: 'get-plan' }
-  | { type: 'set-plan'; pro: boolean }
+  | { type: 'get-auth' }
+  | { type: 'set-auth'; token: string | null }
+  | { type: 'open'; url: string }
   | { type: 'notify'; text: string }
   | { type: 'resize'; width: number; height: number };
 
 const LIBRARY_PAGE = 'ollo icons';
-// The panel is the website's tablet layout (834 px wide, Figma frame 38:10171): logo, Icons/Illustrations,
-// search, category chips, Filters and a 6-column grid.
-// Opens at the size the user last dragged it to (resize corner in the panel), else 834 x 800.
-const DEFAULT_SIZE = { width: 834, height: 800 };
+// The panel is the website's desktop layout: logo, Icons/Illustrations, sidebar categories, search,
+// Filters and the grid, the same features as the site. Opens at the size the user last dragged it to
+// (resize corner in the panel), else 1080 x 760; never narrower than the desktop layout needs.
+const DEFAULT_SIZE = { width: 1080, height: 760 };
+const MIN = { width: 880, height: 520 };
+const SIZE_KEY = 'ollo-size-desktop';
+const AUTH_KEY = 'ollo-auth';
+// The ollo site, for links the panel asks to open in the browser (sign-in, plans).
+const SITE = 'https://ollo-web.resentric.workers.dev';
 
 async function libraryPage(): Promise<PageNode> {
   let page = figma.root.children.find((p) => p.name === LIBRARY_PAGE);
@@ -95,26 +101,36 @@ async function insert(msg: InsertMsg) {
 }
 
 async function start() {
-  const saved = (await figma.clientStorage.getAsync('ollo-size')) as { width: number; height: number } | undefined;
-  figma.showUI(__html__, { ...(saved ?? DEFAULT_SIZE), themeColors: true });
+  const saved = (await figma.clientStorage.getAsync(SIZE_KEY)) as { width: number; height: number } | undefined;
+  figma.showUI(__html__, { ...(saved ? clamp(saved) : DEFAULT_SIZE), themeColors: true });
   figma.ui.onmessage = onMessage;
 }
+
+const clamp = (s: { width: number; height: number }) => ({
+  width: Math.round(Math.max(MIN.width, Math.min(1800, s.width))),
+  height: Math.round(Math.max(MIN.height, Math.min(1400, s.height))),
+});
 
 let saveTimer = 0;
 async function onMessage(msg: Msg) {
   try {
     if (msg.type === 'resize') {
-      const size = { width: Math.max(360, Math.min(1600, msg.width)), height: Math.max(420, Math.min(1200, msg.height)) };
+      const size = clamp(msg);
       figma.ui.resize(size.width, size.height);
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => figma.clientStorage.setAsync('ollo-size', size), 300) as unknown as number;
+      saveTimer = setTimeout(() => figma.clientStorage.setAsync(SIZE_KEY, size), 300) as unknown as number;
     } else if (msg.type === 'insert') await insert(msg);
-    else if (msg.type === 'get-plan') {
-      // Private owner build: Pro is on unless switched off with the test switch. Real plans come with sign-in.
-      const saved = await figma.clientStorage.getAsync('ollo-pro');
-      figma.ui.postMessage({ type: 'plan', pro: saved === undefined ? true : saved === true });
+    // Sign-in token (lib/figma.ts): kept per Figma user on this device, survives closing the plugin.
+    else if (msg.type === 'get-auth') {
+      const token = await figma.clientStorage.getAsync(AUTH_KEY);
+      figma.ui.postMessage({ type: 'auth', token: typeof token === 'string' ? token : null });
+    } else if (msg.type === 'set-auth') {
+      if (msg.token) await figma.clientStorage.setAsync(AUTH_KEY, msg.token);
+      else await figma.clientStorage.deleteAsync(AUTH_KEY);
+    } else if (msg.type === 'open') {
+      // only ollo pages: the panel cannot be used to open anything else
+      if (typeof msg.url === 'string' && msg.url.startsWith(SITE + '/')) figma.openExternal(msg.url);
     }
-    else if (msg.type === 'set-plan') await figma.clientStorage.setAsync('ollo-pro', msg.pro);
     else if (msg.type === 'notify') figma.notify(msg.text);
   } catch (e) {
     figma.notify(`ollo: ${(e as Error).message}`, { error: true });

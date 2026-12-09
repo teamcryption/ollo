@@ -20,9 +20,13 @@
   };
   var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 
-  // apps/figma-plugin/src/code.ts
+  // src/code.ts
   var LIBRARY_PAGE = "ollo icons";
-  var DEFAULT_SIZE = { width: 834, height: 800 };
+  var DEFAULT_SIZE = { width: 1080, height: 760 };
+  var MIN = { width: 880, height: 520 };
+  var SIZE_KEY = "ollo-size-desktop";
+  var AUTH_KEY = "ollo-auth";
+  var SITE = "https://ollo-web.resentric.workers.dev";
   async function libraryPage() {
     let page = figma.root.children.find((p) => p.name === LIBRARY_PAGE);
     if (!page) {
@@ -84,24 +88,32 @@
     figma.currentPage.selection = [instance];
   }
   async function start() {
-    const saved = await figma.clientStorage.getAsync("ollo-size");
-    figma.showUI(__html__, __spreadProps(__spreadValues({}, saved != null ? saved : DEFAULT_SIZE), { themeColors: true }));
+    const saved = await figma.clientStorage.getAsync(SIZE_KEY);
+    figma.showUI(__html__, __spreadProps(__spreadValues({}, saved ? clamp(saved) : DEFAULT_SIZE), { themeColors: true }));
     figma.ui.onmessage = onMessage;
   }
+  var clamp = (s) => ({
+    width: Math.round(Math.max(MIN.width, Math.min(1800, s.width))),
+    height: Math.round(Math.max(MIN.height, Math.min(1400, s.height)))
+  });
   var saveTimer = 0;
   async function onMessage(msg) {
     try {
       if (msg.type === "resize") {
-        const size = { width: Math.max(360, Math.min(1600, msg.width)), height: Math.max(420, Math.min(1200, msg.height)) };
+        const size = clamp(msg);
         figma.ui.resize(size.width, size.height);
         clearTimeout(saveTimer);
-        saveTimer = setTimeout(() => figma.clientStorage.setAsync("ollo-size", size), 300);
+        saveTimer = setTimeout(() => figma.clientStorage.setAsync(SIZE_KEY, size), 300);
       } else if (msg.type === "insert") await insert(msg);
-      else if (msg.type === "get-plan") {
-        const saved = await figma.clientStorage.getAsync("ollo-pro");
-        figma.ui.postMessage({ type: "plan", pro: saved === void 0 ? true : saved === true });
-      } else if (msg.type === "set-plan") await figma.clientStorage.setAsync("ollo-pro", msg.pro);
-      else if (msg.type === "notify") figma.notify(msg.text);
+      else if (msg.type === "get-auth") {
+        const token = await figma.clientStorage.getAsync(AUTH_KEY);
+        figma.ui.postMessage({ type: "auth", token: typeof token === "string" ? token : null });
+      } else if (msg.type === "set-auth") {
+        if (msg.token) await figma.clientStorage.setAsync(AUTH_KEY, msg.token);
+        else await figma.clientStorage.deleteAsync(AUTH_KEY);
+      } else if (msg.type === "open") {
+        if (typeof msg.url === "string" && msg.url.startsWith(SITE + "/")) figma.openExternal(msg.url);
+      } else if (msg.type === "notify") figma.notify(msg.text);
     } catch (e) {
       figma.notify(`ollo: ${e.message}`, { error: true });
     }

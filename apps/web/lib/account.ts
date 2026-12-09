@@ -16,7 +16,8 @@
 //   Lifetime  $99 once (was $149): everything in Pro, every weekly batch forever, up to 5 people
 import { useEffect, useState } from 'react';
 import { clearAssetCache } from './data';
-import { legacyHash } from './router';
+import { IN_FIGMA, figmaMe, figmaSignOut, figmaTokenReady, onFigmaToken } from './figma';
+import { legacyHash, navigate } from './router';
 
 export type Plan = 'free' | 'pro' | 'lifetime';
 export type PaidPlan = Exclude<Plan, 'free'>;
@@ -72,6 +73,8 @@ type Pending = { name: string; email: string };
 
 const OLD_KEY = 'ollo-account';
 const PENDING_KEY = 'ollo-pending-signup';
+/** A Figma plugin pairing code waiting for this browser to sign in (ConnectFigma). */
+const FIGMA_CODE_KEY = 'ollo-figma-code';
 /** The old browser-only stand-in checkout stored a fake plan here; it is wiped on load. */
 const OVERLAY_PREFIX = 'ollo-plan-overlay:';
 /** Checkout opens when a payment provider is connected; until then Pro and Lifetime take a waitlist. */
@@ -151,6 +154,22 @@ function emit() {
   }
   listeners.forEach((f) => f(current));
   readyListeners.forEach((f) => f(ready));
+  if (user && !IN_FIGMA) resumeFigmaConnect();
+}
+
+/** Signed in after opening the plugin's approval page: go back to it (10 minutes, like the code). */
+function resumeFigmaConnect() {
+  const c = store.get<{ code: string; at: number }>(ls(), FIGMA_CODE_KEY);
+  if (!c) return;
+  store.set(ls(), FIGMA_CODE_KEY, null);
+  if (Date.now() - c.at < 600_000 && !location.pathname.startsWith('/connect-figma')) navigate(`/connect-figma?code=${c.code}`);
+}
+/** On the approval page while signed out: come back here after signing in or signing up. */
+export function rememberFigmaCode(code: string) {
+  store.set(ls(), FIGMA_CODE_KEY, { code, at: Date.now() });
+}
+export function forgetFigmaCode() {
+  store.set(ls(), FIGMA_CODE_KEY, null);
 }
 
 function setPending(p: Pending | null) {
@@ -219,6 +238,7 @@ function friendly(e: ApiError | undefined): string | undefined {
 /** Reload user, profile and invoices from /api/me. */
 async function refresh() {
   const seq = ++loadSeq;
+  if (IN_FIGMA) return refreshPlugin(seq);
   const r = await api<Me>('/api/me');
   if (seq !== loadSeq) return;
   if (r.error) {
@@ -272,6 +292,28 @@ function readUrl() {
   window.dispatchEvent(new Event('ollo:navigate'));
 }
 
+/** In the Figma plugin the account comes from its sign-in token (worker/plugin.ts), not a cookie. */
+async function refreshPlugin(seq: number) {
+  await figmaTokenReady;
+  let me;
+  try {
+    me = await figmaMe();
+  } catch {
+    me = null; // network blip: keep what we had
+  }
+  if (seq !== loadSeq) return;
+  if (me) {
+    caps = { ready: true, emailPassword: true, google: true, passwordReset: true, emailVerification: false };
+    user = me.user ? { id: 'figma', name: me.user.name, email: me.user.email, emailVerified: true } : null;
+    profile = me.user
+      ? { role: null, uses: ['figma'], onboarded: true, figma_connected: null, plan: me.plan ?? 'free', purchased: null, batches_until: me.batches_until ?? null }
+      : null;
+    invoices = [];
+  }
+  ready = true;
+  emit();
+}
+
 function start() {
   if (started || typeof window === 'undefined') return;
   started = true;
@@ -281,6 +323,8 @@ function start() {
   void refresh();
   // Another tab may have signed in or out; check again when this one comes back.
   window.addEventListener('focus', () => void refresh());
+  // the plugin signed in or out
+  if (IN_FIGMA) onFigmaToken(() => void refresh());
 }
 
 export function useAccount() {
@@ -468,6 +512,10 @@ export const account = {
   },
   async signOut(): Promise<Result> {
     setPending(null);
+    if (IN_FIGMA) {
+      await figmaSignOut(); // refresh follows through onFigmaToken
+      return {};
+    }
     const r = await api('/api/auth/sign-out', { body: {} });
     user = null;
     profile = null;
@@ -492,6 +540,13 @@ export const account = {
   },
   connectFigma() {
     return updateProfile({ figma_connected: iso(new Date()) });
+  },
+  /** On the site: approve the code the Figma plugin shows, so the plugin signs in to this account. */
+  async approveFigma(code: string): Promise<Result> {
+    const r = await api('/api/plugin/approve', { body: { code } });
+    if (r.error) return { error: r.error.status === 410 ? 'This code has expired or was already used. Start again from the plugin.' : friendly(r.error) };
+    void refresh();
+    return {};
   },
   disconnectFigma() {
     return updateProfile({ figma_connected: null });

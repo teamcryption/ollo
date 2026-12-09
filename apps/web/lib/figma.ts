@@ -2,8 +2,11 @@
 // clicking an icon or illustration inserts it into the Figma file as a component with variants
 // instead of copying or downloading it. Messages go to the plugin's code.ts.
 
-type Ollo = { figma?: boolean };
-export const IN_FIGMA = typeof window !== 'undefined' && !!(window as unknown as { __OLLO__?: Ollo }).__OLLO__?.figma;
+type Ollo = { figma?: boolean; site?: string };
+const OLLO = typeof window !== 'undefined' ? (window as unknown as { __OLLO__?: Ollo }).__OLLO__ : undefined;
+export const IN_FIGMA = !!OLLO?.figma;
+/** The ollo site the plugin talks to (its API, sign-in pages and the panel itself). */
+export const FIGMA_SITE = (OLLO?.site || 'https://ollo-web.resentric.workers.dev').replace(/\/+$/, '');
 
 export type FigmaVariant = { label: string; svg: string };
 export type FigmaInsert = {
@@ -24,31 +27,88 @@ export function figmaInsert(m: FigmaInsert) {
   post({ type: 'insert', ...m });
 }
 
-/** Pro plan flag kept by the plugin (figma.clientStorage). Until sign-in exists it is a test switch. */
-let pro = false;
-const listeners = new Set<(pro: boolean) => void>();
-export const figmaPro = () => pro;
-export function onFigmaPlan(fn: (pro: boolean) => void) {
-  listeners.add(fn);
+/* Sign-in: the plugin's own token (worker/plugin.ts), kept by code.ts in figma.clientStorage so it
+   survives closing the plugin. Sent as "Authorization: Bearer" to the ollo API. */
+let token: string | null = null;
+let tokenLoaded = !IN_FIGMA;
+const tokenListeners = new Set<() => void>();
+export const figmaToken = () => token;
+/** Resolves once code.ts has answered with the saved token (or at once outside Figma). */
+export const figmaTokenReady = new Promise<void>((resolve) => {
+  if (tokenLoaded) return resolve();
+  tokenListeners.add(resolve);
+});
+export function onFigmaToken(fn: () => void) {
+  tokenListeners.add(fn);
   return () => {
-    listeners.delete(fn);
+    tokenListeners.delete(fn);
   };
 }
-export function setFigmaPro(v: boolean) {
-  pro = v;
-  post({ type: 'set-plan', pro: v });
-  listeners.forEach((f) => f(v));
+function setToken(t: string | null) {
+  token = t;
+  tokenLoaded = true;
+  tokenListeners.forEach((f) => f());
+}
+/** Headers for a call to the ollo API from the plugin. */
+export const figmaAuthHeaders = (): Record<string, string> => (token ? { Authorization: `Bearer ${token}` } : {});
+
+/** Opens a page in the user's browser (Figma plugin windows cannot open tabs themselves). */
+export function figmaOpen(url: string) {
+  post({ type: 'open', url });
+}
+
+type Pair = { code: string; secret: string; url: string };
+async function pluginApi<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const r = await fetch(`${FIGMA_SITE}/api/plugin/${path}`, {
+    ...init,
+    headers: { ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...figmaAuthHeaders(), ...(init.headers ?? {}) },
+  });
+  const v = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((v as { error?: string }).error || 'Can’t reach ollo right now. Try again.');
+  return v as T;
+}
+/** Step 1: get a pairing code and open the approval page in the browser. */
+export async function figmaStartSignIn(): Promise<Pair> {
+  const p = await pluginApi<Pair>('start', { method: 'POST', body: '{}' });
+  figmaOpen(p.url);
+  return p;
+}
+/** Step 2: poll until the site approves the code; saves the token. Resolves true when signed in. */
+export async function figmaWaitForSignIn(p: Pair, cancelled: () => boolean): Promise<boolean> {
+  const until = Date.now() + 10 * 60 * 1000;
+  while (Date.now() < until && !cancelled()) {
+    const r = await pluginApi<{ token?: string; pending?: boolean }>('claim', { method: 'POST', body: JSON.stringify({ code: p.code, secret: p.secret }) });
+    if (r.token) {
+      post({ type: 'set-auth', token: r.token });
+      setToken(r.token);
+      return true;
+    }
+    await new Promise((res) => setTimeout(res, 2000));
+  }
+  return false;
+}
+export type FigmaMe = { user: { name: string; email: string } | null; plan?: 'free' | 'pro' | 'lifetime'; batches_until?: string | null };
+/** The signed-in account behind the token (null user when signed out or the token was revoked). */
+export async function figmaMe(): Promise<FigmaMe> {
+  if (!token) return { user: null };
+  return pluginApi<FigmaMe>('me');
+}
+export async function figmaSignOut() {
+  try {
+    await pluginApi('signout', { method: 'POST', body: '{}' });
+  } catch {}
+  post({ type: 'set-auth', token: null });
+  setToken(null);
 }
 
 if (IN_FIGMA) {
   window.addEventListener('message', (e) => {
     const m = e.data?.pluginMessage;
-    if (m?.type === 'plan') {
-      pro = !!m.pro;
-      listeners.forEach((f) => f(pro));
-    }
+    if (m?.type === 'auth') setToken(typeof m.token === 'string' ? m.token : null);
   });
-  post({ type: 'get-plan' });
+  post({ type: 'get-auth' });
+  // an older code.ts never answers get-auth: carry on signed out
+  setTimeout(() => !tokenLoaded && setToken(null), 1500);
   // Follow Figma's light/dark theme (themeColors adds .figma-dark to <html>).
   const sync = () => {
     document.documentElement.dataset.theme = document.documentElement.classList.contains('figma-dark') ? 'dark' : 'light';

@@ -1,6 +1,7 @@
 // Client-side data access: the ollo API (same origin on the site) or the legacy static files.
 import { animateSvg } from '@library/build/src/motion.mjs';
 import { hairlineStyles } from './hairline-styles';
+import { FIGMA_SITE, IN_FIGMA, figmaAuthHeaders, figmaTokenReady } from './figma';
 export { hairlineStyles };
 
 export type IconStyle = 'light' | 'regular' | 'bold' | 'duotone' | 'fill';
@@ -87,14 +88,16 @@ function siteApi(): string | undefined {
   if (typeof location === 'undefined' || OLLO?.figma) return undefined;
   return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port === '3100' ? undefined : '/api';
 }
-export const API = (OLLO?.api ?? envApi() ?? siteApi() ?? DEFAULT_API).replace(/\/+$/, '');
+export const API = (OLLO?.api ?? envApi() ?? (IN_FIGMA ? `${FIGMA_SITE}/api` : siteApi()) ?? DEFAULT_API).replace(/\/+$/, '');
 
 /** A raster preview the API sent instead of vectors (the visitor's plan doesn't include it). */
 export const isPreviewSvg = (svg: string | null | undefined) => !!svg && svg.includes('data-ollo-preview');
 
 const cache = new Map<string, Promise<unknown>>();
-function get(url: string) {
-  return fetch(url).then((r) => {
+async function get(url: string) {
+  // in the plugin, wait for the saved sign-in so the first answers already carry the user's plan
+  if (IN_FIGMA) await figmaTokenReady;
+  return fetch(url, IN_FIGMA ? { headers: figmaAuthHeaders() } : undefined).then((r) => {
     if (!r.ok) throw new Error(`${url}: ${r.status}`);
     return r;
   });

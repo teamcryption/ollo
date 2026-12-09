@@ -38,7 +38,7 @@ import { ACCOUNT_TITLE } from '@/lib/views';
 import { GateDialog } from './GateDialog';
 import { interceptLinks, legacyHash, navigate, setParam, useRoute } from '@/lib/router';
 import { initials, useAccount } from '@/lib/account';
-import { IN_FIGMA, figmaInsert, figmaPro, onFigmaPlan, setFigmaPro } from '@/lib/figma';
+import { IN_FIGMA, figmaInsert } from '@/lib/figma';
 import { ANIM_FORMATS, SWATCHES, Select, copyText, type AnimFormat } from './shared';
 
 type Mode = 'icons' | 'illustrations';
@@ -341,18 +341,18 @@ export function Library({ initial = '/' }: { initial?: string }) {
     return () => clearTimeout(t);
   }, [copied]);
 
-  // Inside the Figma plugin: plan comes from the plugin; a click inserts a component.
-  const [pro, setPro] = useState(figmaPro());
-  useEffect(() => (IN_FIGMA ? onFigmaPlan(setPro) : undefined), []);
+  // Inside the Figma plugin a click inserts a component. Same rule as the site: an account to insert,
+  // and only the styles the plan opens (the API sends the others as previews).
   const insertIntoFigma = async (icon: IconEntry) => {
-    if (!index) return;
-    const styles = ICON_STYLES.filter((s) => pro || !PRO_STYLES.has(s.id));
+    if (!index || !svgs) return;
+    if (!allow(isPreviewSvg(svgs[icon.n]), `insert ${icon.t}`)) return;
     const variants = [];
-    for (const s of styles) {
+    for (const s of ICON_STYLES) {
       const svg = (await loadIcons([icon], s.id))[icon.n];
-      if (svg) variants.push({ label: s.label, svg: exportIconSvg(svg, size, copyHex, index.tokens.icon.opticalStroke, icon.n) });
+      if (svg && !isPreviewSvg(svg)) variants.push({ label: s.label, svg: exportIconSvg(svg, size, copyHex, index.tokens.icon.opticalStroke, icon.n) });
     }
-    const pick = styles.find((s) => s.id === style)?.label ?? 'Regular';
+    if (!variants.length) return;
+    const pick = ICON_STYLES.find((s) => s.id === style)?.label ?? 'Regular';
     figmaInsert({ name: icon.n, title: icon.t, prop: 'Style', variants, pick, size, kind: 'icon' });
     setCopied(icon.n);
     recent.push(icon.n);
@@ -493,10 +493,6 @@ export function Library({ initial = '/' }: { initial?: string }) {
           aria-checked={style === s.id}
           className="chip"
           onClick={() => {
-            if (IN_FIGMA && PRO_STYLES.has(s.id) && !pro) {
-              showToast(`${s.label} is a Pro style. Free includes Light and Regular.`);
-              return;
-            }
             setStyle(s.id);
           }}
         >
@@ -973,14 +969,6 @@ export function Library({ initial = '/' }: { initial?: string }) {
             <IllustrationFilters s={ill} site={theme} />
           ) : (
             <div className="sheet-menu">
-              {IN_FIGMA && (
-                <button className="switch figma-plan" role="switch" aria-checked={pro} onClick={() => setFigmaPro(!pro)}>
-                  <span className="track" aria-hidden="true">
-                    <span className="thumb" />
-                  </span>
-                  Pro plan (testing until sign-in exists)
-                </button>
-              )}
               <a className="btn btn-ghost btn-md" href="/pricing" aria-current={view === 'subscribe' ? 'page' : undefined}>
                 Pricing
               </a>

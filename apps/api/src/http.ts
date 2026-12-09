@@ -9,7 +9,8 @@ export class HttpError extends Error {
 export const CORS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
-  'Access-Control-Allow-Headers': '*',
+  // '*' does not cover Authorization (the Figma plugin's sign-in token), so it is listed too
+  'Access-Control-Allow-Headers': 'Authorization, *',
   'Access-Control-Expose-Headers': 'ETag',
   'Access-Control-Max-Age': '86400',
 };

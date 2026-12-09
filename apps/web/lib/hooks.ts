@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { IN_FIGMA } from './figma';
 import { accountApi, useUserId } from './account';
 
 export type Theme = 'light' | 'dark';
@@ -123,13 +124,14 @@ export function useFavourites(key = 'ollo-favourites', max = 500) {
 /** True on phones (< 600 px, the breakpoint the CSS uses). The landing page renders the
  *  iPhone layout from Figma (156:11302) when this is true; false during server render. */
 export function usePhone() {
+  // the Figma plugin always shows the desktop layout (its CSS drops the phone/tablet rules too)
   return useSyncExternalStore(
     (cb) => {
       const m = window.matchMedia('(max-width: 599.98px)');
       m.addEventListener('change', cb);
       return () => m.removeEventListener('change', cb);
     },
-    () => window.matchMedia('(max-width: 599.98px)').matches,
+    () => !IN_FIGMA && window.matchMedia('(max-width: 599.98px)').matches,
     () => false,
   );
 }

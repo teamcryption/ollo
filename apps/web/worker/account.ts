@@ -127,6 +127,8 @@ export async function handleAccount(req: Request, env: AuthEnv): Promise<Respons
       sets.push('figma_connected = ?'), vals.push(b.figma_connected);
     }
     const stmts = [db.prepare('INSERT OR IGNORE INTO profile (user_id, updated_at) VALUES (?, ?)').bind(uid, Date.now())];
+    // Disconnect (Account → Figma plugin) signs every plugin on this account out (worker/plugin.ts).
+    if (b.figma_connected === null) stmts.push(db.prepare('DELETE FROM plugin_token WHERE user_id = ?').bind(uid));
     if (sets.length) stmts.push(db.prepare(`UPDATE profile SET ${sets.join(', ')}, updated_at = ? WHERE user_id = ?`).bind(...vals, Date.now(), uid));
     if ('name' in b) {
       const name = typeof b.name === 'string' ? b.name.trim() : '';

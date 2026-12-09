@@ -9,10 +9,13 @@
 //   /licence /terms /privacy /refunds              legal pages
 // Old #hash links (#library, #signin …) are moved to their path on load.
 import { useEffect, useState } from 'react';
+import { FIGMA_SITE, IN_FIGMA, figmaOpen } from './figma';
 
 export type Route = { path: string; params: URLSearchParams };
 
 const EVENT = 'ollo:navigate';
+/** In the Figma plugin these open on the site in the browser: plans, payment, the account, legal pages. */
+const BROWSER_ONLY = /^\/(pricing|checkout|account|licence|terms|privacy|refunds)(?:[/?#]|$)/;
 const trim = (p: string) => p.replace(/\/+$/, '') || '/';
 
 /** The Figma plugin and the published preview page are single files: their route lives in the hash. */
@@ -34,6 +37,7 @@ export function readRoute(): Route {
 
 /** Go to a path (with its query); `replace` swaps the history entry instead of adding one. */
 export function navigate(to: string, replace = false) {
+  if (IN_FIGMA && BROWSER_ONLY.test(to)) return figmaOpen(new URL(to, FIGMA_SITE + '/').href);
   if (hashMode()) return void (location.hash = to);
   const url = new URL(to, location.href);
   if (url.origin !== location.origin) return void location.assign(url.href);

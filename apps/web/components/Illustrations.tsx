@@ -2,14 +2,14 @@
 // Illustrations screen (Figma 33:4883 desktop, 38:11748 tablet, 36:8623 phone).
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
-import { isPaidPlan } from '@/lib/gate';
+import { allow, isPaidPlan } from '@/lib/gate';
 import { useAssetEpoch } from '@/lib/libraryIcons';
 import { fmt, isPreviewSvg, ssrIllustrations, loadIllustrations, loadIllustrationTemplates, searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
 import { useIllustrationTemplates, useNearViewport } from '@/lib/lazy';
 import { illustrationSvg, type IllTheme } from '@/lib/illustration';
 import type { LiveMode } from '@/lib/hairline';
 import { LiveIllustration } from './LiveIllustration';
-import { IN_FIGMA, figmaInsert, figmaPro } from '@/lib/figma';
+import { IN_FIGMA, figmaInsert } from '@/lib/figma';
 import { nameSvg } from '@/lib/data';
 import type { Theme } from '@/lib/hooks';
 import { UiIcon } from './ui-icons';
@@ -379,8 +379,12 @@ export function Illustrations({
                 onOpen={async () => {
                   if (!IN_FIGMA) return onOpen({ kind: 'illustration', item, list, categories: s.categories });
                   await loadIllustrationTemplates([item.n]).catch(() => {});
-                  // Figma plugin: insert as a component with a Type variant (Free: Stroke; Pro: + Fill, Duotone).
-                  const types = (['stroke', 'fill', 'duotone'] as IllType[]).filter((t) => item.types[t] && (figmaPro() || t === 'stroke'));
+                  // Figma plugin: insert as a component with a Type variant. Same rule as the site: an
+                  // account to insert, and only the types the plan opens (the others are locked previews).
+                  const open = (t: IllType) => !!item.types[t] && !isPreviewSvg(item.types[t]);
+                  if (!allow(!open(s.type), `insert ${item.t}`)) return;
+                  const types = (['stroke', 'fill', 'duotone'] as IllType[]).filter(open);
+                  if (!types.length) return;
                   const label = (t: IllType) => t[0].toUpperCase() + t.slice(1);
                   figmaInsert({
                     name: item.n,
