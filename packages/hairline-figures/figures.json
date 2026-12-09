@@ -14998,5 +14998,11 @@
     "c": "music",
     "t": "Waterphone",
     "g": "waterphone bronze rods resonator bowl bow"
+  },
+  {
+    "file": "chiplog.js",
+    "c": "marine",
+    "t": "Chip log",
+    "g": "chip log reel knots line speed navigation"
   }
 ]
