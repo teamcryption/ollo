@@ -15028,5 +15028,389 @@
     "c": "music",
     "t": "Steam calliope",
     "g": "calliope steam whistles keyboard showboat"
+  },
+  {
+    "file": "cycloneseparator.js",
+    "c": "manufacturing",
+    "t": "Cyclone separator",
+    "g": "cyclone dust separator industrial extraction cone"
+  },
+  {
+    "file": "flyballgovernor.js",
+    "c": "manufacturing",
+    "t": "Flyball governor",
+    "g": "flyball governor centrifugal steam engine regulator"
+  },
+  {
+    "file": "bessemerconverter.js",
+    "c": "manufacturing",
+    "t": "Bessemer converter",
+    "g": "bessemer converter steel vessel trunnion historic"
+  },
+  {
+    "file": "slagpotcarrier.js",
+    "c": "manufacturing",
+    "t": "Slag pot carrier",
+    "g": "slag pot carrier steelworks vehicle tipping"
+  },
+  {
+    "file": "cokepusher.js",
+    "c": "manufacturing",
+    "t": "Coke oven pusher",
+    "g": "coke oven pusher ram battery steelworks"
+  },
+  {
+    "file": "arcfurnace.js",
+    "c": "manufacturing",
+    "t": "Arc furnace",
+    "g": "electric arc furnace electrodes steel melting roof"
+  },
+  {
+    "file": "platerolls.js",
+    "c": "manufacturing",
+    "t": "Plate bending rolls",
+    "g": "plate bending rolls three roll steel sheet curve"
+  },
+  {
+    "file": "metalshaper.js",
+    "c": "manufacturing",
+    "t": "Metal shaper",
+    "g": "metal shaper ram tool head machining workshop"
+  },
+  {
+    "file": "boringmill.js",
+    "c": "manufacturing",
+    "t": "Boring mill",
+    "g": "horizontal boring mill spindle column machining"
+  },
+  {
+    "file": "gearhobber.js",
+    "c": "manufacturing",
+    "t": "Gear hobber",
+    "g": "gear hobber hob cutter gear blank machining"
+  },
+  {
+    "file": "wireedm.js",
+    "c": "manufacturing",
+    "t": "Wire EDM",
+    "g": "wire edm spark erosion cutter tank"
+  },
+  {
+    "file": "measuringmachine.js",
+    "c": "manufacturing",
+    "t": "Measuring machine",
+    "g": "coordinate measuring machine cmm probe granite bridge"
+  },
+  {
+    "file": "seamwelder.js",
+    "c": "manufacturing",
+    "t": "Seam welder",
+    "g": "seam welder wheel electrodes resistance welding"
+  },
+  {
+    "file": "mudpump.js",
+    "c": "energy",
+    "t": "Mud pump",
+    "g": "mud pump triplex drilling fluid skid"
+  },
+  {
+    "file": "loadingarm.js",
+    "c": "marine",
+    "t": "Marine loading arm",
+    "g": "marine loading arm tanker jetty swivel coupler"
+  },
+  {
+    "file": "deckcrane.js",
+    "c": "marine",
+    "t": "Ship deck crane",
+    "g": "ship deck crane pedestal jib cargo hook"
+  },
+  {
+    "file": "continuousminer.js",
+    "c": "mining",
+    "t": "Continuous miner",
+    "g": "continuous miner cutter drum coal tracked"
+  },
+  {
+    "file": "ballmill.js",
+    "c": "mining",
+    "t": "Ball mill",
+    "g": "ball mill grinding drum ore trunnion"
+  },
+  {
+    "file": "davylamp.js",
+    "c": "mining",
+    "t": "Davy lamp",
+    "g": "davy lamp safety lamp gauze miner flame"
+  },
+  {
+    "file": "batchplant.js",
+    "c": "construction",
+    "t": "Concrete batch plant",
+    "g": "concrete batch plant aggregate bins mixer skip"
+  },
+  {
+    "file": "crawlercrane.js",
+    "c": "construction",
+    "t": "Crawler crane",
+    "g": "crawler crane lattice boom tracks hook"
+  },
+  {
+    "file": "shotcretesprayer.js",
+    "c": "construction",
+    "t": "Shotcrete sprayer",
+    "g": "shotcrete sprayer boom nozzle tunnel concrete"
+  },
+  {
+    "file": "wreckingball.js",
+    "c": "construction",
+    "t": "Wrecking ball",
+    "g": "wrecking ball crane demolition chain"
+  },
+  {
+    "file": "francisturbine.js",
+    "c": "energy",
+    "t": "Francis turbine",
+    "g": "francis turbine runner spiral casing hydro"
+  },
+  {
+    "file": "peltonwheel.js",
+    "c": "energy",
+    "t": "Pelton wheel",
+    "g": "pelton wheel buckets nozzle jet hydro"
+  },
+  {
+    "file": "substationbreaker.js",
+    "c": "energy",
+    "t": "Substation breaker",
+    "g": "substation circuit breaker sf6 bushings high voltage"
+  },
+  {
+    "file": "disconnectswitch.js",
+    "c": "energy",
+    "t": "Disconnect switch",
+    "g": "disconnect switch isolator blade insulators substation"
+  },
+  {
+    "file": "jibcrane.js",
+    "c": "logistics",
+    "t": "Pillar jib crane",
+    "g": "pillar jib crane hoist slewing arm workshop"
+  },
+  {
+    "file": "hatchcover.js",
+    "c": "marine",
+    "t": "Folding hatch cover",
+    "g": "folding hatch cover cargo ship hydraulic panels"
+  },
+  {
+    "file": "fresnellens.js",
+    "c": "marine",
+    "t": "Fresnel lens",
+    "g": "fresnel lens lighthouse optic prisms rotating"
+  },
+  {
+    "file": "thermitecrucible.js",
+    "c": "railway",
+    "t": "Thermite crucible",
+    "g": "thermite welding crucible rail joint mould"
+  },
+  {
+    "file": "rivetforge.js",
+    "c": "smithing",
+    "t": "Rivet forge",
+    "g": "rivet forge portable blower hearth ironwork"
+  },
+  {
+    "file": "radialgate.js",
+    "c": "energy",
+    "t": "Radial gate",
+    "g": "radial gate tainter spillway dam arms trunnion"
+  },
+  {
+    "file": "lancashireboiler.js",
+    "c": "energy",
+    "t": "Lancashire boiler",
+    "g": "lancashire boiler flues steam historic mill"
+  },
+  {
+    "file": "distillationcolumn.js",
+    "c": "energy",
+    "t": "Distillation column",
+    "g": "distillation column refinery tower trays ladders"
+  },
+  {
+    "file": "wimshurst.js",
+    "c": "science",
+    "t": "Wimshurst machine",
+    "g": "wimshurst electrostatic generator discs crank spark physics"
+  },
+  {
+    "file": "polarimeter.js",
+    "c": "lab",
+    "t": "Polarimeter",
+    "g": "polarimeter optical rotation sugar tube analyser lab"
+  },
+  {
+    "file": "refractometer.js",
+    "c": "lab",
+    "t": "Refractometer",
+    "g": "refractometer brix prism sugar optics lab"
+  },
+  {
+    "file": "barograph.js",
+    "c": "science",
+    "t": "Barograph",
+    "g": "barograph pressure recorder drum aneroid weather"
+  },
+  {
+    "file": "pyranometer.js",
+    "c": "science",
+    "t": "Pyranometer",
+    "g": "pyranometer solar radiation glass dome sensor weather"
+  },
+  {
+    "file": "sputnik.js",
+    "c": "space",
+    "t": "Sputnik",
+    "g": "sputnik satellite sphere antennas orbit space history"
+  },
+  {
+    "file": "variac.js",
+    "c": "technology",
+    "t": "Variac",
+    "g": "variac variable transformer voltage knob electronics bench"
+  },
+  {
+    "file": "plugboard.js",
+    "c": "technology",
+    "t": "Plugboard",
+    "g": "plugboard patch panel cables sockets computing history"
+  },
+  {
+    "file": "cartmachine.js",
+    "c": "media",
+    "t": "Broadcast cart",
+    "g": "broadcast cart machine cartridge tape radio jingle studio"
+  },
+  {
+    "file": "galvanometer.js",
+    "c": "science",
+    "t": "Galvanometer",
+    "g": "galvanometer current needle coil meter physics"
+  },
+  {
+    "file": "magdeburg.js",
+    "c": "science",
+    "t": "Magdeburg hemispheres",
+    "g": "magdeburg hemispheres vacuum air pressure physics history"
+  },
+  {
+    "file": "kymograph.js",
+    "c": "lab",
+    "t": "Kymograph",
+    "g": "kymograph smoked drum recorder physiology stylus lab"
+  },
+  {
+    "file": "kippgenerator.js",
+    "c": "lab",
+    "t": "Kipp generator",
+    "g": "kipp generator gas apparatus glass bulbs acid chemistry"
+  },
+  {
+    "file": "manometer.js",
+    "c": "lab",
+    "t": "U-tube manometer",
+    "g": "manometer u tube pressure liquid column gauge lab"
+  },
+  {
+    "file": "sunshinerecorder.js",
+    "c": "science",
+    "t": "Sunshine recorder",
+    "g": "sunshine recorder glass sphere card weather campbell stokes"
+  },
+  {
+    "file": "stationarm.js",
+    "c": "space",
+    "t": "Station arm",
+    "g": "space station robotic arm manipulator orbit"
+  },
+  {
+    "file": "mmujetpack.js",
+    "c": "space",
+    "t": "Manoeuvring unit",
+    "g": "manned manoeuvring unit astronaut backpack thruster space"
+  },
+  {
+    "file": "signalgenerator.js",
+    "c": "technology",
+    "t": "Signal generator",
+    "g": "signal generator function waveform bench electronics test"
+  },
+  {
+    "file": "nixietube.js",
+    "c": "technology",
+    "t": "Nixie tube",
+    "g": "nixie tube digit glow display electronics retro"
+  },
+  {
+    "file": "tapeecho.js",
+    "c": "music",
+    "t": "Tape echo",
+    "g": "tape echo delay loop heads audio studio"
+  },
+  {
+    "file": "rotaryspeaker.js",
+    "c": "music",
+    "t": "Rotary speaker",
+    "g": "rotary speaker cabinet horn rotor organ audio"
+  },
+  {
+    "file": "electroscope.js",
+    "c": "science",
+    "t": "Gold leaf electroscope",
+    "g": "electroscope gold leaf charge jar physics"
+  },
+  {
+    "file": "galileothermo.js",
+    "c": "science",
+    "t": "Galileo thermometer",
+    "g": "galileo thermometer glass bulbs liquid temperature"
+  },
+  {
+    "file": "crankcalculator.js",
+    "c": "technology",
+    "t": "Crank calculator",
+    "g": "crank calculator mechanical cylinder handheld computing history"
+  },
+  {
+    "file": "trackball.js",
+    "c": "technology",
+    "t": "Trackball",
+    "g": "trackball ball pointer device buttons computing"
+  },
+  {
+    "file": "tabulator.js",
+    "c": "technology",
+    "t": "Tabulating machine",
+    "g": "tabulating machine punched card counters dials computing history"
+  },
+  {
+    "file": "bombe.js",
+    "c": "technology",
+    "t": "Bombe",
+    "g": "bombe codebreaking drums machine computing history"
+  },
+  {
+    "file": "fresnellight.js",
+    "c": "media",
+    "t": "Fresnel light",
+    "g": "fresnel light barn doors studio lamp film"
+  },
+  {
+    "file": "mattebox.js",
+    "c": "media",
+    "t": "Matte box",
+    "g": "matte box camera flags filters cinema"
   }
 ]
