@@ -16486,5 +16486,161 @@
     "c": "marine",
     "t": "Sampan",
     "g": "sampan flat bottom boat canopy oar"
+  },
+  {
+    "file": "berimbau.js",
+    "c": "instrument",
+    "t": "Berimbau",
+    "g": "capoeira musical bow gourd brazil"
+  },
+  {
+    "file": "vibraphone.js",
+    "c": "instrument",
+    "t": "Vibraphone",
+    "g": "vibes mallets resonators fans pedal"
+  },
+  {
+    "file": "duduk.js",
+    "c": "instrument",
+    "t": "Duduk",
+    "g": "armenian apricot wood double reed"
+  },
+  {
+    "file": "sailwinch.js",
+    "c": "marine",
+    "t": "Sailing winch",
+    "g": "sheet winch drum handle yacht"
+  },
+  {
+    "file": "airportbeacon.js",
+    "c": "air",
+    "t": "Airport beacon",
+    "g": "airport beacon rotating light tower aviation"
+  },
+  {
+    "file": "stationpointer.js",
+    "c": "marine",
+    "t": "Station pointer",
+    "g": "station pointer three arm protractor chart navigation"
+  },
+  {
+    "file": "seascooter.js",
+    "c": "diving",
+    "t": "Sea scooter",
+    "g": "sea scooter diver propulsion underwater propeller shroud"
+  },
+  {
+    "file": "sharkcage.js",
+    "c": "diving",
+    "t": "Shark cage",
+    "g": "shark cage diving bars floats winch"
+  },
+  {
+    "file": "divingbell.js",
+    "c": "diving",
+    "t": "Diving bell",
+    "g": "diving bell chamber underwater cable ballast"
+  },
+  {
+    "file": "hardsuit.js",
+    "c": "diving",
+    "t": "Diving hardsuit",
+    "g": "atmospheric diving suit hardsuit armoured joints claws"
+  },
+  {
+    "file": "controltower.js",
+    "c": "air",
+    "t": "Control tower",
+    "g": "air traffic control tower glass cab airport"
+  },
+  {
+    "file": "crashtender.js",
+    "c": "air",
+    "t": "Crash tender",
+    "g": "airport crash tender fire truck roof turret foam"
+  },
+  {
+    "file": "radialengine.js",
+    "c": "air",
+    "t": "Radial engine",
+    "g": "radial engine cylinders aircraft propeller piston"
+  },
+  {
+    "file": "linktrainer.js",
+    "c": "air",
+    "t": "Link trainer",
+    "g": "link trainer flight simulator historic cockpit bellows"
+  },
+  {
+    "file": "attitudeindicator.js",
+    "c": "air",
+    "t": "Attitude indicator",
+    "g": "attitude indicator artificial horizon cockpit gauge gyro"
+  },
+  {
+    "file": "controlyoke.js",
+    "c": "air",
+    "t": "Control yoke",
+    "g": "control yoke cockpit column aircraft steering"
+  },
+  {
+    "file": "tandemrotor.js",
+    "c": "air",
+    "t": "Tandem rotor helicopter",
+    "g": "tandem rotor helicopter twin rotors heavy lift ramp"
+  },
+  {
+    "file": "uldcontainer.js",
+    "c": "logistics",
+    "t": "Air cargo container",
+    "g": "uld unit load device air cargo container contoured"
+  },
+  {
+    "file": "ramairturbine.js",
+    "c": "air",
+    "t": "Ram air turbine",
+    "g": "ram air turbine emergency propeller aircraft deploy"
+  },
+  {
+    "file": "draisine.js",
+    "c": "railway",
+    "t": "Track inspection car",
+    "g": "draisine track inspection speeder rail motor car"
+  },
+  {
+    "file": "rotarysnowplough.js",
+    "c": "railway",
+    "t": "Rotary snowplough",
+    "g": "rotary snowplough railway snow blower chute"
+  },
+  {
+    "file": "diesellocomotive.js",
+    "c": "railway",
+    "t": "Diesel locomotive",
+    "g": "diesel locomotive cab hood engine rail"
+  },
+  {
+    "file": "twistlock.js",
+    "c": "logistics",
+    "t": "Twist lock",
+    "g": "twist lock container corner casting cone lever"
+  },
+  {
+    "file": "taillift.js",
+    "c": "logistics",
+    "t": "Tail lift",
+    "g": "tail lift truck liftgate platform loading"
+  },
+  {
+    "file": "bulkbag.js",
+    "c": "logistics",
+    "t": "Bulk bag unloader",
+    "g": "bulk bag unloader fibc frame hopper discharge"
+  },
+  {
+    "file": "chequewriter.js",
+    "c": "office",
+    "t": "Cheque writer",
+    "g": "cheque writer protectograph lever amount imprint"
   }
 ]
