@@ -15412,5 +15412,257 @@
     "c": "media",
     "t": "Matte box",
     "g": "matte box camera flags filters cinema"
+  },
+  {
+    "file": "baghouse.js",
+    "c": "manufacturing",
+    "t": "Baghouse filter",
+    "g": "baghouse filter dust collector bags hopper"
+  },
+  {
+    "file": "coolingtower.js",
+    "c": "energy",
+    "t": "Cooling tower",
+    "g": "cooling tower hyperboloid power station steam"
+  },
+  {
+    "file": "gasholder.js",
+    "c": "energy",
+    "t": "Gas holder",
+    "g": "gas holder gasometer telescopic bell guide frame"
+  },
+  {
+    "file": "flarestack.js",
+    "c": "energy",
+    "t": "Flare stack",
+    "g": "flare stack refinery burner tower flame"
+  },
+  {
+    "file": "floatingrooftank.js",
+    "c": "energy",
+    "t": "Floating roof tank",
+    "g": "floating roof tank oil storage terminal"
+  },
+  {
+    "file": "waterframe.js",
+    "c": "textile",
+    "t": "Water frame",
+    "g": "water frame arkwright spinning rollers spindles historic"
+  },
+  {
+    "file": "jacquardloom.js",
+    "c": "textile",
+    "t": "Jacquard loom",
+    "g": "jacquard loom punch cards weaving historic"
+  },
+  {
+    "file": "hitandmissengine.js",
+    "c": "manufacturing",
+    "t": "Hit and miss engine",
+    "g": "hit and miss engine flywheels hopper stationary vintage"
+  },
+  {
+    "file": "tractionengine.js",
+    "c": "vehicle",
+    "t": "Traction engine",
+    "g": "traction engine steam road locomotive flywheel chimney"
+  },
+  {
+    "file": "shelfliftrobot.js",
+    "c": "logistics",
+    "t": "Shelf lift robot",
+    "g": "warehouse robot agv shelf pod lifting"
+  },
+  {
+    "file": "bottlefiller.js",
+    "c": "manufacturing",
+    "t": "Rotary bottle filler",
+    "g": "rotary bottle filler valves carousel bottling"
+  },
+  {
+    "file": "papermachine.js",
+    "c": "manufacturing",
+    "t": "Paper machine",
+    "g": "paper machine fourdrinier wire dryer cylinders reel"
+  },
+  {
+    "file": "pipethreader.js",
+    "c": "tools",
+    "t": "Pipe threading machine",
+    "g": "pipe threading machine die head chuck"
+  },
+  {
+    "file": "radialdrill.js",
+    "c": "manufacturing",
+    "t": "Radial arm drill",
+    "g": "radial arm drill column arm spindle"
+  },
+  {
+    "file": "surfacegrinder.js",
+    "c": "manufacturing",
+    "t": "Surface grinder",
+    "g": "surface grinder magnetic chuck wheel table"
+  },
+  {
+    "file": "bowlfeeder.js",
+    "c": "manufacturing",
+    "t": "Vibratory bowl feeder",
+    "g": "vibratory bowl feeder parts spiral track"
+  },
+  {
+    "file": "bufferstop.js",
+    "c": "railway",
+    "t": "Buffer stop",
+    "g": "buffer stop railway end of line buffers"
+  },
+  {
+    "file": "jacklegdrill.js",
+    "c": "mining",
+    "t": "Jackleg drill",
+    "g": "jackleg drill rock drill pneumatic leg mining"
+  },
+  {
+    "file": "rotarykiln.js",
+    "c": "manufacturing",
+    "t": "Rotary kiln",
+    "g": "rotary kiln cement tube tyres girth gear"
+  },
+  {
+    "file": "parabolictrough.js",
+    "c": "energy",
+    "t": "Parabolic trough",
+    "g": "parabolic trough solar collector receiver tube"
+  },
+  {
+    "file": "strappingmachine.js",
+    "c": "logistics",
+    "t": "Strapping machine",
+    "g": "strapping machine arch band pallet"
+  },
+  {
+    "file": "coilupender.js",
+    "c": "manufacturing",
+    "t": "Coil upender",
+    "g": "coil upender steel coil tilter cradle"
+  },
+  {
+    "file": "coldplaner.js",
+    "c": "construction",
+    "t": "Cold planer",
+    "g": "cold planer road milling machine conveyor asphalt"
+  },
+  {
+    "file": "railbogie.js",
+    "c": "railway",
+    "t": "Railway bogie",
+    "g": "railway bogie wheelsets springs frame"
+  },
+  {
+    "file": "casesealer.js",
+    "c": "logistics",
+    "t": "Case sealer",
+    "g": "case sealer carton taping flaps conveyor"
+  },
+  {
+    "file": "telescopicconveyor.js",
+    "c": "logistics",
+    "t": "Telescopic conveyor",
+    "g": "telescopic conveyor truck loading extendable boom"
+  },
+  {
+    "file": "jackuprig.js",
+    "c": "energy",
+    "t": "Jack up rig",
+    "g": "jack up rig offshore legs platform hull"
+  },
+  {
+    "file": "catenarytensioner.js",
+    "c": "railway",
+    "t": "Catenary tensioner",
+    "g": "catenary tensioner overhead line balance weights pulley"
+  },
+  {
+    "file": "leydenjar.js",
+    "c": "science",
+    "t": "Leyden jar",
+    "g": "leyden jar capacitor electrostatic glass foil charge physics"
+  },
+  {
+    "file": "candlestickphone.js",
+    "c": "technology",
+    "t": "Candlestick phone",
+    "g": "candlestick telephone earpiece hook vintage communications"
+  },
+  {
+    "file": "fieldtelephone.js",
+    "c": "technology",
+    "t": "Field telephone",
+    "g": "field telephone crank case handset communications"
+  },
+  {
+    "file": "stockticker.js",
+    "c": "technology",
+    "t": "Stock ticker",
+    "g": "stock ticker tape glass dome telegraph printer history"
+  },
+  {
+    "file": "tlrcamera.js",
+    "c": "media",
+    "t": "Twin lens reflex",
+    "g": "twin lens reflex camera waist level viewfinder photography"
+  },
+  {
+    "file": "ciphermachine.js",
+    "c": "technology",
+    "t": "Rotor cipher machine",
+    "g": "rotor cipher machine keyboard lamps computing history"
+  },
+  {
+    "file": "foucault.js",
+    "c": "science",
+    "t": "Foucault pendulum",
+    "g": "foucault pendulum bob pins rotation earth physics"
+  },
+  {
+    "file": "studiocamera.js",
+    "c": "media",
+    "t": "Studio camera",
+    "g": "studio television camera pedestal broadcast"
+  },
+  {
+    "file": "hofmannvoltameter.js",
+    "c": "lab",
+    "t": "Hofmann voltameter",
+    "g": "hofmann voltameter electrolysis water gas tubes chemistry"
+  },
+  {
+    "file": "atwoodmachine.js",
+    "c": "science",
+    "t": "Atwood machine",
+    "g": "atwood machine pulley masses gravity physics"
+  },
+  {
+    "file": "aeolipile.js",
+    "c": "science",
+    "t": "Aeolipile",
+    "g": "aeolipile steam sphere jets hero engine history"
+  },
+  {
+    "file": "viscometer.js",
+    "c": "lab",
+    "t": "Viscometer",
+    "g": "viscometer rotational spindle viscosity lab"
+  },
+  {
+    "file": "anaesthesia.js",
+    "c": "medical",
+    "t": "Anaesthesia machine",
+    "g": "anaesthesia machine gas cylinders flowmeter breathing bag hospital"
+  },
+  {
+    "file": "leechjar.js",
+    "c": "medical",
+    "t": "Leech jar",
+    "g": "leech jar apothecary ceramic lid pharmacy history"
   }
 ]
