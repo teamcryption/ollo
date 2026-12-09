@@ -16156,5 +16156,17 @@
     "c": "sports",
     "t": "Turbo trainer",
     "g": "cycling indoor resistance roller bike"
+  },
+  {
+    "file": "ascender.js",
+    "c": "outdoors",
+    "t": "Rope ascender",
+    "g": "jumar climbing handle rope"
+  },
+  {
+    "file": "lanereel.js",
+    "c": "sports",
+    "t": "Lane rope reel",
+    "g": "swimming pool lane line drum floats"
   }
 ]
