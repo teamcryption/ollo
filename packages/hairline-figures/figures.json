@@ -17896,5 +17896,17 @@
     "c": "toys",
     "t": "Singing bird box",
     "g": "singing bird box automaton lid pop up bird"
+  },
+  {
+    "file": "conveyortoaster.js",
+    "c": "hospitality",
+    "t": "Conveyor toaster",
+    "g": "conveyor toaster hotel buffet bread chain belt breakfast"
+  },
+  {
+    "file": "platedispenser.js",
+    "c": "hospitality",
+    "t": "Plate dispenser",
+    "g": "plate dispenser spring loaded heated buffet stack mobile"
   }
 ]
