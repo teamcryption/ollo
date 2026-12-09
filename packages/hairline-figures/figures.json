@@ -15016,5 +15016,17 @@
     "c": "music",
     "t": "Tabla",
     "g": "tabla drums dayan bayan indian percussion"
+  },
+  {
+    "file": "bagpipes.js",
+    "c": "music",
+    "t": "Bagpipes",
+    "g": "bagpipes bag drones chanter blowpipe"
+  },
+  {
+    "file": "calliope.js",
+    "c": "music",
+    "t": "Steam calliope",
+    "g": "calliope steam whistles keyboard showboat"
   }
 ]
