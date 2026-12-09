@@ -17908,5 +17908,143 @@
     "c": "hospitality",
     "t": "Plate dispenser",
     "g": "plate dispenser spring loaded heated buffet stack mobile"
+  },
+  {
+    "file": "carm.js",
+    "c": "medical",
+    "t": "C-arm",
+    "g": "c-arm fluoroscopy mobile x-ray surgery imaging arc theatre"
+  },
+  {
+    "file": "bedpanwasher.js",
+    "c": "medical",
+    "t": "Bedpan washer",
+    "g": "bedpan washer disinfector hospital sluice room cabinet door steam"
+  },
+  {
+    "file": "modeltrimmer.js",
+    "c": "medical",
+    "t": "Model trimmer",
+    "g": "dental model trimmer plaster cast grinding wheel table lab"
+  },
+  {
+    "file": "porcelainfurnace.js",
+    "c": "medical",
+    "t": "Porcelain furnace",
+    "g": "dental porcelain furnace ceramic crown firing lift platform lab"
+  },
+  {
+    "file": "zograscope.js",
+    "c": "science",
+    "t": "Zograscope",
+    "g": "zograscope optical diagonal viewer lens mirror print stand eighteenth century"
+  },
+  {
+    "file": "claudeglass.js",
+    "c": "craft",
+    "t": "Claude glass",
+    "g": "claude glass black convex mirror landscape artist case tinted"
+  },
+  {
+    "file": "micrometer.js",
+    "c": "tools",
+    "t": "Micrometer",
+    "g": "micrometer screw gauge thimble spindle anvil frame precision"
+  },
+  {
+    "file": "dialindicator.js",
+    "c": "tools",
+    "t": "Dial indicator",
+    "g": "dial indicator test gauge plunger needle magnetic base arm"
+  },
+  {
+    "file": "photometer.js",
+    "c": "science",
+    "t": "Bunsen photometer",
+    "g": "bunsen photometer grease spot bench lamps rail light intensity"
+  },
+  {
+    "file": "profileprojector.js",
+    "c": "manufacturing",
+    "t": "Profile projector",
+    "g": "profile projector optical comparator shadowgraph screen stage inspection"
+  },
+  {
+    "file": "shakuhachi.js",
+    "c": "instrument",
+    "t": "Shakuhachi",
+    "g": "shakuhachi japanese end blown bamboo flute notch root"
+  },
+  {
+    "file": "sheng.js",
+    "c": "instrument",
+    "t": "Sheng",
+    "g": "sheng chinese mouth organ bamboo pipes bowl free reed"
+  },
+  {
+    "file": "taiko.js",
+    "c": "instrument",
+    "t": "Taiko",
+    "g": "taiko japanese barrel drum stand bachi sticks festival"
+  },
+  {
+    "file": "centreboard.js",
+    "c": "marine",
+    "t": "Centreboard",
+    "g": "centreboard dinghy case pivot keel sailing hull foil"
+  },
+  {
+    "file": "leeboard.js",
+    "c": "marine",
+    "t": "Leeboard",
+    "g": "leeboard dutch barge pivot side keel fan shaped sailing"
+  },
+  {
+    "file": "pilotladder.js",
+    "c": "marine",
+    "t": "Pilot ladder",
+    "g": "pilot ladder rope wooden steps hull boarding ship spreader"
+  },
+  {
+    "file": "stormcone.js",
+    "c": "marine",
+    "t": "Storm signal mast",
+    "g": "storm signal mast cone gale warning harbour halyard yard"
+  },
+  {
+    "file": "tabernacle.js",
+    "c": "marine",
+    "t": "Mast tabernacle",
+    "g": "mast tabernacle hinged mast step canal boat lowering pivot"
+  },
+  {
+    "file": "outboard.js",
+    "c": "marine",
+    "t": "Outboard motor",
+    "g": "outboard motor engine tiller propeller transom clamp boat"
+  },
+  {
+    "file": "schooldesk.js",
+    "c": "office",
+    "t": "Flip-top desk",
+    "g": "school desk pupil flip top lid inkwell bench classroom"
+  },
+  {
+    "file": "atlasstand.js",
+    "c": "office",
+    "t": "Atlas stand",
+    "g": "atlas stand library sloped top slide shelves large books map"
+  },
+  {
+    "file": "revolvingbookcase.js",
+    "c": "office",
+    "t": "Revolving bookcase",
+    "g": "revolving bookcase library rotating tier shelves books"
+  },
+  {
+    "file": "lawnaerator.js",
+    "c": "garden",
+    "t": "Lawn aerator",
+    "g": "lawn aerator spiked drum roller core tines push turf"
   }
 ]
