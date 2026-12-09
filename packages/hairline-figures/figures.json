@@ -14980,5 +14980,23 @@
     "c": "transport",
     "t": "Canal boat lift",
     "g": "canal boat lift caisson tank narrowboat"
+  },
+  {
+    "file": "kinetoscope.js",
+    "c": "media",
+    "t": "Kinetoscope",
+    "g": "kinetoscope peep show cabinet film viewer eyepiece"
+  },
+  {
+    "file": "ondesmartenot.js",
+    "c": "music",
+    "t": "Ondes Martenot",
+    "g": "ondes martenot electronic keyboard ribbon ring speaker"
+  },
+  {
+    "file": "waterphone.js",
+    "c": "music",
+    "t": "Waterphone",
+    "g": "waterphone bronze rods resonator bowl bow"
   }
 ]
