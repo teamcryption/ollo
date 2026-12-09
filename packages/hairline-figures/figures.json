@@ -14932,5 +14932,53 @@
     "c": "appliance",
     "t": "Sad iron stove",
     "g": "sad iron heater stove flat irons laundry"
+  },
+  {
+    "file": "breechesbuoy.js",
+    "c": "marine",
+    "t": "Breeches buoy",
+    "g": "breeches buoy rescue line pulley life ring"
+  },
+  {
+    "file": "linegun.js",
+    "c": "marine",
+    "t": "Line throwing gun",
+    "g": "line throwing gun rescue cannon carriage line"
+  },
+  {
+    "file": "caisson.js",
+    "c": "construction",
+    "t": "Caisson",
+    "g": "caisson pneumatic foundation air lock riverbed"
+  },
+  {
+    "file": "cofferdam.js",
+    "c": "construction",
+    "t": "Cofferdam",
+    "g": "cofferdam sheet piles dewatering pit"
+  },
+  {
+    "file": "aqueduct.js",
+    "c": "construction",
+    "t": "Aqueduct",
+    "g": "aqueduct arches water channel stone arcade"
+  },
+  {
+    "file": "baileybridge.js",
+    "c": "construction",
+    "t": "Bailey bridge",
+    "g": "bailey bridge truss panels portable military"
+  },
+  {
+    "file": "transporterbridge.js",
+    "c": "transport",
+    "t": "Transporter bridge",
+    "g": "transporter bridge gondola towers girder"
+  },
+  {
+    "file": "boatlift.js",
+    "c": "transport",
+    "t": "Canal boat lift",
+    "g": "canal boat lift caisson tank narrowboat"
   }
 ]
