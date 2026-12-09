@@ -14740,5 +14740,59 @@
     "c": "smithing",
     "t": "Tyre bender",
     "g": "wheelwright tyre bender rollers iron band crank"
+  },
+  {
+    "file": "zamboni.js",
+    "c": "winter",
+    "t": "Ice resurfacer",
+    "g": "ice resurfacer rink machine conditioner shave"
+  },
+  {
+    "file": "biathlon.js",
+    "c": "winter",
+    "t": "Biathlon target",
+    "g": "biathlon target five discs flaps shooting range"
+  },
+  {
+    "file": "ropetow.js",
+    "c": "winter",
+    "t": "Rope tow",
+    "g": "rope tow ski lift pulleys handles slope"
+  },
+  {
+    "file": "iceauger.js",
+    "c": "fishing",
+    "t": "Ice fishing auger",
+    "g": "ice fishing auger drill hole frozen lake"
+  },
+  {
+    "file": "highline.js",
+    "c": "outdoors",
+    "t": "Slackline",
+    "g": "slackline webbing anchors walker balance"
+  },
+  {
+    "file": "bungee.js",
+    "c": "outdoors",
+    "t": "Bungee platform",
+    "g": "bungee jump platform crane cord jumper"
+  },
+  {
+    "file": "skydivetunnel.js",
+    "c": "outdoors",
+    "t": "Indoor skydiving tunnel",
+    "g": "indoor skydiving vertical wind tunnel flyer glass"
+  },
+  {
+    "file": "parachute.js",
+    "c": "air",
+    "t": "Parachute",
+    "g": "parachute canopy lines harness deploy"
+  },
+  {
+    "file": "kitebuggy.js",
+    "c": "outdoors",
+    "t": "Kite buggy",
+    "g": "kite buggy three wheel power kite lines"
   }
 ]
