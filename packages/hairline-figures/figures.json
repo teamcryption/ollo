@@ -17848,5 +17848,53 @@
     "c": "technology",
     "t": "Pantelegraph",
     "g": "pantelegraph caselli telegraph pendulum image transmission"
+  },
+  {
+    "file": "distributor.js",
+    "c": "automotive",
+    "t": "Ignition distributor",
+    "g": "ignition distributor cap rotor spark leads engine points"
+  },
+  {
+    "file": "stackerreclaimer.js",
+    "c": "mining",
+    "t": "Stacker reclaimer",
+    "g": "stacker reclaimer bucket wheel boom stockpile bulk yard coal ore"
+  },
+  {
+    "file": "palletinverter.js",
+    "c": "logistics",
+    "t": "Pallet inverter",
+    "g": "pallet inverter turner clamp rotate load warehouse swap"
+  },
+  {
+    "file": "mainloader.js",
+    "c": "air",
+    "t": "Cargo loader",
+    "g": "cargo loader main deck loader platform scissor uld airport freighter"
+  },
+  {
+    "file": "senet.js",
+    "c": "toys",
+    "t": "Senet board",
+    "g": "senet board egyptian game drawer pieces throw sticks"
+  },
+  {
+    "file": "pelletdrum.js",
+    "c": "toys",
+    "t": "Pellet drum",
+    "g": "pellet drum den den daiko rattle drum twist toy"
+  },
+  {
+    "file": "taketombo.js",
+    "c": "toys",
+    "t": "Bamboo copter",
+    "g": "bamboo copter taketombo spinning rotor stick toy"
+  },
+  {
+    "file": "singingbird.js",
+    "c": "toys",
+    "t": "Singing bird box",
+    "g": "singing bird box automaton lid pop up bird"
   }
 ]
