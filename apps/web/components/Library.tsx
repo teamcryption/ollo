@@ -652,9 +652,11 @@ export function Library({ initial = '/' }: { initial?: string }) {
           <a className="btn btn-ghost btn-sm only-desktop" href="/pricing" aria-current={view === 'subscribe' ? 'page' : undefined}>
             Pricing
           </a>
-          <a className="btn btn-ghost btn-sm only-desktop" href="/connect-figma">
-            Figma plugin
-          </a>
+          {!IN_FIGMA && (
+            <a className="btn btn-ghost btn-sm only-desktop" href="/connect-figma">
+              Figma plugin
+            </a>
+          )}
           <button
             className="icon-btn"
             onClick={toggleTheme}
@@ -736,6 +738,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
             </>
           )}
           </div>
+          {!IN_FIGMA && (
           <div className="promo">
             <div>
               <p className="promo-title">Use it inside Figma</p>
@@ -746,6 +749,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
               Install plugin
             </a>
           </div>
+          )}
         </aside>
 
         <main className="main" id="main">
@@ -972,9 +976,11 @@ export function Library({ initial = '/' }: { initial?: string }) {
               <a className="btn btn-ghost btn-md" href="/pricing" aria-current={view === 'subscribe' ? 'page' : undefined}>
                 Pricing
               </a>
-              <a className="btn btn-ghost btn-md" href="/connect-figma">
-                Figma plugin
-              </a>
+              {!IN_FIGMA && (
+                <a className="btn btn-ghost btn-md" href="/connect-figma">
+                  Figma plugin
+                </a>
+              )}
               {mode === 'icons' && (
                 <>
                   <p className="side-label">YOUR LIBRARY</p>

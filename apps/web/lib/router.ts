@@ -93,7 +93,20 @@ export function legacyHash(hash: string): string | null {
 
 /** Same-origin <a href="/…"> clicks become history navigation (no full reload). */
 export function interceptLinks(): () => void {
-  if (hashMode()) return () => {};
+  if (hashMode()) {
+    // The plugin / preview page is one file (its own URL may be data: or about:): a path link
+    // becomes a hash route, or opens on the site in the browser (navigate, BROWSER_ONLY).
+    const onHashClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.('a');
+      const href = a?.getAttribute('href');
+      if (!a || !href || !href.startsWith('/') || href.startsWith('//') || href.startsWith('/api/') || a.hasAttribute('download')) return;
+      e.preventDefault();
+      navigate(href);
+    };
+    document.addEventListener('click', onHashClick);
+    return () => document.removeEventListener('click', onHashClick);
+  }
   const onClick = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element | null)?.closest?.('a');

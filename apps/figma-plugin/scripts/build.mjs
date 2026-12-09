@@ -89,7 +89,7 @@ const served = path.join(web, 'public/plugin');
 fs.mkdirSync(served, { recursive: true });
 fs.writeFileSync(path.join(served, 'panel.js'), ui.outputFiles[0].text);
 fs.writeFileSync(path.join(served, 'panel.css'), css);
-const shell = fs.readFileSync(path.join(root, 'src/shell.html'), 'utf8').replaceAll('__SITE__', SITE).replace('__OLLO__', OLLO);
+const shell = fs.readFileSync(path.join(root, 'src/shell.html'), 'utf8').replaceAll('__SITE__', SITE).replace('__CONFIG__', OLLO);
 fs.writeFileSync(path.join(dist, 'shell.html'), shell);
 console.log(
   `figma plugin: dist/code.js ${Math.round(fs.statSync(path.join(dist, 'code.js')).size / 1024)} KB, ` +

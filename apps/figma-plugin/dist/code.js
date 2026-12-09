@@ -20,7 +20,7 @@
   };
   var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 
-  // src/code.ts
+  // ../figma-plugin/src/code.ts
   var LIBRARY_PAGE = "ollo icons";
   var DEFAULT_SIZE = { width: 1080, height: 760 };
   var MIN = { width: 880, height: 520 };
