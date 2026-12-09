@@ -15004,5 +15004,17 @@
     "c": "marine",
     "t": "Chip log",
     "g": "chip log reel knots line speed navigation"
+  },
+  {
+    "file": "carillon.js",
+    "c": "music",
+    "t": "Carillon",
+    "g": "carillon bells baton keyboard tower clavier"
+  },
+  {
+    "file": "tabla.js",
+    "c": "music",
+    "t": "Tabla",
+    "g": "tabla drums dayan bayan indian percussion"
   }
 ]
