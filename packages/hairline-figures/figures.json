@@ -14842,5 +14842,23 @@
     "c": "medical",
     "t": "Plaster cast saw",
     "g": "cast saw oscillating blade plaster cast medical"
+  },
+  {
+    "file": "uncapping.js",
+    "c": "food",
+    "t": "Uncapping tank",
+    "g": "beekeeping uncapping tank honey frame wax knife"
+  },
+  {
+    "file": "soapcutter.js",
+    "c": "craft",
+    "t": "Soap cutter",
+    "g": "soap loaf cutter wire harp bars handmade"
+  },
+  {
+    "file": "polelathe.js",
+    "c": "craft",
+    "t": "Pole lathe",
+    "g": "pole lathe treadle springpole woodturning bodger"
   }
 ]
