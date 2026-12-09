@@ -14464,5 +14464,281 @@
     "c": "farm",
     "t": "Cane crusher",
     "g": "sugarcane crusher three roller mill juice"
+  },
+  {
+    "file": "cableplough.js",
+    "c": "construction",
+    "t": "Cable plough",
+    "g": "cable plough tractor blade bury cable drum"
+  },
+  {
+    "file": "pipejack.js",
+    "c": "construction",
+    "t": "Pipe jacking rig",
+    "g": "pipe jacking thrust pit jacks concrete pipe tunnel"
+  },
+  {
+    "file": "hdd.js",
+    "c": "construction",
+    "t": "Directional drill rig",
+    "g": "horizontal directional drill rig rod angle bore"
+  },
+  {
+    "file": "longwall.js",
+    "c": "mining",
+    "t": "Longwall shearer",
+    "g": "longwall shearer drums roof supports coal face"
+  },
+  {
+    "file": "flotation.js",
+    "c": "mining",
+    "t": "Flotation cell",
+    "g": "flotation cell froth tank impeller launder"
+  },
+  {
+    "file": "thickener.js",
+    "c": "mining",
+    "t": "Thickener tank",
+    "g": "thickener tank rake bridge overflow clarifier"
+  },
+  {
+    "file": "strandjack.js",
+    "c": "construction",
+    "t": "Strand jack",
+    "g": "strand jack heavy lift cables girder"
+  },
+  {
+    "file": "seaweedline.js",
+    "c": "fishing",
+    "t": "Seaweed farm line",
+    "g": "seaweed farm longline buoys kelp ropes"
+  },
+  {
+    "file": "salmoncage.js",
+    "c": "fishing",
+    "t": "Fish farm pen",
+    "g": "fish farm pen ring net feed barge"
+  },
+  {
+    "file": "lightvessel.js",
+    "c": "marine",
+    "t": "Light vessel",
+    "g": "light vessel lightship lantern tower anchored"
+  },
+  {
+    "file": "floatingdock.js",
+    "c": "marine",
+    "t": "Floating dry dock",
+    "g": "floating dry dock pontoon walls ballast ship"
+  },
+  {
+    "file": "slipway.js",
+    "c": "marine",
+    "t": "Boat slipway trolley",
+    "g": "boat slipway trolley winch cradle ramp"
+  },
+  {
+    "file": "travelift.js",
+    "c": "marine",
+    "t": "Boat travel lift",
+    "g": "boat travel lift gantry slings straddle hoist"
+  },
+  {
+    "file": "tidalturbine.js",
+    "c": "energy",
+    "t": "Tidal turbine",
+    "g": "tidal turbine seabed rotor nacelle current"
+  },
+  {
+    "file": "wellhead.js",
+    "c": "energy",
+    "t": "Wellhead tree",
+    "g": "christmas tree wellhead valves pipe oil gas"
+  },
+  {
+    "file": "pigtrap.js",
+    "c": "energy",
+    "t": "Pig launcher",
+    "g": "pipeline pig launcher barrel closure door"
+  },
+  {
+    "file": "gelimager.js",
+    "c": "lab",
+    "t": "Gel imager",
+    "g": "gel imager transilluminator lab dna bands drawer"
+  },
+  {
+    "file": "gc.js",
+    "c": "lab",
+    "t": "Gas chromatograph",
+    "g": "gas chromatograph oven door column injector"
+  },
+  {
+    "file": "sequencer.js",
+    "c": "lab",
+    "t": "DNA sequencer",
+    "g": "dna sequencer flow cell tray lab instrument"
+  },
+  {
+    "file": "bombcal.js",
+    "c": "lab",
+    "t": "Bomb calorimeter",
+    "g": "bomb calorimeter vessel bucket lid lab"
+  },
+  {
+    "file": "climatechamber.js",
+    "c": "lab",
+    "t": "Climate chamber",
+    "g": "climate test chamber door window shelves"
+  },
+  {
+    "file": "liquidhandler.js",
+    "c": "lab",
+    "t": "Liquid handling robot",
+    "g": "pipetting robot gantry tips plates lab"
+  },
+  {
+    "file": "biosafety.js",
+    "c": "lab",
+    "t": "Biosafety cabinet",
+    "g": "biosafety cabinet sash glass work surface"
+  },
+  {
+    "file": "electronmicro.js",
+    "c": "lab",
+    "t": "Electron microscope",
+    "g": "scanning electron microscope column chamber stage"
+  },
+  {
+    "file": "nmr.js",
+    "c": "lab",
+    "t": "NMR magnet",
+    "g": "nmr spectrometer magnet dewar sample lift"
+  },
+  {
+    "file": "tensile.js",
+    "c": "lab",
+    "t": "Tensile tester",
+    "g": "tensile tester universal test crosshead grips specimen"
+  },
+  {
+    "file": "shaketable.js",
+    "c": "lab",
+    "t": "Shake table",
+    "g": "seismic shake table model building platform"
+  },
+  {
+    "file": "crashsled.js",
+    "c": "automotive",
+    "t": "Crash test sled",
+    "g": "crash test sled rail seat dummy barrier"
+  },
+  {
+    "file": "planetable.js",
+    "c": "science",
+    "t": "Plane table",
+    "g": "plane table surveying alidade tripod map board"
+  },
+  {
+    "file": "opticaltelegraph.js",
+    "c": "comms",
+    "t": "Optical telegraph",
+    "g": "optical telegraph semaphore tower arms signal chappe"
+  },
+  {
+    "file": "morsekey.js",
+    "c": "comms",
+    "t": "Morse key",
+    "g": "morse key telegraph lever contact spark"
+  },
+  {
+    "file": "teleprinter.js",
+    "c": "comms",
+    "t": "Teleprinter",
+    "g": "teleprinter teletype keyboard paper roll printing"
+  },
+  {
+    "file": "brailleembosser.js",
+    "c": "office",
+    "t": "Braille embosser",
+    "g": "braille embosser printer paper tractor dots"
+  },
+  {
+    "file": "typecaster.js",
+    "c": "design",
+    "t": "Type caster",
+    "g": "type caster monotype metal type foundry mould"
+  },
+  {
+    "file": "microfilm.js",
+    "c": "archive",
+    "t": "Microfilm camera",
+    "g": "microfilm camera copy stand book planetary"
+  },
+  {
+    "file": "contactprinter.js",
+    "c": "photo",
+    "t": "Contact printer",
+    "g": "contact printer darkroom glass lid lamp box"
+  },
+  {
+    "file": "moviola.js",
+    "c": "cinema",
+    "t": "Film editing table",
+    "g": "flatbed film editing table reels plates viewer"
+  },
+  {
+    "file": "camerajib.js",
+    "c": "cinema",
+    "t": "Camera crane jib",
+    "g": "camera jib crane arm counterweight tripod"
+  },
+  {
+    "file": "gloryhole.js",
+    "c": "craft",
+    "t": "Glory hole furnace",
+    "g": "glass glory hole furnace barrel opening glow"
+  },
+  {
+    "file": "slabroller.js",
+    "c": "craft",
+    "t": "Slab roller",
+    "g": "slab roller pottery clay rollers table crank"
+  },
+  {
+    "file": "pugmill.js",
+    "c": "craft",
+    "t": "Pug mill",
+    "g": "pug mill clay hopper barrel auger extrude"
+  },
+  {
+    "file": "clayextruder.js",
+    "c": "craft",
+    "t": "Clay extruder",
+    "g": "clay extruder wall mounted lever die tube"
+  },
+  {
+    "file": "centrifugalcaster.js",
+    "c": "jewellery",
+    "t": "Centrifugal caster",
+    "g": "centrifugal casting machine arm crucible flask"
+  },
+  {
+    "file": "cupola.js",
+    "c": "manufacturing",
+    "t": "Cupola furnace",
+    "g": "cupola furnace iron foundry tall stack charging door"
+  },
+  {
+    "file": "dropforge.js",
+    "c": "manufacturing",
+    "t": "Drop forge",
+    "g": "drop forge hammer ram die anvil frame"
+  },
+  {
+    "file": "tyrebender.js",
+    "c": "smithing",
+    "t": "Tyre bender",
+    "g": "wheelwright tyre bender rollers iron band crank"
   }
 ]
