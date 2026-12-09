@@ -14794,5 +14794,53 @@
     "c": "outdoors",
     "t": "Kite buggy",
     "g": "kite buggy three wheel power kite lines"
+  },
+  {
+    "file": "steambox.js",
+    "c": "craft",
+    "t": "Steam bending box",
+    "g": "steam bending box boiler chairmaking wood bend"
+  },
+  {
+    "file": "wiredraw.js",
+    "c": "craft",
+    "t": "Wire drawing bench",
+    "g": "wire drawing bench draw plate tongs winch"
+  },
+  {
+    "file": "treadlegrinder.js",
+    "c": "craft",
+    "t": "Treadle grindstone",
+    "g": "treadle grindstone sharpening wheel trough sandstone"
+  },
+  {
+    "file": "addressograph.js",
+    "c": "office",
+    "t": "Addressing machine",
+    "g": "addressograph plates stencil mailing printing"
+  },
+  {
+    "file": "dictaphone.js",
+    "c": "office",
+    "t": "Dictation machine",
+    "g": "dictaphone wax cylinder horn mouthpiece office"
+  },
+  {
+    "file": "audiometer.js",
+    "c": "medical",
+    "t": "Audiometer booth",
+    "g": "audiometer booth sound proof hearing test window"
+  },
+  {
+    "file": "gammacamera.js",
+    "c": "medical",
+    "t": "Gamma camera",
+    "g": "gamma camera nuclear imaging detector heads table"
+  },
+  {
+    "file": "castsaw.js",
+    "c": "medical",
+    "t": "Plaster cast saw",
+    "g": "cast saw oscillating blade plaster cast medical"
   }
 ]
