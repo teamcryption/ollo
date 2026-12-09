@@ -8,6 +8,9 @@ right folder, then run one command that rebuilds the data and syncs only what ch
 pnpm assets:publish        # = rebuild data  +  sync to D1/R2  +  pre-render Pro previews
 ```
 
+Or without any Cloudflare access: open a pull request with the new files. When it is merged into
+`main`, GitHub publishes it automatically (section 7).
+
 New items show on the live site within about a minute (pages cache for 60 s). No deploy is needed
 for new assets; deploy only when code changes (see the end of this file).
 
@@ -92,6 +95,31 @@ cd apps/api && npx wrangler login        # the Cloudflare account that owns ollo
 cd apps/api && npx wrangler d1 migrations apply ollo-db --remote && npx wrangler deploy   # public API (Figma plugin)
 pnpm --filter @library/web deploy                                                        # website + /api/v1 + accounts
 ```
+
+## 7. Publishing from GitHub (no Cloudflare login needed)
+
+`.github/workflows/publish-assets.yml` runs `pnpm assets:publish` whenever a merge into `main` changes
+`packages/assets`, `packages/hairline-figures` or the data scripts. It can also be started by hand:
+Actions → **Publish assets** → **Run workflow**. Contributors only need GitHub access; the owner decides
+what goes live by merging.
+
+What each publish already sent is kept in R2 (`ollo-assets/_sync/state-remote.json`), shared by GitHub and
+every PC, so a run writes only what changed. The very first run has no state yet and re-sends everything
+once (several minutes).
+
+**One-time setup (repository owner):**
+
+1. Cloudflare dashboard → **My Profile → API Tokens → Create Token → Custom token**.
+2. Permissions: **Account · D1 · Edit** and **Account · Workers R2 Storage · Edit**. Nothing else.
+3. Account resources: **Include** only the account that owns `ollo-db` / `ollo-assets`. Create the token and copy it.
+4. Copy the **Account ID** (Workers & Pages overview, right-hand side).
+5. GitHub → `teamcryption/ollo` → **Settings → Secrets and variables → Actions → New repository secret**:
+   - `CLOUDFLARE_API_TOKEN` = the token
+   - `CLOUDFLARE_ACCOUNT_ID` = the account ID
+6. Actions → **Publish assets** → **Run workflow** once to check it (the first run is the slow one).
+
+The token can write any D1 database and R2 bucket in that account. Keep it only in GitHub Secrets, and
+revoke it in Cloudflare if it ever leaks.
 
 ## Checks before publishing
 

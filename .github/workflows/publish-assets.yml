@@ -1,0 +1,59 @@
+# Publishes icons and illustrations to the live site whenever asset sources change on main.
+# Same as running `pnpm assets:publish` on a PC that is logged in to Cloudflare:
+# rebuild data -> sync only what changed to D1 ollo-db / R2 ollo-assets -> pre-render Pro previews.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions), see docs/UPLOAD.md:
+#   CLOUDFLARE_API_TOKEN   token limited to D1 + R2 edit on the ollo account
+#   CLOUDFLARE_ACCOUNT_ID  the account that owns ollo-db and ollo-assets
+name: Publish assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/assets/**'
+      - 'packages/hairline-figures/**'
+      - 'packages/forge/taxonomy.json'
+      - 'apps/web/scripts/build-data.mjs'
+      - 'tools/backend/**'
+  workflow_dispatch: {}
+
+# One publish at a time; a newer push waits instead of cancelling a half-written sync.
+concurrency:
+  group: publish-assets
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository secrets (docs/UPLOAD.md, section 7)."
+            exit 1
+          fi
+
+      # Full history: the release batch of each icon comes from its commit (build-data.mjs).
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Same command as on a PC: fetches the shared sync state from R2, rebuilds the data, syncs only
+      # what changed, saves the state back and pre-renders Pro previews (tools/backend/publish.mjs).
+      - run: pnpm assets:publish

@@ -9,7 +9,7 @@
     "assets:validate": "pnpm --filter @library/build validate",
     "preview": "pnpm --filter @library/build build && echo 'Open packages/build/dist/preview.html'",
     "backend:sync": "node tools/backend/sync.mjs",
-    "assets:publish": "pnpm --filter @library/web data && node tools/backend/sync.mjs --remote && node tools/backend/warm-previews.mjs",
+    "assets:publish": "node tools/backend/publish.mjs",
     "plan": "node tools/admin/plan.mjs"
   },
   "devDependencies": {
