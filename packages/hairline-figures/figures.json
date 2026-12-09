@@ -15664,5 +15664,239 @@
     "c": "medical",
     "t": "Leech jar",
     "g": "leech jar apothecary ceramic lid pharmacy history"
+  },
+  {
+    "file": "evaporationpan.js",
+    "c": "science",
+    "t": "Evaporation pan",
+    "g": "evaporation pan weather station water gauge meteorology"
+  },
+  {
+    "file": "blinkcomparator.js",
+    "c": "science",
+    "t": "Blink comparator",
+    "g": "blink comparator astronomy plates eyepiece observatory"
+  },
+  {
+    "file": "planktonnet.js",
+    "c": "marine",
+    "t": "Plankton net",
+    "g": "plankton net cone jar ocean sampling research"
+  },
+  {
+    "file": "torsionbalance.js",
+    "c": "science",
+    "t": "Torsion balance",
+    "g": "torsion balance cavendish gravity spheres wire physics"
+  },
+  {
+    "file": "barlowwheel.js",
+    "c": "science",
+    "t": "Barlow wheel",
+    "g": "barlow wheel star mercury magnet electric motor history"
+  },
+  {
+    "file": "hardnesstester.js",
+    "c": "manufacturing",
+    "t": "Hardness tester",
+    "g": "hardness tester rockwell indenter anvil metal test"
+  },
+  {
+    "file": "crystalradio.js",
+    "c": "technology",
+    "t": "Crystal radio",
+    "g": "crystal radio cat whisker coil headphones vintage"
+  },
+  {
+    "file": "strowger.js",
+    "c": "technology",
+    "t": "Strowger switch",
+    "g": "strowger switch telephone exchange selector wiper"
+  },
+  {
+    "file": "directionfinder.js",
+    "c": "technology",
+    "t": "Direction finder",
+    "g": "radio direction finder loop antenna bearing navigation"
+  },
+  {
+    "file": "tidepredictor.js",
+    "c": "science",
+    "t": "Tide predictor",
+    "g": "tide predicting machine pulleys gears crank brass history"
+  },
+  {
+    "file": "cuttinglathe.js",
+    "c": "music",
+    "t": "Record cutting lathe",
+    "g": "record cutting lathe vinyl master disc stylus studio"
+  },
+  {
+    "file": "timeball.js",
+    "c": "science",
+    "t": "Time ball",
+    "g": "time ball mast signal observatory harbour clock"
+  },
+  {
+    "file": "couscoussier.js",
+    "c": "kitchen",
+    "t": "Couscoussier",
+    "g": "couscous steamer pot morocco north african kitchen"
+  },
+  {
+    "file": "cheeseharp.js",
+    "c": "food",
+    "t": "Cheese harp",
+    "g": "cheese harp curd knife vat dairy cheesemaking wires"
+  },
+  {
+    "file": "chestnutroaster.js",
+    "c": "food",
+    "t": "Chestnut roaster",
+    "g": "chestnut roaster drum street food perforated pan charcoal"
+  },
+  {
+    "file": "chitarra.js",
+    "c": "kitchen",
+    "t": "Pasta chitarra",
+    "g": "chitarra pasta guitar strings abruzzo frame rolling pin"
+  },
+  {
+    "file": "creamseparator.js",
+    "c": "farm",
+    "t": "Cream separator",
+    "g": "cream separator dairy crank bowl spouts milk"
+  },
+  {
+    "file": "kyotodrip.js",
+    "c": "kitchen",
+    "t": "Cold drip tower",
+    "g": "cold drip tower kyoto coffee glass bulbs valve cafe"
+  },
+  {
+    "file": "facetingmachine.js",
+    "c": "craft",
+    "t": "Faceting machine",
+    "g": "faceting machine gem cutting mast quill lap dial"
+  },
+  {
+    "file": "bookplough.js",
+    "c": "craft",
+    "t": "Book plough",
+    "g": "book plough bookbinding trimming blade press screw"
+  },
+  {
+    "file": "clockreel.js",
+    "c": "textile",
+    "t": "Clock reel",
+    "g": "clock reel click reel yarn counter skein wooden"
+  },
+  {
+    "file": "ballwinder.js",
+    "c": "textile",
+    "t": "Ball winder",
+    "g": "ball winder yarn cake crank knitting"
+  },
+  {
+    "file": "flaxbreak.js",
+    "c": "textile",
+    "t": "Flax break",
+    "g": "flax break brake linen stems wooden jaws"
+  },
+  {
+    "file": "lacepillow.js",
+    "c": "textile",
+    "t": "Lace pillow",
+    "g": "bobbin lace pillow pins bobbins lacemaking"
+  },
+  {
+    "file": "batikpot.js",
+    "c": "textile",
+    "t": "Batik wax pot",
+    "g": "batik canting wax pot tjanting cloth stove"
+  },
+  {
+    "file": "fullingstocks.js",
+    "c": "textile",
+    "t": "Fulling stocks",
+    "g": "fulling stocks mill hammers wool cloth trough"
+  },
+  {
+    "file": "winnower.js",
+    "c": "agriculture",
+    "t": "Winnowing fan",
+    "g": "winnowing fan fanning mill grain chaff crank"
+  },
+  {
+    "file": "chaffcutter.js",
+    "c": "farm",
+    "t": "Chaff cutter",
+    "g": "chaff cutter flywheel blades straw hay crank"
+  },
+  {
+    "file": "pedalthresher.js",
+    "c": "agriculture",
+    "t": "Pedal thresher",
+    "g": "pedal thresher rice wire drum treadle paddy"
+  },
+  {
+    "file": "grapedestemmer.js",
+    "c": "agriculture",
+    "t": "Grape destemmer",
+    "g": "grape destemmer crusher hopper auger winery harvest"
+  },
+  {
+    "file": "coffeepulper.js",
+    "c": "agriculture",
+    "t": "Coffee pulper",
+    "g": "coffee pulper cherry drum crank hopper farm"
+  },
+  {
+    "file": "squeezechute.js",
+    "c": "farm",
+    "t": "Squeeze chute",
+    "g": "squeeze chute cattle crush headgate livestock"
+  },
+  {
+    "file": "chickenplucker.js",
+    "c": "farm",
+    "t": "Chicken plucker",
+    "g": "chicken plucker drum rubber fingers poultry"
+  },
+  {
+    "file": "fabriccutter.js",
+    "c": "textile",
+    "t": "Fabric cutter",
+    "g": "straight knife fabric cutter tailoring cloth blade base plate"
+  },
+  {
+    "file": "hemmarker.js",
+    "c": "textile",
+    "t": "Hem marker",
+    "g": "hem marker skirt marker chalk puffer tailoring stand"
+  },
+  {
+    "file": "fabricspreader.js",
+    "c": "textile",
+    "t": "Fabric spreader",
+    "g": "fabric spreader cloth roll cutting table garment factory"
+  },
+  {
+    "file": "copperboiler.js",
+    "c": "home",
+    "t": "Copper boiler",
+    "g": "copper wash boiler laundry brick fire lid"
+  },
+  {
+    "file": "washstand.js",
+    "c": "home",
+    "t": "Washstand",
+    "g": "washstand basin jug ewer bedroom marble towel rail"
+  },
+  {
+    "file": "charpai.js",
+    "c": "home",
+    "t": "Charpai",
+    "g": "charpai rope bed woven frame south asia daybed"
   }
 ]
