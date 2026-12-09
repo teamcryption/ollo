@@ -14152,5 +14152,317 @@
     "c": "vehicle",
     "t": "Knuckle boom crane truck",
     "g": "knuckle boom loader crane truck fold unfold"
+  },
+  {
+    "file": "asphaltpaver.js",
+    "c": "construction",
+    "t": "Asphalt paver",
+    "g": "asphalt paver screed road surfacing hopper extend"
+  },
+  {
+    "file": "weighbridge.js",
+    "c": "logistics",
+    "t": "Weighbridge",
+    "g": "weighbridge truck scale weigh deck tonnes"
+  },
+  {
+    "file": "ballasttamper.js",
+    "c": "railway",
+    "t": "Ballast tamper",
+    "g": "ballast tamper track tamping tines railway maintenance"
+  },
+  {
+    "file": "fellerbuncher.js",
+    "c": "forestry",
+    "t": "Feller buncher",
+    "g": "feller buncher tree felling head grab tilt"
+  },
+  {
+    "file": "logforwarder.js",
+    "c": "forestry",
+    "t": "Log forwarder",
+    "g": "log forwarder crane grapple load bunk timber"
+  },
+  {
+    "file": "potatoharvester.js",
+    "c": "farm",
+    "t": "Potato harvester",
+    "g": "potato harvester elevator web spout crop"
+  },
+  {
+    "file": "lensometer.js",
+    "c": "optician",
+    "t": "Lensmeter",
+    "g": "lensmeter lensometer optician lens power measure"
+  },
+  {
+    "file": "bookscanner.js",
+    "c": "library",
+    "t": "Book scanner",
+    "g": "book scanner cradle platen camera digitise"
+  },
+  {
+    "file": "tapelibrary.js",
+    "c": "technology",
+    "t": "Tape library",
+    "g": "tape library robot picker cartridge slots backup"
+  },
+  {
+    "file": "ringsizer.js",
+    "c": "jewellery",
+    "t": "Ring sizer",
+    "g": "ring sizer mandrel jeweller rings size"
+  },
+  {
+    "file": "rollingmill.js",
+    "c": "jewellery",
+    "t": "Rolling mill",
+    "g": "rolling mill jeweller rollers metal strip gap"
+  },
+  {
+    "file": "temperingmachine.js",
+    "c": "chocolatier",
+    "t": "Chocolate temperer",
+    "g": "chocolate tempering machine bowl pour chocolatier"
+  },
+  {
+    "file": "enrober.js",
+    "c": "chocolatier",
+    "t": "Chocolate enrober",
+    "g": "chocolate enrober conveyor curtain coat bars"
+  },
+  {
+    "file": "humancannon.js",
+    "c": "circus",
+    "t": "Circus cannon",
+    "g": "circus cannon barrel elevate launch performer"
+  },
+  {
+    "file": "hollanderbeater.js",
+    "c": "papermaker",
+    "t": "Hollander beater",
+    "g": "hollander beater paper pulp tub roll"
+  },
+  {
+    "file": "padprinter.js",
+    "c": "manufacturing",
+    "t": "Pad printer",
+    "g": "pad printer silicone pad ink cliche stamp"
+  },
+  {
+    "file": "foilstamper.js",
+    "c": "design",
+    "t": "Hot foil stamper",
+    "g": "hot foil stamping press card plate"
+  },
+  {
+    "file": "foldingmachine.js",
+    "c": "office",
+    "t": "Paper folder",
+    "g": "paper folding machine letter fold rollers"
+  },
+  {
+    "file": "envelopeinserter.js",
+    "c": "office",
+    "t": "Envelope inserter",
+    "g": "envelope inserter mailing stations stuff seal"
+  },
+  {
+    "file": "vacuumformer.js",
+    "c": "manufacturing",
+    "t": "Vacuum former",
+    "g": "vacuum former heater platen plastic sheet mould"
+  },
+  {
+    "file": "injectionmoulder.js",
+    "c": "manufacturing",
+    "t": "Injection moulder",
+    "g": "injection moulding machine mould open eject part"
+  },
+  {
+    "file": "lasercutter.js",
+    "c": "manufacturing",
+    "t": "Laser cutter",
+    "g": "laser cutter engraver lid head bed"
+  },
+  {
+    "file": "waterjet.js",
+    "c": "manufacturing",
+    "t": "Waterjet cutter",
+    "g": "waterjet cutter gantry tank nozzle"
+  },
+  {
+    "file": "dhow.js",
+    "c": "marine",
+    "t": "Dhow",
+    "g": "dhow lateen sail boat wind trade"
+  },
+  {
+    "file": "fireboat.js",
+    "c": "marine",
+    "t": "Fireboat",
+    "g": "fireboat water cannons spray harbour"
+  },
+  {
+    "file": "icebreaker.js",
+    "c": "marine",
+    "t": "Icebreaker",
+    "g": "icebreaker ship bow ice break polar"
+  },
+  {
+    "file": "bathyscaphe.js",
+    "c": "marine",
+    "t": "Bathyscaphe",
+    "g": "bathyscaphe deep sea dive float gondola"
+  },
+  {
+    "file": "egggrader.js",
+    "c": "farm",
+    "t": "Egg grader",
+    "g": "egg grader sorting rollers lanes size"
+  },
+  {
+    "file": "hoppicker.js",
+    "c": "farm",
+    "t": "Hop picker",
+    "g": "hop picking machine bines hooks drum"
+  },
+  {
+    "file": "vineyardtractor.js",
+    "c": "farm",
+    "t": "Straddle tractor",
+    "g": "vineyard straddle tractor high clearance vine row"
+  },
+  {
+    "file": "kegwasher.js",
+    "c": "brewing",
+    "t": "Keg washer",
+    "g": "keg washer cleaning heads brewery kegs"
+  },
+  {
+    "file": "proofingcabinet.js",
+    "c": "bakery",
+    "t": "Proofing cabinet",
+    "g": "proofing cabinet dough trays rise bakery"
+  },
+  {
+    "file": "deckoven.js",
+    "c": "bakery",
+    "t": "Deck oven",
+    "g": "bakery deck oven stacked decks peel loaves"
+  },
+  {
+    "file": "spiralmixer.js",
+    "c": "bakery",
+    "t": "Spiral mixer",
+    "g": "spiral dough mixer bowl hook head tilt"
+  },
+  {
+    "file": "kebabgrill.js",
+    "c": "food",
+    "t": "Doner grill",
+    "g": "doner kebab vertical rotisserie grill burners"
+  },
+  {
+    "file": "tandoor.js",
+    "c": "food",
+    "t": "Tandoor",
+    "g": "tandoor clay oven naan skewers"
+  },
+  {
+    "file": "cidermill.js",
+    "c": "farm",
+    "t": "Apple scratter",
+    "g": "apple scratter cider mill hopper crank press"
+  },
+  {
+    "file": "roadmarker.js",
+    "c": "construction",
+    "t": "Line marking machine",
+    "g": "road line marking machine paint stripe pedestrian"
+  },
+  {
+    "file": "conecrusher.js",
+    "c": "mining",
+    "t": "Cone crusher",
+    "g": "cone crusher mantle bowl rock aggregate"
+  },
+  {
+    "file": "spiderlift.js",
+    "c": "construction",
+    "t": "Spider lift",
+    "g": "spider lift tracked boom outriggers basket"
+  },
+  {
+    "file": "mastclimber.js",
+    "c": "construction",
+    "t": "Mast climbing platform",
+    "g": "mast climbing work platform facade mast"
+  },
+  {
+    "file": "plasterer.js",
+    "c": "construction",
+    "t": "Plaster sprayer",
+    "g": "plaster spray machine hopper hose gun"
+  },
+  {
+    "file": "floorgrinder.js",
+    "c": "construction",
+    "t": "Floor grinder",
+    "g": "floor grinder concrete heads polish"
+  },
+  {
+    "file": "fueltruck.js",
+    "c": "airport",
+    "t": "Aircraft refueller",
+    "g": "aircraft refueller fuel truck hose reel boom"
+  },
+  {
+    "file": "followme.js",
+    "c": "airport",
+    "t": "Follow-me car",
+    "g": "follow me car airport light bar sign"
+  },
+  {
+    "file": "groundpower.js",
+    "c": "airport",
+    "t": "Ground power unit",
+    "g": "ground power unit gpu cable aircraft"
+  },
+  {
+    "file": "airportbus.js",
+    "c": "airport",
+    "t": "Apron bus",
+    "g": "apron bus airport wide doors low floor"
+  },
+  {
+    "file": "runwaysweeper.js",
+    "c": "airport",
+    "t": "Runway sweeper",
+    "g": "runway sweeper airport brush broom truck"
+  },
+  {
+    "file": "radomes.js",
+    "c": "weather",
+    "t": "Weather radar dome",
+    "g": "weather radar radome tower dish rotate"
+  },
+  {
+    "file": "milkingcarousel.js",
+    "c": "farm",
+    "t": "Rotary milking parlour",
+    "g": "rotary milking parlour carousel stalls cows"
+  },
+  {
+    "file": "oasthouse.js",
+    "c": "farm",
+    "t": "Oast house",
+    "g": "oast house kiln roundel cowl hops drying"
+  },
+  {
+    "file": "sugarcane.js",
+    "c": "farm",
+    "t": "Cane crusher",
+    "g": "sugarcane crusher three roller mill juice"
   }
 ]
