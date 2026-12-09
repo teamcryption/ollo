@@ -15898,5 +15898,263 @@
     "c": "home",
     "t": "Charpai",
     "g": "charpai rope bed woven frame south asia daybed"
+  },
+  {
+    "file": "parabolicmic.js",
+    "c": "media",
+    "t": "Parabolic microphone",
+    "g": "parabolic microphone dish sound recording nature"
+  },
+  {
+    "file": "nocturnal.js",
+    "c": "science",
+    "t": "Nocturnal",
+    "g": "nocturnal star dial night time navigation instrument brass"
+  },
+  {
+    "file": "muralquadrant.js",
+    "c": "science",
+    "t": "Mural quadrant",
+    "g": "mural quadrant astronomy wall arc sight observatory history"
+  },
+  {
+    "file": "taffraillog.js",
+    "c": "marine",
+    "t": "Taffrail log",
+    "g": "taffrail log ship speed rotator line dial navigation"
+  },
+  {
+    "file": "dipcircle.js",
+    "c": "science",
+    "t": "Dip circle",
+    "g": "dip circle magnetic inclination needle compass instrument"
+  },
+  {
+    "file": "takoyakipan.js",
+    "c": "kitchen",
+    "t": "Takoyaki pan",
+    "g": "takoyaki japanese cast iron pan batter balls street food"
+  },
+  {
+    "file": "cezve.js",
+    "c": "kitchen",
+    "t": "Cezve",
+    "g": "cezve ibrik turkish coffee pot long handle brass"
+  },
+  {
+    "file": "dumplingpress.js",
+    "c": "kitchen",
+    "t": "Dumpling press",
+    "g": "dumpling gyoza empanada mould fold press dough"
+  },
+  {
+    "file": "torchio.js",
+    "c": "kitchen",
+    "t": "Bigolaro press",
+    "g": "bigolaro torchio pasta press screw bigoli italy bench clamp"
+  },
+  {
+    "file": "jamonero.js",
+    "c": "food",
+    "t": "Ham stand",
+    "g": "jamonero ham holder spain cured ham clamp carving board"
+  },
+  {
+    "file": "dallah.js",
+    "c": "kitchen",
+    "t": "Dallah pot",
+    "g": "dallah arabic coffee pot brass beak spout hospitality"
+  },
+  {
+    "file": "coconutscraper.js",
+    "c": "kitchen",
+    "t": "Coconut scraper",
+    "g": "coconut scraper grater stool serrated blade kerala south asia"
+  },
+  {
+    "file": "chimneyhotpot.js",
+    "c": "kitchen",
+    "t": "Chimney hot pot",
+    "g": "hot pot firepot chimney charcoal brass mongolian beijing"
+  },
+  {
+    "file": "phinfilter.js",
+    "c": "kitchen",
+    "t": "Phin filter",
+    "g": "phin filter vietnamese coffee drip metal cup"
+  },
+  {
+    "file": "creamwhipper.js",
+    "c": "kitchen",
+    "t": "Cream whipper",
+    "g": "cream whipper siphon charger nozzle dessert cafe"
+  },
+  {
+    "file": "leverespresso.js",
+    "c": "kitchen",
+    "t": "Lever espresso",
+    "g": "lever espresso machine piston cafe barista group head"
+  },
+  {
+    "file": "clickerpress.js",
+    "c": "craft",
+    "t": "Clicker press",
+    "g": "clicker press leather die cutting swing arm"
+  },
+  {
+    "file": "strapcutter.js",
+    "c": "craft",
+    "t": "Strap cutter",
+    "g": "strap cutter draw gauge leather belt blade wooden bar"
+  },
+  {
+    "file": "leathersplitter.js",
+    "c": "craft",
+    "t": "Leather splitter",
+    "g": "leather splitter skiver bell blade roller thickness"
+  },
+  {
+    "file": "burnisher.js",
+    "c": "craft",
+    "t": "Edge burnisher",
+    "g": "edge burnisher leather slicker spindle grooved wheel"
+  },
+  {
+    "file": "patchermachine.js",
+    "c": "craft",
+    "t": "Patcher machine",
+    "g": "patcher cobbler sewing machine post arm shoe repair treadle"
+  },
+  {
+    "file": "shavinghorse.js",
+    "c": "wood",
+    "t": "Shaving horse",
+    "g": "shaving horse bodger green wood clamp bench drawknife"
+  },
+  {
+    "file": "markinggauge.js",
+    "c": "wood",
+    "t": "Marking gauge",
+    "g": "marking gauge mortise woodwork fence beam pin"
+  },
+  {
+    "file": "sawvise.js",
+    "c": "wood",
+    "t": "Saw vise",
+    "g": "saw vise saw sharpening jaws file clamp bench"
+  },
+  {
+    "file": "englishwheel.js",
+    "c": "smithing",
+    "t": "English wheel",
+    "g": "english wheel wheeling machine sheet metal panel frame"
+  },
+  {
+    "file": "beadroller.js",
+    "c": "smithing",
+    "t": "Bead roller",
+    "g": "bead roller sheet metal rolling dies crank swage"
+  },
+  {
+    "file": "forgeblower.js",
+    "c": "smithing",
+    "t": "Forge blower",
+    "g": "forge blower hand crank fan blacksmith tuyere coal"
+  },
+  {
+    "file": "shrinker.js",
+    "c": "smithing",
+    "t": "Shrinker stretcher",
+    "g": "shrinker stretcher sheet metal jaws foot pedal stand"
+  },
+  {
+    "file": "lapidarysaw.js",
+    "c": "craft",
+    "t": "Lapidary saw",
+    "g": "lapidary saw rock slab diamond blade oil vise"
+  },
+  {
+    "file": "charkha.js",
+    "c": "textile",
+    "t": "Box charkha",
+    "g": "charkha box spinning wheel cotton india folding"
+  },
+  {
+    "file": "pleater.js",
+    "c": "textile",
+    "t": "Smocking pleater",
+    "g": "smocking pleater rollers needles fabric crank"
+  },
+  {
+    "file": "disccutter.js",
+    "c": "craft",
+    "t": "Disc cutter",
+    "g": "disc cutter jewellery punch sheet metal blank"
+  },
+  {
+    "file": "engravingvise.js",
+    "c": "craft",
+    "t": "Engraving vise",
+    "g": "engraving ball vise jeweller graver rotating block"
+  },
+  {
+    "file": "broadfork.js",
+    "c": "garden",
+    "t": "Broadfork",
+    "g": "broadfork grelinette garden tines soil loosening"
+  },
+  {
+    "file": "tilttoptable.js",
+    "c": "home",
+    "t": "Tilt-top table",
+    "g": "tilt top table tripod pedestal snap top"
+  },
+  {
+    "file": "tansu.js",
+    "c": "home",
+    "t": "Step tansu",
+    "g": "tansu step chest staircase cabinet japan drawers"
+  },
+  {
+    "file": "kakelugn.js",
+    "c": "home",
+    "t": "Tile stove",
+    "g": "tile stove kakelugn masonry heater ceramic sweden"
+  },
+  {
+    "file": "hoosiercabinet.js",
+    "c": "home",
+    "t": "Hoosier cabinet",
+    "g": "hoosier cabinet kitchen flour sifter bin roll door"
+  },
+  {
+    "file": "takraw.js",
+    "c": "sports",
+    "t": "Takraw ball",
+    "g": "sepak takraw rattan woven ball kick"
+  },
+  {
+    "file": "korfball.js",
+    "c": "sports",
+    "t": "Korfball post",
+    "g": "korfball basket post wicker"
+  },
+  {
+    "file": "crampon.js",
+    "c": "outdoors",
+    "t": "Crampon",
+    "g": "ice mountaineering spikes boot strap"
+  },
+  {
+    "file": "lovetester.js",
+    "c": "circus",
+    "t": "Love tester",
+    "g": "fairground arcade grip meter"
+  },
+  {
+    "file": "turbotrainer.js",
+    "c": "sports",
+    "t": "Turbo trainer",
+    "g": "cycling indoor resistance roller bike"
   }
 ]
