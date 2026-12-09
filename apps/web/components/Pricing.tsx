@@ -1,6 +1,7 @@
 'use client';
 // Pay-once pricing from Figma (landing v1 › "Section · Pricing", Design System › "Price Card" and
-// "Pricing Banner"): Free / Pro / Lifetime cards with a plan token (heart in Light, Bold, Fill),
+// "Pricing Banner"): Free / Pro / Lifetime cards with a plan token from the library (sprout in Light,
+// rocket in Bold, crown in Fill: starting out, shipping, the top plan),
 // "was" + launch pills, and a Batch pass: one tiny ollo icon per weekly batch.
 // Used by the landing page, the pricing page (#subscribe) and onboarding step 3.
 import { useState, type ReactNode } from 'react';
@@ -28,7 +29,7 @@ const CARDS: Card[] = [
   {
     id: 'free',
     audience: 'For trying ollo in a real project.',
-    token: ['heart', 'light'],
+    token: ['sprout', 'light'],
     price: '$0',
     unit: 'forever',
     batches: { label: 'Not included', caption: 'Weekly batches come with Pro and Lifetime.', lit: 0, tone: 'none' },
@@ -44,7 +45,7 @@ const CARDS: Card[] = [
   {
     id: 'pro',
     audience: 'For designers, developers and freelancers.',
-    token: ['heart', 'bold'],
+    token: ['rocket', 'bold'],
     price: `$${PRICE.pro.now}`,
     unit: '/once',
     batches: {
@@ -53,7 +54,7 @@ const CARDS: Card[] = [
       lit: PRO_BATCHES,
       tone: 'soft',
     },
-    cta: 'Get Pro',
+    cta: CHECKOUT_OPEN ? 'Get Pro' : 'Join the Pro waitlist',
     points: [
       ['Everything in Free', true],
       ['Bold, Fill and Duotone styles', true],
@@ -67,11 +68,11 @@ const CARDS: Card[] = [
   {
     id: 'lifetime',
     audience: 'For founders, studios and teams who build for years.',
-    token: ['heart', 'fill'],
+    token: ['crown', 'fill'],
     price: `$${PRICE.lifetime.now}`,
     unit: '/once',
     batches: { label: '∞  Forever', caption: 'Every weekly batch of new icons and illustrations, every year, at no extra cost.', lit: STRIP_SLOTS, tone: 'strong' },
-    cta: 'Get Lifetime',
+    cta: CHECKOUT_OPEN ? 'Get Lifetime' : 'Join the Lifetime waitlist',
     points: [
       ['Everything in Pro', true],
       ['Up to 5 people', true],
@@ -83,10 +84,11 @@ const CARDS: Card[] = [
 ];
 
 function useStripIcons() {
-  return useLibraryIcons([...STRIP.map((n) => [n, 'regular'] as [string, 'regular']), ['heart', 'light'], ['heart', 'bold'], ['heart', 'fill']]);
+  return useLibraryIcons([...STRIP.map((n) => [n, 'regular'] as [string, 'regular']), ...CARDS.map((c) => c.token)]);
 }
 
-export type PlanAction = { label?: string; onClick: () => void; current?: boolean };
+/** `current`: the visitor's plan ("Your plan"); `included`: a lower plan their plan already covers. */
+export type PlanAction = { label?: string; onClick: () => void; current?: boolean; included?: boolean };
 
 export function PriceCards({ actions, only }: { actions: Record<Plan, PlanAction>; only?: Plan }) {
   const svgs = useStripIcons();
@@ -126,10 +128,10 @@ export function PriceCards({ actions, only }: { actions: Record<Plan, PlanAction
             <button
               className={`btn btn-lg btn-block ${c.id === 'free' ? 'btn-outline' : 'btn-primary'}`}
               onClick={a.onClick}
-              disabled={a.current}
+              disabled={a.current || a.included}
             >
-              {!a.current && <UiIcon name="arrow-up-right" size={18} />}
-              {a.current ? 'Your plan' : <Roll text={a.label ?? c.cta} />}
+              {a.current || a.included ? <UiIcon name="check" size={18} /> : <UiIcon name="arrow-up-right" size={18} />}
+              {a.current ? 'Your plan' : a.included ? 'Included in your plan' : <Roll text={a.label ?? c.cta} />}
             </button>
             <ul className="pc-points">
               {c.points.map(([t, ok]) => (

@@ -93,6 +93,8 @@ function titleOf(r: Routed): string {
 
 // Free plan: Light and Regular. Bold, Fill and Duotone are Pro (marked in the style chips).
 const PRO_STYLES = new Set<IconStyle>(['bold', 'fill', 'duotone']);
+// Icon motion pops outlines in and draws lines on, so it only exists for the line styles.
+const STILL_STYLES = new Set<IconStyle>(['fill', 'duotone']);
 
 const TILE_ICON: Record<TileSize, number> = { S: 24, M: 32, L: 40 };
 const PAGE = 36; // fallback before the grid has measured itself
@@ -394,6 +396,9 @@ export function Library({ initial = '/' }: { initial?: string }) {
   // SVGs only for the icons on screen; their chunk files load on demand.
   // Style of the SVGs currently in `svgs`. A style switch keeps the old drawings on screen until the
   // new ones arrive (no skeleton flash), then replaces them in one go.
+  useEffect(() => {
+    if (animated && STILL_STYLES.has(style)) setStyle('regular');
+  }, [animated, style]);
   const svgStyle = useRef(style);
   // The `visible` list whose SVGs have been answered (gates the next page).
   const [drawnFor, setDrawnFor] = useState<IconEntry[] | null>(null);
@@ -505,13 +510,16 @@ export function Library({ initial = '/' }: { initial?: string }) {
 
   // The toggle names where it takes you: "Animated" on the static grid, "Flat icons" on the
   // animated grid. The switch itself is on (blue) while animated icons show, off for flat icons.
+  // Fill and Duotone have no motion: the switch is off and disabled while one of them is picked.
+  const noMotion = !animated && STILL_STYLES.has(style);
   const animatedSwitch = (
     <button
       className="switch"
       role="switch"
       aria-checked={animated}
+      disabled={noMotion}
       onClick={() => navigate(libraryPath('icons', !animated))}
-      title={animated ? 'Back to flat (static) icons' : 'Show animated icons'}
+      title={noMotion ? 'Animated icons come in Light, Regular and Bold' : animated ? 'Back to flat (static) icons' : 'Show animated icons'}
     >
       <span className="track" aria-hidden="true">
         <span className="thumb" />
@@ -699,7 +707,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
             as="h1"
             actions={{
               free: { onClick: () => navigate('/icons'), current: acct?.plan === 'free' },
-              pro: { onClick: () => navigate(acct ? '/checkout?plan=pro' : '/signup'), current: acct?.plan === 'pro' || acct?.plan === 'lifetime' },
+              pro: { onClick: () => navigate(acct ? '/checkout?plan=pro' : '/signup'), current: acct?.plan === 'pro', included: acct?.plan === 'lifetime' },
               lifetime: { onClick: () => navigate(acct ? '/checkout?plan=lifetime' : '/signup'), current: acct?.plan === 'lifetime' },
             }}
           />

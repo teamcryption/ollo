@@ -28,13 +28,18 @@ export const viewport: Viewport = {
 };
 
 // Sets data-theme before first paint: ?theme= in the URL, else the saved choice, else the OS setting.
-const themeScript = `try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('ollo-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
+// Also hides the landing's batch bar for 7 days after it was closed (BAR_HIDE_KEY in components/Landing.tsx).
+const themeScript = `try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('ollo-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}try{if(Date.now()-(+localStorage.getItem('ollo-bar-closed')||0)<6048e5)document.documentElement.dataset.barHidden=''}catch(e){}`;
+// After a deploy, a page opened earlier may ask for script files that no longer exist (ChunkLoadError).
+// Reload once to pick up the new build; the timestamp guard stops a reload loop if something else is wrong.
+const reloadOnStaleScript = `(function(){function stale(e){var s=e&&e.target,r=e&&e.reason,m=String(e&&(e.message||r&&(r.name+' '+r.message)||r||''));var gone=s&&s.tagName==='SCRIPT'&&s.src&&s.src.indexOf('/_next/static/')>-1;if(!gone&&!/ChunkLoadError|Loading chunk|Failed to load chunk/.test(m))return;try{var k='ollo-reloaded',t=+sessionStorage.getItem(k)||0;if(Date.now()-t<30000)return;sessionStorage.setItem(k,String(Date.now()))}catch(_){}location.reload()}addEventListener('error',stale,true);addEventListener('unhandledrejection',stale)})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${bricolage.variable} ${figtree.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: reloadOnStaleScript }} />
       </head>
       <body>{children}</body>
     </html>

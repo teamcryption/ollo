@@ -128,6 +128,7 @@ function StyleChips({ s }: { s: IllState }) {
       {(['stroke', 'fill', 'duotone'] as IllType[]).map((t) => (
         <button key={t} role="radio" aria-checked={s.type === t} className="chip" onClick={() => s.setType(t)}>
           {t[0].toUpperCase() + t.slice(1)}
+          {t !== 'stroke' && <span className="badge-pro">PRO</span>}
         </button>
       ))}
     </div>

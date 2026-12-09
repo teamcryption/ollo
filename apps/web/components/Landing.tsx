@@ -66,7 +66,8 @@ export function Landing(p: Props) {
       ? { onClick: () => navigate('/icons'), current: a?.plan === 'free' }
       : {
           onClick: () => navigate(a ? `/checkout?plan=${id}` : '/signup'),
-          current: a?.plan === id || (id === 'pro' && a?.plan === 'lifetime'),
+          current: a?.plan === id,
+          included: id === 'pro' && a?.plan === 'lifetime',
         };
 
   const root = useRef<HTMLDivElement>(null);
@@ -78,6 +79,7 @@ export function Landing(p: Props) {
 
   return (
     <div className="landing" ref={root}>
+      <div className="lp-bar-wrap">
       <a className="lp-bar" href="/icons">
         {latest > 0 && <span className="badge-new">BATCH {latest}</span>}
         {phone ? (
@@ -93,6 +95,10 @@ export function Landing(p: Props) {
           <UiIcon name="chevron-right" size={16} />
         </span>
       </a>
+      <button type="button" className="lp-bar-close" aria-label="Hide this announcement for 7 days" onClick={hideBar}>
+        <UiIcon name="close" size={16} />
+      </button>
+      </div>
 
       <nav className="lp-nav" aria-label="Main">
         <a href="/" className="logo-link" aria-label="ollo home">
@@ -449,13 +455,23 @@ function Animated({ svg, spec, size = 40, colour = '#171729' }: { svg?: string; 
 }
 
 /** Illustration shown in the page theme; picks one that has the asked type. */
+/** Closing the batch bar hides it for 7 days; app/layout.tsx applies this before first paint. */
+export const BAR_HIDE_KEY = 'ollo-bar-closed';
+function hideBar() {
+  try {
+    localStorage.setItem(BAR_HIDE_KEY, String(Date.now()));
+  } catch {}
+  document.documentElement.dataset.barHidden = '';
+}
+
 function useShowcaseIllustrations(list: Illustration[] | null, n: number) {
   return useMemo(() => {
     if (!list?.length) return [] as Illustration[];
     const seen = new Set<string>();
     const out: Illustration[] = [];
+    // Free ones only: everyone, signed out too, gets their drawings and live figures (Pro ones would stay blank).
     // Newest first, so every new batch shows up on the landing page; one per category for variety.
-    const newest = [...list].sort((x, y) => (y.a ?? -1) - (x.a ?? -1));
+    const newest = list.filter((i) => i.f).sort((x, y) => (y.a ?? -1) - (x.a ?? -1));
     for (const it of newest) {
       if (seen.has(it.c)) continue;
       seen.add(it.c);
@@ -824,7 +840,7 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
 
 function MotionSection({ svgs, illustrations, phone }: { svgs: Record<string, string>; illustrations: Illustration[] | null; phone: boolean }) {
   const motion = useMotion();
-  const live = useMemo(() => (illustrations ?? []).filter((i) => i.live), [illustrations]);
+  const live = useMemo(() => (illustrations ?? []).filter((i) => i.live && i.f), [illustrations]);
   if (phone)
     return (
       <section className="lp-section lp-motion lp-pstack force-dark" id="animated">

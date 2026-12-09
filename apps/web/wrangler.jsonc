@@ -11,8 +11,9 @@
     "directory": "./out",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // the Worker answers the API and the pages that carry data (worker/pages.ts); other files are static
-    "run_worker_first": ["/api/*", "/", "/icons", "/icons/*", "/illustrations", "/illustrations/*"]
+    // the Worker answers the API and the pages that carry data (worker/pages.ts); other files are static.
+    // /_next/static goes through it too, only to set its cache headers (worker/index.ts).
+    "run_worker_first": ["/api/*", "/", "/icons", "/icons/*", "/illustrations", "/illustrations/*", "/_next/static/*"]
   },
   "d1_databases": [
     {

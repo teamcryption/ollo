@@ -891,8 +891,8 @@ function SetupPlan() {
   const buy = (plan: PaidPlan) => navigate(`/checkout?plan=${plan}`);
   const actions: Record<Plan, PlanAction> = {
     free: { label: 'Continue with Free', onClick: free },
-    pro: { label: 'Continue with Pro', onClick: () => buy('pro') },
-    lifetime: { label: 'Continue with Lifetime', onClick: () => buy('lifetime') },
+    pro: { label: CHECKOUT_OPEN ? 'Continue with Pro' : 'Join the Pro waitlist', onClick: () => buy('pro') },
+    lifetime: { label: CHECKOUT_OPEN ? 'Continue with Lifetime' : 'Join the Lifetime waitlist', onClick: () => buy('lifetime') },
   };
   return (
     <FlowLayout wide="pricing" right={<Skip />}>
