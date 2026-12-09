@@ -14860,5 +14860,77 @@
     "c": "craft",
     "t": "Pole lathe",
     "g": "pole lathe treadle springpole woodturning bodger"
+  },
+  {
+    "file": "thundersheet.js",
+    "c": "music",
+    "t": "Thunder sheet",
+    "g": "thunder sheet theatre sound effect metal"
+  },
+  {
+    "file": "cyrwheel.js",
+    "c": "sports",
+    "t": "Cyr wheel",
+    "g": "cyr wheel circus ring acrobatics hoop"
+  },
+  {
+    "file": "mailcatcher.js",
+    "c": "transport",
+    "t": "Mail bag catcher",
+    "g": "railway mail crane catcher bag post trackside"
+  },
+  {
+    "file": "lampwork.js",
+    "c": "craft",
+    "t": "Lampworking torch",
+    "g": "lampwork torch glass bead mandrel bench"
+  },
+  {
+    "file": "soxhlet.js",
+    "c": "lab",
+    "t": "Soxhlet extractor",
+    "g": "soxhlet extractor condenser flask siphon chemistry"
+  },
+  {
+    "file": "ionthruster.js",
+    "c": "space",
+    "t": "Ion thruster",
+    "g": "ion thruster grid engine spacecraft propulsion beam"
+  },
+  {
+    "file": "mochipounder.js",
+    "c": "food",
+    "t": "Mochi pounder",
+    "g": "mochi usu kine mallet rice cake pounding"
+  },
+  {
+    "file": "samovar.js",
+    "c": "food",
+    "t": "Samovar",
+    "g": "samovar urn tea teapot tap chimney"
+  },
+  {
+    "file": "sockmachine.js",
+    "c": "craft",
+    "t": "Sock knitting machine",
+    "g": "circular sock knitting machine crank cylinder yarn"
+  },
+  {
+    "file": "hatstretcher.js",
+    "c": "craft",
+    "t": "Hat stretcher",
+    "g": "hat stretcher milliner wooden screw expand"
+  },
+  {
+    "file": "sewingbird.js",
+    "c": "craft",
+    "t": "Sewing bird",
+    "g": "sewing bird clamp table bird beak fabric holder"
+  },
+  {
+    "file": "sadironstove.js",
+    "c": "appliance",
+    "t": "Sad iron stove",
+    "g": "sad iron heater stove flat irons laundry"
   }
 ]
