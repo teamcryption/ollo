@@ -19966,5 +19966,71 @@
     "c": "craft",
     "t": "Laser welder",
     "g": "laser welder jewellery chamber microscope eyepieces bench"
+  },
+  {
+    "file": "profilograph.js",
+    "c": "construction",
+    "t": "Profilograph",
+    "g": "road profilograph pavement smoothness wheels frame recorder"
+  },
+  {
+    "file": "railtongs.js",
+    "c": "railway",
+    "t": "Rail tongs",
+    "g": "rail tongs two-man carrying track gang lifting"
+  },
+  {
+    "file": "railgrinder.js",
+    "c": "railway",
+    "t": "Rail grinder",
+    "g": "rail grinder weld profile track grinding stone"
+  },
+  {
+    "file": "stakingset.js",
+    "c": "tools",
+    "t": "Staking set",
+    "g": "staking set watchmaker stakes punches die plate frame"
+  },
+  {
+    "file": "timegrapher.js",
+    "c": "technology",
+    "t": "Timegrapher",
+    "g": "timegrapher watch timing machine microphone stand trace screen"
+  },
+  {
+    "file": "mainspringwinder.js",
+    "c": "tools",
+    "t": "Mainspring winder",
+    "g": "mainspring winder clock spring crank barrel arbor bench"
+  },
+  {
+    "file": "poisingtool.js",
+    "c": "tools",
+    "t": "Poising tool",
+    "g": "poising tool balance wheel jaws jewels watchmaker"
+  },
+  {
+    "file": "jacottool.js",
+    "c": "tools",
+    "t": "Jacot tool",
+    "g": "jacot tool pivot burnisher bow runner watchmaker"
+  },
+  {
+    "file": "depthingtool.js",
+    "c": "tools",
+    "t": "Depthing tool",
+    "g": "depthing tool watchmaker wheels pinion mesh screw centres"
+  },
+  {
+    "file": "watchcleaningmachine.js",
+    "c": "tools",
+    "t": "Watch cleaning machine",
+    "g": "watch cleaning machine jars basket motor rinse carousel"
+  },
+  {
+    "file": "towerclock.js",
+    "c": "tools",
+    "t": "Turret clock movement",
+    "g": "turret clock movement flatbed frame gears escapement pendulum leading off"
   }
 ]
