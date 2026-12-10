@@ -26,7 +26,8 @@ export function readRoute(): Route {
   if (typeof location === 'undefined') return { path: '/', params: new URLSearchParams() };
   if (hashMode()) {
     const h = location.hash.slice(1);
-    const u = new URL(h.startsWith('/') ? h : (legacyHash(h) ?? '/icons'), 'https://ollo.local');
+    // "#home" opens the landing here (these single-file pages start on the library at "/").
+    const u = new URL(h === 'home' ? '/home' : h.startsWith('/') ? h : (legacyHash(h) ?? '/icons'), 'https://ollo.local');
     return { path: trim(u.pathname), params: u.searchParams };
   }
   return { path: trim(location.pathname), params: new URLSearchParams(location.search) };

@@ -67,6 +67,8 @@ function routeOf(path: string): Routed {
     const o = typeof window === 'undefined' ? undefined : (window as unknown as { __OLLO__?: { preview?: boolean; figma?: boolean } }).__OLLO__;
     return o?.preview || o?.figma ? r : { ...r, view: 'home' };
   }
+  // The preview page and the plugin open on the library at "/", so the landing also answers at /home.
+  if (a === 'home' && seg.length === 1) return { ...r, view: 'home' };
   if (a === 'pricing' && seg.length === 1) return { ...r, view: 'subscribe' };
   if (a === 'icons' && seg.length <= 2) {
     if (b === 'animated') return { ...r, animated: true };
@@ -699,8 +701,8 @@ export function Library({ initial = '/' }: { initial?: string }) {
             as="h1"
             actions={{
               free: { onClick: () => navigate('/icons'), current: acct?.plan === 'free' },
-              pro: { onClick: () => navigate(acct ? '/checkout?plan=pro' : '/signup'), current: acct?.plan === 'pro' || acct?.plan === 'lifetime' },
-              lifetime: { onClick: () => navigate(acct ? '/checkout?plan=lifetime' : '/signup'), current: acct?.plan === 'lifetime' },
+              pro: { onClick: (s) => navigate(acct ? `/checkout?plan=pro&seats=${s}` : '/signup'), current: acct?.plan === 'pro' || acct?.plan === 'lifetime' },
+              lifetime: { onClick: (s) => navigate(acct ? `/checkout?plan=lifetime&seats=${s}` : '/signup'), current: acct?.plan === 'lifetime' },
             }}
           />
         </main>

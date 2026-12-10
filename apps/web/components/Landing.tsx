@@ -65,7 +65,7 @@ export function Landing(p: Props) {
     id === 'free'
       ? { onClick: () => navigate('/icons'), current: a?.plan === 'free' }
       : {
-          onClick: () => navigate(a ? `/checkout?plan=${id}` : '/signup'),
+          onClick: (seats) => navigate(a ? `/checkout?plan=${id}&seats=${seats}` : '/signup'),
           current: a?.plan === id || (id === 'pro' && a?.plan === 'lifetime'),
         };
 
@@ -78,22 +78,6 @@ export function Landing(p: Props) {
 
   return (
     <div className="landing" ref={root}>
-      <a className="lp-bar" href="/icons">
-        {latest > 0 && <span className="badge-new">BATCH {latest}</span>}
-        {phone ? (
-          <span className="lp-bar-short">{latestCount ? `${fmt(latestCount)} new icons this week` : `${fmt(icons)} icons in the library`}</span>
-        ) : (
-          <span>
-            {latestCount ? `${fmt(latestCount)} new icons this week. ` : ''}
-            {fmt(icons)} icons and {fmt(ills)} illustrations in the library now.
-          </span>
-        )}
-        <span className="lp-bar-link">
-          {!phone && 'See what’s new '}
-          <UiIcon name="chevron-right" size={16} />
-        </span>
-      </a>
-
       <nav className="lp-nav" aria-label="Main">
         <a href="/" className="logo-link" aria-label="ollo home">
           <Logo />
@@ -102,9 +86,7 @@ export function Landing(p: Props) {
           {[
             ['Icons', 'icons'],
             ['Illustrations', 'illustrations'],
-            ['Animated', 'animated'],
-            ['Figma plugin', 'figma-plugin'],
-            ['Developers', 'developers'],
+            ['Figma plugin', 'anywhere'],
             ['Pricing', 'pricing'],
             ['FAQ', 'faq'],
           ].map(([l, id]) => (
@@ -151,8 +133,7 @@ export function Landing(p: Props) {
           {[
             ['Icons', 'icons'],
             ['Illustrations', 'illustrations'],
-            ['Animated', 'animated'],
-            ['Figma plugin', 'figma-plugin'],
+            ['Figma plugin', 'anywhere'],
             ['Pricing', 'pricing'],
             ['FAQ', 'faq'],
           ].map(([l, id]) => (
@@ -181,31 +162,6 @@ export function Landing(p: Props) {
 
       <Hero icons={icons} ills={ills} onSearch={p.onSearch} phone={phone} />
       <Showcase phone={phone} svgs={allSvgs} theme={p.theme} illustrations={p.illustrations} icons={icons} ills={ills} onToast={p.onToast} />
-
-      <section className="lp-stats" aria-label="The library in numbers">
-        {(phone
-          ? [
-              [fmt(icons), 'icons'],
-              [fmt(ills), 'illustrations'],
-              ['5', 'icon styles'],
-              ['Weekly', 'new batches'],
-            ]
-          : [
-              [fmt(icons), 'icons, drawn from scratch'],
-              [fmt(ills), 'isometric illustrations'],
-              ['5', 'icon styles, one system'],
-              ['3', 'illustration types'],
-              ['Weekly', 'new batches, free updates'],
-            ]
-        ).map(([n, l], i) => (
-          <div key={l} className="rv" data-reveal="" style={{ ['--i' as string]: i }}>
-            <b>
-              <CountUp value={n} />
-            </b>
-            <span>{l}</span>
-          </div>
-        ))}
-      </section>
 
       {!phone && (
       <section className="lp-works" aria-label="Works with">
@@ -244,13 +200,10 @@ export function Landing(p: Props) {
 
       <IconsSection phone={phone} svgs={allSvgs} icons={icons} />
       <IllustrationsSection phone={phone} illustrations={p.illustrations} industries={p.industries} theme={p.theme} ills={ills} />
-      <MotionSection phone={phone} svgs={allSvgs} illustrations={p.illustrations} />
-      <PluginSection phone={phone} svgs={allSvgs} icons={icons} />
-      {!phone && <DevelopersSection svgs={allSvgs} />}
-      {!phone && <HowSection icons={icons} ills={ills} />}
+      <AnywhereSection phone={phone} svgs={allSvgs} icons={icons} />
 
       <div className="lp-section is-surface">
-        <PricingBlock id="pricing" actions={{ free: plan('free'), pro: plan('pro'), lifetime: plan('lifetime') }} />
+        <PricingBlock id="pricing" compare={false} actions={{ free: plan('free'), pro: plan('pro'), lifetime: plan('lifetime') }} />
       </div>
 
       <Faq phone={phone} />
@@ -408,21 +361,13 @@ function Hero({ icons, ills, onSearch, phone }: { icons: number; ills: number; o
           ))}
         </div>
       </form>
-      <div className="lp-try rv" data-reveal="" style={{ ['--i' as string]: 6 }}>
-        <span>Try</span>
-        {['home', 'payment', 'empty state', 'onboarding', 'analytics', 'notification', 'dark mode'].map((t) => (
-          <button key={t} className="chip" onClick={() => onSearch(t, mode)}>
-            {t}
-          </button>
-        ))}
-      </div>
       <div className="lp-ctas rv" data-reveal="" style={{ ['--i' as string]: 7 }}>
         <a className="btn btn-primary btn-lg btn-shine" href="/icons">
           <UiIcon name="arrow-up-right" size={18} />
           <Roll text={`Browse ${fmt(Math.floor(icons / 1000) * 1000)}+ free icons`} />
         </a>
         <a className="btn btn-outline btn-lg" href="/" onClick={(e) => (e.preventDefault(), toSection('pricing'))}>
-          <Roll text="See plans · pay once from $49" />
+          <Roll text="See pricing" />
         </a>
       </div>
       <div className="rv" data-reveal="" style={{ ['--i' as string]: 8 }}>
@@ -506,7 +451,7 @@ function Showcase({
   };
   return (
     <section className="lp-showcase" aria-label="What’s in ollo">
-      <div className="lp-bento">
+      <div className="lp-bento is-lean">
         <div className="lp-card lp-icons-card rv" data-reveal="">
           <div className="lp-card-head">
             <span>
@@ -582,67 +527,6 @@ function Showcase({
           </div>
         </div>
 
-        {!phone && (
-        <div className="lp-card lp-anim-card rv" data-reveal="" style={{ ['--i' as string]: 2 }}>
-          <div className="lp-card-head">
-            <span>
-              <b>Animated icons</b>
-              Pop-in, draw-on, wiggle and pulse on every icon
-            </span>
-          </div>
-          <div className="lp-anim-row">
-            {['bell', 'heart', 'search'].map((n) => (
-              <span key={n} className="lp-tile is-static">
-                <Animated svg={svgs[`${n}:regular`]} spec={motion?.[n]} size={36} colour={theme === 'dark' ? '#F4F4F5' : '#171729'} />
-              </span>
-            ))}
-          </div>
-          <div className="lp-formats">
-            <span>Export</span>
-            {['LOTTIE', '.LOTTIE', 'GIF', 'SVG'].map((f) => (
-              <span key={f} className="badge-neutral">
-                {f}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        )}
-        {!phone && (
-        <div className="lp-card lp-figma-card rv" data-reveal="" style={{ ['--i' as string]: 3 }}>
-          <div className="lp-figma-text">
-            <span className="icon-chip">
-              <FigmaMark />
-            </span>
-            <b>Figma plugin</b>
-            <p>Insert any icon as a real component with every style as a variant.</p>
-            <a className="btn btn-outline btn-sm" href="/connect-figma">
-              <FigmaMark size={16} />
-              Get the plugin
-            </a>
-          </div>
-          <div className="lp-figma-canvas" aria-hidden="true">
-            <div className="lp-set">
-              <span className="lp-set-name">❖ home</span>
-              <div className="lp-set-box">
-                {STYLES.map(([s, l]) => (
-                  <span key={s}>
-                    <LibIcon svg={svgs[`home:${s}`]} />
-                    {l}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="lp-props">
-              <b>home</b>
-              <span>Style</span>
-              <span className="lp-fake-select">
-                Regular <UiIcon name="chevron-down" size={14} />
-              </span>
-            </div>
-          </div>
-        </div>
-        )}
       </div>
     </section>
   );
@@ -754,13 +638,6 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
             );
           })}
         </div>
-        <div className="lp-industries rv" data-reveal="">
-          {[...industries].sort((x, y) => y.count - x.count).slice(0, 8).map((c) => (
-            <a key={c.id} className="chip" href="/illustrations">
-              {c.title}
-            </a>
-          ))}
-        </div>
         <a className="btn btn-primary btn-lg btn-block" href="/illustrations">
           <UiIcon name="arrow-up-right" size={18} />
           <Roll text={`Browse ${fmt(ills)} illustrations`} />
@@ -807,13 +684,6 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
           </a>
         ))}
       </div>
-      <div className="lp-industries rv" data-reveal="">
-        {[...industries].sort((x, y) => y.count - x.count).slice(0, 16).map((c) => (
-          <a key={c.id} className="chip" href="/illustrations">
-            {c.title}
-          </a>
-        ))}
-      </div>
       <a className="btn btn-primary btn-lg" href="/illustrations">
         <UiIcon name="arrow-up-right" size={18} />
         <Roll text={`Browse ${fmt(ills)} illustrations`} />
@@ -822,111 +692,9 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
   );
 }
 
-function MotionSection({ svgs, illustrations, phone }: { svgs: Record<string, string>; illustrations: Illustration[] | null; phone: boolean }) {
-  const motion = useMotion();
-  const live = useMemo(() => (illustrations ?? []).filter((i) => i.live), [illustrations]);
-  if (phone)
-    return (
-      <section className="lp-section lp-motion lp-pstack force-dark" id="animated">
-        <Head eyebrow="MOTION" title="Icons that move. Illustrations that react." sub="Hover, follow the pointer or scroll. Export Lottie, .lottie or GIF." />
-        {(
-          [
-            [
-              'play',
-              'Animated icons',
-              'Pop-in, draw-on, wiggle and pulse.',
-              <span key="a" className="lp-mrow-tile">
-                <Animated svg={svgs['bell:regular']} spec={motion?.bell} size={28} colour="#171729" />
-              </span>,
-            ],
-            [
-              'sparkle',
-              'Interactive illustrations',
-              'Figures that follow the pointer.',
-              live[2] ? <LiveIllustration key="i" name={live[2].n} mode="interactive" style="stroke" theme="dark" colour={null} tags={false} /> : null,
-            ],
-            [
-              'layers',
-              'Scroll illustrations',
-              'Scenes that play as you scroll.',
-              live[7] ? <LiveIllustration key="s" name={live[7].n} mode="scroll" style="stroke" theme="dark" colour={null} tags={false} /> : null,
-            ],
-          ] as [UiIconName, string, string, ReactNode][]
-        ).map(([ic, t, d, visual], i) => (
-          <div key={t} className="lp-mrow rv" data-reveal="" style={{ ['--i' as string]: i }}>
-            <span className="lp-mrow-visual">{visual}</span>
-            <span className="lp-mrow-text">
-              <b>
-                <UiIcon name={ic} size={18} />
-                {t}
-              </b>
-              <span>{d}</span>
-            </span>
-          </div>
-        ))}
-      </section>
-    );
-  const cards: [UiIconName, string, string, ReactNode, string | null][] = [
-    [
-      'play',
-      'Animated icons',
-      'Every icon can pop in, draw on, wiggle or pulse. Export Lottie, .lottie, GIF or animated SVG.',
-      <div key="a" className="lp-motion-icons">
-        {['bell', 'heart'].map((n) => (
-          <span key={n} className="lp-tile is-static">
-            <Animated svg={svgs[`${n}:regular`]} spec={motion?.[n]} size={32} colour="#171729" />
-          </span>
-        ))}
-      </div>,
-      null,
-    ],
-    [
-      'sparkle',
-      'Interactive illustrations',
-      'Live figures that follow the pointer: a vault dial turns, a parcel lifts, a chart redraws.',
-      live[2] ? <LiveIllustration key="i" name={live[2].n} mode="interactive" style="stroke" theme="dark" colour={null} tags={false} /> : null,
-      'LIVE',
-    ],
-    [
-      'layers',
-      'Scroll illustrations',
-      'Scenes that play as visitors scroll and rewind on the way up. Nothing pinned, nothing hijacked.',
-      live[7] ? <LiveIllustration key="s" name={live[7].n} mode="scroll" style="stroke" theme="dark" colour={null} tags={false} /> : null,
-      'SCROLL',
-    ],
-  ];
-  return (
-    <section className="lp-section lp-motion force-dark" id="animated">
-      <Head
-        center
-        eyebrow="MOTION"
-        title="Icons that move. Illustrations that react."
-        sub="Motion is built into the library, not added later. Hover, follow the pointer or scroll, with exports for every tool."
-      />
-      <div className="lp-motion-cards">
-        {cards.map(([ic, t, d, visual, tag], i) => (
-          <div key={t} className="lp-motion-card rv" data-reveal="" style={{ ['--i' as string]: i }}>
-            <div className="lp-motion-visual">
-              {visual}
-              {tag && <span className="badge-new lp-ill-tag">{tag}</span>}
-            </div>
-            <b>
-              <UiIcon name={ic} size={20} />
-              {t}
-            </b>
-            <p>{d}</p>
-          </div>
-        ))}
-      </div>
-      <a className="btn btn-outline btn-lg" href="/icons/animated">
-        <UiIcon name="arrow-up-right" size={18} />
-        <Roll text="See motion in the library" />
-      </a>
-    </section>
-  );
-}
 
-function PluginSection({ svgs, icons, phone }: { svgs: Record<string, string>; icons: number; phone: boolean }) {
+/** "Use it where you design and build" (Figma landing v3): the Figma plugin and code, side by side. */
+function AnywhereSection({ svgs, icons, phone }: { svgs: Record<string, string>; icons: number; phone: boolean }) {
   // A little demo loop: a tile gets "inserted" every 1.8 s and the toast names it.
   const [ref, inView] = useInView<HTMLDivElement>();
   const [pick, setPick] = useState(2);
@@ -937,12 +705,12 @@ function PluginSection({ svgs, icons, phone }: { svgs: Record<string, string>; i
   }, [inView]);
   if (phone)
     return (
-      <section className="lp-section lp-split lp-pstack lp-pplugin" id="figma-plugin">
-        <Head eyebrow="FIGMA PLUGIN" title="Drop components, not pictures." sub="Click an icon and it lands on your canvas as a component, with every style as a variant." />
+      <section className="lp-section lp-split lp-pstack lp-pplugin" id="anywhere">
+        <Head eyebrow="WORKS WHERE YOU DO" title="Use it where you design and build." sub="Real components in Figma, or the same icons as code." />
         <ul className="lp-ppoints" role="list">
           {[
-            ['Every style is a variant', 'Swap Regular for Fill in the properties panel.'],
-            ['Named for search', 'Assets search finds every icon by name.'],
+            ['Figma plugin', 'Every icon lands as a component, with every style as a variant.'],
+            ['SVG today, React next', 'Copy clean SVG from any tile; a React package is on the way.'],
           ].map(([t, d], i) => (
             <li key={t} className="rv" data-reveal="" style={{ ['--i' as string]: i }}>
               <UiIcon name="check" size={18} />
@@ -957,11 +725,23 @@ function PluginSection({ svgs, icons, phone }: { svgs: Record<string, string>; i
           <FigmaMark size={18} />
           <Roll text="Get the Figma plugin" />
         </a>
+        <a className="btn btn-outline btn-lg btn-block" href="/icons">
+          <UiIcon name="arrow-up-right" size={18} />
+          <Roll text="Copy SVG from the library" />
+        </a>
       </section>
     );
   return (
-    <section className="lp-section lp-split is-reverse" id="figma-plugin">
-      <div className="lp-plugin rv" data-reveal="" ref={ref} aria-hidden="true">
+    <section className="lp-section lp-anywhere" id="anywhere">
+      <Head
+        center
+        eyebrow="WORKS WHERE YOU DO"
+        title="Use it where you design and build."
+        sub="Drop real components into Figma with every style as a variant, or ship the same icons as code."
+      />
+      <div className="lp-anywhere-cards">
+      <div className="lp-anywhere-card rv" data-reveal="">
+      <div className="lp-plugin" ref={ref} aria-hidden="true">
         <div className="lp-plugin-head">
           <FigmaMark />
           <b>ollo</b>
@@ -1006,26 +786,26 @@ function PluginSection({ svgs, icons, phone }: { svgs: Record<string, string>; i
           </span>
         </div>
       </div>
-      <div className="lp-copy">
-        <Head
-          eyebrow="FIGMA PLUGIN"
-          title="Drop components, not pictures."
-          sub="The whole library inside Figma. Click an icon and it lands on your canvas as a component, named after the icon, with every style as a variant."
-        />
-        <Points
-          items={[
-            ['Every style is a variant', 'Swap Regular for Fill in the properties panel. No re-inserting.'],
-            ['Named for search', 'Layers and components carry the icon name, so Assets search just works.'],
-            ['Free styles without signing in', 'Sign in once with your browser to unlock Pro styles and illustrations.'],
-          ]}
-        />
-        <div className="lp-inline">
-          <a className="btn btn-primary btn-lg" href="/connect-figma">
-            <FigmaMark size={18} />
-            <Roll text="Get the Figma plugin" />
-          </a>
-          <span>Free on Figma Community</span>
+        <div className="lp-anywhere-text">
+          <b>Figma plugin</b>
+          <p>Search the whole library inside Figma. Every icon lands as a component, named for search, with Light, Regular, Bold, Fill and Duotone as variants.</p>
         </div>
+        <a className="btn btn-primary btn-lg" href="/connect-figma">
+          <FigmaMark size={18} />
+          <Roll text="Get the Figma plugin" />
+        </a>
+      </div>
+      <div className="lp-anywhere-card rv" data-reveal="" style={{ ['--i' as string]: 1 }}>
+        <CodeCard svgs={svgs} />
+        <div className="lp-anywhere-text">
+          <b>SVG today, React next</b>
+          <p>Copy clean SVG from any tile, recoloured and resized first. A React package with size, colour and style props is on the way.</p>
+        </div>
+        <a className="btn btn-outline btn-lg" href="/icons">
+          <UiIcon name="arrow-up-right" size={18} />
+          <Roll text="Copy SVG from the library" />
+        </a>
+      </div>
       </div>
     </section>
   );
@@ -1068,24 +848,10 @@ const CODE: [string, string][][] = [
   [['}', 't']],
 ];
 
-function DevelopersSection({ svgs }: { svgs: Record<string, string> }) {
+/** The dark code card (React / SVG / CDN tabs, sample code, rendered icons). */
+function CodeCard({ svgs }: { svgs: Record<string, string> }) {
   const [tab, setTab] = useState('React');
   return (
-    <section className="lp-section lp-split is-surface" id="developers">
-      <div className="lp-copy">
-        <Head
-          eyebrow="DEVELOPERS"
-          title="Ship icons as code."
-          sub="Copy clean SVG from any tile today. A React package with size, colour and style props is coming next."
-        />
-        <Points
-          items={[
-            ['Copy SVG', 'Clean, optimised markup named after the icon, in currentColor.'],
-            ['Recolour and resize first', 'Pick the colour and size before you copy; strokes stay crisp at 16 to 32 px.'],
-            ['React package, coming soon', 'One component per icon with size, colour and style props.'],
-          ]}
-        />
-      </div>
       <div className="lp-code force-dark rv" data-reveal="">
         <div className="lp-code-tabs">
           {['React', 'SVG', 'CDN'].map((t) => (
@@ -1109,37 +875,9 @@ function DevelopersSection({ svgs }: { svgs: Record<string, string> }) {
           <LibIcon svg={svgs['bell:duotone']} className="is-brand" />
         </div>
       </div>
-    </section>
   );
 }
 
-function HowSection({ icons, ills }: { icons: number; ills: number }) {
-  return (
-    <section className="lp-section" id="how">
-      <Head center eyebrow="HOW IT WORKS" title="From search to shipped in three clicks." />
-      <div className="lp-steps">
-        {(
-          [
-            ['01', 'search', 'Find', `Search ${fmt(icons)} icons and ${fmt(ills)} illustrations by name, tag or industry. Typos and plurals are fine.`],
-            ['02', 'palette', 'Customise', 'Pick a style, colour and size, light or dark. Duotone tints follow your colour.'],
-            ['03', 'download', 'Ship', 'Copy SVG, download PNG, Lottie, .lottie or GIF, or insert into Figma.'],
-          ] as [string, UiIconName, string, string][]
-        ).map(([n, ic, t, d], i) => (
-          <div key={n} className="lp-step rv" data-reveal="" style={{ ['--i' as string]: i }}>
-            <div className="lp-step-head">
-              <span className="icon-chip">
-                <UiIcon name={ic} size={20} />
-              </span>
-              <code>{n}</code>
-            </div>
-            <b>{t}</b>
-            <p>{d}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 const QA: [string, string][] = [
   ['Can I use ollo in commercial projects?', 'Yes. Every plan includes a commercial licence for your own and client work. Free asks for a small attribution; Pro and Lifetime don’t.'],
@@ -1177,7 +915,7 @@ function Faq({ phone }: { phone: boolean }) {
         <Head eyebrow="FAQ" title="Questions, answered." sub="Something else? Write to us and a real person replies within a day." />
       </div>
       <div className="lp-faq-list">
-        {QA.map(([q, ans], i) => (
+        {QA.filter((_, i) => i !== 3 && i !== 5).map(([q, ans], i) => (
           <div key={q} className={`lp-qa rv${open === i ? ' is-open' : ''}`} data-reveal="" style={{ ['--i' as string]: i }}>
             <button aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
               <span>{q}</span>

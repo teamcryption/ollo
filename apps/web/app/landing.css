@@ -260,6 +260,11 @@ button.lp-tile:hover { background: var(--color-bg-muted); border-color: var(--co
 .pc-amount { font: 700 40px/48px var(--font-heading); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
 .pc-unit { font-size: 14px; color: var(--color-text-tertiary); }
 .pc-pills { position: relative; margin-top: -12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+/* seat picker (Figma Price Card: 1 / 5 / 15 seats, Custom) */
+.pc-per { position: relative; margin: -14px 0 0; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+.pc-seats { position: relative; display: flex; width: 100%; gap: 2px; padding: 3px; border-radius: var(--radius-sm); }
+.pc-seats .seg { flex: 1; min-width: 0; height: 28px; padding: 0 4px; font-size: 12px; }
+.pc-seats.is-static .seg { justify-content: flex-start; padding: 0 10px; cursor: default; }
 .pc-was, .pc-launch { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--radius-full); font-weight: 500; font-size: 13px; }
 .pc-was { background: var(--color-bg-subtle); border: 1px solid var(--color-border-subtle); color: var(--color-text-tertiary); text-decoration: line-through; }
 .pc-launch { background: var(--color-brand-primary-subtle); color: var(--color-text-brand); }
@@ -387,3 +392,13 @@ button.lp-tile:hover { background: var(--color-bg-muted); border-color: var(--co
   .compare-v2 { display: none; }
   .trust-row { flex-direction: column; align-items: center; }
 }
+
+/* ---------- Landing v3 (Figma 361:12820): lean showcase + "Use it where you design and build" ---------- */
+@media (min-width: 1024px) { .lp-bento.is-lean { grid-template-areas: 'icons ill'; grid-template-columns: 1fr 400px; } }
+.lp-anywhere-cards { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lp-anywhere-card { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; min-width: 0; padding: 24px; border-radius: var(--radius-xl); background: var(--color-bg-surface); border: 1px solid var(--color-border-subtle); }
+.lp-anywhere-card > .lp-plugin, .lp-anywhere-card > .lp-code { width: 100%; flex: 1; }
+.lp-anywhere-text { display: flex; flex-direction: column; gap: 6px; }
+.lp-anywhere-text b { font: 600 16px/24px var(--font-heading); color: var(--color-text-primary); }
+.lp-anywhere-text p { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+@media (max-width: 1023.98px) { .lp-anywhere-cards { grid-template-columns: 1fr; } }

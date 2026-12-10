@@ -17,6 +17,11 @@ import {
   onAuthNotice,
   PLAN_NAME,
   PRICE,
+  SEAT_PRICE,
+  SEATS,
+  asSeats,
+  billed,
+  type Seats,
   proBatchesEnd,
   useAccount,
   useAuthReady,
@@ -883,21 +888,23 @@ function SetupUse() {
 
 const money = (n: number) => `$${n.toFixed(2)}`;
 const planParam = (): PaidPlan => (hashParam('plan') === 'lifetime' ? 'lifetime' : 'pro');
+const seatsParam = (): Seats => asSeats(hashParam('seats'));
+const seatText = (s: Seats) => (s === 1 ? '1 seat' : `${s} seats`);
 
-/** Plan step: the three pay-once cards; on phones, tabs show one card at a time. */
+/** Plan step: the three seat-based cards; on phones, tabs show one card at a time. */
 function SetupPlan() {
   const [tab, setTab] = useState<Plan>('pro');
   const free = () => (account.finishOnboarding(), go('library'));
-  const buy = (plan: PaidPlan) => navigate(`/checkout?plan=${plan}`);
+  const buy = (plan: PaidPlan, seats: Seats) => navigate(`/checkout?plan=${plan}&seats=${seats}`);
   const actions: Record<Plan, PlanAction> = {
     free: { label: 'Continue with Free', onClick: free },
-    pro: { label: 'Continue with Pro', onClick: () => buy('pro') },
-    lifetime: { label: 'Continue with Lifetime', onClick: () => buy('lifetime') },
+    pro: { label: 'Continue with Pro', onClick: (s) => buy('pro', s) },
+    lifetime: { label: 'Continue with Lifetime', onClick: (s) => buy('lifetime', s) },
   };
   return (
     <FlowLayout wide="pricing" right={<Skip />}>
       <Steps step={3} />
-      <Heading title="Choose your plan" sub="Pay once and keep it forever. No subscription, no renewals. You can upgrade to Lifetime any time." />
+      <Heading title="Choose your plan" sub="Start free. Pro renews yearly, Lifetime is paid once. Pick 1, 5 or 15 seats; you can upgrade any time." />
       <div className="mode-switch is-full only-phone" role="tablist" aria-label="Plan">
         {(['free', 'pro', 'lifetime'] as Plan[]).map((p) => (
           <button key={p} role="tab" aria-selected={tab === p} className="seg seg-md" onClick={() => setTab(p)}>
@@ -928,14 +935,15 @@ function SetupPlan() {
 function Checkout(p: Props) {
   const a = useAccount();
   const [plan, setPlan] = useState<PaidPlan>(planParam);
+  const [seats, setSeats] = useState<Seats>(seatsParam);
   const [method, setMethod] = useState<'card' | 'paypal' | 'apple'>('card');
   const [receipt, setReceipt] = useState(true);
   const [promo, setPromo] = useState('');
   const [paying, setPaying] = useState(false);
   const [joined, setJoined] = useState(false);
   const upgrade = a?.plan === 'pro' && plan === 'lifetime';
-  const list = upgrade ? PRICE.lifetime.now : PRICE[plan].was;
-  const discount = upgrade ? PRICE.pro.now : PRICE[plan].was - PRICE[plan].now;
+  const list = upgrade ? SEAT_PRICE.lifetime[seats].now : SEAT_PRICE[plan][seats].was;
+  const discount = upgrade ? SEAT_PRICE.pro[seats].now : SEAT_PRICE[plan][seats].was - SEAT_PRICE[plan][seats].now;
   const due = list - discount;
   const owned = a?.plan === plan || a?.plan === 'lifetime';
   const pay = (e: React.FormEvent) => {
@@ -970,7 +978,7 @@ function Checkout(p: Props) {
     >
       <form className="checkout" onSubmit={pay}>
         <div className="checkout-main">
-          <Heading title="Checkout" sub="Upgrade your ollo account. Pay once, keep it forever. No subscription." />
+          <Heading title="Checkout" sub="Upgrade your ollo account. Pro renews yearly; Lifetime is paid once and kept forever." />
           <section className="card">
             <h2 className="card-title">Account</h2>
             {a ? (
@@ -1063,7 +1071,7 @@ function Checkout(p: Props) {
                     : `Join the ${PLAN_NAME[plan]} waitlist`
                 : paying
                   ? 'Processing…'
-                  : `Pay ${money(due)} once`}
+                  : `Pay ${money(due)} ${billed(plan)}`}
           </button>
           {CHECKOUT_OPEN && (
             <p className="form-note">
@@ -1083,24 +1091,31 @@ function Checkout(p: Props) {
                 <span className="product-name">
                   ollo {PLAN_NAME[plan]} <span className="badge-pro">{plan === 'lifetime' ? 'LIFETIME' : 'PRO'}</span>
                 </span>
-                <span>{plan === 'lifetime' ? 'One-time payment · every weekly batch, forever' : 'One-time payment · 3 months of new batches'}</span>
+                <span>{plan === 'lifetime' ? `One-time payment · ${seatText(seats)} · every weekly batch, forever` : `Billed yearly · ${seatText(seats)} · the next 12 weekly batches`}</span>
               </span>
             </div>
             <div className="mode-switch is-full" role="radiogroup" aria-label="Plan">
               {(['pro', 'lifetime'] as PaidPlan[]).map((id) => (
                 <button type="button" key={id} role="radio" aria-checked={plan === id} aria-selected={plan === id} className="seg seg-md" onClick={() => setPlan(id)}>
-                  {PLAN_NAME[id]} · ${PRICE[id].now}
+                  {PLAN_NAME[id]} · ${SEAT_PRICE[id][seats].now}
+                </button>
+              ))}
+            </div>
+            <div className="mode-switch is-full" role="radiogroup" aria-label="Seats">
+              {SEATS.map((n) => (
+                <button type="button" key={n} role="radio" aria-checked={seats === n} aria-selected={seats === n} className="seg seg-md" onClick={() => setSeats(n)}>
+                  {seatText(n)}
                 </button>
               ))}
             </div>
             <hr />
             <dl className="lines">
               <div>
-                <dt>{upgrade ? 'Lifetime' : `${PLAN_NAME[plan]}, one-time`}</dt>
+                <dt>{upgrade ? `Lifetime, ${seatText(seats)}` : `${PLAN_NAME[plan]}, ${seatText(seats)}, ${plan === 'pro' ? 'per year' : 'one-time'}`}</dt>
                 <dd>{money(list)}</dd>
               </div>
               <div>
-                <dt>{upgrade ? 'Pro you already own' : `Launch offer, ${offPercent(plan)}% off`}</dt>
+                <dt>{upgrade ? 'Pro you already own' : `Launch offer, ${offPercent(plan, seats)}% off`}</dt>
                 <dd className="is-brand">−{money(discount)}</dd>
               </div>
               <div>
@@ -1115,8 +1130,8 @@ function Checkout(p: Props) {
             </div>
             <p className="form-note">
               {plan === 'lifetime'
-                ? 'No subscription. Every weekly batch is included, forever.'
-                : `No subscription. New weekly batches included until ${longDate(proBatchesEnd().toISOString().slice(0, 10))}. Upgrade to Lifetime any time for the difference.`}
+                ? 'Paid once. Every weekly batch is included, forever.'
+                : `Renews yearly. New weekly batches included until ${longDate(proBatchesEnd().toISOString().slice(0, 10))}. Upgrade to Lifetime any time.`}
             </p>
             <div className="promo-row">
               <Field label="Promo code" placeholder="Enter code" value={promo} onChange={(e) => setPromo(e.target.value)} />
@@ -1129,7 +1144,7 @@ function Checkout(p: Props) {
             <span className="eyebrow is-muted">INCLUDED IN {plan === 'lifetime' ? 'LIFETIME' : 'PRO'}</span>
             <ul className="plan-points">
               {(plan === 'lifetime'
-                ? ['Everything in Pro', 'Up to 5 people', 'Every new icon and illustration, forever', 'Early access to new styles and packs']
+                ? ['Everything in Pro', `Licence for ${seatText(seats)}`, 'Every new icon and illustration, forever', 'Early access to new styles and packs']
                 : ['Bold, Fill and Duotone icon styles', 'Animated icons: Lottie, .lottie and GIF', 'Every illustration type, still or animated', 'Figma components with every variant', 'Commercial licence']
               ).map((x) => (
                 <li key={x}>
@@ -1273,20 +1288,20 @@ function AccountBilling(p: Props) {
               </Tile>
               <div className="plan-row-text">
                 <span className="plan-row-name">
-                  {paid ? `${PLAN_NAME[a.plan]} · one-time` : 'Free'}
+                  {paid ? `${PLAN_NAME[a.plan]} · ${a.plan === 'pro' ? 'yearly' : 'one-time'}` : 'Free'}
                   <span className={paid ? 'badge-pro' : 'badge-neutral'}>{PLAN_NAME[a.plan].toUpperCase()}</span>
                 </span>
                 <span>
                   {a.plan === 'lifetime'
                     ? `Paid once${a.purchased ? ` on ${longDate(a.purchased)}` : ''}. Every style, animation and Figma variant, plus every weekly batch, forever.`
                     : a.plan === 'pro'
-                      ? `Paid once${a.purchased ? ` on ${longDate(a.purchased)}` : ''}. Every style, animation and Figma variant is yours to keep. New weekly batches included until ${a.batchesUntil ? longDate(a.batchesUntil) : 'month 3'}.`
+                      ? `Bought${a.purchased ? ` on ${longDate(a.purchased)}` : ''}, renews yearly. Every style, animation and Figma variant is yours to keep. New weekly batches included until ${a.batchesUntil ? longDate(a.batchesUntil) : 'month 3'}.`
                       : 'Light and Regular icons, some Stroke illustrations and the Figma plugin with Free styles.'}
                 </span>
               </div>
               <div className="plan-row-price">
                 <b>{paid ? `$${PRICE[a.plan as PaidPlan].now}` : '$0'}</b>
-                <span>{paid ? 'paid once' : 'forever'}</span>
+                <span>{paid ? (a.plan === 'pro' ? 'per year' : 'paid once') : 'forever'}</span>
               </div>
             </div>
             <div className="card-actions">

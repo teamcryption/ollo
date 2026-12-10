@@ -10,10 +10,10 @@
 //   invoice             read-only
 // The session is an HttpOnly cookie; no password, token or card detail is kept by this module.
 //
-// Pricing (Figma landing v1, "Pay once. Keep it forever."): no subscription.
-//   Free      $0
-//   Pro       $49 once (was $79): every style and type, plus the next 12 weekly batches (3 months)
-//   Lifetime  $99 once (was $149): everything in Pro, every weekly batch forever, up to 5 people
+// Pricing (Figma "Price Card", seat based): 1, 5 or 15 seats, more on request.
+//   Free      $0, one person
+//   Pro       $19 / $79 / $199 per year: every style and type, plus the next 12 weekly batches
+//   Lifetime  $99 / $349 / $799 once: everything in Pro, every weekly batch forever
 import { useEffect, useState } from 'react';
 import { clearAssetCache } from './data';
 import { legacyHash } from './router';
@@ -42,13 +42,24 @@ export type Account = {
 /** Every action resolves with a friendly error message, or none on success. */
 export type Result = { error?: string };
 
-/** USD, paid once. `was` is the price after the launch offer ends. */
-export const PRICE: Record<PaidPlan, { now: number; was: number }> = {
-  pro: { now: 49, was: 79 },
-  lifetime: { now: 99, was: 149 },
+/** Seats a paid plan is bought for (Figma "Price Card", Seats 1 / 5 / 15; more = talk to us). */
+export type Seats = 1 | 5 | 15;
+export const SEATS: Seats[] = [1, 5, 15];
+/** USD per plan and seat count. `was` is the price after the launch offer ends. Pro is billed
+ *  yearly, Lifetime is paid once. */
+export const SEAT_PRICE: Record<PaidPlan, Record<Seats, { now: number; was: number }>> = {
+  pro: { 1: { now: 19, was: 29 }, 5: { now: 79, was: 119 }, 15: { now: 199, was: 299 } },
+  lifetime: { 1: { now: 99, was: 149 }, 5: { now: 349, was: 529 }, 15: { now: 799, was: 1199 } },
 };
+/** One-seat prices (the default card state). */
+export const PRICE: Record<PaidPlan, { now: number; was: number }> = { pro: SEAT_PRICE.pro[1], lifetime: SEAT_PRICE.lifetime[1] };
+export const BILLING: Record<PaidPlan, 'year' | 'once'> = { pro: 'year', lifetime: 'once' };
+/** "per year" / "once", for checkout buttons and billing lines. */
+export const billed = (p: PaidPlan) => (BILLING[p] === 'year' ? 'per year' : 'once');
+export const asSeats = (v: unknown): Seats => (v === 5 || v === '5' ? 5 : v === 15 || v === '15' ? 15 : 1);
+export const perSeat = (p: PaidPlan, s: Seats) => SEAT_PRICE[p][s].now / s;
 export const PLAN_NAME: Record<Plan, string> = { free: 'Free', pro: 'Pro', lifetime: 'Lifetime' };
-export const offPercent = (p: PaidPlan) => Math.round((1 - PRICE[p].now / PRICE[p].was) * 100);
+export const offPercent = (p: PaidPlan, s: Seats = 1) => Math.round((1 - SEAT_PRICE[p][s].now / SEAT_PRICE[p][s].was) * 100);
 /** Pro includes this many weekly batches after purchase. */
 export const PRO_BATCHES = 12;
 
