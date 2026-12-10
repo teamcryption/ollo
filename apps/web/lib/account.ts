@@ -12,8 +12,8 @@
 //
 // Pricing (Figma "Price Card", seat based): 1, 5 or 15 seats, more on request.
 //   Free      $0, one person
-//   Pro       $19 / $79 / $199 per year: every style and type, plus the next 12 weekly batches
-//   Lifetime  $99 / $349 / $799 once: everything in Pro, every weekly batch forever
+//   Pro       $9 / $39 / $79 per year: every style and type, plus the next 12 weekly batches
+//   Lifetime  $39 / $149 / $349 once: everything in Pro, every weekly batch forever
 import { useEffect, useState } from 'react';
 import { clearAssetCache } from './data';
 import { legacyHash } from './router';
@@ -48,8 +48,8 @@ export const SEATS: Seats[] = [1, 5, 15];
 /** USD per plan and seat count. `was` is the price after the launch offer ends. Pro is billed
  *  yearly, Lifetime is paid once. */
 export const SEAT_PRICE: Record<PaidPlan, Record<Seats, { now: number; was: number }>> = {
-  pro: { 1: { now: 19, was: 29 }, 5: { now: 79, was: 119 }, 15: { now: 199, was: 299 } },
-  lifetime: { 1: { now: 99, was: 149 }, 5: { now: 349, was: 529 }, 15: { now: 799, was: 1199 } },
+  pro: { 1: { now: 9, was: 29 }, 5: { now: 39, was: 119 }, 15: { now: 79, was: 299 } },
+  lifetime: { 1: { now: 39, was: 149 }, 5: { now: 149, was: 529 }, 15: { now: 349, was: 1199 } },
 };
 /** One-seat prices (the default card state). */
 export const PRICE: Record<PaidPlan, { now: number; was: number }> = { pro: SEAT_PRICE.pro[1], lifetime: SEAT_PRICE.lifetime[1] };
