@@ -18226,5 +18226,41 @@
     "c": "marine",
     "t": "Fish ladder",
     "g": "fish ladder fish pass weir pools steps salmon river"
+  },
+  {
+    "file": "infusionpump.js",
+    "c": "medical",
+    "t": "Infusion pump",
+    "g": "infusion pump volumetric iv drip rate hospital pole clamp"
+  },
+  {
+    "file": "curinglight.js",
+    "c": "medical",
+    "t": "Curing light",
+    "g": "dental curing light blue led wand orange shield resin filling"
+  },
+  {
+    "file": "sodcutter.js",
+    "c": "garden",
+    "t": "Sod cutter",
+    "g": "sod cutter turf lifter blade petrol walk behind lawn strip"
+  },
+  {
+    "file": "soilblocker.js",
+    "c": "garden",
+    "t": "Soil blocker",
+    "g": "soil blocker seedling cubes compost plunger handle mould"
+  },
+  {
+    "file": "fruitpicker.js",
+    "c": "garden",
+    "t": "Fruit picker",
+    "g": "fruit picker pole basket claw apple orchard harvest"
+  },
+  {
+    "file": "vacuumseeder.js",
+    "c": "garden",
+    "t": "Vacuum seeder",
+    "g": "vacuum seeder plug tray needle bar nursery horticulture sowing"
   }
 ]
