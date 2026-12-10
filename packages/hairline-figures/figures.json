@@ -19300,5 +19300,233 @@
     "c": "office",
     "t": "Ledger posting machine",
     "g": "bank accounting carriage keyboard vintage"
+  },
+  {
+    "file": "kibble.js",
+    "c": "mining",
+    "t": "Ore kibble",
+    "g": "mine shaft bucket hoist ore rope"
+  },
+  {
+    "file": "arrastra.js",
+    "c": "mining",
+    "t": "Arrastra",
+    "g": "ore grinding pit drag stone mule sweep historic"
+  },
+  {
+    "file": "pitsaw.js",
+    "c": "forestry",
+    "t": "Pit saw",
+    "g": "two man rip saw log trestle sawyer"
+  },
+  {
+    "file": "marlinspike.js",
+    "c": "marine",
+    "t": "Marlinspike",
+    "g": "rope splicing spike sailor rigging"
+  },
+  {
+    "file": "potstill.js",
+    "c": "manufacturing",
+    "t": "Pot still",
+    "g": "copper whisky still swan neck distillery"
+  },
+  {
+    "file": "coolship.js",
+    "c": "manufacturing",
+    "t": "Coolship",
+    "g": "brewery shallow cooling vessel wort open fermentation"
+  },
+  {
+    "file": "spargearm.js",
+    "c": "manufacturing",
+    "t": "Sparge arm",
+    "g": "brewing rotating sprinkler mash tun rinse"
+  },
+  {
+    "file": "caulkingmallet.js",
+    "c": "tools",
+    "t": "Caulking mallet",
+    "g": "shipwright oakum seam hull wooden boat"
+  },
+  {
+    "file": "shipwrightadze.js",
+    "c": "tools",
+    "t": "Shipwright adze",
+    "g": "hull timber dressing blade curved handle"
+  },
+  {
+    "file": "sheerlegs.js",
+    "c": "construction",
+    "t": "Sheer legs",
+    "g": "a-frame lifting legs dockyard mast hoist tackle"
+  },
+  {
+    "file": "spiritsafe.js",
+    "c": "manufacturing",
+    "t": "Spirit safe",
+    "g": "distillery brass glass box cut spirit hydrometer"
+  },
+  {
+    "file": "debarker.js",
+    "c": "forestry",
+    "t": "Ring debarker",
+    "g": "sawmill bark removal rotor knives log"
+  },
+  {
+    "file": "firefinder.js",
+    "c": "forestry",
+    "t": "Fire finder",
+    "g": "fire lookout alidade map table sighting osborne"
+  },
+  {
+    "file": "burtonunion.js",
+    "c": "manufacturing",
+    "t": "Burton union",
+    "g": "brewery cask fermentation trough swan neck"
+  },
+  {
+    "file": "yorkshiresquare.js",
+    "c": "manufacturing",
+    "t": "Yorkshire square",
+    "g": "brewery fermenting vessel slate deck chamber"
+  },
+  {
+    "file": "hoppress.js",
+    "c": "agriculture",
+    "t": "Hop press",
+    "g": "hop pocket baling screw press kiln oast"
+  },
+  {
+    "file": "saladinbox.js",
+    "c": "manufacturing",
+    "t": "Saladin box",
+    "g": "malting germination box turners helical screws"
+  },
+  {
+    "file": "carboy.js",
+    "c": "manufacturing",
+    "t": "Carboy",
+    "g": "glass fermenting jug homebrew neck bung"
+  },
+  {
+    "file": "thumperkeg.js",
+    "c": "manufacturing",
+    "t": "Thumper keg",
+    "g": "doubler still keg vapour pipe distilling"
+  },
+  {
+    "file": "modulartransporter.js",
+    "c": "logistics",
+    "t": "Modular transporter",
+    "g": "self propelled heavy axle platform shipyard"
+  },
+  {
+    "file": "weldingpositioner.js",
+    "c": "manufacturing",
+    "t": "Welding positioner",
+    "g": "tilting turntable workpiece welding fixture"
+  },
+  {
+    "file": "spiralconcentrator.js",
+    "c": "mining",
+    "t": "Spiral concentrator",
+    "g": "mineral separation helical trough slurry"
+  },
+  {
+    "file": "shakingtable.js",
+    "c": "mining",
+    "t": "Wilfley table",
+    "g": "shaking table riffles ore concentration deck"
+  },
+  {
+    "file": "dehorner.js",
+    "c": "farm",
+    "t": "Dehorner",
+    "g": "cattle calf disbudding iron vet livestock heated tip"
+  },
+  {
+    "file": "elastrator.js",
+    "c": "farm",
+    "t": "Elastrator",
+    "g": "lamb ring pliers castration tail docking livestock"
+  },
+  {
+    "file": "pycnometer.js",
+    "c": "lab",
+    "t": "Pycnometer",
+    "g": "density bottle glass stopper capillary chemistry"
+  },
+  {
+    "file": "hooftester.js",
+    "c": "farm",
+    "t": "Hoof tester",
+    "g": "farrier pincers horse hoof sensitivity vet"
+  },
+  {
+    "file": "foundationmill.js",
+    "c": "agriculture",
+    "t": "Wax foundation mill",
+    "g": "beeswax sheet rollers honeycomb embosser apiary crank"
+  },
+  {
+    "file": "sheepcradle.js",
+    "c": "farm",
+    "t": "Sheep turnover cradle",
+    "g": "shearing crate livestock tilting frame"
+  },
+  {
+    "file": "horsestocks.js",
+    "c": "farm",
+    "t": "Horse stocks",
+    "g": "equine vet restraint frame rails stall"
+  },
+  {
+    "file": "toothfloat.js",
+    "c": "medical",
+    "t": "Horse tooth float",
+    "g": "equine dental rasp vet long handle"
+  },
+  {
+    "file": "dentureflask.js",
+    "c": "medical",
+    "t": "Denture flask",
+    "g": "dental lab brass flask clamp press acrylic"
+  },
+  {
+    "file": "prismbar.js",
+    "c": "health",
+    "t": "Prism bar",
+    "g": "optometry orthoptic prisms strabismus measuring bar"
+  },
+  {
+    "file": "makiwara.js",
+    "c": "sports",
+    "t": "Makiwara stand",
+    "g": "kyudo archery straw target stand japanese"
+  },
+  {
+    "file": "funduscamera.js",
+    "c": "health",
+    "t": "Fundus camera",
+    "g": "retina eye camera ophthalmology chinrest"
+  },
+  {
+    "file": "calfhutch.js",
+    "c": "farm",
+    "t": "Calf hutch",
+    "g": "dairy igloo pen fence shelter"
+  },
+  {
+    "file": "hogoiler.js",
+    "c": "farm",
+    "t": "Hog oiler",
+    "g": "pig rubbing post oil reservoir pasture"
+  },
+  {
+    "file": "woolpress.js",
+    "c": "farm",
+    "t": "Wool press",
+    "g": "fleece baler shearing shed ram box"
   }
 ]
