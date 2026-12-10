@@ -19600,5 +19600,113 @@
     "c": "sports",
     "t": "Arrow spine tester",
     "g": "archery shaft deflection weight dial"
+  },
+  {
+    "file": "landingtee.js",
+    "c": "air",
+    "t": "Landing tee",
+    "g": "landing tee wind tee airfield direction indicator"
+  },
+  {
+    "file": "sunvalve.js",
+    "c": "marine",
+    "t": "Sun valve",
+    "g": "sun valve daylight switch acetylene beacon lighthouse"
+  },
+  {
+    "file": "lifenet.js",
+    "c": "security",
+    "t": "Life net",
+    "g": "fire brigade life net jumping sheet rescue ring"
+  },
+  {
+    "file": "smokehelmet.js",
+    "c": "security",
+    "t": "Smoke helmet",
+    "g": "vintage smoke helmet firefighter hose bellows visor"
+  },
+  {
+    "file": "marshallingwands.js",
+    "c": "air",
+    "t": "Marshalling wands",
+    "g": "marshalling wands lit batons ramp aircraft guidance"
+  },
+  {
+    "file": "lightgun.js",
+    "c": "air",
+    "t": "Light gun",
+    "g": "atc signal light gun tower lamp red green white"
+  },
+  {
+    "file": "foggun.js",
+    "c": "marine",
+    "t": "Fog gun",
+    "g": "fog signal gun lighthouse cannon warning coast"
+  },
+  {
+    "file": "sectorlight.js",
+    "c": "marine",
+    "t": "Sector light",
+    "g": "sector light channel lantern red white green navigation"
+  },
+  {
+    "file": "wireadjuster.js",
+    "c": "railway",
+    "t": "Wire adjuster",
+    "g": "signal wire adjuster wheel lever tension signal box"
+  },
+  {
+    "file": "railtensor.js",
+    "c": "railway",
+    "t": "Rail tensor",
+    "g": "hydraulic rail tensor stressing clamps cwr track"
+  },
+  {
+    "file": "raillubricator.js",
+    "c": "railway",
+    "t": "Rail lubricator",
+    "g": "trackside rail lubricator flange grease pump curve"
+  },
+  {
+    "file": "drummixer.js",
+    "c": "construction",
+    "t": "Drum mixer",
+    "g": "asphalt drum mixer rotating drum burner plant"
+  },
+  {
+    "file": "spreaderbox.js",
+    "c": "construction",
+    "t": "Spreader box",
+    "g": "gravel spreader box aggregate road strike gate"
+  },
+  {
+    "file": "flapgate.js",
+    "c": "marine",
+    "t": "Flap gate",
+    "g": "tide flap gate outfall culvert hinged harbour"
+  },
+  {
+    "file": "accumulator.js",
+    "c": "marine",
+    "t": "Hydraulic accumulator",
+    "g": "hydraulic accumulator tower dock weighted ram victorian"
+  },
+  {
+    "file": "croppingframe.js",
+    "c": "textile",
+    "t": "Cropping frame",
+    "g": "cropping frame cloth shears nap carriage wool finishing historic"
+  },
+  {
+    "file": "perchingframe.js",
+    "c": "textile",
+    "t": "Perching frame",
+    "g": "perching frame cloth inspection rollers light board mill"
+  },
+  {
+    "file": "caseopener.js",
+    "c": "tools",
+    "t": "Case wrench",
+    "g": "case wrench watch back opener jaws adjustable watchmaker"
   }
 ]
