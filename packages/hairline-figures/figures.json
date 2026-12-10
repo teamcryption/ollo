@@ -19528,5 +19528,77 @@
     "c": "farm",
     "t": "Wool press",
     "g": "fleece baler shearing shed ram box"
+  },
+  {
+    "file": "veneerlathe.js",
+    "c": "forestry",
+    "t": "Veneer lathe",
+    "g": "rotary peeler log knife plywood sheet"
+  },
+  {
+    "file": "teepeeburner.js",
+    "c": "forestry",
+    "t": "Teepee burner",
+    "g": "wigwam sawdust burner sawmill cone mesh top"
+  },
+  {
+    "file": "roofsupport.js",
+    "c": "mining",
+    "t": "Roof support shield",
+    "g": "powered support longwall canopy hydraulic legs"
+  },
+  {
+    "file": "observationhive.js",
+    "c": "agriculture",
+    "t": "Observation hive",
+    "g": "glass beehive frame bees display apiary"
+  },
+  {
+    "file": "pollentrap.js",
+    "c": "agriculture",
+    "t": "Pollen trap",
+    "g": "beehive entrance grid tray apiary collector"
+  },
+  {
+    "file": "fencingreel.js",
+    "c": "sports",
+    "t": "Body cord reel",
+    "g": "fencing piste spool scoring wire retractable"
+  },
+  {
+    "file": "drechselbottle.js",
+    "c": "lab",
+    "t": "Drechsel bottle",
+    "g": "gas washing bottle bubbler glass chemistry"
+  },
+  {
+    "file": "cancellingmachine.js",
+    "c": "office",
+    "t": "Stamp cancelling machine",
+    "g": "post office postmark letters roller ink mail"
+  },
+  {
+    "file": "bowstringer.js",
+    "c": "sports",
+    "t": "Bow stringer",
+    "g": "archery recurve cord saddle stringing tool"
+  },
+  {
+    "file": "fencingscorer.js",
+    "c": "sports",
+    "t": "Fencing scoring box",
+    "g": "piste touch lights epee foil sabre electric"
+  },
+  {
+    "file": "arrowstraightener.js",
+    "c": "sports",
+    "t": "Arrow straightener",
+    "g": "archery shaft dial gauge rollers"
+  },
+  {
+    "file": "spinetester.js",
+    "c": "sports",
+    "t": "Arrow spine tester",
+    "g": "archery shaft deflection weight dial"
   }
 ]
