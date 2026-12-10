@@ -19144,5 +19144,161 @@
     "c": "lab",
     "t": "Wattmeter",
     "g": "analogue panel meter power needle mirror scale"
+  },
+  {
+    "file": "loftingbatten.js",
+    "c": "manufacturing",
+    "t": "Lofting batten",
+    "g": "spline ducks weights mould loft hull curve"
+  },
+  {
+    "file": "bevelgauge.js",
+    "c": "tools",
+    "t": "Sliding bevel",
+    "g": "t-bevel angle blade stock carpentry shipwright"
+  },
+  {
+    "file": "rockershovel.js",
+    "c": "mining",
+    "t": "Rocker shovel",
+    "g": "mucking loader tunnel bucket overhead dump rail"
+  },
+  {
+    "file": "manengine.js",
+    "c": "mining",
+    "t": "Man engine",
+    "g": "cornish mine rod platforms shaft ladder lift"
+  },
+  {
+    "file": "harvesterhead.js",
+    "c": "forestry",
+    "t": "Harvester head",
+    "g": "forestry delimbing feed rollers saw log"
+  },
+  {
+    "file": "framesaw.js",
+    "c": "forestry",
+    "t": "Frame saw",
+    "g": "sash saw gang blades sawmill reciprocating log"
+  },
+  {
+    "file": "treecaliper.js",
+    "c": "forestry",
+    "t": "Tree caliper",
+    "g": "forest diameter measure trunk dbh cruiser"
+  },
+  {
+    "file": "logarch.js",
+    "c": "forestry",
+    "t": "Log arch",
+    "g": "wheeled log lifting skidding arch winch"
+  },
+  {
+    "file": "driptorch.js",
+    "c": "forestry",
+    "t": "Drip torch",
+    "g": "prescribed burn fuel can loop spout wick"
+  },
+  {
+    "file": "treadlehammer.js",
+    "c": "smithing",
+    "t": "Treadle hammer",
+    "g": "foot powered forging hammer blacksmith anvil"
+  },
+  {
+    "file": "shoeingstock.js",
+    "c": "smithing",
+    "t": "Shoeing stocks",
+    "g": "travis farrier ox frame sling shoeing"
+  },
+  {
+    "file": "hackle.js",
+    "c": "textile",
+    "t": "Flax hackle",
+    "g": "heckle comb spikes linen fibre board"
+  },
+  {
+    "file": "netneedle.js",
+    "c": "fishing",
+    "t": "Netting needle",
+    "g": "net making shuttle twine mesh mending"
+  },
+  {
+    "file": "servingmallet.js",
+    "c": "marine",
+    "t": "Serving mallet",
+    "g": "rope serving spool rigging marline wrap"
+  },
+  {
+    "file": "maltmill.js",
+    "c": "manufacturing",
+    "t": "Malt mill",
+    "g": "brewing roller mill hopper grist crush"
+  },
+  {
+    "file": "autorefractor.js",
+    "c": "health",
+    "t": "Autorefractor",
+    "g": "optometry eye test chinrest machine refraction screen"
+  },
+  {
+    "file": "eartagger.js",
+    "c": "farm",
+    "t": "Ear tag applicator",
+    "g": "livestock ear tag pliers cattle sheep identification"
+  },
+  {
+    "file": "toothkey.js",
+    "c": "medical",
+    "t": "Tooth key",
+    "g": "historic dental extraction claw handle antique"
+  },
+  {
+    "file": "maddoxwing.js",
+    "c": "health",
+    "t": "Maddox wing",
+    "g": "orthoptic heterophoria eye test arrow scale handheld"
+  },
+  {
+    "file": "placidodisc.js",
+    "c": "health",
+    "t": "Placido disc",
+    "g": "keratoscope rings cornea handheld eye"
+  },
+  {
+    "file": "lensclock.js",
+    "c": "health",
+    "t": "Lens clock",
+    "g": "lens gauge curvature dial pins optician"
+  },
+  {
+    "file": "lovibond.js",
+    "c": "lab",
+    "t": "Lovibond comparator",
+    "g": "colour disc water test tubes chemistry"
+  },
+  {
+    "file": "imhoffcone.js",
+    "c": "lab",
+    "t": "Imhoff cone",
+    "g": "settleable solids cone rack wastewater sediment"
+  },
+  {
+    "file": "tyingmachine.js",
+    "c": "logistics",
+    "t": "Parcel tying machine",
+    "g": "twine post office bundle knotter"
+  },
+  {
+    "file": "chequeperforator.js",
+    "c": "office",
+    "t": "Cheque perforator",
+    "g": "bank paid punch numbers vintage"
+  },
+  {
+    "file": "postingmachine.js",
+    "c": "office",
+    "t": "Ledger posting machine",
+    "g": "bank accounting carriage keyboard vintage"
   }
 ]
