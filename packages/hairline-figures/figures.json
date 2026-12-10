@@ -18664,5 +18664,29 @@
     "c": "craft",
     "t": "Litho press",
     "g": "litho press lithography stone scraper bar bed lever"
+  },
+  {
+    "file": "chipscanner.js",
+    "c": "pets",
+    "t": "Chip scanner",
+    "g": "microchip scanner pet reader handheld paddle id vet"
+  },
+  {
+    "file": "cagedryer.js",
+    "c": "pets",
+    "t": "Cage dryer",
+    "g": "cage dryer pet grooming wire crate blower"
+  },
+  {
+    "file": "pooperscooper.js",
+    "c": "pets",
+    "t": "Pooper scooper",
+    "g": "pooper scooper jaw pole trigger pet waste"
+  },
+  {
+    "file": "gravelsiphon.js",
+    "c": "pets",
+    "t": "Gravel siphon",
+    "g": "gravel siphon aquarium vacuum tube hose bulb cleaning"
   }
 ]
