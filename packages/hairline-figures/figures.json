@@ -18988,5 +18988,161 @@
     "c": "energy",
     "t": "Motor starter",
     "g": "face plate rheostat starter arm studs"
+  },
+  {
+    "file": "lightningmachine.js",
+    "c": "theatre",
+    "t": "Lightning machine",
+    "g": "stage lightning effect machine flash shutter"
+  },
+  {
+    "file": "ghostlight.js",
+    "c": "theatre",
+    "t": "Ghost light",
+    "g": "theatre ghost light bare bulb stand empty stage"
+  },
+  {
+    "file": "pinrail.js",
+    "c": "theatre",
+    "t": "Pin rail",
+    "g": "theatre pin rail belaying pins hemp fly lines"
+  },
+  {
+    "file": "flashpot.js",
+    "c": "theatre",
+    "t": "Flash pot",
+    "g": "stage flash pot pyro effect box"
+  },
+  {
+    "file": "snowcradle.js",
+    "c": "theatre",
+    "t": "Snow cradle",
+    "g": "stage snow cradle bag batten paper snow"
+  },
+  {
+    "file": "pyrometriccone.js",
+    "c": "craft",
+    "t": "Pyrometric cones",
+    "g": "ceramics kiln pyrometric cone pack temperature"
+  },
+  {
+    "file": "saggar.js",
+    "c": "craft",
+    "t": "Saggar",
+    "g": "ceramics saggar fireclay box kiln stacking"
+  },
+  {
+    "file": "throwinggauge.js",
+    "c": "craft",
+    "t": "Throwing gauge",
+    "g": "pottery throwing gauge pointer height marker"
+  },
+  {
+    "file": "melangeur.js",
+    "c": "kitchen",
+    "t": "Melangeur",
+    "g": "chocolate melangeur stone grinder drum granite wheels"
+  },
+  {
+    "file": "starchmogul.js",
+    "c": "manufacturing",
+    "t": "Starch mogul",
+    "g": "confectionery starch mogul trays depositor gummies"
+  },
+  {
+    "file": "depositor.js",
+    "c": "kitchen",
+    "t": "Batter depositor",
+    "g": "bakery batter depositor hopper piston nozzles"
+  },
+  {
+    "file": "droproller.js",
+    "c": "kitchen",
+    "t": "Drop roller",
+    "g": "candy drop roller engraved rollers crank sweets"
+  },
+  {
+    "file": "conche.js",
+    "c": "manufacturing",
+    "t": "Chocolate conche",
+    "g": "chocolate conche longitudinal trough roller"
+  },
+  {
+    "file": "springerle.js",
+    "c": "kitchen",
+    "t": "Springerle roller",
+    "g": "springerle rolling pin embossed cookie pattern"
+  },
+  {
+    "file": "fondantfunnel.js",
+    "c": "kitchen",
+    "t": "Fondant funnel",
+    "g": "confectionery fondant funnel plunger depositing"
+  },
+  {
+    "file": "eggbreaker.js",
+    "c": "kitchen",
+    "t": "Egg breaking machine",
+    "g": "bakery egg breaking machine cups separator"
+  },
+  {
+    "file": "totalisator.js",
+    "c": "sports",
+    "t": "Totalisator board",
+    "g": "tote board racecourse betting odds display"
+  },
+  {
+    "file": "witchshat.js",
+    "c": "toys",
+    "t": "Witch's hat",
+    "g": "playground conical roundabout pole swinging ring"
+  },
+  {
+    "file": "giantstride.js",
+    "c": "toys",
+    "t": "Giant stride",
+    "g": "playground maypole swing ropes rotating cap"
+  },
+  {
+    "file": "recloser.js",
+    "c": "energy",
+    "t": "Recloser",
+    "g": "pole mounted auto recloser power line switchgear"
+  },
+  {
+    "file": "contactor.js",
+    "c": "energy",
+    "t": "Contactor",
+    "g": "motor contactor coil armature switchgear"
+  },
+  {
+    "file": "downbox.js",
+    "c": "sports",
+    "t": "Down marker",
+    "g": "american football chain crew down box pole flip numbers"
+  },
+  {
+    "file": "skistartgate.js",
+    "c": "winter",
+    "t": "Ski start gate",
+    "g": "alpine race start hut wand timing"
+  },
+  {
+    "file": "lightningarrester.js",
+    "c": "energy",
+    "t": "Surge arrester",
+    "g": "substation porcelain lightning arrester sheds counter"
+  },
+  {
+    "file": "tapchanger.js",
+    "c": "energy",
+    "t": "Tap changer",
+    "g": "transformer tap selector handwheel position"
+  },
+  {
+    "file": "wattmeter.js",
+    "c": "lab",
+    "t": "Wattmeter",
+    "g": "analogue panel meter power needle mirror scale"
   }
 ]
