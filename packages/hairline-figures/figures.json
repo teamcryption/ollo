@@ -18430,5 +18430,239 @@
     "c": "pets",
     "t": "Weave poles",
     "g": "weave poles dog agility upright poles base slalom"
+  },
+  {
+    "file": "sedanchair.js",
+    "c": "transport",
+    "t": "Sedan chair",
+    "g": "carried chair poles enclosed cabin"
+  },
+  {
+    "file": "fardier.js",
+    "c": "vehicle",
+    "t": "Steam fardier",
+    "g": "cugnot steam tractor three wheel boiler"
+  },
+  {
+    "file": "carriagelamp.js",
+    "c": "transport",
+    "t": "Carriage lamp",
+    "g": "coach lantern candle bracket glass"
+  },
+  {
+    "file": "coachhorn.js",
+    "c": "transport",
+    "t": "Coach horn",
+    "g": "post horn brass long straight mail coach"
+  },
+  {
+    "file": "tollbasket.js",
+    "c": "transport",
+    "t": "Toll coin basket",
+    "g": "exact change toll booth basket coins"
+  },
+  {
+    "file": "trolleyretriever.js",
+    "c": "transport",
+    "t": "Trolley retriever",
+    "g": "tram trolley pole spring reel rope"
+  },
+  {
+    "file": "rimlock.js",
+    "c": "security",
+    "t": "Rim lock",
+    "g": "box lock door victorian key bolt"
+  },
+  {
+    "file": "mortiselock.js",
+    "c": "security",
+    "t": "Mortise lock",
+    "g": "door lock case lever bolt latch"
+  },
+  {
+    "file": "floorspring.js",
+    "c": "construction",
+    "t": "Floor spring",
+    "g": "door pivot floor closer glass door"
+  },
+  {
+    "file": "doorviewer.js",
+    "c": "security",
+    "t": "Door viewer",
+    "g": "peephole fisheye lens door spyhole"
+  },
+  {
+    "file": "barrelbolt.js",
+    "c": "security",
+    "t": "Barrel bolt",
+    "g": "door bolt slide knob hardware"
+  },
+  {
+    "file": "fanlightopener.js",
+    "c": "home",
+    "t": "Fanlight opener",
+    "g": "transom window rod gear opener"
+  },
+  {
+    "file": "knocker.js",
+    "c": "home",
+    "t": "Door knocker",
+    "g": "door knocker ring plate brass"
+  },
+  {
+    "file": "daguerreotype.js",
+    "c": "media",
+    "t": "Daguerreotype camera",
+    "g": "sliding box camera brass lens early"
+  },
+  {
+    "file": "stereocamera.js",
+    "c": "media",
+    "t": "Stereo camera",
+    "g": "twin lens stereo 3d camera"
+  },
+  {
+    "file": "dotmatrix.js",
+    "c": "technology",
+    "t": "Dot matrix printer",
+    "g": "dot matrix printer tractor feed fanfold paper retro computing history"
+  },
+  {
+    "file": "offsetpress.js",
+    "c": "manufacturing",
+    "t": "Offset press",
+    "g": "offset press printing cylinders ink rollers sheet feeder delivery"
+  },
+  {
+    "file": "diskpack.js",
+    "c": "technology",
+    "t": "Disk pack",
+    "g": "disk pack removable platters stack lid handle storage computing history"
+  },
+  {
+    "file": "frontpanel.js",
+    "c": "technology",
+    "t": "Front panel",
+    "g": "front panel toggle switches lamps minicomputer console computing history"
+  },
+  {
+    "file": "hairsteamer.js",
+    "c": "salon",
+    "t": "Hair steamer",
+    "g": "hair steamer salon hood stand water tank treatment"
+  },
+  {
+    "file": "hairaccelerator.js",
+    "c": "salon",
+    "t": "Hair accelerator",
+    "g": "hair accelerator salon infrared heat lamps ring stand processor"
+  },
+  {
+    "file": "ultrasoniccleaner.js",
+    "c": "cleaning",
+    "t": "Ultrasonic cleaner",
+    "g": "ultrasonic cleaner tank basket lid timer jewellery parts"
+  },
+  {
+    "file": "composingstick.js",
+    "c": "craft",
+    "t": "Composing stick",
+    "g": "composing stick type setting letterpress metal sorts adjustable knee"
+  },
+  {
+    "file": "canseamer.js",
+    "c": "manufacturing",
+    "t": "Can seamer",
+    "g": "can seamer canning lid crimp rollers chuck lever"
+  },
+  {
+    "file": "blisterpacker.js",
+    "c": "manufacturing",
+    "t": "Blister packer",
+    "g": "blister packer pharmaceutical forming sealing tablets foil packaging"
+  },
+  {
+    "file": "disinfectantjar.js",
+    "c": "barber",
+    "t": "Disinfectant jar",
+    "g": "disinfectant jar combs barber sanitiser lid lift tray"
+  },
+  {
+    "file": "drainauger.js",
+    "c": "plumbing",
+    "t": "Drain auger",
+    "g": "drain auger snake drum crank cable plumbing"
+  },
+  {
+    "file": "shrinktunnel.js",
+    "c": "manufacturing",
+    "t": "Shrink tunnel",
+    "g": "shrink tunnel heat wrap conveyor curtain packaging"
+  },
+  {
+    "file": "sewerjetter.js",
+    "c": "cleaning",
+    "t": "Sewer jetter",
+    "g": "sewer jetter high pressure hose reel nozzle drain"
+  },
+  {
+    "file": "tankwasher.js",
+    "c": "cleaning",
+    "t": "Tank washing head",
+    "g": "tank washing head rotating nozzles spray cleaning vessel"
+  },
+  {
+    "file": "bottlewasher.js",
+    "c": "brewing",
+    "t": "Bottle washer",
+    "g": "bottle washer rotating brush spindle home brewing sink"
+  },
+  {
+    "file": "waterfedpole.js",
+    "c": "cleaning",
+    "t": "Water-fed pole",
+    "g": "water fed pole window cleaning telescopic brush hose"
+  },
+  {
+    "file": "dryiceblaster.js",
+    "c": "cleaning",
+    "t": "Dry ice blaster",
+    "g": "dry ice blaster hopper hose gun pellets cleaning"
+  },
+  {
+    "file": "pipepig.js",
+    "c": "energy",
+    "t": "Pipeline pig",
+    "g": "pipeline pig cleaning cups brushes pipe inspection"
+  },
+  {
+    "file": "tubefiller.js",
+    "c": "manufacturing",
+    "t": "Tube filler",
+    "g": "tube filler crimper cream paste nozzle hopper"
+  },
+  {
+    "file": "paperrollcutter.js",
+    "c": "logistics",
+    "t": "Paper roll cutter",
+    "g": "paper roll cutter kraft dispenser blade bar packing"
+  },
+  {
+    "file": "capsulefiller.js",
+    "c": "pharmacy",
+    "t": "Capsule filler",
+    "g": "capsule filler manual plate pharmacy powder pin"
+  },
+  {
+    "file": "datecoder.js",
+    "c": "manufacturing",
+    "t": "Date coder",
+    "g": "date coder inkjet coding head conveyor bottles batch"
+  },
+  {
+    "file": "lithopress.js",
+    "c": "craft",
+    "t": "Litho press",
+    "g": "litho press lithography stone scraper bar bed lever"
   }
 ]
