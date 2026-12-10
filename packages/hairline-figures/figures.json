@@ -18316,5 +18316,119 @@
     "c": "media",
     "t": "Tray rocker",
     "g": "darkroom tray agitator rocking platform"
+  },
+  {
+    "file": "landau.js",
+    "c": "vehicle",
+    "t": "Landau",
+    "g": "horse carriage folding hood coach victorian"
+  },
+  {
+    "file": "sulky.js",
+    "c": "vehicle",
+    "t": "Trotting sulky",
+    "g": "harness racing two wheel cart shafts"
+  },
+  {
+    "file": "quadricycle.js",
+    "c": "vehicle",
+    "t": "Quadricycle",
+    "g": "four wheel pedal cycle victorian"
+  },
+  {
+    "file": "dandyhorse.js",
+    "c": "vehicle",
+    "t": "Dandy horse",
+    "g": "draisine running machine early bicycle wooden"
+  },
+  {
+    "file": "tokeninstrument.js",
+    "c": "railway",
+    "t": "Token instrument",
+    "g": "single line tablet signalling cabinet"
+  },
+  {
+    "file": "wigwag.js",
+    "c": "railway",
+    "t": "Wigwag signal",
+    "g": "level crossing swinging banner signal"
+  },
+  {
+    "file": "farebox.js",
+    "c": "transport",
+    "t": "Fare box",
+    "g": "coin fare box bus tram glass"
+  },
+  {
+    "file": "straphinge.js",
+    "c": "construction",
+    "t": "Strap hinge",
+    "g": "gate hinge long strap pintle"
+  },
+  {
+    "file": "risingbutt.js",
+    "c": "construction",
+    "t": "Rising butt hinge",
+    "g": "door hinge helical rise self closing"
+  },
+  {
+    "file": "bellboard.js",
+    "c": "home",
+    "t": "Servant bell board",
+    "g": "bell board annunciator flags bells"
+  },
+  {
+    "file": "scissorgate.js",
+    "c": "security",
+    "t": "Scissor gate",
+    "g": "collapsible lattice gate lift shop"
+  },
+  {
+    "file": "saddlestitcher.js",
+    "c": "manufacturing",
+    "t": "Saddle stitcher",
+    "g": "saddle stitcher booklet stapler wire stitching head saddle printing finishing"
+  },
+  {
+    "file": "numberingmachine.js",
+    "c": "office",
+    "t": "Numbering machine",
+    "g": "numbering machine hand stamp counting wheels ink pad sequential"
+  },
+  {
+    "file": "napiersbones.js",
+    "c": "science",
+    "t": "Napier's bones",
+    "g": "napier bones rods multiplication box wooden computing history"
+  },
+  {
+    "file": "cardsorter.js",
+    "c": "technology",
+    "t": "Card sorter",
+    "g": "card sorter punch cards pockets hopper computing history"
+  },
+  {
+    "file": "pressingcomb.js",
+    "c": "salon",
+    "t": "Pressing comb",
+    "g": "pressing comb hot comb heater stove metal teeth"
+  },
+  {
+    "file": "latherdispenser.js",
+    "c": "barber",
+    "t": "Lather machine",
+    "g": "lather machine hot shaving foam dispenser barber nozzle"
+  },
+  {
+    "file": "tanningbed.js",
+    "c": "salon",
+    "t": "Tanning bed",
+    "g": "tanning bed sunbed uv canopy lamps clamshell"
+  },
+  {
+    "file": "weavepoles.js",
+    "c": "pets",
+    "t": "Weave poles",
+    "g": "weave poles dog agility upright poles base slalom"
   }
 ]
