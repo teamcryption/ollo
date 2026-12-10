@@ -18784,5 +18784,119 @@
     "c": "toys",
     "t": "Net pyramid",
     "g": "playground rope climbing frame mast"
+  },
+  {
+    "file": "acousticlocator.js",
+    "c": "air",
+    "t": "Acoustic locator",
+    "g": "acoustic locator listening horns aircraft detection history"
+  },
+  {
+    "file": "soundmirror.js",
+    "c": "air",
+    "t": "Sound mirror",
+    "g": "concrete sound mirror acoustic dish listening history"
+  },
+  {
+    "file": "jetblastfence.js",
+    "c": "air",
+    "t": "Jet blast fence",
+    "g": "jet blast deflector fence airport ramp louvres"
+  },
+  {
+    "file": "whirlingarm.js",
+    "c": "air",
+    "t": "Whirling arm",
+    "g": "whirling arm aerodynamics test rig history"
+  },
+  {
+    "file": "cloudmachine.js",
+    "c": "theatre",
+    "t": "Cloud machine",
+    "g": "theatre cloud projector effect lantern rotating disc"
+  },
+  {
+    "file": "pianoboard.js",
+    "c": "theatre",
+    "t": "Piano board",
+    "g": "theatre piano board resistance dimmer levers switchboard"
+  },
+  {
+    "file": "gastable.js",
+    "c": "theatre",
+    "t": "Gas table",
+    "g": "victorian theatre gas table valves gaslight control"
+  },
+  {
+    "file": "effectsdoor.js",
+    "c": "theatre",
+    "t": "Effects door",
+    "g": "sound effects door frame knocker latch slam"
+  },
+  {
+    "file": "thunderrun.js",
+    "c": "theatre",
+    "t": "Thunder run",
+    "g": "theatre thunder run wooden chute cannonballs"
+  },
+  {
+    "file": "percolator.js",
+    "c": "kitchen",
+    "t": "Percolator",
+    "g": "stovetop coffee percolator glass knob retro"
+  },
+  {
+    "file": "eggcoddler.js",
+    "c": "kitchen",
+    "t": "Egg coddler",
+    "g": "porcelain cup screw lid wire loop"
+  },
+  {
+    "file": "cakewalk.js",
+    "c": "circus",
+    "t": "Cakewalk ride",
+    "g": "fairground walking platforms rocking cranks"
+  },
+  {
+    "file": "raisinseeder.js",
+    "c": "kitchen",
+    "t": "Raisin seeder",
+    "g": "antique crank kitchen gadget cast iron rollers"
+  },
+  {
+    "file": "beanslicer.js",
+    "c": "kitchen",
+    "t": "Bean slicer",
+    "g": "crank runner bean shredder table clamp"
+  },
+  {
+    "file": "carvingknife.js",
+    "c": "kitchen",
+    "t": "Electric carver",
+    "g": "1970s twin blade carving knife"
+  },
+  {
+    "file": "hostesstrolley.js",
+    "c": "home",
+    "t": "Hostess trolley",
+    "g": "heated food warming cabinet trolley retro"
+  },
+  {
+    "file": "peasheller.js",
+    "c": "kitchen",
+    "t": "Pea sheller",
+    "g": "crank rubber rollers pod sheller"
+  },
+  {
+    "file": "expansionvessel.js",
+    "c": "home",
+    "t": "Expansion vessel",
+    "g": "red heating tank diaphragm boiler gauge"
+  },
+  {
+    "file": "insulationtester.js",
+    "c": "energy",
+    "t": "Insulation tester",
+    "g": "hand crank megohmmeter electrician test set"
   }
 ]
