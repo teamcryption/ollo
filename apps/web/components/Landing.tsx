@@ -402,8 +402,9 @@ function useShowcaseIllustrations(list: Illustration[] | null, n: number) {
     if (!list?.length) return [] as Illustration[];
     const seen = new Set<string>();
     const out: Illustration[] = [];
-    // Newest first, so every new batch shows up on the landing page; one per category for variety.
-    const newest = [...list].sort((x, y) => (y.a ?? -1) - (x.a ?? -1));
+    // Newest free scenes first (visitors without Pro only get free live figures from the API), one per
+    // category for variety.
+    const newest = [...list].filter((it) => it.f).sort((x, y) => (y.a ?? -1) - (x.a ?? -1));
     for (const it of newest) {
       if (seen.has(it.c)) continue;
       seen.add(it.c);
@@ -443,9 +444,9 @@ function Showcase({
   const [type, setType] = useState<IllustrationType>('stroke');
   const [hover, setHover] = useState<string | null>(null);
   const motion = useMotion();
-  // Figma shows the server stack here; fall back to the newest scene if it is missing.
+  // Figma shows a server stack here; the battery bank is the closest free scene (newest free if missing).
   const [newest] = useShowcaseIllustrations(illustrations, 1);
-  const ill = useMemo(() => illustrations?.find((it) => it.n === 'serverrack') ?? newest, [illustrations, newest]);
+  const ill = useMemo(() => illustrations?.find((it) => it.n === 'batterybank') ?? newest, [illustrations, newest]);
   const copy = async (n: string) => {
     const svg = svgs[`${n}:${style}`];
     if (!svg) return;
@@ -617,13 +618,14 @@ function IconsSection({ svgs, icons, phone }: { svgs: Record<string, string>; ic
   );
 }
 
-/** Figma "Type cards" (361:13141): one scene per type, the last one animated. Scenes stand in for the
- *  Figma samples (Analytics, Mobile app, Secure vault, Delivery); missing names fall back to newest. */
+/** Figma "Type cards" (361:13141): one scene per type, the last one animated. Free scenes stand in
+ *  for the Figma samples (Analytics, Mobile app, Secure vault, Delivery): the API serves free live
+ *  figures to every visitor, Pro ones only to Pro accounts. Missing names fall back to newest free. */
 const ILL_CARDS: [string, IllustrationType, boolean][] = [
-  ['chartboard', 'stroke', false],
-  ['phonestand', 'fill', false],
-  ['vaultdoor', 'duotone', false],
-  ['deliveryvan', 'stroke', true],
+  ['abacus', 'stroke', false],
+  ['babymonitor', 'fill', false],
+  ['bankvault2', 'duotone', false],
+  ['blockcart', 'stroke', true],
 ];
 function useIllCards(list: Illustration[] | null) {
   const fallback = useShowcaseIllustrations(list, 8);
