@@ -18262,5 +18262,59 @@
     "c": "garden",
     "t": "Vacuum seeder",
     "g": "vacuum seeder plug tray needle bar nursery horticulture sowing"
+  },
+  {
+    "file": "rostrumcamera.js",
+    "c": "media",
+    "t": "Rostrum camera",
+    "g": "animation stand column camera table"
+  },
+  {
+    "file": "printglazer.js",
+    "c": "media",
+    "t": "Print glazer",
+    "g": "drum dryer glazing photographic prints"
+  },
+  {
+    "file": "filmrewinds.js",
+    "c": "media",
+    "t": "Film rewinds",
+    "g": "editing bench rewind crank reel spindle"
+  },
+  {
+    "file": "posingstand.js",
+    "c": "media",
+    "t": "Posing stand",
+    "g": "portrait head rest studio victorian"
+  },
+  {
+    "file": "enlargingeasel.js",
+    "c": "media",
+    "t": "Enlarging easel",
+    "g": "darkroom masking easel blades paper"
+  },
+  {
+    "file": "retouchdesk.js",
+    "c": "media",
+    "t": "Retouching desk",
+    "g": "negative retouch desk tilting mirror hood"
+  },
+  {
+    "file": "filmviewer.js",
+    "c": "media",
+    "t": "Film viewer",
+    "g": "editing viewer screen film gate"
+  },
+  {
+    "file": "darkslide.js",
+    "c": "media",
+    "t": "Dark slide",
+    "g": "plate holder sheet film slide"
+  },
+  {
+    "file": "trayrocker.js",
+    "c": "media",
+    "t": "Tray rocker",
+    "g": "darkroom tray agitator rocking platform"
   }
 ]
