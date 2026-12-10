@@ -104,7 +104,7 @@ const AUTO_LOADS = Infinity;
 const PRELOAD_MARGIN = '0px 0px 1200px 0px';
 
 export function Library({ initial = '/' }: { initial?: string }) {
-  const [theme, toggleTheme] = useTheme();
+  const [userTheme, toggleTheme] = useTheme();
   const [mode, setMode] = useState<Mode>('icons');
   const [index, setIndex] = useState<Index | null>(null);
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -144,6 +144,13 @@ export function Library({ initial = '/' }: { initial?: string }) {
   // Every screen has its own URL (lib/router.ts). Each page file prerenders its own screen
   // (`initial`), then the real address decides: /icons/animated, /illustrations/<name>, ?q=…
   const [view, setView] = useState<View>(() => routeOf(initial).view);
+  // Dark mode lives inside the product only (the library and the account page); the landing page
+  // and every other page (pricing, sign-in, checkout, legal) are always light.
+  const darkOk = view === 'library' || view === 'account';
+  const theme = darkOk ? userTheme : 'light';
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
   const acct = useAccount();
   const route = useRoute();
   const [openIll, setOpenIll] = useState<string | null>(null);
@@ -653,6 +660,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
           <a className="btn btn-ghost btn-sm only-desktop" href="/connect-figma">
             Figma plugin
           </a>
+          {darkOk && (
           <button
             className="icon-btn"
             onClick={toggleTheme}
@@ -660,6 +668,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
           >
             <UiIcon name={theme === 'dark' ? 'sun' : 'moon'} size={20} />
           </button>
+          )}
           <span className="header-gap only-desktop" />
           {acct ? (
             <a className="avatar header-avatar" href="/account" aria-label={`Account: ${acct.name}`} title={acct.name}>

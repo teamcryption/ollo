@@ -30,6 +30,7 @@ import { LiveIllustration } from './LiveIllustration';
 import { Logo } from './Logo';
 import { PricingBlock, type PlanAction } from './Pricing';
 import { copyText } from './shared';
+import { SOCIAL } from './social-marks';
 import { navigate } from '@/lib/router';
 import { UiIcon, type UiIconName } from './ui-icons';
 
@@ -78,6 +79,21 @@ export function Landing(p: Props) {
 
   return (
     <div className="landing" ref={root}>
+      <a className="lp-bar" href="/icons">
+        {latest > 0 && <span className="badge-new">BATCH {latest}</span>}
+        {phone ? (
+          <span className="lp-bar-short">{latestCount ? `${fmt(latestCount)} new icons this week` : `${fmt(icons)} icons in the library`}</span>
+        ) : (
+          <span>
+            {latestCount ? `${fmt(latestCount)} new icons this week. ` : ''}
+            {fmt(icons)} icons and {fmt(ills)} illustrations in the library now.
+          </span>
+        )}
+        <span className="lp-bar-link">
+          {!phone && 'See what’s new '}
+          <UiIcon name="chevron-right" size={16} />
+        </span>
+      </a>
       <nav className="lp-nav" aria-label="Main">
         <a href="/" className="logo-link" aria-label="ollo home">
           <Logo />
@@ -106,9 +122,6 @@ export function Landing(p: Props) {
           </div>
         ) : (
         <div className="lp-actions">
-          <button className="icon-btn" onClick={p.toggleTheme} aria-label={p.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
-            <UiIcon name={p.theme === 'dark' ? 'sun' : 'moon'} size={20} />
-          </button>
           {a ? (
             <a className="avatar header-avatar" href="/account" aria-label={`Account: ${a.name}`}>
               {initials(a.name)}
@@ -143,10 +156,6 @@ export function Landing(p: Props) {
             </a>
           ))}
           <div className="lp-menu-foot">
-            <button className="btn btn-outline btn-md" onClick={p.toggleTheme}>
-              <UiIcon name={p.theme === 'dark' ? 'sun' : 'moon'} size={18} />
-              {p.theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            </button>
             {a ? (
               <a className="btn btn-primary btn-md" href="/account">
                 Account
@@ -166,10 +175,6 @@ export function Landing(p: Props) {
       {!phone && (
       <section className="lp-works" aria-label="Works with">
         <span className="lp-works-label">WORKS WITH</span>
-        <div className="lp-marquee">
-          <div className="lp-marquee-track">
-        {[0, 1].map((copy) => (
-          <span key={copy} className="lp-marquee-set" aria-hidden={copy === 1 || undefined}>
         {(
           [
             [['figma'], 'Figma'],
@@ -191,10 +196,6 @@ export function Landing(p: Props) {
             {l}
           </span>
         ))}
-          </span>
-        ))}
-          </div>
-        </div>
       </section>
       )}
 
@@ -203,7 +204,7 @@ export function Landing(p: Props) {
       <AnywhereSection phone={phone} svgs={allSvgs} icons={icons} />
 
       <div className="lp-section is-surface">
-        <PricingBlock id="pricing" compare={false} actions={{ free: plan('free'), pro: plan('pro'), lifetime: plan('lifetime') }} />
+        <PricingBlock id="pricing" compare={false} drops={false} actions={{ free: plan('free'), pro: plan('pro'), lifetime: plan('lifetime') }} />
       </div>
 
       <Faq phone={phone} />
@@ -219,7 +220,7 @@ export function Landing(p: Props) {
           <div className="lp-pfooter-cols">
             {[
               ['PRODUCT', [['Icons', '/icons'], ['Illustrations', '/illustrations'], ['Figma plugin', '/connect-figma'], ['Pricing', '/pricing']]],
-              ['LEGAL', [['Licence', '/licence'], ['Terms', '/terms'], ['Privacy', '/privacy'], ['Refunds', '/refunds']]],
+              ['COMPANY', [['About', '/#faq'], ['Contact', '/#faq'], ['Terms', '/terms'], ['Privacy', '/privacy']]],
             ].map(([h, items]) => (
               <div key={h as string} className="lp-footer-col">
                 <span>{h as string}</span>
@@ -241,9 +242,10 @@ export function Landing(p: Props) {
             <p>Hand-drawn icons and isometric illustrations, still, animated and live. For Figma, code and every screen in between.</p>
           </div>
           {[
-            ['PRODUCT', [['Icons', '/icons'], ['Illustrations', '/illustrations'], ['Animated icons', '/icons/animated'], ['Figma plugin', '/connect-figma']]],
-            ['ACCOUNT', [['Pricing', '/pricing'], ['Sign in', '/signin'], ['Create account', '/signup']]],
-            ['LEGAL', [['Licence', '/licence'], ['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refunds']]],
+            ['PRODUCT', [['Icons', '/icons'], ['Illustrations', '/illustrations'], ['Figma plugin', '/connect-figma'], ['Pricing', '/pricing']]],
+            ['DEVELOPERS', [['Docs', '/#anywhere'], ['React', '/#anywhere'], ['SVG and CDN', '/icons']]],
+            ['COMPANY', [['About', '/#faq'], ['Contact', '/#faq']]],
+            ['LEGAL', [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refunds']]],
           ].map(([h, items]) => (
             <div key={h as string} className="lp-footer-col">
               <span>{h as string}</span>
@@ -257,10 +259,11 @@ export function Landing(p: Props) {
         </div>
         <div className="lp-footer-bottom">
           <span>© {new Date().getFullYear()} ollo. Every asset drawn from scratch.</span>
-          <button className="lp-theme" onClick={p.toggleTheme}>
-            <UiIcon name={p.theme === 'dark' ? 'moon' : 'sun'} size={16} />
-            {p.theme === 'dark' ? 'Dark' : 'Light'}
-          </button>
+          <span className="lp-social" aria-hidden="true">
+            {SOCIAL.map(([n, svg]) => (
+              <span key={n} title={n} dangerouslySetInnerHTML={{ __html: svg }} />
+            ))}
+          </span>
         </div>
       </footer>
       )}
@@ -440,7 +443,9 @@ function Showcase({
   const [type, setType] = useState<IllustrationType>('stroke');
   const [hover, setHover] = useState<string | null>(null);
   const motion = useMotion();
-  const [ill] = useShowcaseIllustrations(illustrations, 1);
+  // Figma shows the server stack here; fall back to the newest scene if it is missing.
+  const [newest] = useShowcaseIllustrations(illustrations, 1);
+  const ill = useMemo(() => illustrations?.find((it) => it.n === 'serverrack') ?? newest, [illustrations, newest]);
   const copy = async (n: string) => {
     const svg = svgs[`${n}:${style}`];
     if (!svg) return;
@@ -492,7 +497,7 @@ function Showcase({
           </div>
           {!phone && (
           <div className="lp-card-foot">
-            <span>Click to copy SVG or drop it straight into Figma. Recolour and resize before you copy.</span>
+            <span>Click to copy SVG, JSX or paste straight into Figma. Recolour and resize before you copy.</span>
             <div className="segmented" role="radiogroup" aria-label="Size">
               {[16, 20, 24, 32].map((s) => (
                 <button key={s} role="radio" aria-checked={size === s} aria-selected={size === s} className="seg seg-sm" onClick={() => setSize(s)}>
@@ -612,15 +617,33 @@ function IconsSection({ svgs, icons, phone }: { svgs: Record<string, string>; ic
   );
 }
 
+/** Figma "Type cards" (361:13141): one scene per type, the last one animated. Scenes stand in for the
+ *  Figma samples (Analytics, Mobile app, Secure vault, Delivery); missing names fall back to newest. */
+const ILL_CARDS: [string, IllustrationType, boolean][] = [
+  ['chartboard', 'stroke', false],
+  ['phonestand', 'fill', false],
+  ['vaultdoor', 'duotone', false],
+  ['deliveryvan', 'stroke', true],
+];
+function useIllCards(list: Illustration[] | null) {
+  const fallback = useShowcaseIllustrations(list, 8);
+  return useMemo(() => {
+    if (!list?.length) return [] as [Illustration, IllustrationType, boolean][];
+    const by = new Map(list.map((it) => [it.n, it]));
+    let k = 0;
+    return ILL_CARDS.map(([n, t, anim]) => [by.get(n) ?? fallback[k++], t, anim] as [Illustration, IllustrationType, boolean]).filter(([it]) => it);
+  }, [list, fallback]);
+}
+
 function IllustrationsSection({ illustrations, industries, theme, ills, phone }: { illustrations: Illustration[] | null; industries: Category[]; theme: Theme; ills: number; phone: boolean }) {
-  const picks = useShowcaseIllustrations(illustrations, 6).slice(1, 5);
+  const cards = useIllCards(illustrations);
+  const picks = cards.map(([it]) => it);
   if (phone)
     return (
       <section className="lp-section lp-split lp-pstack is-surface" id="illustrations">
         <Head eyebrow="ILLUSTRATIONS" title="Isometric scenes that explain your product." sub="Stroke, Fill or Duotone, in your brand colour, light or dark." />
         <div className="lp-pcards">
-          {picks.slice(0, 2).map((it, i) => {
-            const t: IllustrationType = i ? 'duotone' : 'fill';
+          {cards.slice(1, 3).map(([it, t], i) => {
             return (
               <a key={it.n} className="lp-pcard rv" data-reveal="" style={{ ['--i' as string]: i }} href="/illustrations">
                 <span className="lp-pcard-preview">
@@ -644,13 +667,7 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
         </a>
       </section>
     );
-  const types: [IllustrationType | 'animated', string][] = [
-    ['stroke', 'STROKE'],
-    ['stroke', 'STROKE'],
-    ['stroke', 'STROKE'],
-    ['animated', 'STROKE'],
-  ];
-  // Cards 1–3 play as you scroll (the Scroll mode of the live figures); card 4 loops.
+  // Cards 1–3 are still until the pointer moves over them; card 4 loops its animation.
   return (
     <section className="lp-section is-surface" id="illustrations">
       <Head
@@ -660,26 +677,19 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
         sub={`${fmt(ills)} hand-built scenes for empty states, onboarding, pricing and heroes. Stroke, Fill or Duotone, in your brand colour, light or dark.`}
       />
       <div className="lp-ill-cards">
-        {picks.map((it, i) => (
+        {cards.map(([it, t, anim], i) => (
           <a key={it.n} className="lp-ill-item rv" data-reveal="" style={{ ['--i' as string]: i }} href="/illustrations">
             <span className="lp-ill-frame">
               {it.live ? (
-                <LiveIllustration
-                  name={it.n}
-                  mode={types[i][0] === 'animated' ? 'animated' : 'scroll'}
-                  style={types[i][0] === 'animated' ? 'stroke' : (types[i][0] as IllustrationType)}
-                  theme={theme}
-                  colour={null}
-                  tags={false}
-                />
+                <LiveIllustration name={it.n} mode={anim ? 'animated' : 'interactive'} style={t} theme={theme} colour={null} tags={false} />
               ) : (
-                <IllView item={it} type={types[i][0] === 'animated' ? 'stroke' : (types[i][0] as IllustrationType)} theme={theme} />
+                <IllView item={it} type={t} theme={theme} />
               )}
-              <span className="badge-new lp-ill-tag">{types[i][0] === 'animated' ? 'ANIMATED' : 'SCROLL TO PLAY'}</span>
+              {anim && <span className="lp-ill-tag">ANIMATED</span>}
             </span>
             <span className="lp-ill-meta">
               <b>{it.t}</b>
-              <span className="badge-neutral">{types[i][1]}</span>
+              <span className="badge-neutral">{t.toUpperCase()}</span>
             </span>
           </a>
         ))}
@@ -710,7 +720,7 @@ function AnywhereSection({ svgs, icons, phone }: { svgs: Record<string, string>;
         <ul className="lp-ppoints" role="list">
           {[
             ['Figma plugin', 'Every icon lands as a component, with every style as a variant.'],
-            ['SVG today, React next', 'Copy clean SVG from any tile; a React package is on the way.'],
+            ['React, SVG and CDN', 'Copy JSX or SVG from any tile; React package with size, colour and style props.'],
           ].map(([t, d], i) => (
             <li key={t} className="rv" data-reveal="" style={{ ['--i' as string]: i }}>
               <UiIcon name="check" size={18} />
@@ -727,7 +737,7 @@ function AnywhereSection({ svgs, icons, phone }: { svgs: Record<string, string>;
         </a>
         <a className="btn btn-outline btn-lg btn-block" href="/icons">
           <UiIcon name="arrow-up-right" size={18} />
-          <Roll text="Copy SVG from the library" />
+          <Roll text="Read the docs" />
         </a>
       </section>
     );
@@ -798,12 +808,12 @@ function AnywhereSection({ svgs, icons, phone }: { svgs: Record<string, string>;
       <div className="lp-anywhere-card rv" data-reveal="" style={{ ['--i' as string]: 1 }}>
         <CodeCard svgs={svgs} />
         <div className="lp-anywhere-text">
-          <b>SVG today, React next</b>
-          <p>Copy clean SVG from any tile, recoloured and resized first. A React package with size, colour and style props is on the way.</p>
+          <b>React, SVG and CDN</b>
+          <p>Copy JSX or SVG from any tile today. The React package brings tree-shaken components with size, colour and style props.</p>
         </div>
         <a className="btn btn-outline btn-lg" href="/icons">
           <UiIcon name="arrow-up-right" size={18} />
-          <Roll text="Copy SVG from the library" />
+          <Roll text="Read the docs" />
         </a>
       </div>
       </div>
@@ -861,6 +871,9 @@ function CodeCard({ svgs }: { svgs: Record<string, string> }) {
           ))}
           <span className="grow" />
           <span className="badge-new">REACT PACKAGE SOON</span>
+          <button className="lp-code-copy" aria-label="Copy code" onClick={() => copyText(CODE.map((ln) => ln.map(([s]) => s).join('')).join('\n'))}>
+            <UiIcon name="copy" size={16} />
+          </button>
         </div>
         <pre>
           {CODE.map((ln, i) => (
@@ -880,12 +893,20 @@ function CodeCard({ svgs }: { svgs: Record<string, string> }) {
 
 
 const QA: [string, string][] = [
-  ['Can I use ollo in commercial projects?', 'Yes. Every plan includes a commercial licence for your own and client work. Free asks for a small attribution; Pro and Lifetime don’t.'],
+  ['Can I use ollo in commercial projects?', 'Yes. Free and Pro both include a commercial licence for your own and client work. Free asks for a small attribution; Pro doesn’t.'],
   ['What’s free and what’s Pro?', 'Every icon in Light and Regular, some Stroke illustrations and the Figma plugin with Free styles are free forever. Pro adds Bold, Fill and Duotone, animation exports, every illustration type and Figma variants. Lifetime adds every future batch and up to 5 people.'],
   ['How often do new icons and illustrations arrive?', `A new batch ships every week. Pro includes the next ${PRO_BATCHES} batches; Lifetime includes every batch, forever.`],
   ['How does the Figma plugin work?', 'Search inside Figma and click to insert. Each asset becomes a component named after it, with its styles as variants.'],
   ['Is ollo a subscription? Can I get a refund?', 'No subscription: you pay once and keep everything you’ve unlocked. Not happy within 14 days and haven’t downloaded any files? We refund in full.'],
   ['Were these icons drawn from scratch?', 'Yes. Every icon and illustration is drawn by hand on our own grid. Nothing is traced or copied from another library.'],
+];
+
+/** iPhone v3 (362:14223): shorter questions. */
+const QA_PHONE: [string, string][] = [
+  ['Can I use ollo commercially?', 'Yes. Free and Pro both include a commercial licence. Free asks for a small attribution.'],
+  [QA[1][0], QA[1][1]],
+  ['How often do new assets arrive?', QA[2][1]],
+  [QA[4][0], QA[4][1]],
 ];
 
 function Faq({ phone }: { phone: boolean }) {
@@ -895,7 +916,7 @@ function Faq({ phone }: { phone: boolean }) {
       <section className="lp-section lp-faq lp-pstack" id="faq">
         <Head eyebrow="FAQ" title="Questions, answered." />
         <div className="lp-faq-list">
-          {QA.filter((_, i) => i !== 3 && i !== 5).map(([q, ans], i) => (
+          {QA_PHONE.map(([q, ans], i) => (
             <div key={q} className={`lp-qa rv${open === i ? ' is-open' : ''}`} data-reveal="" style={{ ['--i' as string]: i }}>
               <button aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
                 <span>{q}</span>
@@ -913,6 +934,9 @@ function Faq({ phone }: { phone: boolean }) {
     <section className="lp-section lp-faq" id="faq">
       <div className="lp-copy">
         <Head eyebrow="FAQ" title="Questions, answered." sub="Something else? Write to us and a real person replies within a day." />
+        <a className="btn btn-outline btn-md lp-faq-contact" href="/#faq">
+          Contact support
+        </a>
       </div>
       <div className="lp-faq-list">
         {QA.filter((_, i) => i !== 3 && i !== 5).map(([q, ans], i) => (

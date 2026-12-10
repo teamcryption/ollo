@@ -28,7 +28,8 @@ export const viewport: Viewport = {
 };
 
 // Sets data-theme before first paint: ?theme= in the URL, else the saved choice, else the OS setting.
-const themeScript = `try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('ollo-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
+// Only the product (library, account) can be dark; the landing page and other pages are always light.
+const themeScript = `try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('ollo-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var p=location.pathname,h=location.hash;if(!(/^\\/(icons|illustrations|account)(\\/|$)/.test(p)||/^#\\/?(icons|illustrations|account)?(\\/|$|\\?)/.test(h)&&!/^#\\/?home/.test(h)))t='light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
