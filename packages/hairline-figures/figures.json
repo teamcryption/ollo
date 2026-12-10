@@ -19708,5 +19708,263 @@
     "c": "tools",
     "t": "Case wrench",
     "g": "case wrench watch back opener jaws adjustable watchmaker"
+  },
+  {
+    "file": "localizer.js",
+    "c": "air",
+    "t": "Localizer array",
+    "g": "ils localizer antenna array runway approach airport radio"
+  },
+  {
+    "file": "standpipe.js",
+    "c": "security",
+    "t": "Standpipe",
+    "g": "fire standpipe hydrant key street water outlet brigade"
+  },
+  {
+    "file": "pointmachine.js",
+    "c": "railway",
+    "t": "Point machine",
+    "g": "railway point machine switch motor turnout drive rod"
+  },
+  {
+    "file": "trackjack.js",
+    "c": "railway",
+    "t": "Track jack",
+    "g": "track jack rail lifting ratchet sleeper ballast"
+  },
+  {
+    "file": "railsaw.js",
+    "c": "railway",
+    "t": "Rail saw",
+    "g": "rail saw abrasive disc track cutting railway"
+  },
+  {
+    "file": "raildrill.js",
+    "c": "railway",
+    "t": "Rail drill",
+    "g": "rail drill fishplate bolt hole track web"
+  },
+  {
+    "file": "firegrenade.js",
+    "c": "security",
+    "t": "Fire grenade",
+    "g": "glass fire grenade extinguisher bulb wall bracket victorian"
+  },
+  {
+    "file": "roadstud.js",
+    "c": "construction",
+    "t": "Road stud",
+    "g": "road stud cats eye reflector rubber housing"
+  },
+  {
+    "file": "tidesignal.js",
+    "c": "marine",
+    "t": "Tide signal",
+    "g": "tide signal mast ball harbour entrance depth"
+  },
+  {
+    "file": "leadinglights.js",
+    "c": "marine",
+    "t": "Leading lights",
+    "g": "leading lights range marks front rear channel harbour"
+  },
+  {
+    "file": "radarreflector.js",
+    "c": "marine",
+    "t": "Radar reflector",
+    "g": "octahedral radar reflector mast boat navigation"
+  },
+  {
+    "file": "chemicalengine.js",
+    "c": "security",
+    "t": "Chemical engine",
+    "g": "soda acid chemical engine fire cart tank wheels hose"
+  },
+  {
+    "file": "pompierladder.js",
+    "c": "security",
+    "t": "Pompier ladder",
+    "g": "pompier scaling ladder hook pole firefighter window"
+  },
+  {
+    "file": "firepole.js",
+    "c": "security",
+    "t": "Fire pole",
+    "g": "fire station sliding pole brass hatch floor"
+  },
+  {
+    "file": "firesquirt.js",
+    "c": "security",
+    "t": "Fire squirt",
+    "g": "brass fire squirt syringe hand pump vintage brigade"
+  },
+  {
+    "file": "settsplitter.js",
+    "c": "construction",
+    "t": "Sett splitter",
+    "g": "sett splitter stone guillotine paving cobble lever"
+  },
+  {
+    "file": "benkelman.js",
+    "c": "construction",
+    "t": "Benkelman beam",
+    "g": "benkelman beam pavement deflection dial gauge road"
+  },
+  {
+    "file": "columbianpress.js",
+    "c": "media",
+    "t": "Columbian press",
+    "g": "columbian hand printing press eagle counterweight lever platen letterpress"
+  },
+  {
+    "file": "hectograph.js",
+    "c": "office",
+    "t": "Hectograph",
+    "g": "hectograph gelatin duplicator tray copies purple ink jellygraph"
+  },
+  {
+    "file": "rulingmachine.js",
+    "c": "craft",
+    "t": "Ruling machine",
+    "g": "ruling machine ledger pens paper lines bookbinding historic"
+  },
+  {
+    "file": "stopcylinder.js",
+    "c": "media",
+    "t": "Stop cylinder press",
+    "g": "stop cylinder press flatbed printing cylinder grippers bed"
+  },
+  {
+    "file": "paperjogger.js",
+    "c": "office",
+    "t": "Paper jogger",
+    "g": "paper jogger vibrating table stack align print finishing"
+  },
+  {
+    "file": "speedframe.js",
+    "c": "textile",
+    "t": "Speed frame",
+    "g": "speed frame roving flyers bobbins sliver cans textile mill"
+  },
+  {
+    "file": "winchbeck.js",
+    "c": "textile",
+    "t": "Winch beck",
+    "g": "winch beck dyeing vat fabric rope reel dye house"
+  },
+  {
+    "file": "beetlingengine.js",
+    "c": "textile",
+    "t": "Beetling engine",
+    "g": "beetling engine wooden beetles linen roller hammering finishing mill"
+  },
+  {
+    "file": "hankdyer.js",
+    "c": "textile",
+    "t": "Hank dyeing machine",
+    "g": "hank dyeing machine skeins rods vat lid dye house"
+  },
+  {
+    "file": "calender.js",
+    "c": "textile",
+    "t": "Cloth calender",
+    "g": "calender stacked bowls rollers cloth finishing glazing textile mill"
+  },
+  {
+    "file": "rollerprinter.js",
+    "c": "textile",
+    "t": "Roller printing machine",
+    "g": "roller printing machine calico engraved copper cylinder colour box cloth"
+  },
+  {
+    "file": "bleachingkier.js",
+    "c": "textile",
+    "t": "Bleaching kier",
+    "g": "bleaching kier boiler vessel lid cotton cloth pressure"
+  },
+  {
+    "file": "toppingtool.js",
+    "c": "tools",
+    "t": "Wheel topping tool",
+    "g": "wheel topping tool clockmaker cutter wheel teeth correcting"
+  },
+  {
+    "file": "prickingiron.js",
+    "c": "craft",
+    "t": "Pricking iron",
+    "g": "pricking iron leather stitching chisel prongs mallet saddler"
+  },
+  {
+    "file": "pipewarmer.js",
+    "c": "craft",
+    "t": "Pipe warmer",
+    "g": "pipe warmer glassblowing blowpipes rack burner hot shop"
+  },
+  {
+    "file": "ribbonburner.js",
+    "c": "craft",
+    "t": "Ribbon burner",
+    "g": "ribbon burner neon bending glass tube flame bench"
+  },
+  {
+    "file": "circlecutter.js",
+    "c": "craft",
+    "t": "Glass circle cutter",
+    "g": "glass circle cutter suction base pivot arm wheel stained glass"
+  },
+  {
+    "file": "leadvice.js",
+    "c": "craft",
+    "t": "Lead came vice",
+    "g": "lead came vice stretcher stained glass pliers bench"
+  },
+  {
+    "file": "runningpliers.js",
+    "c": "craft",
+    "t": "Running pliers",
+    "g": "running pliers stained glass score break jaws curved"
+  },
+  {
+    "file": "ringstretcher.js",
+    "c": "craft",
+    "t": "Ring stretcher",
+    "g": "ring stretcher reducer jeweller lever tapered mandrel bench"
+  },
+  {
+    "file": "dappingblock.js",
+    "c": "craft",
+    "t": "Dapping block",
+    "g": "dapping block doming punch jeweller hemispheres steel cube"
+  },
+  {
+    "file": "vacuumcaster.js",
+    "c": "craft",
+    "t": "Vacuum casting machine",
+    "g": "vacuum casting machine jewellery flask bell jar gauge investment"
+  },
+  {
+    "file": "vulcanizer.js",
+    "c": "craft",
+    "t": "Mould vulcanizer",
+    "g": "mould vulcanizer jewellery rubber press heated platens handwheel"
+  },
+  {
+    "file": "polariscope.js",
+    "c": "lab",
+    "t": "Polariscope",
+    "g": "polariscope gemmology gem polarizing filters light stage"
+  },
+  {
+    "file": "diamondtester.js",
+    "c": "craft",
+    "t": "Diamond tester",
+    "g": "diamond tester thermal probe pen led bar gem jeweller"
+  },
+  {
+    "file": "laserwelder.js",
+    "c": "craft",
+    "t": "Laser welder",
+    "g": "laser welder jewellery chamber microscope eyepieces bench"
   }
 ]
