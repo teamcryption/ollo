@@ -18898,5 +18898,95 @@
     "c": "energy",
     "t": "Insulation tester",
     "g": "hand crank megohmmeter electrician test set"
+  },
+  {
+    "file": "lavatorycart.js",
+    "c": "air",
+    "t": "Lavatory cart",
+    "g": "aircraft lavatory service cart tank hose ground equipment"
+  },
+  {
+    "file": "huckstarter.js",
+    "c": "air",
+    "t": "Hucks starter",
+    "g": "hucks starter vintage car propeller starting shaft"
+  },
+  {
+    "file": "driftsight.js",
+    "c": "air",
+    "t": "Drift sight",
+    "g": "aviation drift sight navigation instrument wires history"
+  },
+  {
+    "file": "mooringmast.js",
+    "c": "air",
+    "t": "Mooring mast",
+    "g": "airship mooring mast tower dirigible nose cone"
+  },
+  {
+    "file": "nougatcutter.js",
+    "c": "kitchen",
+    "t": "Nougat cutter",
+    "g": "confectionery guitar cutter nougat wire harp"
+  },
+  {
+    "file": "rotarymoulder.js",
+    "c": "manufacturing",
+    "t": "Rotary moulder",
+    "g": "biscuit rotary moulder engraved roll dough"
+  },
+  {
+    "file": "coatingpan.js",
+    "c": "kitchen",
+    "t": "Coating pan",
+    "g": "confectionery coating pan dragee tilted drum"
+  },
+  {
+    "file": "doughmoulder.js",
+    "c": "kitchen",
+    "t": "Dough moulder",
+    "g": "bakery dough moulder rollers loaf shaping belt"
+  },
+  {
+    "file": "mintpress.js",
+    "c": "kitchen",
+    "t": "Mint press",
+    "g": "confectionery mint lozenge tablet press punch"
+  },
+  {
+    "file": "quadchair.js",
+    "c": "health",
+    "t": "Quadriceps chair",
+    "g": "leg extension bench weight pin rehab"
+  },
+  {
+    "file": "jigglebelt.js",
+    "c": "health",
+    "t": "Vibrating belt",
+    "g": "1950s belt massager reducing machine"
+  },
+  {
+    "file": "clampmeter.js",
+    "c": "tools",
+    "t": "Clamp meter",
+    "g": "electrician jaw ammeter tester"
+  },
+  {
+    "file": "rheostat.js",
+    "c": "lab",
+    "t": "Sliding rheostat",
+    "g": "wire wound resistor slider school lab"
+  },
+  {
+    "file": "drumswitch.js",
+    "c": "energy",
+    "t": "Drum switch",
+    "g": "motor reversing lever switch box"
+  },
+  {
+    "file": "motorstarter.js",
+    "c": "energy",
+    "t": "Motor starter",
+    "g": "face plate rheostat starter arm studs"
   }
 ]
