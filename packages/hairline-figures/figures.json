@@ -21184,5 +21184,17 @@
     "c": "agriculture",
     "t": "Honey creamer",
     "g": "beekeeping creamed honey tank stirring paddle motor"
+  },
+  {
+    "file": "sicklebarmower.js",
+    "c": "agriculture",
+    "t": "Sickle bar mower",
+    "g": "hay cutter bar reciprocating knife two-wheel"
+  },
+  {
+    "file": "potatoridger.js",
+    "c": "agriculture",
+    "t": "Potato ridger",
+    "g": "ridging plough mouldboards earthing up rows"
   }
 ]
