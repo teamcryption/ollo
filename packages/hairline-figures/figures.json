@@ -21598,5 +21598,23 @@
     "c": "fashion",
     "t": "Shoeshine chair",
     "g": "shoeshine throne raised seat footrests"
+  },
+  {
+    "file": "tamalecart.js",
+    "c": "food",
+    "t": "Tamale cart",
+    "g": "tamale steamer pot cart street vendor"
+  },
+  {
+    "file": "quiltingframe.js",
+    "c": "textile",
+    "t": "Quilting frame",
+    "g": "quilting frame rollers stretched quilt"
+  },
+  {
+    "file": "rotaryhairbrush.js",
+    "c": "fashion",
+    "t": "Rotary hair brush",
+    "g": "overhead barber brush belt drive victorian"
   }
 ]
