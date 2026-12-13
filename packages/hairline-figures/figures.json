@@ -20260,5 +20260,173 @@
     "c": "office",
     "t": "Chalk compass",
     "g": "blackboard chalk compass wooden teacher circle suction"
+  },
+  {
+    "file": "platereverb.js",
+    "c": "music",
+    "t": "Plate reverb",
+    "g": "plate reverb steel sheet frame studio damper"
+  },
+  {
+    "file": "wheelofdeath.js",
+    "c": "circus",
+    "t": "Wheel of death",
+    "g": "wheel of death rotating double wheel arm circus"
+  },
+  {
+    "file": "germanwheel.js",
+    "c": "circus",
+    "t": "German wheel",
+    "g": "german wheel rhonrad twin rings rolling gymnastics"
+  },
+  {
+    "file": "shadowpuppet.js",
+    "c": "theatre",
+    "t": "Shadow puppet",
+    "g": "shadow puppet wayang rods jointed arms screen"
+  },
+  {
+    "file": "writingautomaton.js",
+    "c": "toys",
+    "t": "Writing automaton",
+    "g": "writing automaton quill desk clockwork figure"
+  },
+  {
+    "file": "chessautomaton.js",
+    "c": "toys",
+    "t": "Chess automaton",
+    "g": "chess automaton cabinet doors gears board"
+  },
+  {
+    "file": "headblock.js",
+    "c": "theatre",
+    "t": "Head block",
+    "g": "head block multi sheave pulley fly rigging grid"
+  },
+  {
+    "file": "ropelock.js",
+    "c": "theatre",
+    "t": "Rope lock",
+    "g": "rope lock counterweight rail lever ring fly"
+  },
+  {
+    "file": "paratrooper.js",
+    "c": "circus",
+    "t": "Paratrooper ride",
+    "g": "paratrooper ride umbrella seats tilting wheel fairground"
+  },
+  {
+    "file": "punchball.js",
+    "c": "circus",
+    "t": "Punch ball tester",
+    "g": "punch ball strength tester arcade dial"
+  },
+  {
+    "file": "shockmachine.js",
+    "c": "circus",
+    "t": "Shock machine",
+    "g": "shock machine arcade handles electric dial penny"
+  },
+  {
+    "file": "barreloffun.js",
+    "c": "circus",
+    "t": "Barrel of fun",
+    "g": "barrel of fun rotating drum funhouse walkthrough"
+  },
+  {
+    "file": "russianswing.js",
+    "c": "circus",
+    "t": "Russian swing",
+    "g": "russian swing frame platform acrobat launch"
+  },
+  {
+    "file": "aerialsilks.js",
+    "c": "circus",
+    "t": "Aerial silks",
+    "g": "aerial silks fabric rig swivel rigging point"
+  },
+  {
+    "file": "cagewagon.js",
+    "c": "circus",
+    "t": "Cage wagon",
+    "g": "cage wagon circus bars wheels carved"
+  },
+  {
+    "file": "wallofdeath.js",
+    "c": "circus",
+    "t": "Wall of death",
+    "g": "wall of death wooden drum motordrome riders"
+  },
+  {
+    "file": "discmusicbox.js",
+    "c": "music",
+    "t": "Disc music box",
+    "g": "disc music box polyphon upright steel disc comb"
+  },
+  {
+    "file": "ointmentmill.js",
+    "c": "medical",
+    "t": "Ointment mill",
+    "g": "ointment mill three roller pharmacy cream grinder crank"
+  },
+  {
+    "file": "gripdynamometer.js",
+    "c": "health",
+    "t": "Grip dynamometer",
+    "g": "hand grip dynamometer physiotherapy strength gauge dial handle"
+  },
+  {
+    "file": "ballandring.js",
+    "c": "science",
+    "t": "Ball and ring",
+    "g": "ball and ring expansion apparatus gravesande heat classroom"
+  },
+  {
+    "file": "lesliecube.js",
+    "c": "science",
+    "t": "Leslie cube",
+    "g": "leslie cube radiation faces hot water thermopile classroom"
+  },
+  {
+    "file": "wirerecorder.js",
+    "c": "technology",
+    "t": "Wire recorder",
+    "g": "wire recorder magnetic steel wire reels head vintage"
+  },
+  {
+    "file": "telegraphrelay.js",
+    "c": "technology",
+    "t": "Telegraph relay",
+    "g": "telegraph relay electromagnet armature contacts brass base"
+  },
+  {
+    "file": "thomassplint.js",
+    "c": "medical",
+    "t": "Thomas splint",
+    "g": "thomas splint leg traction ring bars hospital first aid"
+  },
+  {
+    "file": "scarificator.js",
+    "c": "medical",
+    "t": "Scarificator",
+    "g": "scarificator spring lancet box brass blades cupping antique"
+  },
+  {
+    "file": "tantaluscup.js",
+    "c": "science",
+    "t": "Tantalus cup",
+    "g": "tantalus cup pythagorean cup siphon figure classroom"
+  },
+  {
+    "file": "electrophorus.js",
+    "c": "science",
+    "t": "Electrophorus",
+    "g": "electrophorus disc insulating handle resin plate static classroom"
+  },
+  {
+    "file": "bugkey.js",
+    "c": "technology",
+    "t": "Bug key",
+    "g": "semi automatic telegraph bug key paddle pendulum dots"
   }
 ]
