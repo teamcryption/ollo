@@ -21784,5 +21784,131 @@
     "c": "science",
     "t": "Plant press",
     "g": "flower herbarium screw press school nature"
+  },
+  {
+    "file": "switchstand.js",
+    "c": "railway",
+    "t": "Switch stand",
+    "g": "railway points harp target lever track"
+  },
+  {
+    "file": "loadinggauge.js",
+    "c": "railway",
+    "t": "Loading gauge",
+    "g": "railway clearance arch wagon height"
+  },
+  {
+    "file": "fogsignal.js",
+    "c": "railway",
+    "t": "Fog signal placer",
+    "g": "railway detonator lever fog warning"
+  },
+  {
+    "file": "sandtower.js",
+    "c": "railway",
+    "t": "Sand tower",
+    "g": "railway locomotive sanding hopper depot"
+  },
+  {
+    "file": "datingpress.js",
+    "c": "railway",
+    "t": "Ticket dating press",
+    "g": "railway station ticket edmondson stamp"
+  },
+  {
+    "file": "stirruppump.js",
+    "c": "security",
+    "t": "Stirrup pump",
+    "g": "fire brigade hand pump bucket wartime"
+  },
+  {
+    "file": "rescuereel.js",
+    "c": "security",
+    "t": "Rescue reel",
+    "g": "fire escape rope window descender antique"
+  },
+  {
+    "file": "escapechute.js",
+    "c": "security",
+    "t": "Escape chute",
+    "g": "fire escape canvas tube rescue"
+  },
+  {
+    "file": "arclamp.js",
+    "c": "theatre",
+    "t": "Arc lamp",
+    "g": "carbon arc light theatre street antique"
+  },
+  {
+    "file": "promptbox.js",
+    "c": "theatre",
+    "t": "Prompt box",
+    "g": "theatre stage prompter shell hood"
+  },
+  {
+    "file": "drumshaft.js",
+    "c": "theatre",
+    "t": "Drum and shaft",
+    "g": "theatre stage machinery winch scenery"
+  },
+  {
+    "file": "cancellinghammer.js",
+    "c": "logistics",
+    "t": "Cancelling hammer",
+    "g": "post office hand canceller postmark handle"
+  },
+  {
+    "file": "microscopelamp.js",
+    "c": "lab",
+    "t": "Microscope lamp",
+    "g": "bulls eye condenser lamp stand antique lab"
+  },
+  {
+    "file": "daniellcell.js",
+    "c": "science",
+    "t": "Daniell cell",
+    "g": "battery jar porous pot school electricity"
+  },
+  {
+    "file": "dentalsurveyor.js",
+    "c": "medical",
+    "t": "Dental surveyor",
+    "g": "denture lab spindle arm tilting table"
+  },
+  {
+    "file": "sackholder.js",
+    "c": "logistics",
+    "t": "Sack holder",
+    "g": "mail bag stand hoop frame post office sorting"
+  },
+  {
+    "file": "eyemodel.js",
+    "c": "medical",
+    "t": "Eye model",
+    "g": "anatomical eyeball stand optometry teaching"
+  },
+  {
+    "file": "mortargrinder.js",
+    "c": "lab",
+    "t": "Mortar grinder",
+    "g": "pharmacy mechanical pestle arm bowl"
+  },
+  {
+    "file": "lampclock.js",
+    "c": "home",
+    "t": "Oil lamp clock",
+    "g": "oil lamp clock pewter glass reservoir hour marks antique timekeeping"
+  },
+  {
+    "file": "thermoscope.js",
+    "c": "science",
+    "t": "Air thermoscope",
+    "g": "thermoscope galileo air thermometer bulb stem water antique"
+  },
+  {
+    "file": "wheelaxle.js",
+    "c": "science",
+    "t": "Wheel and axle",
+    "g": "wheel and axle demonstration weights cords mechanical advantage antique physics"
   }
 ]
