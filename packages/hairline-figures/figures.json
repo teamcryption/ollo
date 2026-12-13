@@ -21616,5 +21616,173 @@
     "c": "fashion",
     "t": "Rotary hair brush",
     "g": "overhead barber brush belt drive victorian"
+  },
+  {
+    "file": "tapeperforator.js",
+    "c": "technology",
+    "t": "Tape perforator",
+    "g": "telegraph wheatstone paper tape punch morse"
+  },
+  {
+    "file": "gallowsphone.js",
+    "c": "technology",
+    "t": "Gallows telephone",
+    "g": "telephone early bell wooden frame"
+  },
+  {
+    "file": "loosecoupler.js",
+    "c": "technology",
+    "t": "Loose coupler",
+    "g": "radio tuning coils crystal set antique"
+  },
+  {
+    "file": "monotypekeyboard.js",
+    "c": "media",
+    "t": "Monotype keyboard",
+    "g": "typesetting hot metal paper spool"
+  },
+  {
+    "file": "inkballs.js",
+    "c": "media",
+    "t": "Ink balls",
+    "g": "letterpress leather dabbers ink hand press"
+  },
+  {
+    "file": "finishingstove.js",
+    "c": "media",
+    "t": "Finishing stove",
+    "g": "bookbinding gilding tools heater"
+  },
+  {
+    "file": "revolvingladder.js",
+    "c": "circus",
+    "t": "Revolving ladder",
+    "g": "circus aerial ladder pivot act"
+  },
+  {
+    "file": "looptrack.js",
+    "c": "circus",
+    "t": "Loop the loop",
+    "g": "circus bicycle loop track act"
+  },
+  {
+    "file": "swingboat.js",
+    "c": "fairground",
+    "t": "Swingboat",
+    "g": "fairground swing boat gondola frame"
+  },
+  {
+    "file": "dunktank.js",
+    "c": "fairground",
+    "t": "Dunk tank",
+    "g": "fairground target seat water game"
+  },
+  {
+    "file": "caterpillar.js",
+    "c": "fairground",
+    "t": "Caterpillar ride",
+    "g": "fairground ride canopy cars track"
+  },
+  {
+    "file": "ringthebull.js",
+    "c": "fairground",
+    "t": "Ring the bull",
+    "g": "pub fair game ring hook swing"
+  },
+  {
+    "file": "payingout.js",
+    "c": "technology",
+    "t": "Paying-out machine",
+    "g": "telegraph cable ship sheave brake submarine"
+  },
+  {
+    "file": "ophthalmoscope.js",
+    "c": "medical",
+    "t": "Ophthalmoscope",
+    "g": "antique eye exam handheld lens disc optometry"
+  },
+  {
+    "file": "arcperimeter.js",
+    "c": "medical",
+    "t": "Arc perimeter",
+    "g": "optometry visual field arc chin rest antique"
+  },
+  {
+    "file": "tachistoscope.js",
+    "c": "science",
+    "t": "Tachistoscope",
+    "g": "school reading flash shutter projector antique"
+  },
+  {
+    "file": "pillroller.js",
+    "c": "medical",
+    "t": "Pill roller",
+    "g": "apothecary pharmacy grooved brass pill machine"
+  },
+  {
+    "file": "stampvendor.js",
+    "c": "logistics",
+    "t": "Stamp vending machine",
+    "g": "post office wall coin stamp dispenser antique"
+  },
+  {
+    "file": "clippingmachine.js",
+    "c": "farm",
+    "t": "Clipping machine",
+    "g": "horse clipper crank stand flexible shaft farrier"
+  },
+  {
+    "file": "photostat.js",
+    "c": "office",
+    "t": "Photostat",
+    "g": "office copy camera machine antique"
+  },
+  {
+    "file": "refractionstand.js",
+    "c": "medical",
+    "t": "Refraction stand",
+    "g": "optometry column swing arms chair instrument"
+  },
+  {
+    "file": "conicalgraduate.js",
+    "c": "medical",
+    "t": "Conical graduate",
+    "g": "apothecary pharmacy measuring glass stemmed spout"
+  },
+  {
+    "file": "electricpen.js",
+    "c": "office",
+    "t": "Electric pen",
+    "g": "stencil duplicating pen motor battery antique office"
+  },
+  {
+    "file": "copyholder.js",
+    "c": "office",
+    "t": "Copy holder",
+    "g": "typist stand line guide document easel"
+  },
+  {
+    "file": "typewriterdesk.js",
+    "c": "office",
+    "t": "Typewriter desk",
+    "g": "pop up typewriter platform office desk antique"
+  },
+  {
+    "file": "lorgnette.js",
+    "c": "health",
+    "t": "Lorgnette",
+    "g": "folding spectacles handle optician antique"
+  },
+  {
+    "file": "eyebath.js",
+    "c": "health",
+    "t": "Eye bath",
+    "g": "optician eye cup stemmed glass antique"
+  },
+  {
+    "file": "plantpress.js",
+    "c": "science",
+    "t": "Plant press",
+    "g": "flower herbarium screw press school nature"
   }
 ]
