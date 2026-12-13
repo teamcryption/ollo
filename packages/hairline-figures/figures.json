@@ -21112,5 +21112,77 @@
     "c": "fishing",
     "t": "Cast net",
     "g": "fishing throw net weighted lead line hand"
+  },
+  {
+    "file": "twinhose.js",
+    "c": "diving",
+    "t": "Twin hose regulator",
+    "g": "twin hose regulator aqualung vintage scuba mouthpiece"
+  },
+  {
+    "file": "gunterchain.js",
+    "c": "science",
+    "t": "Gunter chain",
+    "g": "gunter chain surveyor links brass tallies land measure"
+  },
+  {
+    "file": "beamcompass.js",
+    "c": "office",
+    "t": "Beam compass",
+    "g": "beam compass trammel points drafting large circle"
+  },
+  {
+    "file": "klaxon.js",
+    "c": "automotive",
+    "t": "Klaxon horn",
+    "g": "klaxon horn hand plunger vintage car"
+  },
+  {
+    "file": "diverstage.js",
+    "c": "diving",
+    "t": "Diver stage",
+    "g": "diver stage platform cage lowering hard hat diving"
+  },
+  {
+    "file": "snatchblock.js",
+    "c": "marine",
+    "t": "Snatch block",
+    "g": "snatch block hinged cheek sheave hook rigging"
+  },
+  {
+    "file": "flyreel.js",
+    "c": "fishing",
+    "t": "Fly reel",
+    "g": "fly fishing reel spool handle drag line"
+  },
+  {
+    "file": "spinningreel.js",
+    "c": "fishing",
+    "t": "Spinning reel",
+    "g": "fishing reel bail arm spool crank line"
+  },
+  {
+    "file": "honeybottler.js",
+    "c": "agriculture",
+    "t": "Honey bottling tank",
+    "g": "beekeeping honey gate tank jar filling valve"
+  },
+  {
+    "file": "horsesolarium.js",
+    "c": "farm",
+    "t": "Horse solarium",
+    "g": "stable infrared heat lamps gantry equine"
+  },
+  {
+    "file": "hoopbender.js",
+    "c": "garden",
+    "t": "Hoop bender",
+    "g": "polytunnel row cover hoop tube bending jig"
+  },
+  {
+    "file": "honeycreamer.js",
+    "c": "agriculture",
+    "t": "Honey creamer",
+    "g": "beekeeping creamed honey tank stirring paddle motor"
   }
 ]
