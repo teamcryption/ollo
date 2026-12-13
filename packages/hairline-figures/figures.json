@@ -21196,5 +21196,119 @@
     "c": "agriculture",
     "t": "Potato ridger",
     "g": "ridging plough mouldboards earthing up rows"
+  },
+  {
+    "file": "bendingiron.js",
+    "c": "instrument",
+    "t": "Bending iron",
+    "g": "luthier guitar rib side heat bend workshop"
+  },
+  {
+    "file": "tuninghammer.js",
+    "c": "instrument",
+    "t": "Tuning hammer",
+    "g": "piano tuner lever pin wrench pitch"
+  },
+  {
+    "file": "pianoaction.js",
+    "c": "instrument",
+    "t": "Piano action",
+    "g": "piano hammer key mechanism damper"
+  },
+  {
+    "file": "bowrehairjig.js",
+    "c": "instrument",
+    "t": "Bow rehair jig",
+    "g": "luthier violin bow horsehair tension"
+  },
+  {
+    "file": "voicingjack.js",
+    "c": "instrument",
+    "t": "Voicing machine",
+    "g": "organ pipe builder voicing bench wind"
+  },
+  {
+    "file": "gobardeck.js",
+    "c": "instrument",
+    "t": "Go-bar deck",
+    "g": "luthier brace gluing flexible rods top"
+  },
+  {
+    "file": "portativeorgan.js",
+    "c": "instrument",
+    "t": "Portative organ",
+    "g": "medieval small organ pipes bellows keys"
+  },
+  {
+    "file": "exposuremeter.js",
+    "c": "media",
+    "t": "Exposure meter",
+    "g": "photography light meter needle selenium"
+  },
+  {
+    "file": "meridiancircle.js",
+    "c": "space",
+    "t": "Meridian circle",
+    "g": "astronomy transit telescope piers observatory"
+  },
+  {
+    "file": "horseracegame.js",
+    "c": "toys",
+    "t": "Horse race game",
+    "g": "mechanical derby crank tin horses track"
+  },
+  {
+    "file": "ophicleide.js",
+    "c": "instrument",
+    "t": "Ophicleide",
+    "g": "brass keyed bass bugle upright"
+  },
+  {
+    "file": "cornett.js",
+    "c": "instrument",
+    "t": "Cornett",
+    "g": "renaissance curved wooden horn finger holes"
+  },
+  {
+    "file": "crwth.js",
+    "c": "instrument",
+    "t": "Crwth",
+    "g": "welsh bowed lyre strings bridge"
+  },
+  {
+    "file": "psaltery.js",
+    "c": "instrument",
+    "t": "Psaltery",
+    "g": "triangular plucked strings medieval"
+  },
+  {
+    "file": "pianoskid.js",
+    "c": "tools",
+    "t": "Piano skid",
+    "g": "piano mover board strap dolly"
+  },
+  {
+    "file": "pelicanvessel.js",
+    "c": "lab",
+    "t": "Pelican vessel",
+    "g": "alchemy glass circulation looped arms"
+  },
+  {
+    "file": "sataygrill.js",
+    "c": "food",
+    "t": "Satay grill",
+    "g": "satay skewer grill charcoal trough street vendor fan"
+  },
+  {
+    "file": "ribbonloom.js",
+    "c": "textile",
+    "t": "Ribbon loom",
+    "g": "ribbon engine loom multiple shuttles batten"
+  },
+  {
+    "file": "bartacker.js",
+    "c": "textile",
+    "t": "Bar tacker",
+    "g": "bar tack sewing machine clamp reinforcement"
   }
 ]
