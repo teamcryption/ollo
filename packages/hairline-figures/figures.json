@@ -20032,5 +20032,233 @@
     "c": "tools",
     "t": "Turret clock movement",
     "g": "turret clock movement flatbed frame gears escapement pendulum leading off"
+  },
+  {
+    "file": "lamphouse.js",
+    "c": "media",
+    "t": "Xenon lamphouse",
+    "g": "xenon lamphouse cinema projection booth bulb mirror"
+  },
+  {
+    "file": "mellotron.js",
+    "c": "music",
+    "t": "Mellotron",
+    "g": "mellotron tape keyboard vintage studio strips"
+  },
+  {
+    "file": "vocoder.js",
+    "c": "music",
+    "t": "Vocoder",
+    "g": "vocoder voice synth bands keyboard studio"
+  },
+  {
+    "file": "allwin.js",
+    "c": "circus",
+    "t": "Allwin",
+    "g": "allwin coin wall machine pins cups penny arcade"
+  },
+  {
+    "file": "serinette.js",
+    "c": "music",
+    "t": "Serinette",
+    "g": "serinette bird organ crank pinned barrel"
+  },
+  {
+    "file": "optigan.js",
+    "c": "music",
+    "t": "Optigan",
+    "g": "optigan optical disc organ chord keyboard"
+  },
+  {
+    "file": "startrap.js",
+    "c": "theatre",
+    "t": "Star trap",
+    "g": "star trap stage floor segmented leaves pop up"
+  },
+  {
+    "file": "genevadrive.js",
+    "c": "tools",
+    "t": "Geneva drive",
+    "g": "geneva drive maltese cross intermittent gear projector"
+  },
+  {
+    "file": "colourscroller.js",
+    "c": "theatre",
+    "t": "Colour scroller",
+    "g": "colour scroller gel string lantern front"
+  },
+  {
+    "file": "trimbin.js",
+    "c": "media",
+    "t": "Trim bin",
+    "g": "trim bin film editing hooks hanging strips"
+  },
+  {
+    "file": "portshutter.js",
+    "c": "media",
+    "t": "Port fire shutter",
+    "g": "projection port fire shutter booth window drop"
+  },
+  {
+    "file": "bulkeraser.js",
+    "c": "music",
+    "t": "Bulk tape eraser",
+    "g": "bulk tape eraser degausser reel magnet studio"
+  },
+  {
+    "file": "tapelooptree.js",
+    "c": "music",
+    "t": "Tape loop tree",
+    "g": "tape loop tree stand guides studio echo"
+  },
+  {
+    "file": "periaktos.js",
+    "c": "theatre",
+    "t": "Periaktos",
+    "g": "periaktos rotating prism scenery triangle"
+  },
+  {
+    "file": "slapstick.js",
+    "c": "theatre",
+    "t": "Slapstick",
+    "g": "slapstick hinged wooden boards clap effect"
+  },
+  {
+    "file": "tincturepress.js",
+    "c": "medical",
+    "t": "Tincture press",
+    "g": "apothecary tincture press screw herb marc pharmacy cast iron"
+  },
+  {
+    "file": "albarello.js",
+    "c": "medical",
+    "t": "Albarello",
+    "g": "albarello apothecary drug jar maiolica waisted lid pharmacy"
+  },
+  {
+    "file": "cachetmachine.js",
+    "c": "medical",
+    "t": "Cachet machine",
+    "g": "cachet machine pharmacy wafer capsule filler hinged plates powder"
+  },
+  {
+    "file": "epidiascope.js",
+    "c": "technology",
+    "t": "Epidiascope",
+    "g": "epidiascope episcope opaque projector school lens hood lamp"
+  },
+  {
+    "file": "cartesiandiver.js",
+    "c": "science",
+    "t": "Cartesian diver",
+    "g": "cartesian diver bottle buoyancy squeeze classroom demo"
+  },
+  {
+    "file": "inductioncoil.js",
+    "c": "science",
+    "t": "Induction coil",
+    "g": "induction coil ruhmkorff interrupter spark gap brass classroom"
+  },
+  {
+    "file": "chladniplate.js",
+    "c": "science",
+    "t": "Chladni plate",
+    "g": "chladni plate bow sand pattern vibrating plate acoustics"
+  },
+  {
+    "file": "savartwheel.js",
+    "c": "science",
+    "t": "Savart wheel",
+    "g": "savart wheel toothed wheel card pitch acoustics crank"
+  },
+  {
+    "file": "magnetophone.js",
+    "c": "technology",
+    "t": "Magneto phone",
+    "g": "magneto wall telephone crank bells wooden box mouthpiece vintage"
+  },
+  {
+    "file": "hughestelegraph.js",
+    "c": "technology",
+    "t": "Hughes telegraph",
+    "g": "hughes printing telegraph piano keys type wheel weight drive"
+  },
+  {
+    "file": "bedcradle.js",
+    "c": "medical",
+    "t": "Bed cradle",
+    "g": "bed cradle blanket frame hoop hospital ward vintage"
+  },
+  {
+    "file": "cervicaltraction.js",
+    "c": "health",
+    "t": "Cervical traction",
+    "g": "cervical traction over door pulley head halter weight bag"
+  },
+  {
+    "file": "hopesapparatus.js",
+    "c": "science",
+    "t": "Hope apparatus",
+    "g": "hope apparatus water density cylinder ice jacket thermometers classroom"
+  },
+  {
+    "file": "standingframe.js",
+    "c": "health",
+    "t": "Standing frame",
+    "g": "standing frame rehab tilt support knee pads table"
+  },
+  {
+    "file": "jouleapparatus.js",
+    "c": "science",
+    "t": "Joule apparatus",
+    "g": "joule paddle wheel apparatus falling weights water heat"
+  },
+  {
+    "file": "needletelegraph.js",
+    "c": "technology",
+    "t": "Needle telegraph",
+    "g": "needle telegraph five needle cooke wheatstone dial diamond"
+  },
+  {
+    "file": "wallpulley.js",
+    "c": "health",
+    "t": "Wall pulley",
+    "g": "wall pulley weights physiotherapy chest weights handles stack"
+  },
+  {
+    "file": "inclinedplane.js",
+    "c": "science",
+    "t": "Inclined plane",
+    "g": "galileo inclined plane wooden ramp bells rolling ball"
+  },
+  {
+    "file": "bathchair.js",
+    "c": "medical",
+    "t": "Bath chair",
+    "g": "bath chair invalid wicker three wheels steering handle hood"
+  },
+  {
+    "file": "lightbath.js",
+    "c": "health",
+    "t": "Light bath",
+    "g": "electric light bath cabinet bulbs head hole hydrotherapy vintage"
+  },
+  {
+    "file": "fingerexerciser.js",
+    "c": "health",
+    "t": "Finger exerciser",
+    "g": "finger exerciser hand rehab spring keys piano grip"
+  },
+  {
+    "file": "ingenhousz.js",
+    "c": "science",
+    "t": "Conduction rods",
+    "g": "ingenhousz conduction apparatus metal rods wax trough heat"
+  },
+  {
+    "file": "chalkcompass.js",
+    "c": "office",
+    "t": "Chalk compass",
+    "g": "blackboard chalk compass wooden teacher circle suction"
   }
 ]
