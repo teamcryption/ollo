@@ -21454,5 +21454,149 @@
     "c": "health",
     "t": "Penny scale",
     "g": "coin operated weighing machine column dial platform"
+  },
+  {
+    "file": "zenithsector.js",
+    "c": "space",
+    "t": "Zenith sector",
+    "g": "astronomy vertical telescope plumb arc"
+  },
+  {
+    "file": "bubblepipe.js",
+    "c": "toys",
+    "t": "Bubble pipe",
+    "g": "soap bubble toy bowl stem"
+  },
+  {
+    "file": "multilenscamera.js",
+    "c": "media",
+    "t": "Multi-lens camera",
+    "g": "carte de visite four lens studio camera"
+  },
+  {
+    "file": "florentineflask.js",
+    "c": "lab",
+    "t": "Florentine receiver",
+    "g": "essential oil separator side spout flask"
+  },
+  {
+    "file": "ribmould.js",
+    "c": "instrument",
+    "t": "Rib mould",
+    "g": "luthier violin inside mould blocks ribs"
+  },
+  {
+    "file": "conformateur.js",
+    "c": "fashion",
+    "t": "Conformateur",
+    "g": "hat sizing head measuring milliner pins crown"
+  },
+  {
+    "file": "pretzelcart.js",
+    "c": "food",
+    "t": "Pretzel cart",
+    "g": "pretzel street vendor pushcart pegs glass warmer"
+  },
+  {
+    "file": "pinkingmachine.js",
+    "c": "textile",
+    "t": "Pinking machine",
+    "g": "pinking zigzag cloth edge crank toothed wheels"
+  },
+  {
+    "file": "fanscale.js",
+    "c": "food",
+    "t": "Fan scale",
+    "g": "computing scale pendulum fan chart shop counter"
+  },
+  {
+    "file": "steampress.js",
+    "c": "home",
+    "t": "Laundry press",
+    "g": "steam garment press buck head laundry"
+  },
+  {
+    "file": "tumblewasher.js",
+    "c": "home",
+    "t": "Barrel washer",
+    "g": "barrel washing machine crank wooden laundry stand"
+  },
+  {
+    "file": "carryingpole.js",
+    "c": "food",
+    "t": "Carrying pole",
+    "g": "shoulder pole baskets vendor market"
+  },
+  {
+    "file": "solepress.js",
+    "c": "fashion",
+    "t": "Sole press",
+    "g": "shoe sole cementing press pad repair lever"
+  },
+  {
+    "file": "yatai.js",
+    "c": "food",
+    "t": "Yatai stall",
+    "g": "yatai food stall wheels noodle lantern awning"
+  },
+  {
+    "file": "boxmangle.js",
+    "c": "home",
+    "t": "Box mangle",
+    "g": "box mangle stones rollers laundry crank"
+  },
+  {
+    "file": "rotaryclothesline.js",
+    "c": "home",
+    "t": "Rotary clothesline",
+    "g": "rotary washing line airer mast garden"
+  },
+  {
+    "file": "stockingframe.js",
+    "c": "textile",
+    "t": "Stocking frame",
+    "g": "stocking frame knitting needles hosiery treadle"
+  },
+  {
+    "file": "violetray.js",
+    "c": "health",
+    "t": "Violet ray",
+    "g": "violet ray high frequency wand glass electrode beauty"
+  },
+  {
+    "file": "screwdriverstand.js",
+    "c": "tools",
+    "t": "Screwdriver carousel",
+    "g": "watchmaker screwdriver stand rotating set"
+  },
+  {
+    "file": "sweetpotatoroaster.js",
+    "c": "food",
+    "t": "Sweet potato roaster",
+    "g": "sweet potato roaster stone oven cart drum"
+  },
+  {
+    "file": "rotaryironer.js",
+    "c": "home",
+    "t": "Rotary ironer",
+    "g": "ironer roller shoe laundry pedal flatwork"
+  },
+  {
+    "file": "linkingmachine.js",
+    "c": "textile",
+    "t": "Linking machine",
+    "g": "sock linker dial points toe seam"
+  },
+  {
+    "file": "besombroom.js",
+    "c": "home",
+    "t": "Besom broom",
+    "g": "besom twig broom sweeping"
+  },
+  {
+    "file": "shoeshinechair.js",
+    "c": "fashion",
+    "t": "Shoeshine chair",
+    "g": "shoeshine throne raised seat footrests"
   }
 ]
