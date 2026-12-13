@@ -21910,5 +21910,101 @@
     "c": "science",
     "t": "Wheel and axle",
     "g": "wheel and axle demonstration weights cords mechanical advantage antique physics"
+  },
+  {
+    "file": "panorama.js",
+    "c": "theatre",
+    "t": "Moving panorama",
+    "g": "theatre scroll spools painted crank"
+  },
+  {
+    "file": "pageantwagon.js",
+    "c": "theatre",
+    "t": "Pageant wagon",
+    "g": "theatre medieval mobile stage wheels"
+  },
+  {
+    "file": "platespinner.js",
+    "c": "circus",
+    "t": "Plate spinning rig",
+    "g": "circus juggling plates poles act"
+  },
+  {
+    "file": "rolabola.js",
+    "c": "circus",
+    "t": "Rola bola",
+    "g": "circus balance board cylinder act"
+  },
+  {
+    "file": "writingslope.js",
+    "c": "office",
+    "t": "Writing slope",
+    "g": "lap desk folding box brass school antique"
+  },
+  {
+    "file": "heronfountain.js",
+    "c": "science",
+    "t": "Heron fountain",
+    "g": "physics demonstration flasks jet school"
+  },
+  {
+    "file": "handboiler.js",
+    "c": "science",
+    "t": "Hand boiler",
+    "g": "glass bulbs spiral tube school physics"
+  },
+  {
+    "file": "lanternclock.js",
+    "c": "home",
+    "t": "Lantern clock",
+    "g": "lantern clock brass bell finials antique hanging timepiece"
+  },
+  {
+    "file": "chestexpander.js",
+    "c": "sports",
+    "t": "Chest expander",
+    "g": "chest expander springs handles strength training victorian gym"
+  },
+  {
+    "file": "skeletonclock.js",
+    "c": "home",
+    "t": "Skeleton clock",
+    "g": "skeleton clock exposed gears glass dome pierced frame antique"
+  },
+  {
+    "file": "barkermill.js",
+    "c": "science",
+    "t": "Barker's mill",
+    "g": "barker mill reaction water wheel jets demonstration antique physics"
+  },
+  {
+    "file": "banjoclock.js",
+    "c": "home",
+    "t": "Banjo clock",
+    "g": "banjo clock wall pendulum antique timepiece waisted case"
+  },
+  {
+    "file": "franklinbells.js",
+    "c": "science",
+    "t": "Franklin bells",
+    "g": "franklin bells electric chimes clapper static antique physics"
+  },
+  {
+    "file": "fusee.js",
+    "c": "home",
+    "t": "Fusee cone",
+    "g": "fusee cone chain barrel clock movement watchmaking antique"
+  },
+  {
+    "file": "pascalbarrel.js",
+    "c": "science",
+    "t": "Pascal's barrel",
+    "g": "pascal barrel tall tube hydrostatic pressure antique physics demonstration"
+  },
+  {
+    "file": "faradaymotor.js",
+    "c": "science",
+    "t": "Faraday motor",
+    "g": "faraday motor mercury cup magnet wire rotation antique electricity"
   }
 ]
