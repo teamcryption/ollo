@@ -20452,5 +20452,191 @@
     "c": "medical",
     "t": "Suppository mould",
     "g": "suppository mould pharmacy split brass mould cavities clamp"
+  },
+  {
+    "file": "stroopwafeliron.js",
+    "c": "kitchen",
+    "t": "Stroopwafel iron",
+    "g": "stroopwafel waffle iron grid plates dutch syrup"
+  },
+  {
+    "file": "cheesetrier.js",
+    "c": "food",
+    "t": "Cheese trier",
+    "g": "cheese trier iron core sampler grader"
+  },
+  {
+    "file": "cheesevat.js",
+    "c": "food",
+    "t": "Cheese kettle",
+    "g": "copper cheese kettle cauldron swing arm hearth alpine"
+  },
+  {
+    "file": "paneerpress.js",
+    "c": "kitchen",
+    "t": "Paneer press",
+    "g": "paneer press curd mould weight cloth indian"
+  },
+  {
+    "file": "gambrel.js",
+    "c": "food",
+    "t": "Gambrel hoist",
+    "g": "gambrel spreader hook pulley butchery hoist"
+  },
+  {
+    "file": "tearoller.js",
+    "c": "agriculture",
+    "t": "Tea roller",
+    "g": "orthodox tea rolling table factory leaf rotating"
+  },
+  {
+    "file": "teabrickpress.js",
+    "c": "food",
+    "t": "Tea brick press",
+    "g": "pu erh tea brick press stone screw cake"
+  },
+  {
+    "file": "foodmill.js",
+    "c": "kitchen",
+    "t": "Food mill",
+    "g": "food mill mouli crank sieve purée"
+  },
+  {
+    "file": "murukkupress.js",
+    "c": "kitchen",
+    "t": "Murukku press",
+    "g": "murukku chakli press brass cylinder nozzle disc"
+  },
+  {
+    "file": "baumkuchenspit.js",
+    "c": "kitchen",
+    "t": "Baumkuchen spit",
+    "g": "baumkuchen spit cake rotating roller oven batter"
+  },
+  {
+    "file": "taiyakimould.js",
+    "c": "kitchen",
+    "t": "Taiyaki mould",
+    "g": "taiyaki fish shaped cake iron mould hinged"
+  },
+  {
+    "file": "biscuitbrake.js",
+    "c": "kitchen",
+    "t": "Biscuit brake",
+    "g": "beaten biscuit brake dough roller crank marble"
+  },
+  {
+    "file": "butterworker.js",
+    "c": "food",
+    "t": "Butter worker",
+    "g": "butter worker fluted roller tray dairy antique"
+  },
+  {
+    "file": "curdmill.js",
+    "c": "food",
+    "t": "Curd mill",
+    "g": "curd mill crank hopper cheese making toothed drum"
+  },
+  {
+    "file": "cheeseturner.js",
+    "c": "food",
+    "t": "Cheese turner",
+    "g": "cheese turning machine affinage shelves robot wheels"
+  },
+  {
+    "file": "filatrice.js",
+    "c": "manufacturing",
+    "t": "Mozzarella stretcher",
+    "g": "mozzarella stretching machine filatrice augers hot water"
+  },
+  {
+    "file": "madhani.js",
+    "c": "kitchen",
+    "t": "Madhani churner",
+    "g": "madhani wooden churning stick rope pot lassi"
+  },
+  {
+    "file": "sojutgori.js",
+    "c": "food",
+    "t": "Soju still",
+    "g": "sojutgori earthenware still korean pot stacked"
+  },
+  {
+    "file": "cheesemold.js",
+    "c": "food",
+    "t": "Cheese moulds",
+    "g": "cheese moulds faisselle draining perforated whey tray"
+  },
+  {
+    "file": "hopback.js",
+    "c": "food",
+    "t": "Hop back",
+    "g": "hop back vessel brewery strainer copper sight glass"
+  },
+  {
+    "file": "cuberroller.js",
+    "c": "kitchen",
+    "t": "Meat cuber",
+    "g": "meat cuber tenderizer crank blades rollers clamp"
+  },
+  {
+    "file": "sorghummill.js",
+    "c": "agriculture",
+    "t": "Sorghum mill",
+    "g": "sorghum cane mill sweep rollers syrup horse"
+  },
+  {
+    "file": "gyropalette.js",
+    "c": "manufacturing",
+    "t": "Gyropalette",
+    "g": "gyropalette riddling cage champagne crates tilting"
+  },
+  {
+    "file": "bruleeiron.js",
+    "c": "kitchen",
+    "t": "Brulee iron",
+    "g": "creme brulee iron disc caramelizer handle salamander"
+  },
+  {
+    "file": "roundbuddle.js",
+    "c": "mining",
+    "t": "Round buddle",
+    "g": "mining ore buddle concentrating slime sweeps"
+  },
+  {
+    "file": "orejig.js",
+    "c": "mining",
+    "t": "Ore jig",
+    "g": "mining jig ore concentrator pulsing sieve"
+  },
+  {
+    "file": "channeler.js",
+    "c": "mining",
+    "t": "Quarry channeler",
+    "g": "quarry channeling machine rail steam stone"
+  },
+  {
+    "file": "wiresaw.js",
+    "c": "mining",
+    "t": "Quarry wire saw",
+    "g": "quarry diamond wire saw stone block cutting"
+  },
+  {
+    "file": "mineloco.js",
+    "c": "mining",
+    "t": "Mine locomotive",
+    "g": "mining battery locomotive underground rail haulage"
+  },
+  {
+    "file": "slatetrimmer.js",
+    "c": "mining",
+    "t": "Slate trimmer",
+    "g": "quarry slate dressing guillotine roofing"
+  },
+  {
+    "file": "lewis.js",
+    "c": "construction",
+    "t": "Lewis",
+    "g": "stone lifting lewis dovetail mason crane"
   }
 ]
