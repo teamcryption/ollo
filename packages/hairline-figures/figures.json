@@ -20986,5 +20986,131 @@
     "c": "garden",
     "t": "Broadcast spreader",
     "g": "lawn seed fertiliser hopper spinner wheels push"
+  },
+  {
+    "file": "circumferentor.js",
+    "c": "science",
+    "t": "Circumferentor",
+    "g": "surveyor compass sight vanes brass needle bearing"
+  },
+  {
+    "file": "graphometer.js",
+    "c": "science",
+    "t": "Graphometer",
+    "g": "semicircle protractor alidade surveying angle brass"
+  },
+  {
+    "file": "ellipsograph.js",
+    "c": "office",
+    "t": "Ellipsograph",
+    "g": "drafting ellipse trammel instrument pen sliders"
+  },
+  {
+    "file": "motometer.js",
+    "c": "automotive",
+    "t": "Motometer",
+    "g": "radiator cap thermometer vintage car temperature"
+  },
+  {
+    "file": "holystone.js",
+    "c": "marine",
+    "t": "Holystone",
+    "g": "sandstone deck scrubbing block ropes sailing ship"
+  },
+  {
+    "file": "tachymeter.js",
+    "c": "science",
+    "t": "Tacheometer",
+    "g": "tacheometer stadia telescope surveying distance tripod"
+  },
+  {
+    "file": "venturitube.js",
+    "c": "air",
+    "t": "Venturi tube",
+    "g": "venturi tube early aircraft instrument suction strut"
+  },
+  {
+    "file": "pitothead.js",
+    "c": "air",
+    "t": "Pitot head",
+    "g": "pitot static tube airspeed probe wing strut"
+  },
+  {
+    "file": "bulbhorn.js",
+    "c": "automotive",
+    "t": "Bulb horn",
+    "g": "rubber bulb horn brass coiled trumpet vintage car"
+  },
+  {
+    "file": "magneto.js",
+    "c": "automotive",
+    "t": "Magneto",
+    "g": "ignition magneto horseshoe magnets armature engine spark"
+  },
+  {
+    "file": "marinerquadrant.js",
+    "c": "marine",
+    "t": "Mariner quadrant",
+    "g": "mariner quadrant plumb bob sights navigation altitude"
+  },
+  {
+    "file": "crowsnest.js",
+    "c": "marine",
+    "t": "Crow's nest",
+    "g": "barrel lookout masthead whaling ship hatch"
+  },
+  {
+    "file": "divingpump.js",
+    "c": "diving",
+    "t": "Diving air pump",
+    "g": "hand cranked diving air pump cylinders flywheel helmet hose"
+  },
+  {
+    "file": "divingtelephone.js",
+    "c": "diving",
+    "t": "Diving telephone",
+    "g": "diver telephone box surface speaker hand crank cable"
+  },
+  {
+    "file": "divingweights.js",
+    "c": "diving",
+    "t": "Diving weights",
+    "g": "lead chest weights back weights hard hat diver"
+  },
+  {
+    "file": "eggwasher.js",
+    "c": "farm",
+    "t": "Egg washer",
+    "g": "poultry egg cleaning brushes rollers spray"
+  },
+  {
+    "file": "hydroponicrack.js",
+    "c": "garden",
+    "t": "Hydroponic rack",
+    "g": "greenhouse nft channels pump plants tiers"
+  },
+  {
+    "file": "propagator.js",
+    "c": "garden",
+    "t": "Heated propagator",
+    "g": "greenhouse seed tray vented lid heat seedlings"
+  },
+  {
+    "file": "greenhouseheater.js",
+    "c": "garden",
+    "t": "Greenhouse heater",
+    "g": "paraffin heater chimney frost greenhouse wick"
+  },
+  {
+    "file": "ridingspur.js",
+    "c": "outdoors",
+    "t": "Riding spur",
+    "g": "horse tack spur rowel strap heel"
+  },
+  {
+    "file": "castnet.js",
+    "c": "fishing",
+    "t": "Cast net",
+    "g": "fishing throw net weighted lead line hand"
   }
 ]
