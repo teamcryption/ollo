@@ -21310,5 +21310,149 @@
     "c": "textile",
     "t": "Bar tacker",
     "g": "bar tack sewing machine clamp reinforcement"
+  },
+  {
+    "file": "filletwheel.js",
+    "c": "craft",
+    "t": "Fillet wheel",
+    "g": "bookbinding gilding finishing tool brass roll"
+  },
+  {
+    "file": "flashlamp.js",
+    "c": "media",
+    "t": "Flash powder lamp",
+    "g": "photography magnesium flash vintage trough"
+  },
+  {
+    "file": "woulfebottle.js",
+    "c": "lab",
+    "t": "Woulfe bottle",
+    "g": "chemistry three neck glass gas wash"
+  },
+  {
+    "file": "crookestube.js",
+    "c": "science",
+    "t": "Crookes tube",
+    "g": "cathode ray glass discharge physics cross"
+  },
+  {
+    "file": "rampwalker.js",
+    "c": "toys",
+    "t": "Ramp walker",
+    "g": "wooden toy gravity walking slope"
+  },
+  {
+    "file": "darkroomtent.js",
+    "c": "media",
+    "t": "Darkroom tent",
+    "g": "wet plate photography portable dark box sleeves"
+  },
+  {
+    "file": "belltuninglathe.js",
+    "c": "instrument",
+    "t": "Bell tuning lathe",
+    "g": "bell foundry vertical lathe cutter tone"
+  },
+  {
+    "file": "athanor.js",
+    "c": "lab",
+    "t": "Athanor",
+    "g": "alchemy furnace tower slow fire vessel"
+  },
+  {
+    "file": "jobbacker.js",
+    "c": "craft",
+    "t": "Job backer",
+    "g": "bookbinding backing machine spine jaws"
+  },
+  {
+    "file": "gluespreader.js",
+    "c": "craft",
+    "t": "Glue spreader",
+    "g": "bookbinding roller gluing machine pot"
+  },
+  {
+    "file": "potashbulb.js",
+    "c": "lab",
+    "t": "Potash bulbs",
+    "g": "liebig kaliapparat glass combustion analysis"
+  },
+  {
+    "file": "glassretort.js",
+    "c": "lab",
+    "t": "Glass retort",
+    "g": "chemistry distillation curved neck vessel"
+  },
+  {
+    "file": "solestitcher.js",
+    "c": "fashion",
+    "t": "Sole stitcher",
+    "g": "shoe repair welt stitching pedestal awl needle"
+  },
+  {
+    "file": "tailorsham.js",
+    "c": "textile",
+    "t": "Tailor's ham",
+    "g": "pressing ham tailoring curved seams cushion stand"
+  },
+  {
+    "file": "robervalscale.js",
+    "c": "food",
+    "t": "Roberval scale",
+    "g": "roberval balance market pans weights counter"
+  },
+  {
+    "file": "flatbedknitter.js",
+    "c": "textile",
+    "t": "Flatbed knitter",
+    "g": "flat knitting machine carriage needle bed"
+  },
+  {
+    "file": "clothmeasurer.js",
+    "c": "textile",
+    "t": "Cloth measurer",
+    "g": "cloth measuring machine yard counter rollers draper"
+  },
+  {
+    "file": "darningloom.js",
+    "c": "textile",
+    "t": "Darning loom",
+    "g": "darning loom mending hooks weave"
+  },
+  {
+    "file": "hairpinloom.js",
+    "c": "textile",
+    "t": "Hairpin loom",
+    "g": "hairpin lace crochet loom prongs"
+  },
+  {
+    "file": "handclipper.js",
+    "c": "fashion",
+    "t": "Hand clipper",
+    "g": "manual hair clipper barber squeeze handles"
+  },
+  {
+    "file": "truingcalipers.js",
+    "c": "tools",
+    "t": "Truing calipers",
+    "g": "watchmaker truing calipers balance wheel"
+  },
+  {
+    "file": "linkremover.js",
+    "c": "tools",
+    "t": "Link remover",
+    "g": "watch bracelet link pin pusher"
+  },
+  {
+    "file": "watertester.js",
+    "c": "tools",
+    "t": "Watch pressure tester",
+    "g": "watch water resistance tester dome chamber gauge"
+  },
+  {
+    "file": "pennyscale.js",
+    "c": "health",
+    "t": "Penny scale",
+    "g": "coin operated weighing machine column dial platform"
   }
 ]
