@@ -20836,5 +20836,155 @@
     "c": "textile",
     "t": "Maypole braider",
     "g": "braiding machine maypole carriers rope cord"
+  },
+  {
+    "file": "parreltruss.js",
+    "c": "marine",
+    "t": "Parrel truss",
+    "g": "parrel beads ribs yard mast sailing rigging"
+  },
+  {
+    "file": "cathead.js",
+    "c": "marine",
+    "t": "Cathead",
+    "g": "cathead beam anchor bow sailing ship sheave"
+  },
+  {
+    "file": "bumpkin.js",
+    "c": "marine",
+    "t": "Boomkin",
+    "g": "bumpkin boomkin stern spar mizzen sheet block"
+  },
+  {
+    "file": "traverseboard.js",
+    "c": "marine",
+    "t": "Traverse board",
+    "g": "traverse board pegs compass rose dead reckoning navigation"
+  },
+  {
+    "file": "balloonwinch.js",
+    "c": "air",
+    "t": "Balloon winch",
+    "g": "kite balloon winch drum cable observation tethered"
+  },
+  {
+    "file": "aerialcamera.js",
+    "c": "air",
+    "t": "Aerial camera",
+    "g": "hand held aerial camera early reconnaissance box handles plate"
+  },
+  {
+    "file": "turnindicator.js",
+    "c": "air",
+    "t": "Turn indicator",
+    "g": "turn and slip indicator ball needle cockpit gauge"
+  },
+  {
+    "file": "opticalsquare.js",
+    "c": "science",
+    "t": "Optical square",
+    "g": "optical square surveying prism right angle hand instrument"
+  },
+  {
+    "file": "brakelathe.js",
+    "c": "automotive",
+    "t": "Brake lathe",
+    "g": "brake drum lathe garage machine cutting tool"
+  },
+  {
+    "file": "steeringtiller.js",
+    "c": "automotive",
+    "t": "Steering tiller",
+    "g": "tiller steering early motor car horseless carriage lever"
+  },
+  {
+    "file": "wobblepump.js",
+    "c": "air",
+    "t": "Wobble pump",
+    "g": "wobble pump fuel hand pump cockpit lever early aircraft"
+  },
+  {
+    "file": "camerahousing.js",
+    "c": "diving",
+    "t": "Camera housing",
+    "g": "underwater camera housing brass box porthole vintage"
+  },
+  {
+    "file": "queenexcluder.js",
+    "c": "agriculture",
+    "t": "Queen excluder",
+    "g": "beekeeping hive grid slotted sheet brood box apiary"
+  },
+  {
+    "file": "wickercreel.js",
+    "c": "fishing",
+    "t": "Wicker creel",
+    "g": "fishing basket wicker strap lid trout angler"
+  },
+  {
+    "file": "malaxer.js",
+    "c": "agriculture",
+    "t": "Olive malaxer",
+    "g": "olive oil paste mixing trough spiral paddle mill"
+  },
+  {
+    "file": "appleladder.js",
+    "c": "agriculture",
+    "t": "Tripod orchard ladder",
+    "g": "orchard fruit picking tripod ladder pole leg"
+  },
+  {
+    "file": "applegrader.js",
+    "c": "agriculture",
+    "t": "Apple sizer",
+    "g": "orchard fruit sizing rollers conveyor grading bins"
+  },
+  {
+    "file": "olivemillstone.js",
+    "c": "agriculture",
+    "t": "Olive edge mill",
+    "g": "olive crushing vertical millstones basin rotating shaft"
+  },
+  {
+    "file": "olivepress.js",
+    "c": "agriculture",
+    "t": "Olive press",
+    "g": "olive oil stacked mats spindle ram press"
+  },
+  {
+    "file": "fishmeasure.js",
+    "c": "fishing",
+    "t": "Fish measuring board",
+    "g": "angler catch ruler board endstop length"
+  },
+  {
+    "file": "airblastsprayer.js",
+    "c": "agriculture",
+    "t": "Airblast sprayer",
+    "g": "orchard towed sprayer tank fan mist nozzles"
+  },
+  {
+    "file": "horsewalker.js",
+    "c": "farm",
+    "t": "Horse walker",
+    "g": "stable exercise rotating arms round pen equine"
+  },
+  {
+    "file": "punchdown.js",
+    "c": "agriculture",
+    "t": "Punch-down plunger",
+    "g": "winemaking cap plunger fermenting vat grape skins"
+  },
+  {
+    "file": "calffeeder.js",
+    "c": "farm",
+    "t": "Calf feeder bucket",
+    "g": "dairy calf milk bucket teat nipple feeding"
+  },
+  {
+    "file": "broadcastspreader.js",
+    "c": "garden",
+    "t": "Broadcast spreader",
+    "g": "lawn seed fertiliser hopper spinner wheels push"
   }
 ]
