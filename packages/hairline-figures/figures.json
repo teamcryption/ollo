@@ -20740,5 +20740,101 @@
     "c": "wood",
     "t": "Cooper cresset",
     "g": "cooper fire basket barrel toasting cresset"
+  },
+  {
+    "file": "wortchiller.js",
+    "c": "food",
+    "t": "Wort chiller",
+    "g": "wort chiller immersion coil copper brewing hoses"
+  },
+  {
+    "file": "venencia.js",
+    "c": "food",
+    "t": "Venencia",
+    "g": "venencia sherry long handle cup cask sampling"
+  },
+  {
+    "file": "disgorger.js",
+    "c": "manufacturing",
+    "t": "Disgorging machine",
+    "g": "champagne disgorging machine neck freeze bottle"
+  },
+  {
+    "file": "biltongbox.js",
+    "c": "food",
+    "t": "Biltong box",
+    "g": "biltong box drying cabinet hooks bulb meat"
+  },
+  {
+    "file": "poultryscalder.js",
+    "c": "farm",
+    "t": "Poultry scalder",
+    "g": "poultry scalder tank dunker basket heater"
+  },
+  {
+    "file": "coffeehuller.js",
+    "c": "agriculture",
+    "t": "Coffee huller",
+    "g": "coffee huller parchment hopper drum crank"
+  },
+  {
+    "file": "pointingmachine.js",
+    "c": "construction",
+    "t": "Pointing machine",
+    "g": "sculpture stone pointing machine copying"
+  },
+  {
+    "file": "brickhod.js",
+    "c": "construction",
+    "t": "Brick hod",
+    "g": "bricklayer hod carrier trough"
+  },
+  {
+    "file": "brickmould.js",
+    "c": "construction",
+    "t": "Brick mould",
+    "g": "brickmaking mould clay strike"
+  },
+  {
+    "file": "bankermason.js",
+    "c": "construction",
+    "t": "Mason banker",
+    "g": "stonemason banker bench workstand"
+  },
+  {
+    "file": "hoofgauge.js",
+    "c": "smithing",
+    "t": "Hoof gauge",
+    "g": "farrier hoof angle gauge protractor horse"
+  },
+  {
+    "file": "barrelsteamer.js",
+    "c": "wood",
+    "t": "Barrel steamer",
+    "g": "cooper stave steaming bending barrel"
+  },
+  {
+    "file": "tyringplate.js",
+    "c": "wood",
+    "t": "Tyring platform",
+    "g": "wheelwright tyring plate iron tyre wheel"
+  },
+  {
+    "file": "boxingengine.js",
+    "c": "wood",
+    "t": "Boxing engine",
+    "g": "wheelwright hub boring boxing engine"
+  },
+  {
+    "file": "netloom.js",
+    "c": "fishing",
+    "t": "Netting loom",
+    "g": "net making knotting loom mesh"
+  },
+  {
+    "file": "maypolebraider.js",
+    "c": "textile",
+    "t": "Maypole braider",
+    "g": "braiding machine maypole carriers rope cord"
   }
 ]
