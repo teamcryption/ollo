@@ -20638,5 +20638,107 @@
     "c": "construction",
     "t": "Lewis",
     "g": "stone lifting lewis dovetail mason crane"
+  },
+  {
+    "file": "butyrometer.js",
+    "c": "lab",
+    "t": "Butyrometer",
+    "g": "butyrometer gerber milk fat test tube centrifuge dairy"
+  },
+  {
+    "file": "sakepress.js",
+    "c": "food",
+    "t": "Sake press",
+    "g": "sake fune press wooden box lever stones"
+  },
+  {
+    "file": "riddlingrack.js",
+    "c": "food",
+    "t": "Riddling rack",
+    "g": "riddling rack pupitre champagne bottles a-frame"
+  },
+  {
+    "file": "girolle.js",
+    "c": "kitchen",
+    "t": "Girolle",
+    "g": "girolle cheese curler tete de moine spindle crank"
+  },
+  {
+    "file": "teapanfirer.js",
+    "c": "agriculture",
+    "t": "Tea firing pan",
+    "g": "tea firing wok pan fire green tea hand"
+  },
+  {
+    "file": "mategourd.js",
+    "c": "kitchen",
+    "t": "Mate gourd",
+    "g": "mate gourd bombilla yerba straw cup"
+  },
+  {
+    "file": "krautboard.js",
+    "c": "kitchen",
+    "t": "Kraut cutter",
+    "g": "kraut cutter cabbage shredder board sliding box blades"
+  },
+  {
+    "file": "ballroaster.js",
+    "c": "kitchen",
+    "t": "Ball coffee roaster",
+    "g": "ball coffee roaster sphere crank hearth antique"
+  },
+  {
+    "file": "mooncakemould.js",
+    "c": "kitchen",
+    "t": "Mooncake mould",
+    "g": "mooncake mould plunger press pattern stamp"
+  },
+  {
+    "file": "plugfeathers.js",
+    "c": "mining",
+    "t": "Plug and feathers",
+    "g": "quarry stone splitting wedge shims"
+  },
+  {
+    "file": "shuttlecar.js",
+    "c": "mining",
+    "t": "Shuttle car",
+    "g": "mining coal shuttle car conveyor underground"
+  },
+  {
+    "file": "skiphoist.js",
+    "c": "mining",
+    "t": "Skip hoist",
+    "g": "mining shaft skip hoist ore bucket"
+  },
+  {
+    "file": "canaryresus.js",
+    "c": "mining",
+    "t": "Canary resuscitator",
+    "g": "mining canary cage oxygen rescue"
+  },
+  {
+    "file": "plantingbar.js",
+    "c": "forestry",
+    "t": "Planting bar",
+    "g": "forestry seedling planting bar dibble reforestation"
+  },
+  {
+    "file": "naileader.js",
+    "c": "smithing",
+    "t": "Nail header",
+    "g": "blacksmith nail header heading tool"
+  },
+  {
+    "file": "bickiron.js",
+    "c": "smithing",
+    "t": "Bick iron",
+    "g": "blacksmith bick iron stake anvil horn"
+  },
+  {
+    "file": "cresset.js",
+    "c": "wood",
+    "t": "Cooper cresset",
+    "g": "cooper fire basket barrel toasting cresset"
   }
 ]
