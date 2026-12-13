@@ -20428,5 +20428,29 @@
     "c": "technology",
     "t": "Bug key",
     "g": "semi automatic telegraph bug key paddle pendulum dots"
+  },
+  {
+    "file": "pascalvases.js",
+    "c": "science",
+    "t": "Pascal vases",
+    "g": "pascal vases hydrostatic paradox apparatus glass vessels pressure gauge classroom"
+  },
+  {
+    "file": "oxygentent.js",
+    "c": "medical",
+    "t": "Oxygen tent",
+    "g": "oxygen tent hospital canopy bed frame cylinder ward vintage"
+  },
+  {
+    "file": "ethermask.js",
+    "c": "medical",
+    "t": "Ether mask",
+    "g": "ether mask schimmelbusch wire frame gauze drop bottle anaesthesia vintage"
+  },
+  {
+    "file": "suppositorymould.js",
+    "c": "medical",
+    "t": "Suppository mould",
+    "g": "suppository mould pharmacy split brass mould cavities clamp"
   }
 ]
