@@ -22498,5 +22498,197 @@
     "c": "sports",
     "t": "Jammer arms",
     "g": "rack-mounted swinging lever arms gym push"
+  },
+  {
+    "file": "steamshovel.js",
+    "c": "construction",
+    "t": "Steam shovel",
+    "g": "dipper bucket boom chimney crawler"
+  },
+  {
+    "file": "debrischute.js",
+    "c": "construction",
+    "t": "Debris chute",
+    "g": "rubbish chute cone sections scaffold"
+  },
+  {
+    "file": "horsegin.js",
+    "c": "agriculture",
+    "t": "Horse gin",
+    "g": "sweep arm winding drum horse wheel"
+  },
+  {
+    "file": "hayloader.js",
+    "c": "agriculture",
+    "t": "Hay loader",
+    "g": "wheeled slatted elevator hay wagon"
+  },
+  {
+    "file": "felucca.js",
+    "c": "marine",
+    "t": "Felucca",
+    "g": "lateen sail nile sailing boat yard"
+  },
+  {
+    "file": "horseomnibus.js",
+    "c": "transport",
+    "t": "Horse omnibus",
+    "g": "double deck horse bus rear platform stair"
+  },
+  {
+    "file": "glasshearse.js",
+    "c": "transport",
+    "t": "Glass hearse",
+    "g": "horse drawn glass sided carriage plumes"
+  },
+  {
+    "file": "steamwagon.js",
+    "c": "transport",
+    "t": "Steam wagon",
+    "g": "steam lorry chimney tipper solid tyres"
+  },
+  {
+    "file": "drywalllifter.js",
+    "c": "construction",
+    "t": "Drywall lifter",
+    "g": "panel hoist cradle tripod crank"
+  },
+  {
+    "file": "graincradle.js",
+    "c": "agriculture",
+    "t": "Grain cradle",
+    "g": "cradle scythe wooden fingers snath"
+  },
+  {
+    "file": "cakebreaker.js",
+    "c": "agriculture",
+    "t": "Oilcake breaker",
+    "g": "cast iron hopper toothed rollers crank"
+  },
+  {
+    "file": "starshade.js",
+    "c": "space",
+    "t": "Starshade",
+    "g": "petal occulter unfolding space"
+  },
+  {
+    "file": "snowroller.js",
+    "c": "winter",
+    "t": "Snow roller",
+    "g": "horse drawn giant wooden road roller seat"
+  },
+  {
+    "file": "osteometricboard.js",
+    "c": "science",
+    "t": "Osteometric board",
+    "g": "osteometric board bone measuring museum anthropology sliding block scale"
+  },
+  {
+    "file": "casagrandecup.js",
+    "c": "construction",
+    "t": "Casagrande cup",
+    "g": "casagrande cup liquid limit soil test brass cup cam crank"
+  },
+  {
+    "file": "towerofhanoi.js",
+    "c": "toys",
+    "t": "Tower of Hanoi",
+    "g": "tower of hanoi puzzle three pegs graduated rings wooden base"
+  },
+  {
+    "file": "freezedryer.js",
+    "c": "lab",
+    "t": "Freeze dryer",
+    "g": "freeze dryer lyophilizer manifold flasks acrylic chamber vacuum"
+  },
+  {
+    "file": "spidernet.js",
+    "c": "toys",
+    "t": "Rope climbing net",
+    "g": "playground rope climbing net pyramid mast spider web"
+  },
+  {
+    "file": "nanodrop.js",
+    "c": "lab",
+    "t": "Microvolume spectrophotometer",
+    "g": "microvolume spectrophotometer hinged arm pedestal droplet dna"
+  },
+  {
+    "file": "bioreactor.js",
+    "c": "lab",
+    "t": "Stirred bioreactor",
+    "g": "stirred bioreactor glass vessel headplate impeller probes controller"
+  },
+  {
+    "file": "micromanipulator.js",
+    "c": "lab",
+    "t": "Micromanipulator",
+    "g": "micromanipulator microinjection glass needle stage knobs microscope"
+  },
+  {
+    "file": "proctorrammer.js",
+    "c": "construction",
+    "t": "Proctor rammer",
+    "g": "proctor compaction rammer mould soil test drop hammer sleeve"
+  },
+  {
+    "file": "climbingbear.js",
+    "c": "toys",
+    "t": "Climbing bear toy",
+    "g": "climbing bear string toy pull cords wooden"
+  },
+  {
+    "file": "stomprocket.js",
+    "c": "toys",
+    "t": "Stomp rocket",
+    "g": "stomp rocket air bladder hose launch tube foam rocket"
+  },
+  {
+    "file": "sandmill.js",
+    "c": "toys",
+    "t": "Sand mill toy",
+    "g": "sand mill toy beach hopper wheel funnel"
+  },
+  {
+    "file": "pegsolitaire.js",
+    "c": "toys",
+    "t": "Peg solitaire",
+    "g": "peg solitaire board cross holes pegs puzzle"
+  },
+  {
+    "file": "shutthebox.js",
+    "c": "toys",
+    "t": "Shut the box",
+    "g": "shut the box dice game numbered flaps wooden tray"
+  },
+  {
+    "file": "burrpuzzle.js",
+    "c": "toys",
+    "t": "Burr puzzle",
+    "g": "burr puzzle interlocking wooden sticks six piece"
+  },
+  {
+    "file": "polowhicker.js",
+    "c": "sports",
+    "t": "Polo practice horse",
+    "g": "polo practice wooden horse saddle sloped pen mallet"
+  },
+  {
+    "file": "tchoukball.js",
+    "c": "sports",
+    "t": "Tchoukball frame",
+    "g": "tchoukball rebounder frame angled net sport"
+  },
+  {
+    "file": "vicat.js",
+    "c": "construction",
+    "t": "Vicat apparatus",
+    "g": "vicat apparatus needle plunger frame cement ring setting test"
+  },
+  {
+    "file": "flowtable.js",
+    "c": "construction",
+    "t": "Flow table",
+    "g": "concrete flow table cone hinged top crank drop"
   }
 ]
