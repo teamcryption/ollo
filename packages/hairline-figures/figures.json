@@ -22852,5 +22852,71 @@
     "c": "lab",
     "t": "Duboscq colorimeter",
     "g": "duboscq colorimeter twin cups plungers eyepiece rack"
+  },
+  {
+    "file": "floorsaw.js",
+    "c": "construction",
+    "t": "Floor saw",
+    "g": "road saw walk behind blade guard"
+  },
+  {
+    "file": "ladderhoist.js",
+    "c": "construction",
+    "t": "Ladder hoist",
+    "g": "roof hoist inclined ladder carriage motor"
+  },
+  {
+    "file": "sulkyplough.js",
+    "c": "agriculture",
+    "t": "Sulky plough",
+    "g": "riding plough seat wheels lever share"
+  },
+  {
+    "file": "sacklifter.js",
+    "c": "agriculture",
+    "t": "Sack lifter",
+    "g": "barn sack hoist geared stand crank"
+  },
+  {
+    "file": "fresnoscraper.js",
+    "c": "construction",
+    "t": "Fresno scraper",
+    "g": "horse scraper bucket handle runners"
+  },
+  {
+    "file": "ventcowl.js",
+    "c": "marine",
+    "t": "Ventilator cowl",
+    "g": "ship deck vent trumpet mouth"
+  },
+  {
+    "file": "venuslander.js",
+    "c": "space",
+    "t": "Venus lander",
+    "g": "sphere lander landing ring camera port"
+  },
+  {
+    "file": "boomerang.js",
+    "c": "toys",
+    "t": "Boomerang",
+    "g": "boomerang curved wooden throwing toy spin"
+  },
+  {
+    "file": "langmuirtrough.js",
+    "c": "lab",
+    "t": "Langmuir trough",
+    "g": "langmuir trough barriers monolayer surface pressure wilhelmy plate"
+  },
+  {
+    "file": "bottletop.js",
+    "c": "lab",
+    "t": "Bottle-top dispenser",
+    "g": "bottle top dispenser reagent bottle piston spout volume"
+  },
+  {
+    "file": "dounce.js",
+    "c": "lab",
+    "t": "Dounce homogenizer",
+    "g": "dounce tissue homogenizer glass tube pestle biology"
   }
 ]
