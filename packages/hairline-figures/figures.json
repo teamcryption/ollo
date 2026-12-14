@@ -23170,5 +23170,167 @@
     "c": "mining",
     "t": "Shaft cage",
     "g": "mine shaft cage double deck gates rope guides hoist"
+  },
+  {
+    "file": "legvice.js",
+    "c": "smithing",
+    "t": "Leg vice",
+    "g": "blacksmith leg vice post vise floor leg spring screw forge"
+  },
+  {
+    "file": "webpress.js",
+    "c": "manufacturing",
+    "t": "Rotary web press",
+    "g": "rotary web press newspaper printing paper reel cylinders"
+  },
+  {
+    "file": "lazykate.js",
+    "c": "textile",
+    "t": "Lazy kate",
+    "g": "lazy kate bobbin rack spinning plying yarn tensioner"
+  },
+  {
+    "file": "woolcombs.js",
+    "c": "textile",
+    "t": "Wool combs",
+    "g": "wool combs long tines post hackle worsted fibre"
+  },
+  {
+    "file": "fluidbed.js",
+    "c": "manufacturing",
+    "t": "Fluid bed dryer",
+    "g": "fluid bed dryer granules bowl filter bag pharmaceutical"
+  },
+  {
+    "file": "jacketedkettle.js",
+    "c": "kitchen",
+    "t": "Jacketed kettle",
+    "g": "steam jacketed tilting kettle handwheel commercial kitchen"
+  },
+  {
+    "file": "vacuumpan.js",
+    "c": "manufacturing",
+    "t": "Vacuum pan",
+    "g": "sugar vacuum pan dome boiling vessel sight glass condenser"
+  },
+  {
+    "file": "polentastirrer.js",
+    "c": "kitchen",
+    "t": "Polenta stirrer",
+    "g": "polenta paiolo copper pot motor stirrer arm italy"
+  },
+  {
+    "file": "spinthariscope.js",
+    "c": "science",
+    "t": "Spinthariscope",
+    "g": "spinthariscope crookes scintillation screen eyepiece brass tube"
+  },
+  {
+    "file": "karlfischer.js",
+    "c": "lab",
+    "t": "Karl Fischer titrator",
+    "g": "karl fischer titrator moisture cell burette stirrer"
+  },
+  {
+    "file": "anaerobicjar.js",
+    "c": "lab",
+    "t": "Anaerobic jar",
+    "g": "anaerobic jar gaspak clamp lid petri plates microbiology"
+  },
+  {
+    "file": "embedder.js",
+    "c": "lab",
+    "t": "Tissue embedder",
+    "g": "tissue embedding station paraffin dispenser cold plate histology"
+  },
+  {
+    "file": "saj.js",
+    "c": "kitchen",
+    "t": "Saj griddle",
+    "g": "saj convex dome griddle flatbread levant gas burner"
+  },
+  {
+    "file": "kundt.js",
+    "c": "science",
+    "t": "Kundt's tube",
+    "g": "kundt tube glass tube powder standing wave rod"
+  },
+  {
+    "file": "hubborer.js",
+    "c": "wood",
+    "t": "Hub boring machine",
+    "g": "wheelwright hub boring machine auger crank wheel nave"
+  },
+  {
+    "file": "sugarevaporator.js",
+    "c": "farm",
+    "t": "Maple evaporator",
+    "g": "maple syrup evaporator arch pans firebox steam hood sugarhouse"
+  },
+  {
+    "file": "colonycounter.js",
+    "c": "lab",
+    "t": "Colony counter",
+    "g": "colony counter petri dish magnifier lit base tally"
+  },
+  {
+    "file": "vuvuzela.js",
+    "c": "instrument",
+    "t": "Vuvuzela",
+    "g": "vuvuzela stadium horn plastic long cone south africa"
+  },
+  {
+    "file": "lur.js",
+    "c": "instrument",
+    "t": "Bronze lur",
+    "g": "lur bronze age s curved horn disc bell nordic"
+  },
+  {
+    "file": "chainstopper.js",
+    "c": "marine",
+    "t": "Chain stopper",
+    "g": "chain stopper bow anchor chain pawl bar deck ship"
+  },
+  {
+    "file": "pungi.js",
+    "c": "instrument",
+    "t": "Pungi",
+    "g": "pungi been gourd snake charmer pipes india reed"
+  },
+  {
+    "file": "trephine.js",
+    "c": "medical",
+    "t": "Trephine",
+    "g": "trephine surgical crown saw brace historic skull drill"
+  },
+  {
+    "file": "plasmathawer.js",
+    "c": "medical",
+    "t": "Plasma thawer",
+    "g": "plasma thawer blood bank water bath bags agitating basket"
+  },
+  {
+    "file": "ilizarov.js",
+    "c": "medical",
+    "t": "Ilizarov frame",
+    "g": "ilizarov external fixator rings rods leg orthopaedic"
+  },
+  {
+    "file": "birthingchair.js",
+    "c": "medical",
+    "t": "Birthing chair",
+    "g": "birthing chair obstetric stool horseshoe seat historic midwife"
+  },
+  {
+    "file": "dentallathe.js",
+    "c": "medical",
+    "t": "Dental lathe",
+    "g": "dental polishing lathe twin spindles brushes laboratory denture"
+  },
+  {
+    "file": "dentalvibrator.js",
+    "c": "medical",
+    "t": "Dental vibrator",
+    "g": "dental plaster vibrator lab table rubber top impression"
   }
 ]
