@@ -23332,5 +23332,17 @@
     "c": "medical",
     "t": "Dental vibrator",
     "g": "dental plaster vibrator lab table rubber top impression"
+  },
+  {
+    "file": "extractionforceps.js",
+    "c": "medical",
+    "t": "Extraction forceps",
+    "g": "dental extraction forceps tooth beaks handles hinge dentist"
+  },
+  {
+    "file": "euphonium.js",
+    "c": "instrument",
+    "t": "Euphonium",
+    "g": "euphonium brass tenor tuba valves upright bell band"
   }
 ]
