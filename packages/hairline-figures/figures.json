@@ -22918,5 +22918,257 @@
     "c": "lab",
     "t": "Dounce homogenizer",
     "g": "dounce tissue homogenizer glass tube pestle biology"
+  },
+  {
+    "file": "pivotpolisher.js",
+    "c": "tools",
+    "t": "Pivot polisher",
+    "g": "pivot polisher watchmaker jacot runner lathe clock"
+  },
+  {
+    "file": "langendorff.js",
+    "c": "lab",
+    "t": "Langendorff apparatus",
+    "g": "langendorff isolated heart perfusion reservoir glass column physiology"
+  },
+  {
+    "file": "westphal.js",
+    "c": "lab",
+    "t": "Westphal balance",
+    "g": "westphal mohr balance beam plummet cylinder specific gravity riders"
+  },
+  {
+    "file": "coilwinder.js",
+    "c": "manufacturing",
+    "t": "Coil winding machine",
+    "g": "coil winder transformer bobbin copper wire spindle counter"
+  },
+  {
+    "file": "slitter.js",
+    "c": "manufacturing",
+    "t": "Slitter rewinder",
+    "g": "slitter rewinder roll knives web paper film converting"
+  },
+  {
+    "file": "ribbonblender.js",
+    "c": "manufacturing",
+    "t": "Ribbon blender",
+    "g": "ribbon blender u trough helical agitator powder mixer"
+  },
+  {
+    "file": "vblender.js",
+    "c": "manufacturing",
+    "t": "V-blender",
+    "g": "v blender twin shell tumble mixer powder pharmaceutical"
+  },
+  {
+    "file": "sandcoffee.js",
+    "c": "kitchen",
+    "t": "Sand coffee heater",
+    "g": "hot sand coffee cezve tray turkish heater brass"
+  },
+  {
+    "file": "wheelengine.js",
+    "c": "tools",
+    "t": "Wheel cutting engine",
+    "g": "clockmaker wheel cutting engine dividing plate cutter brass"
+  },
+  {
+    "file": "filterpress.js",
+    "c": "manufacturing",
+    "t": "Filter press",
+    "g": "filter press plates frames hydraulic ram slurry cake"
+  },
+  {
+    "file": "spraydryer.js",
+    "c": "manufacturing",
+    "t": "Spray dryer",
+    "g": "spray dryer chamber cone atomizer cyclone powder milk"
+  },
+  {
+    "file": "puttu.js",
+    "c": "kitchen",
+    "t": "Puttu maker",
+    "g": "puttu kutti steamer cylinder kerala rice coconut pot"
+  },
+  {
+    "file": "warpingmill.js",
+    "c": "textile",
+    "t": "Warping mill",
+    "g": "warping mill vertical reel weaving warp threads heck"
+  },
+  {
+    "file": "mitad.js",
+    "c": "kitchen",
+    "t": "Mitad",
+    "g": "mitad clay griddle injera ethiopia lid woven dome"
+  },
+  {
+    "file": "spaetzle.js",
+    "c": "kitchen",
+    "t": "Spaetzle maker",
+    "g": "spaetzle hopper grater board germany noodle dough"
+  },
+  {
+    "file": "marudai.js",
+    "c": "textile",
+    "t": "Marudai",
+    "g": "marudai kumihimo braiding stand wooden bobbins mirror japan"
+  },
+  {
+    "file": "clinostat.js",
+    "c": "lab",
+    "t": "Clinostat",
+    "g": "clinostat plant rotation gravity axis botany motor"
+  },
+  {
+    "file": "auxanometer.js",
+    "c": "science",
+    "t": "Auxanometer",
+    "g": "auxanometer plant growth recorder lever pointer arc drum"
+  },
+  {
+    "file": "potometer.js",
+    "c": "science",
+    "t": "Potometer",
+    "g": "potometer plant shoot capillary tube bubble transpiration"
+  },
+  {
+    "file": "tamagoyaki.js",
+    "c": "kitchen",
+    "t": "Tamagoyaki pan",
+    "g": "tamagoyaki makiyakinabe square omelette pan japan rolled egg"
+  },
+  {
+    "file": "friabilator.js",
+    "c": "lab",
+    "t": "Friability tester",
+    "g": "friability tester tablet drum roche rotating pharmaceutical"
+  },
+  {
+    "file": "disintegration.js",
+    "c": "lab",
+    "t": "Disintegration tester",
+    "g": "disintegration tester basket rack beakers tablets water bath"
+  },
+  {
+    "file": "sublimator.js",
+    "c": "lab",
+    "t": "Sublimation apparatus",
+    "g": "sublimation apparatus cold finger glass vacuum crystals"
+  },
+  {
+    "file": "melodica.js",
+    "c": "instrument",
+    "t": "Melodica",
+    "g": "melodica keyboard harmonica mouthpiece hose reeds"
+  },
+  {
+    "file": "clavichord.js",
+    "c": "instrument",
+    "t": "Clavichord",
+    "g": "clavichord keyboard box tangents strings baroque lid"
+  },
+  {
+    "file": "selfrescuer.js",
+    "c": "mining",
+    "t": "Self-rescuer",
+    "g": "self rescuer mine oxygen canister belt mouthpiece lid"
+  },
+  {
+    "file": "airstartunit.js",
+    "c": "air",
+    "t": "Air start unit",
+    "g": "air start unit airport ground cart hose compressor jet engine"
+  },
+  {
+    "file": "syringepump.js",
+    "c": "medical",
+    "t": "Syringe pump",
+    "g": "syringe pump plunger driver infusion hospital bedside"
+  },
+  {
+    "file": "strykerframe.js",
+    "c": "medical",
+    "t": "Stryker frame",
+    "g": "stryker turning frame hospital bed rotating sandwich spinal"
+  },
+  {
+    "file": "gemshorn.js",
+    "c": "instrument",
+    "t": "Gemshorn",
+    "g": "gemshorn medieval horn vessel flute finger holes ox horn"
+  },
+  {
+    "file": "sidelight.js",
+    "c": "marine",
+    "t": "Navigation sidelight",
+    "g": "ship sidelight port starboard lantern screen board navigation light"
+  },
+  {
+    "file": "fireboxdoor.js",
+    "c": "railway",
+    "t": "Firebox door",
+    "g": "locomotive firebox door butterfly backhead shovel plate steam"
+  },
+  {
+    "file": "cuelight.js",
+    "c": "theatre",
+    "t": "Cue light",
+    "g": "theatre cue light box red green lamps stage manager switch"
+  },
+  {
+    "file": "ribspreader.js",
+    "c": "medical",
+    "t": "Rib spreader",
+    "g": "rib spreader finochietto retractor surgical crank rack blades"
+  },
+  {
+    "file": "rubberdam.js",
+    "c": "medical",
+    "t": "Rubber dam frame",
+    "g": "rubber dam frame dental sheet clamp isolation u frame"
+  },
+  {
+    "file": "releasehook.js",
+    "c": "marine",
+    "t": "Mooring release hook",
+    "g": "quick release mooring hook quay twin hooks capstan"
+  },
+  {
+    "file": "voithschneider.js",
+    "c": "marine",
+    "t": "Cycloidal propeller",
+    "g": "voith schneider cycloidal propeller vertical blades rotor tug"
+  },
+  {
+    "file": "brakevalve.js",
+    "c": "railway",
+    "t": "Driver's brake valve",
+    "g": "locomotive driver brake valve handle air gauge notches"
+  },
+  {
+    "file": "torpedocar.js",
+    "c": "railway",
+    "t": "Torpedo ladle car",
+    "g": "torpedo ladle car steelworks molten iron rail tilting vessel"
+  },
+  {
+    "file": "tabletcatcher.js",
+    "c": "railway",
+    "t": "Tablet catcher",
+    "g": "single line tablet catcher exchange apparatus locomotive arm"
+  },
+  {
+    "file": "vibratingscreen.js",
+    "c": "mining",
+    "t": "Vibrating screen",
+    "g": "vibrating screen quarry deck mesh incline motor sizing"
+  },
+  {
+    "file": "shaftcage.js",
+    "c": "mining",
+    "t": "Shaft cage",
+    "g": "mine shaft cage double deck gates rope guides hoist"
   }
 ]
