@@ -24238,5 +24238,485 @@
     "c": "sports",
     "t": "Football pitch",
     "g": "football pitch soccer field goals stadium floodlights"
+  },
+  {
+    "file": "operatingroom.js",
+    "c": "medical",
+    "t": "Operating room",
+    "g": "operating room theatre surgery hospital interior cutaway"
+  },
+  {
+    "file": "wardroom.js",
+    "c": "health",
+    "t": "Hospital room",
+    "g": "hospital room patient bed ward interior cutaway"
+  },
+  {
+    "file": "dentalroom.js",
+    "c": "health",
+    "t": "Dental clinic room",
+    "g": "dental clinic room dentist chair interior cutaway"
+  },
+  {
+    "file": "salonroom.js",
+    "c": "salon",
+    "t": "Hair salon",
+    "g": "hair salon interior mirrors chairs cutaway beauty"
+  },
+  {
+    "file": "barbershop.js",
+    "c": "barber",
+    "t": "Barbershop",
+    "g": "barbershop interior chair mirror pole cutaway"
+  },
+  {
+    "file": "cafecorner.js",
+    "c": "cafe",
+    "t": "Coffee shop",
+    "g": "coffee shop cafe interior counter espresso cutaway"
+  },
+  {
+    "file": "bakeryshop.js",
+    "c": "bakery",
+    "t": "Bakery shop",
+    "g": "bakery shop bread shelves counter interior cutaway"
+  },
+  {
+    "file": "meetingroom.js",
+    "c": "office",
+    "t": "Meeting room",
+    "g": "meeting room boardroom conference table office cutaway"
+  },
+  {
+    "file": "receptionlobby.js",
+    "c": "hospitality",
+    "t": "Reception lobby",
+    "g": "reception lobby hotel office front desk cutaway"
+  },
+  {
+    "file": "sparoom.js",
+    "c": "hospitality",
+    "t": "Spa room",
+    "g": "spa room massage treatment interior cutaway wellness"
+  },
+  {
+    "file": "garageworkshop.js",
+    "c": "garage",
+    "t": "Garage workshop",
+    "g": "garage workshop tools car bench interior cutaway"
+  },
+  {
+    "file": "atticroom.js",
+    "c": "realestate",
+    "t": "Attic room",
+    "g": "attic room loft conversion bedroom roof cutaway"
+  },
+  {
+    "file": "winecellar.js",
+    "c": "home",
+    "t": "Wine cellar",
+    "g": "wine cellar racks barrels vault interior cutaway"
+  },
+  {
+    "file": "balconyplan.js",
+    "c": "realestate",
+    "t": "Apartment balcony",
+    "g": "apartment balcony outdoor furniture railing plants city"
+  },
+  {
+    "file": "gardenplan.js",
+    "c": "garden",
+    "t": "Garden layout",
+    "g": "garden layout landscape design plan patio lawn trees"
+  },
+  {
+    "file": "apartmenttower.js",
+    "c": "realestate",
+    "t": "Apartment tower",
+    "g": "apartment tower residential building balconies flats"
+  },
+  {
+    "file": "farmhouse.js",
+    "c": "farm",
+    "t": "Farmhouse",
+    "g": "farmhouse country house porch silo home"
+  },
+  {
+    "file": "cottage.js",
+    "c": "realestate",
+    "t": "Thatched cottage",
+    "g": "thatched cottage country house garden home"
+  },
+  {
+    "file": "chalet.js",
+    "c": "travel",
+    "t": "Ski chalet",
+    "g": "ski chalet alpine house mountain lodge"
+  },
+  {
+    "file": "hotelbuilding.js",
+    "c": "hospitality",
+    "t": "Hotel building",
+    "g": "hotel building resort facade entrance"
+  },
+  {
+    "file": "airportterminal.js",
+    "c": "travel",
+    "t": "Airport terminal",
+    "g": "airport terminal building control tower plane gate"
+  },
+  {
+    "file": "trainstation.js",
+    "c": "railway",
+    "t": "Train station",
+    "g": "train station platform building clock train"
+  },
+  {
+    "file": "metrostation.js",
+    "c": "transport",
+    "t": "Metro station",
+    "g": "metro subway station underground platform escalator"
+  },
+  {
+    "file": "museumbuilding.js",
+    "c": "travel",
+    "t": "Museum",
+    "g": "museum building gallery exhibition architecture"
+  },
+  {
+    "file": "librarybuilding.js",
+    "c": "library",
+    "t": "Library hall",
+    "g": "library hall bookshelves reading room interior"
+  },
+  {
+    "file": "policestation.js",
+    "c": "government",
+    "t": "Police station",
+    "g": "police station building law car blue lamp"
+  },
+  {
+    "file": "firestation.js",
+    "c": "security",
+    "t": "Fire station",
+    "g": "fire station engine house building garage tower"
+  },
+  {
+    "file": "courtroomset.js",
+    "c": "government",
+    "t": "Courtroom",
+    "g": "courtroom law judge bench jury interior cutaway"
+  },
+  {
+    "file": "gasstation.js",
+    "c": "automotive",
+    "t": "Gas station",
+    "g": "gas station petrol pumps canopy fuel shop"
+  },
+  {
+    "file": "supermarket.js",
+    "c": "commerce",
+    "t": "Supermarket aisle",
+    "g": "supermarket aisle grocery store shelves fridge checkout cutaway"
+  },
+  {
+    "file": "landscapemodel.js",
+    "c": "realestate",
+    "t": "Hillside house",
+    "g": "hillside house slope terrace split-level architecture"
+  },
+  {
+    "file": "lakehouse.js",
+    "c": "realestate",
+    "t": "Boathouse",
+    "g": "boathouse lake house jetty boat dock"
+  },
+  {
+    "file": "rowhouses.js",
+    "c": "realestate",
+    "t": "Canal houses",
+    "g": "canal houses row facade gables narrow city"
+  },
+  {
+    "file": "gatedcommunity.js",
+    "c": "realestate",
+    "t": "Housing estate",
+    "g": "housing estate suburb neighbourhood houses street cul-de-sac"
+  },
+  {
+    "file": "investmenttree.js",
+    "c": "finance",
+    "t": "Property investment",
+    "g": "property investment tree growth house returns finance"
+  },
+  {
+    "file": "keysafehouse.js",
+    "c": "realestate",
+    "t": "Key to home",
+    "g": "key new home ownership unlock house door"
+  },
+  {
+    "file": "signcontract.js",
+    "c": "office",
+    "t": "Contract signing",
+    "g": "contract signing pen document signature deal agreement"
+  },
+  {
+    "file": "ecommercebox.js",
+    "c": "commerce",
+    "t": "Online store",
+    "g": "online store ecommerce laptop shop awning shopping"
+  },
+  {
+    "file": "parceltracking.js",
+    "c": "logistics",
+    "t": "Parcel tracking",
+    "g": "parcel tracking delivery route map pin box"
+  },
+  {
+    "file": "dronedelivery.js",
+    "c": "logistics",
+    "t": "Drone delivery",
+    "g": "drone delivery parcel house doorstep logistics"
+  },
+  {
+    "file": "sortingline.js",
+    "c": "logistics",
+    "t": "Parcel sorting line",
+    "g": "parcel sorting conveyor warehouse automation"
+  },
+  {
+    "file": "robotwarehouse.js",
+    "c": "robotics",
+    "t": "Warehouse robots",
+    "g": "warehouse robots amr shelves automation grid"
+  },
+  {
+    "file": "cloudcomputing.js",
+    "c": "technology",
+    "t": "Cloud platform",
+    "g": "cloud computing platform servers sync hosting"
+  },
+  {
+    "file": "apiconnect.js",
+    "c": "technology",
+    "t": "API connection",
+    "g": "api integration plug connect apps blocks"
+  },
+  {
+    "file": "dashboardscreen.js",
+    "c": "technology",
+    "t": "Analytics dashboard",
+    "g": "analytics dashboard charts data screen kpi"
+  },
+  {
+    "file": "onlinebanking.js",
+    "c": "finance",
+    "t": "Online banking",
+    "g": "online banking app phone coins bank finance"
+  },
+  {
+    "file": "targetgoal.js",
+    "c": "marketing",
+    "t": "Goal staircase",
+    "g": "goal target stairs flag success career growth"
+  },
+  {
+    "file": "videocall.js",
+    "c": "technology",
+    "t": "Video call",
+    "g": "video call meeting laptop online remote"
+  },
+  {
+    "file": "elearning.js",
+    "c": "education",
+    "t": "Online course",
+    "g": "online course elearning laptop graduation cap video"
+  },
+  {
+    "file": "chatsupport.js",
+    "c": "marketing",
+    "t": "Chat support",
+    "g": "chat support bubbles customer service help message"
+  },
+  {
+    "file": "roboticsurgery.js",
+    "c": "medical",
+    "t": "Clinic building",
+    "g": "clinic building medical centre pharmacy ambulance"
+  },
+  {
+    "file": "pharmacyshop.js",
+    "c": "pharmacy",
+    "t": "Pharmacy shop",
+    "g": "pharmacy shop drugstore shelves counter interior cutaway"
+  },
+  {
+    "file": "labroom.js",
+    "c": "lab",
+    "t": "Laboratory room",
+    "g": "laboratory room bench fume hood science interior cutaway"
+  },
+  {
+    "file": "yogastudio.js",
+    "c": "fitness",
+    "t": "Yoga studio",
+    "g": "yoga studio mats mirror interior cutaway wellness"
+  },
+  {
+    "file": "artstudio.js",
+    "c": "craft",
+    "t": "Art studio",
+    "g": "art studio easel canvas paint interior cutaway"
+  },
+  {
+    "file": "coworkspace.js",
+    "c": "office",
+    "t": "Coworking space",
+    "g": "coworking space hot desks lounge open office cutaway"
+  },
+  {
+    "file": "elevatorshaftroom.js",
+    "c": "realestate",
+    "t": "House lift cutaway",
+    "g": "house section cutaway three storey rooms stairs architecture"
+  },
+  {
+    "file": "greenbuilding.js",
+    "c": "realestate",
+    "t": "Green building",
+    "g": "green building sustainable vertical garden trees balconies"
+  },
+  {
+    "file": "waterfrontpier.js",
+    "c": "travel",
+    "t": "Pier",
+    "g": "seaside pier amusement boardwalk pavilion sea"
+  },
+  {
+    "file": "bridgehouse.js",
+    "c": "travel",
+    "t": "Covered bridge",
+    "g": "covered bridge wooden river road architecture"
+  },
+  {
+    "file": "bowlingalley.js",
+    "c": "sports",
+    "t": "Bowling alley",
+    "g": "bowling alley lanes pins ball interior cutaway"
+  },
+  {
+    "file": "aquariumhall.js",
+    "c": "travel",
+    "t": "Aquarium tunnel",
+    "g": "aquarium tunnel glass fish walkway visitor"
+  },
+  {
+    "file": "flowershop.js",
+    "c": "florist",
+    "t": "Flower shop",
+    "g": "flower shop florist buckets bouquets awning storefront"
+  },
+  {
+    "file": "bookshop.js",
+    "c": "commerce",
+    "t": "Bookshop",
+    "g": "bookshop bookstore shelves window reading interior cutaway"
+  },
+  {
+    "file": "icecreamshop.js",
+    "c": "dessert",
+    "t": "Ice cream parlour",
+    "g": "ice cream parlour gelato counter shop tubs interior"
+  },
+  {
+    "file": "pizzakitchen.js",
+    "c": "food",
+    "t": "Pizza kitchen",
+    "g": "pizza kitchen brick oven restaurant interior cutaway"
+  },
+  {
+    "file": "operahouse.js",
+    "c": "theatre",
+    "t": "Theatre hall",
+    "g": "theatre hall stage curtain seats proscenium cutaway"
+  },
+  {
+    "file": "universityquad.js",
+    "c": "education",
+    "t": "University campus",
+    "g": "university campus quad college building arcade dome"
+  },
+  {
+    "file": "carshowroom.js",
+    "c": "automotive",
+    "t": "Car showroom",
+    "g": "car showroom dealership glass turntable interior"
+  },
+  {
+    "file": "chargingplaza.js",
+    "c": "automotive",
+    "t": "EV charging plaza",
+    "g": "ev charging station electric cars solar canopy"
+  },
+  {
+    "file": "helipadroof.js",
+    "c": "air",
+    "t": "Rooftop helipad",
+    "g": "rooftop helipad helicopter building landing"
+  },
+  {
+    "file": "containerport.js",
+    "c": "logistics",
+    "t": "Container port",
+    "g": "container port terminal gantry crane ship cargo"
+  },
+  {
+    "file": "drydock.js",
+    "c": "marine",
+    "t": "Dry dock",
+    "g": "dry dock shipyard ship hull repair gate"
+  },
+  {
+    "file": "oilrefinery.js",
+    "c": "industry",
+    "t": "Oil refinery",
+    "g": "oil refinery columns tanks pipes plant industry"
+  },
+  {
+    "file": "hangar.js",
+    "c": "air",
+    "t": "Aircraft hangar",
+    "g": "aircraft hangar plane arched doors airport"
+  },
+  {
+    "file": "storageunits.js",
+    "c": "realestate",
+    "t": "Self storage units",
+    "g": "self storage units roller doors rental facility boxes"
+  },
+  {
+    "file": "dormroom.js",
+    "c": "education",
+    "t": "Student room",
+    "g": "student dorm room bunk desk campus interior cutaway"
+  },
+  {
+    "file": "hometheatre.js",
+    "c": "home",
+    "t": "Home theatre",
+    "g": "home theatre projector screen sofa interior cutaway"
+  },
+  {
+    "file": "skybridge.js",
+    "c": "realestate",
+    "t": "Skybridge towers",
+    "g": "skybridge linked towers high-rise bridge architecture"
+  },
+  {
+    "file": "hillfunicularvillage.js",
+    "c": "travel",
+    "t": "Cliffside village",
+    "g": "cliffside village terraced houses domes island white"
   }
 ]
