@@ -24028,5 +24028,215 @@
     "c": "government",
     "t": "City hall",
     "g": "city hall town government building clock civic"
+  },
+  {
+    "file": "homeofficeroom.js",
+    "c": "office",
+    "t": "Home office room",
+    "g": "home office room interior desk bookshelf cutaway workspace"
+  },
+  {
+    "file": "nurseryroom.js",
+    "c": "kids",
+    "t": "Nursery room",
+    "g": "nursery baby room crib interior cutaway"
+  },
+  {
+    "file": "laundryroom.js",
+    "c": "home",
+    "t": "Laundry room",
+    "g": "laundry room washer dryer interior cutaway utility"
+  },
+  {
+    "file": "homegymroom.js",
+    "c": "fitness",
+    "t": "Home gym room",
+    "g": "home gym room interior mirror treadmill cutaway"
+  },
+  {
+    "file": "classroomplan.js",
+    "c": "education",
+    "t": "Classroom",
+    "g": "classroom school desks blackboard interior cutaway"
+  },
+  {
+    "file": "shoppingmall.js",
+    "c": "commerce",
+    "t": "Shopping mall",
+    "g": "shopping mall retail centre escalators atrium shops"
+  },
+  {
+    "file": "marketstall.js",
+    "c": "commerce",
+    "t": "Farmers market stall",
+    "g": "farmers market stall fruit vegetables awning shop"
+  },
+  {
+    "file": "greenhousefarm.js",
+    "c": "agriculture",
+    "t": "Vertical farm",
+    "g": "vertical farm indoor hydroponic racks lettuce agritech"
+  },
+  {
+    "file": "farmplan.js",
+    "c": "agriculture",
+    "t": "Farm layout",
+    "g": "farm fields barn silo tractor aerial layout"
+  },
+  {
+    "file": "islandresort.js",
+    "c": "travel",
+    "t": "Island resort",
+    "g": "island resort beach bungalow palm overwater holiday"
+  },
+  {
+    "file": "marina.js",
+    "c": "marine",
+    "t": "Marina",
+    "g": "marina harbour yachts jetty boats dock"
+  },
+  {
+    "file": "basketballcourt.js",
+    "c": "sports",
+    "t": "Basketball court",
+    "g": "basketball court hoop sport street"
+  },
+  {
+    "file": "playgroundset.js",
+    "c": "kids",
+    "t": "Playground",
+    "g": "playground slide swings climbing park kids"
+  },
+  {
+    "file": "citypark.js",
+    "c": "city",
+    "t": "City park",
+    "g": "city park bench pond trees bandstand path"
+  },
+  {
+    "file": "roadjunction.js",
+    "c": "transport",
+    "t": "Road junction",
+    "g": "road junction intersection traffic lights crossing cars"
+  },
+  {
+    "file": "highwaybridge.js",
+    "c": "transport",
+    "t": "Cable-stayed bridge",
+    "g": "cable-stayed bridge road river pylon architecture"
+  },
+  {
+    "file": "tunnelroad.js",
+    "c": "transport",
+    "t": "Mountain tunnel",
+    "g": "mountain tunnel road train portal"
+  },
+  {
+    "file": "constructionsite.js",
+    "c": "construction",
+    "t": "Construction site",
+    "g": "construction site crane building excavator scaffold"
+  },
+  {
+    "file": "renovationroom.js",
+    "c": "construction",
+    "t": "Room renovation",
+    "g": "room renovation painting ladder interior remodel cutaway"
+  },
+  {
+    "file": "interiormoodroom.js",
+    "c": "design",
+    "t": "Interior layout",
+    "g": "interior layout furniture arrange room planner design"
+  },
+  {
+    "file": "emailcampaign.js",
+    "c": "marketing",
+    "t": "Email campaign",
+    "g": "email campaign newsletter envelope marketing send"
+  },
+  {
+    "file": "seosearch.js",
+    "c": "marketing",
+    "t": "Search results",
+    "g": "search results seo browser magnifier ranking"
+  },
+  {
+    "file": "cybershield.js",
+    "c": "security",
+    "t": "Cyber security",
+    "g": "cyber security shield lock server data protection"
+  },
+  {
+    "file": "aiassistant.js",
+    "c": "technology",
+    "t": "AI assistant",
+    "g": "ai assistant robot chatbot helper desk"
+  },
+  {
+    "file": "neuralnet.js",
+    "c": "technology",
+    "t": "Neural network",
+    "g": "neural network ai nodes layers machine learning"
+  },
+  {
+    "file": "musicstudio.js",
+    "c": "music",
+    "t": "Recording studio",
+    "g": "recording studio mixing desk booth interior cutaway"
+  },
+  {
+    "file": "podcastroom.js",
+    "c": "media",
+    "t": "Podcast studio",
+    "g": "podcast studio microphone arms table interior cutaway"
+  },
+  {
+    "file": "photostudio.js",
+    "c": "photo",
+    "t": "Photo studio",
+    "g": "photo studio backdrop lights camera interior cutaway"
+  },
+  {
+    "file": "petclinic.js",
+    "c": "pets",
+    "t": "Vet clinic",
+    "g": "vet clinic pet table kennels interior cutaway"
+  },
+  {
+    "file": "gamingroom.js",
+    "c": "gaming",
+    "t": "Gaming room",
+    "g": "gaming room setup desk monitors chair interior cutaway"
+  },
+  {
+    "file": "toriigate.js",
+    "c": "travel",
+    "t": "Torii gate",
+    "g": "torii gate shrine japan path architecture"
+  },
+  {
+    "file": "japanesehouse.js",
+    "c": "realestate",
+    "t": "Japanese house",
+    "g": "japanese house shoji engawa tatami minka"
+  },
+  {
+    "file": "adobehouse.js",
+    "c": "realestate",
+    "t": "Adobe house",
+    "g": "adobe house pueblo desert earth architecture"
+  },
+  {
+    "file": "windowtypes.js",
+    "c": "realestate",
+    "t": "Arched window",
+    "g": "arched window frame sill shutters architecture facade"
+  },
+  {
+    "file": "footballpitch.js",
+    "c": "sports",
+    "t": "Football pitch",
+    "g": "football pitch soccer field goals stadium floodlights"
   }
 ]
