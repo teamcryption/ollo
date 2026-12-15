@@ -23578,5 +23578,455 @@
     "c": "construction",
     "t": "Steel frame building",
     "g": "steel frame building beams columns construction structure"
+  },
+  {
+    "file": "studioplan.js",
+    "c": "realestate",
+    "t": "Studio floor plan",
+    "g": "floor plan studio flat apartment layout architect cutaway"
+  },
+  {
+    "file": "twobedplan.js",
+    "c": "realestate",
+    "t": "Two-bedroom plan",
+    "g": "floor plan two bedroom apartment rooms layout architect"
+  },
+  {
+    "file": "duplexplan.js",
+    "c": "realestate",
+    "t": "Duplex floor plan",
+    "g": "duplex floor plan two storey maisonette stairs layout architect"
+  },
+  {
+    "file": "villaplan.js",
+    "c": "realestate",
+    "t": "Villa roof-off plan",
+    "g": "villa floor plan pool l-shape house layout architect"
+  },
+  {
+    "file": "officeplan.js",
+    "c": "office",
+    "t": "Office floor plan",
+    "g": "office floor plan workspace layout meeting room desks"
+  },
+  {
+    "file": "kitchenplan.js",
+    "c": "realestate",
+    "t": "Kitchen layout",
+    "g": "kitchen layout island cabinets floor plan interior design"
+  },
+  {
+    "file": "bathroomplan.js",
+    "c": "bathroom",
+    "t": "Bathroom layout",
+    "g": "bathroom layout floor plan shower tub basin interior"
+  },
+  {
+    "file": "bedroomplan.js",
+    "c": "bedroom",
+    "t": "Bedroom cutaway",
+    "g": "bedroom interior room cutaway bed wardrobe design"
+  },
+  {
+    "file": "livingroomplan.js",
+    "c": "realestate",
+    "t": "Living room cutaway",
+    "g": "living room interior cutaway sofa window design"
+  },
+  {
+    "file": "hotelplan.js",
+    "c": "hospitality",
+    "t": "Hotel floor plan",
+    "g": "hotel floor plan corridor rooms doors layout"
+  },
+  {
+    "file": "restaurantplan.js",
+    "c": "hospitality",
+    "t": "Restaurant seating plan",
+    "g": "restaurant floor plan tables seating layout cafe"
+  },
+  {
+    "file": "shopplan.js",
+    "c": "commerce",
+    "t": "Shop floor plan",
+    "g": "shop floor plan retail store aisles shelves layout"
+  },
+  {
+    "file": "siteplan.js",
+    "c": "realestate",
+    "t": "Site plan",
+    "g": "site plan plot house footprint driveway garden architect"
+  },
+  {
+    "file": "landplots.js",
+    "c": "realestate",
+    "t": "Land plots",
+    "g": "land plots parcels subdivision property for sale acres"
+  },
+  {
+    "file": "zoningblocks.js",
+    "c": "realestate",
+    "t": "Zoning model",
+    "g": "zoning city blocks planning urban height floors"
+  },
+  {
+    "file": "containerhome.js",
+    "c": "realestate",
+    "t": "Container home",
+    "g": "container home shipping house modular architecture"
+  },
+  {
+    "file": "modernvilla.js",
+    "c": "realestate",
+    "t": "Modern villa",
+    "g": "modern villa house cantilever architecture luxury"
+  },
+  {
+    "file": "stilthouse.js",
+    "c": "realestate",
+    "t": "Stilt house",
+    "g": "stilt house flood coast beach home architecture"
+  },
+  {
+    "file": "logcabin.js",
+    "c": "realestate",
+    "t": "Log cabin",
+    "g": "log cabin timber house build wood"
+  },
+  {
+    "file": "semidetached.js",
+    "c": "realestate",
+    "t": "Semi-detached house",
+    "g": "semi-detached duplex house home pair neighbours"
+  },
+  {
+    "file": "mansion.js",
+    "c": "realestate",
+    "t": "Mansion",
+    "g": "mansion estate luxury house portico"
+  },
+  {
+    "file": "geodome.js",
+    "c": "realestate",
+    "t": "Geodesic dome",
+    "g": "geodesic dome house architecture triangles"
+  },
+  {
+    "file": "modularhouse.js",
+    "c": "realestate",
+    "t": "Modular house",
+    "g": "modular prefab house module factory build"
+  },
+  {
+    "file": "solarhouse.js",
+    "c": "energy",
+    "t": "Solar roof house",
+    "g": "solar roof house panels green home energy"
+  },
+  {
+    "file": "smarthouse.js",
+    "c": "technology",
+    "t": "Smart home",
+    "g": "smart home automation lights rooms iot"
+  },
+  {
+    "file": "explodedhouse.js",
+    "c": "realestate",
+    "t": "Exploded house",
+    "g": "exploded house layers roof walls floor foundation architecture"
+  },
+  {
+    "file": "wallsection.js",
+    "c": "construction",
+    "t": "Wall section",
+    "g": "wall section layers insulation brick cladding detail architect"
+  },
+  {
+    "file": "rooflayers.js",
+    "c": "construction",
+    "t": "Roof build-up",
+    "g": "roof layers tiles batten membrane insulation detail"
+  },
+  {
+    "file": "foundation.js",
+    "c": "construction",
+    "t": "House foundation",
+    "g": "foundation footing rebar concrete slab construction"
+  },
+  {
+    "file": "timberframe.js",
+    "c": "construction",
+    "t": "Timber house frame",
+    "g": "timber frame house studs rafters construction build"
+  },
+  {
+    "file": "skyscraper.js",
+    "c": "realestate",
+    "t": "Skyscraper",
+    "g": "skyscraper tower office building city high-rise"
+  },
+  {
+    "file": "twisttower.js",
+    "c": "realestate",
+    "t": "Twisting tower",
+    "g": "twisting tower skyscraper architecture rotating floors"
+  },
+  {
+    "file": "penthouse.js",
+    "c": "realestate",
+    "t": "Penthouse",
+    "g": "penthouse top floor apartment luxury terrace"
+  },
+  {
+    "file": "courtyardhouse.js",
+    "c": "realestate",
+    "t": "Courtyard house",
+    "g": "courtyard house atrium riad architecture plan"
+  },
+  {
+    "file": "glasshouse.js",
+    "c": "realestate",
+    "t": "Glass pavilion",
+    "g": "glass pavilion house modernist architecture minimal"
+  },
+  {
+    "file": "church.js",
+    "c": "travel",
+    "t": "Church",
+    "g": "church steeple chapel building architecture"
+  },
+  {
+    "file": "castle.js",
+    "c": "travel",
+    "t": "Castle",
+    "g": "castle towers battlements fortress medieval architecture"
+  },
+  {
+    "file": "triumpharch.js",
+    "c": "travel",
+    "t": "Triumphal arch",
+    "g": "triumphal arch monument gate architecture"
+  },
+  {
+    "file": "steppyramid.js",
+    "c": "travel",
+    "t": "Step pyramid",
+    "g": "step pyramid ancient monument architecture"
+  },
+  {
+    "file": "amphitheatre.js",
+    "c": "travel",
+    "t": "Amphitheatre",
+    "g": "amphitheatre roman arena seating tiers"
+  },
+  {
+    "file": "dormer.js",
+    "c": "realestate",
+    "t": "Dormer window",
+    "g": "dormer window roof attic loft house"
+  },
+  {
+    "file": "frenchdoors.js",
+    "c": "realestate",
+    "t": "French doors",
+    "g": "french doors patio glass double interior"
+  },
+  {
+    "file": "frontdoor.js",
+    "c": "realestate",
+    "t": "Front door",
+    "g": "front door house entrance porch home"
+  },
+  {
+    "file": "rooftruss.js",
+    "c": "construction",
+    "t": "Roof truss",
+    "g": "roof truss timber structure engineering span"
+  },
+  {
+    "file": "ribvault.js",
+    "c": "design",
+    "t": "Rib vault",
+    "g": "rib vault gothic arch ceiling architecture"
+  },
+  {
+    "file": "ioniccolumn.js",
+    "c": "design",
+    "t": "Ionic column",
+    "g": "ionic column capital classical architecture fluted"
+  },
+  {
+    "file": "keystonearch.js",
+    "c": "design",
+    "t": "Keystone arch",
+    "g": "keystone arch stone masonry architecture voussoir"
+  },
+  {
+    "file": "curtainwall.js",
+    "c": "construction",
+    "t": "Curtain wall",
+    "g": "curtain wall facade glass panel mullion building"
+  },
+  {
+    "file": "louvrefacade.js",
+    "c": "design",
+    "t": "Louvre facade",
+    "g": "louvre facade sun shade fins building architecture"
+  },
+  {
+    "file": "swimmingpool.js",
+    "c": "realestate",
+    "t": "Swimming pool",
+    "g": "swimming pool garden villa water cover"
+  },
+  {
+    "file": "scaleruler.js",
+    "c": "design",
+    "t": "Architect's scale",
+    "g": "architect scale ruler triangular measure drawing"
+  },
+  {
+    "file": "massingmodel.js",
+    "c": "design",
+    "t": "Massing model",
+    "g": "massing model volumes architecture concept blocks"
+  },
+  {
+    "file": "contourmodel.js",
+    "c": "design",
+    "t": "Contour site model",
+    "g": "contour site model topography layers terrain architect"
+  },
+  {
+    "file": "lasermeasure.js",
+    "c": "construction",
+    "t": "Laser measure",
+    "g": "laser distance meter measure room survey property"
+  },
+  {
+    "file": "materialboard.js",
+    "c": "design",
+    "t": "Material board",
+    "g": "material board samples interior design finishes tiles"
+  },
+  {
+    "file": "houseprinter.js",
+    "c": "construction",
+    "t": "House 3D printer",
+    "g": "3d printed house concrete gantry construction"
+  },
+  {
+    "file": "mortgagecalc.js",
+    "c": "finance",
+    "t": "House calculator",
+    "g": "mortgage calculator home loan payment finance"
+  },
+  {
+    "file": "homescale.js",
+    "c": "finance",
+    "t": "House and coins scale",
+    "g": "house price balance scale mortgage equity value"
+  },
+  {
+    "file": "housebank.js",
+    "c": "finance",
+    "t": "House money box",
+    "g": "house savings money box deposit coin home"
+  },
+  {
+    "file": "leaseclip.js",
+    "c": "realestate",
+    "t": "Lease agreement",
+    "g": "lease agreement contract clipboard rent sign paper"
+  },
+  {
+    "file": "pinhouse.js",
+    "c": "realestate",
+    "t": "Property pin",
+    "g": "location pin house property map address"
+  },
+  {
+    "file": "propertycard.js",
+    "c": "realestate",
+    "t": "Property listing",
+    "g": "property listing card real estate house ad app"
+  },
+  {
+    "file": "movingtruck.js",
+    "c": "realestate",
+    "t": "Moving truck",
+    "g": "moving truck removal van boxes new home"
+  },
+  {
+    "file": "energyhouse.js",
+    "c": "energy",
+    "t": "Energy rating",
+    "g": "energy rating label house efficiency epc bars"
+  },
+  {
+    "file": "searchhouse.js",
+    "c": "realestate",
+    "t": "House search",
+    "g": "house search magnifier property find buy"
+  },
+  {
+    "file": "househandover.js",
+    "c": "realestate",
+    "t": "Deed scroll",
+    "g": "property deed scroll title ownership seal"
+  },
+  {
+    "file": "sitehoarding.js",
+    "c": "construction",
+    "t": "Site hoarding",
+    "g": "site hoarding construction fence billboard development"
+  },
+  {
+    "file": "hardhatplans.js",
+    "c": "construction",
+    "t": "Excavated basement",
+    "g": "basement excavation house dig foundation cellar"
+  },
+  {
+    "file": "wallpanel.js",
+    "c": "construction",
+    "t": "Precast wall panel",
+    "g": "precast concrete wall panel tilt-up window building"
+  },
+  {
+    "file": "tilelayout.js",
+    "c": "construction",
+    "t": "Tiled floor",
+    "g": "tile floor laying spacers bathroom renovation"
+  },
+  {
+    "file": "wireframelayers.js",
+    "c": "design",
+    "t": "Wireframe layers",
+    "g": "ui wireframe layers app design screens ux"
+  },
+  {
+    "file": "salesfunnel.js",
+    "c": "marketing",
+    "t": "Sales funnel",
+    "g": "sales funnel marketing conversion leads stages"
+  },
+  {
+    "file": "kanbanboard.js",
+    "c": "office",
+    "t": "Kanban board",
+    "g": "kanban board task project management cards"
+  },
+  {
+    "file": "datacenter.js",
+    "c": "technology",
+    "t": "Server room",
+    "g": "data center server room racks cloud hosting"
+  },
+  {
+    "file": "cityhall.js",
+    "c": "government",
+    "t": "City hall",
+    "g": "city hall town government building clock civic"
   }
 ]
