@@ -23344,5 +23344,239 @@
     "c": "instrument",
     "t": "Euphonium",
     "g": "euphonium brass tenor tuba valves upright bell band"
+  },
+  {
+    "file": "popupplan.js",
+    "c": "realestate",
+    "t": "Pop-up house plan",
+    "g": "blueprint pop-up house plan paper architect"
+  },
+  {
+    "file": "plantablet.js",
+    "c": "realestate",
+    "t": "Floor plan app",
+    "g": "floor plan app tablet property digital walkthrough"
+  },
+  {
+    "file": "bungalow.js",
+    "c": "realestate",
+    "t": "Bungalow",
+    "g": "bungalow house single storey home porch"
+  },
+  {
+    "file": "aframe.js",
+    "c": "realestate",
+    "t": "A-frame cabin",
+    "g": "a-frame cabin house holiday home triangle"
+  },
+  {
+    "file": "tinyhouse.js",
+    "c": "realestate",
+    "t": "Tiny house",
+    "g": "tiny house trailer wheels home mobile"
+  },
+  {
+    "file": "lofthouse.js",
+    "c": "realestate",
+    "t": "Loft apartment",
+    "g": "loft apartment mezzanine warehouse conversion"
+  },
+  {
+    "file": "cityblock.js",
+    "c": "realestate",
+    "t": "City block",
+    "g": "city block buildings urban skyline neighbourhood"
+  },
+  {
+    "file": "pagoda.js",
+    "c": "travel",
+    "t": "Pagoda",
+    "g": "pagoda temple tiered roof asia architecture"
+  },
+  {
+    "file": "greektemple.js",
+    "c": "travel",
+    "t": "Greek temple",
+    "g": "greek temple columns pediment ancient architecture"
+  },
+  {
+    "file": "mosque.js",
+    "c": "travel",
+    "t": "Mosque",
+    "g": "mosque dome minaret islamic architecture"
+  },
+  {
+    "file": "stadium.js",
+    "c": "sports",
+    "t": "Stadium",
+    "g": "stadium arena football roof seats building"
+  },
+  {
+    "file": "spiralstairs.js",
+    "c": "realestate",
+    "t": "Spiral staircase",
+    "g": "spiral staircase stairs interior architecture"
+  },
+  {
+    "file": "floatingstairs.js",
+    "c": "realestate",
+    "t": "Floating stairs",
+    "g": "floating stairs cantilever steps interior modern"
+  },
+  {
+    "file": "glasslift.js",
+    "c": "realestate",
+    "t": "Glass elevator",
+    "g": "glass elevator lift building atrium"
+  },
+  {
+    "file": "baywindow.js",
+    "c": "realestate",
+    "t": "Bay window",
+    "g": "bay window seat house facade interior"
+  },
+  {
+    "file": "tourcamera.js",
+    "c": "realestate",
+    "t": "Virtual tour camera",
+    "g": "virtual tour 360 camera tripod property scan"
+  },
+  {
+    "file": "lobbydirectory.js",
+    "c": "realestate",
+    "t": "Lobby directory",
+    "g": "building directory lobby sign floor office tenants"
+  },
+  {
+    "file": "pricehouses.js",
+    "c": "realestate",
+    "t": "House price growth",
+    "g": "house price growth chart market property value rise"
+  },
+  {
+    "file": "houseshield.js",
+    "c": "security",
+    "t": "Home insurance",
+    "g": "home insurance shield protection house policy"
+  },
+  {
+    "file": "houseumbrella.js",
+    "c": "security",
+    "t": "Roof umbrella",
+    "g": "home insurance umbrella house protection cover"
+  },
+  {
+    "file": "underfloorheating.js",
+    "c": "construction",
+    "t": "Underfloor heating",
+    "g": "underfloor heating pipes floor loop home"
+  },
+  {
+    "file": "parkinggarage.js",
+    "c": "realestate",
+    "t": "Parking garage",
+    "g": "parking garage multi-storey car park ramp building"
+  },
+  {
+    "file": "conservatory.js",
+    "c": "realestate",
+    "t": "Conservatory",
+    "g": "conservatory sunroom glass extension house"
+  },
+  {
+    "file": "kitchenisland.js",
+    "c": "home",
+    "t": "Kitchen island",
+    "g": "kitchen island stools counter sink interior"
+  },
+  {
+    "file": "staircasehome.js",
+    "c": "realestate",
+    "t": "Straight staircase",
+    "g": "staircase banister newel house interior stairs"
+  },
+  {
+    "file": "sofaset.js",
+    "c": "home",
+    "t": "Corner sofa",
+    "g": "corner sofa sectional living room furniture"
+  },
+  {
+    "file": "diningset.js",
+    "c": "home",
+    "t": "Extending table",
+    "g": "extending dining table leaf furniture"
+  },
+  {
+    "file": "officepod.js",
+    "c": "office",
+    "t": "Office phone booth",
+    "g": "office phone booth pod acoustic workspace"
+  },
+  {
+    "file": "sitstanddesk.js",
+    "c": "office",
+    "t": "Standing desk",
+    "g": "standing desk height adjustable workspace"
+  },
+  {
+    "file": "aibrainchip.js",
+    "c": "technology",
+    "t": "AI chip",
+    "g": "ai chip artificial intelligence processor machine learning"
+  },
+  {
+    "file": "bankbuilding.js",
+    "c": "finance",
+    "t": "Bank building",
+    "g": "bank building columns finance institution"
+  },
+  {
+    "file": "hospitalbuilding.js",
+    "c": "health",
+    "t": "Hospital building",
+    "g": "hospital building clinic medical facility"
+  },
+  {
+    "file": "schoolbuilding.js",
+    "c": "education",
+    "t": "School building",
+    "g": "school building campus education classroom"
+  },
+  {
+    "file": "storefront.js",
+    "c": "commerce",
+    "t": "Storefront",
+    "g": "storefront shop small business awning local"
+  },
+  {
+    "file": "factorybuilding.js",
+    "c": "manufacturing",
+    "t": "Sawtooth factory",
+    "g": "factory building sawtooth roof industry plant"
+  },
+  {
+    "file": "warehouse.js",
+    "c": "logistics",
+    "t": "Warehouse",
+    "g": "warehouse building storage logistics racking"
+  },
+  {
+    "file": "trullo.js",
+    "c": "travel",
+    "t": "Trullo",
+    "g": "trullo stone house cone roof italy"
+  },
+  {
+    "file": "roofterrace.js",
+    "c": "realestate",
+    "t": "Roof terrace",
+    "g": "roof terrace deck apartment lounge outdoor"
+  },
+  {
+    "file": "buildingcore.js",
+    "c": "construction",
+    "t": "Steel frame building",
+    "g": "steel frame building beams columns construction structure"
   }
 ]
