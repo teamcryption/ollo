@@ -414,7 +414,7 @@ function SignIn(p: Props) {
   };
   return (
     <AuthLayout {...p} switchText="New to ollo?" switchLabel="Create account" onSwitch={() => go('signup')}>
-      <Heading title="Welcome back" sub="Sign in to copy, download and sync your icons and illustrations." />
+      <Heading title="Welcome back" sub="Sign in to use your plan and the Figma plugin." />
       <GoogleButton label="Continue with Google" onToast={p.onToast} />
       <OrDivider label="or sign in with email" />
       <form className="form-fields" onSubmit={submit} noValidate>
