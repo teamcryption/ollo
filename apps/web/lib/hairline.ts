@@ -8,19 +8,21 @@ import { loadHairline } from './data';
 import { mix } from './colour';
 import { THEME_BG, THEME_INK, type IllTheme } from './illustration';
 
-type Stop = [number, number] | null;
-type Figure = {
+export type Stop = [number, number] | null;
+export type Figure = {
   name: string;
   means: string;
   range: [number, number, number];
   tour: Stop[] | null;
   mount: (host: { stage: HTMLElement; svg: SVGSVGElement; read: { textContent: string } }, value: number) => { set: (v: number) => void; destroy: () => void };
 };
-type Kernel = {
+export type Kernel = {
   inject: (root: Document) => void;
   mk: (tag: string, attrs: Record<string, string>, parent: Element) => Element;
   tour: (stage: HTMLElement, stops: Stop[], onStop?: (i: number) => void) => { stop: () => void };
   LAP: Stop[];
+  EASE_LIFT: (t: number) => number;
+  css: (lightDark: boolean) => string;
 };
 type W = Window & { HL?: Kernel; __hlFigs?: Record<string, Figure> };
 
@@ -29,7 +31,7 @@ export type LiveStyle = 'stroke' | 'fill' | 'duotone';
 
 let ready: Promise<Record<string, Figure>> | null = null;
 
-function run(code: string) {
+export function runCode(code: string) {
   const s = document.createElement('script');
   s.textContent = code;
   document.head.appendChild(s);
@@ -40,12 +42,12 @@ function run(code: string) {
 export function hairlineFigures() {
   return (ready ??= loadHairline().then((data) => {
     const w = window as W;
-    if (!w.HL) run(data.kernel);
+    if (!w.HL) runCode(data.kernel);
     w.__hlFigs ??= {};
     for (const [name, f] of Object.entries(data.figures)) {
       if (w.__hlFigs[name]) continue;
       // each figure in its own scope; its closing hairline({...}) call registers it
-      run(`(() => { const hairline = (fig) => { window.__hlFigs[${JSON.stringify(name)}] = fig; };\n${f.code}\n})();`);
+      runCode(`(() => { const hairline = (fig) => { window.__hlFigs[${JSON.stringify(name)}] = fig; };\n${f.code}\n})();`);
     }
     w.HL!.inject(document);
     return w.__hlFigs;
@@ -57,16 +59,24 @@ export function hairlineFigures() {
  * Stroke = ground-filled faces and ink lines at four strengths; Fill = ink faces parted by
  * ground-coloured lines; Duotone = tinted faces with ink lines. Same mixes as the still templates.
  */
-export function liveStyle(style: LiveStyle, theme: IllTheme, colour: string | null): Record<string, string> {
+export function liveStyle(style: LiveStyle, theme: IllTheme, colour: string | null, fill = 1, ground?: string | null): Record<string, string> {
+  return { background: ground ?? THEME_BG[theme], ...liveVars({ style, theme, colour, fill }) };
+}
+
+/** What a live illustration is drawn with: `fill` is the Fill slider (0–1), the strength of its faces. */
+export type LiveLook = { style: LiveStyle; theme: IllTheme; colour: string | null; fill?: number };
+
+export function liveVars({ style, theme, colour, fill = 1 }: LiveLook): Record<string, string> {
   const bg = THEME_BG[theme], ink = colour ?? THEME_INK[theme];
+  const faint = Math.round(fill * 255).toString(16).padStart(2, '0');
   const lines = { hi: ink, edge: mix(bg, ink, 0.5), mid: mix(bg, ink, 0.32), lo: mix(bg, ink, 0.16) };
   const p =
     style === 'fill'
-      ? { plate: ink, hi: mix(ink, bg, 0.55), edge: bg, mid: bg, lo: bg }
+      ? { plate: mix(bg, ink, fill), hi: mix(ink, bg, 0.55), edge: bg, mid: bg, lo: bg }
       : style === 'duotone'
-        ? { plate: mix(bg, ink, 0.35), ...lines }
-        : { plate: bg, ...lines };
-  const out: Record<string, string> = { background: bg };
+        ? { plate: mix(bg, ink, 0.35 * fill), ...lines }
+        : { plate: fill < 1 ? bg + faint : bg, ...lines };
+  const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(p)) out[`--hairline-${k}`] = v;
   return out;
 }
