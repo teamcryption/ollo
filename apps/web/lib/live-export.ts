@@ -1,10 +1,12 @@
 // Download files for a live (Hairline) illustration, in each way it runs:
 //                animated                  interactive / scroll
 //   SVG          one SVG that loops        one SVG with its own engine inside: it answers the pointer, or the scroll
+//                (both stay animated and recolourable in Figma: see live-editable.ts)
 //   PNG          one animated PNG (APNG)   zip: a page that answers, and the pictures it uses
 //   Lottie       one Lottie JSON           zip: a page that answers, and the Lottie JSON
 // A PNG or a Lottie JSON has no way to hear a pointer or a scroll by itself, hence the page.
 import { figureSource, liveVars, type Kernel, type LiveLook, type LiveMode } from './hairline';
+import { editableFilm, editableSvg } from './live-editable';
 import { THEME_BG, THEME_INK } from './illustration';
 import {
   H, W, colourKeys, motionOf, recordLap, recordPoses, shownKeys,
@@ -22,13 +24,12 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const r4 = (n: number) => Math.round(n * 10000) / 10000;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-const hex = (c: Rgba) => '#' + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
 const safe = (name: string) => name.replace(/[^a-z0-9-]/gi, '-');
 
 export async function liveFile(job: LiveJob, format: LiveFormat): Promise<LiveFile> {
   const { name, mode } = job;
   if (format === 'svg') {
-    const svg = mode === 'animated' ? animatedSvg(await recordLap(name, job, FPS), job) : await liveSvg(job);
+    const svg = mode === 'animated' ? editableSvg(await recordLap(name, job, FPS), { uid: safe(name), title: esc(job.title), ground: job.ground }) : await liveSvg(job);
     return { filename: `${name}-${mode}.svg`, data: svg, type: 'image/svg+xml' };
   }
   if (mode === 'animated') {
@@ -70,83 +71,18 @@ const dOf = (subs: Sub[], curved: boolean, r = r2) =>
     return `M${p(s.v[0])}${segs.length ? `C${segs.join(' ')}` : ''}${s.closed ? 'Z' : ''}`;
   }).join('');
 
-/** <animate> values and times from keys; a cut is two values at one time. */
-function smil<T>(keys: Key<T>[], frames: number, text: (v: T) => string) {
-  // mostly jumps, frame after frame: say each value once and step through them
-  if (keys.filter((k) => k.cut).length > keys.length / 2 && keys.every((k, i) => !i || k.cut || k.f - keys[i - 1].f <= 2)) {
-    const list = keys.filter((k) => k.f < frames);
-    return `calcMode="discrete" values="${list.map((k) => text(k.v)).join(';')}" keyTimes="${list.map((k) => r4(k.f / frames)).join(';')}"`;
-  }
-  const vals: string[] = [], times: number[] = [];
-  keys.forEach((k, i) => {
-    if (k.cut && i) { vals.push(text(keys[i - 1].v)); times.push(k.f / frames); }
-    vals.push(text(k.v));
-    times.push(k.f / frames);
-  });
-  if (times[times.length - 1] < 1) { vals.push(vals[vals.length - 1]); times.push(1); }
-  return `values="${vals.join(';')}" keyTimes="${times.map(r4).join(';')}"`;
-}
-
-const strokeAttrs = (L: Layer) =>
-  ` stroke-width="${r2(L.width / 0.9)}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"${L.dash.length ? ` stroke-dasharray="${L.dash.join(' ')}"` : ''}`;
-const colourAttr = (kind: 'fill' | 'stroke', c: Rgba) => ` ${kind}="${hex(c)}"${c[3] < 0.999 ? ` ${kind}-opacity="${r2(c[3])}"` : ''}`;
-
-/** Self-contained loop: every moving line carries its own keyframes (SMIL), so it also plays as an <img>. */
-function filmSvg(film: Film, uid: string, moving: boolean) {
-  const n = film.frames, dur = `dur="${r2(n / film.fps)}s" repeatCount="indefinite"`;
-  const masks = (s: string) => s.replace(/hl-fd/g, `${uid}-fd`);
-  let out = film.defs ? `<defs>${masks(film.defs)}</defs>` : '';
-  for (const L of film.layers) {
-    if (!moving && !L.on[0]) continue;
-    const m = moving ? motionOf(L, { wrap: true, held: false }) : { kind: 'still' as const, geo: L.geo[0] };
-    const inner: string[] = [];
-    let d = '';
-    if (m.kind === 'morph') {
-      const r = busyLine(m.keys) ? r1 : r2;
-      d = dOf(m.keys[0].v, L.curved, r);
-      inner.push(`<animate attributeName="d" ${smil(m.keys, n, (g) => dOf(g, L.curved, r))} ${dur}/>`);
-    } else {
-      d = dOf(m.geo, L.curved);
-      if (m.kind === 'slide') inner.push(`<animateTransform attributeName="transform" type="translate" ${smil(m.keys, n, (v) => `${r2(v[0])} ${r2(v[1])}`)} ${dur}/>`);
-    }
-    if (moving) {
-      for (const kind of ['fill', 'stroke'] as const) {
-        if (!L[kind]) continue;
-        const keys = colourKeys(L, kind, film.fps, { wrap: true, held: false });
-        if (keys.length < 2) continue;
-        inner.push(`<animate attributeName="${kind}" ${smil(keys, n, hex)} ${dur}/>`);
-        if (keys.some((k) => k.v[3] < 0.999)) inner.push(`<animate attributeName="${kind}-opacity" ${smil(keys, n, (v) => String(r2(v[3])))} ${dur}/>`);
-      }
-      const on = shownKeys(L);
-      if (on.length > 1) {
-        inner.push(`<animate attributeName="display" calcMode="discrete" values="${on.map((k) => (k[1] ? 'inline' : 'none')).join(';')}" keyTimes="${on.map((k) => r4(k[0] / n)).join(';')}" ${dur}/>`);
-      }
-    }
-    const start = m.kind === 'slide' && (m.keys[0].v[0] || m.keys[0].v[1]) ? ` transform="translate(${r2(m.keys[0].v[0])} ${r2(m.keys[0].v[1])})"` : '';
-    const attrs =
-      `d="${d}"${start}${L.fill ? colourAttr('fill', L.fills[0]) : ' fill="none"'}${L.stroke ? colourAttr('stroke', L.strokes[0]) + strokeAttrs(L) : ''}` +
-      `${L.mask ? ` mask="${masks(L.mask)}"` : ''}${L.on[0] ? '' : ' display="none"'}`;
-    out += inner.length ? `<path ${attrs}>${inner.join('')}</path>` : `<path ${attrs}/>`;
-  }
-  return out;
-}
-
 const openSvg = (job: LiveJob, extra = '') =>
   `<svg id="${safe(job.name)}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="800" height="640" role="img" aria-label="${esc(job.title)}"${extra}>`;
 const card = (ground: string | null) => (ground ? `<rect width="${W}" height="${H}" fill="${ground}"/>` : '');
 
-function animatedSvg(film: Film, job: LiveJob) {
-  return `${openSvg(job)}${card(job.ground)}${filmSvg(film, safe(job.name), true)}</svg>`;
-}
-
 /**
  * The SVG that answers: the engine and this one figure run inside it. Where scripts cannot run (an
- * <img>, a design tool) it stays the rest pose. Interactive follows the pointer. Scroll walks the tour
+ * <img>, a design tool) it is the animated loop instead. Interactive follows the pointer. Scroll walks the tour
  * by the page's scroll when it sits in a page, and by its own wheel, drag or arrow keys when it is
  * opened by itself; the pointer works there too.
  */
 async function liveSvg(job: LiveJob) {
-  const [src, { film }] = await Promise.all([figureSource(job.name), recordPoses(job.name, job, 0, 0, 0)]);
+  const [src, film] = await Promise.all([figureSource(job.name), recordLap(job.name, job, FPS)]);
   const uid = safe(job.name), HL = (window as unknown as { HL: Kernel }).HL;
   // the engine's stylesheet, aimed at this file's own drawing group
   const css = HL.css(false)
@@ -156,7 +92,8 @@ async function liveSvg(job: LiveJob) {
   const code = src.kernel.replace(/^\s*(\/\*[\s\S]*?\*\/\s*)+/, '');
   const js = `(function(){
 var doc=document,root=doc.currentScript?doc.currentScript.ownerSVGElement:doc.getElementById(${JSON.stringify(uid)});
-var live=root.querySelector('.live'),stage=root.querySelector('.stage'),rest=root.querySelector('.rest');
+var live=root.querySelector('.live'),rest=root.querySelector('.rest');
+var stage=doc.createElementNS('http://www.w3.org/2000/svg','rect');stage.setAttribute('width',${W});stage.setAttribute('height',${H});stage.setAttribute('fill','transparent');root.appendChild(stage);
 var IntersectionObserver=function(cb){this.observe=function(t){cb([{target:t,isIntersecting:true}])};this.unobserve=this.disconnect=function(){}};
 ${code}
 var fig;function hairline(f){fig=f}
@@ -167,8 +104,7 @@ fig.mount({stage:stage,svg:live,read:{textContent:''}},fig.range[1]);
 ${job.mode === 'scroll' ? SCROLL_JS : ''}})();`;
   return (
     `${openSvg(job, ` style="${vars};--hl-sw:1;touch-action:${job.mode === 'scroll' ? 'none' : 'pan-y'};user-select:none;-webkit-user-select:none"`)}` +
-    `<style>${esc(css).replace(/&gt;/g, '>')}</style>${card(job.ground)}<g class="rest">${filmSvg(film, uid, false)}</g><g class="live"></g>` +
-    `<rect class="stage" width="${W}" height="${H}" fill="transparent"/>` +
+    `<style>${esc(css).replace(/&gt;/g, '>')}</style>${card(job.ground)}<g class="rest">${editableFilm(film, uid)}</g><g class="live"></g>` +
     `<script><![CDATA[${js.replace(/\]\]>/g, ']] >')}]]></script></svg>`
   );
 }

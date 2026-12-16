@@ -606,9 +606,9 @@ function IllustrationPanel({
   const note = !item.live
     ? null
     : live === 'animated'
-      ? { svg: 'One SVG that loops by itself, even when placed as an image.', png: 'One animated PNG that loops by itself.', lottie: 'One Lottie JSON that loops in any player.' }[format]
+      ? { svg: 'One SVG that loops by itself. Paste it into Figma and it stays animated, with every colour yours to change.', png: 'One animated PNG that loops by itself.', lottie: 'One Lottie JSON that loops in any player.' }[format]
       : {
-          svg: `One SVG that answers ${answers}. Open it or embed it in a page; placed as a plain image it stays still.`,
+          svg: `One SVG that answers ${answers} when opened or embedded in a page. In Figma, or placed as an image, it loops by itself.`,
           png: `A PNG can’t react by itself, so this is a ZIP: unzip it and open index.html, which answers ${answers}.`,
           lottie: `A Lottie file can’t react by itself, so this is a ZIP: unzip it and open index.html, which answers ${answers}.`,
         }[format];
