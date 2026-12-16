@@ -25258,5 +25258,245 @@
     "c": "hotel",
     "t": "Roadside motel",
     "g": "roadside motel sign rooms parking retro"
+  },
+  {
+    "file": "roadsidediner.js",
+    "c": "retro",
+    "t": "Roadside diner",
+    "g": "roadside diner restaurant retro streamline"
+  },
+  {
+    "file": "westernsaloon.js",
+    "c": "retro",
+    "t": "Western saloon",
+    "g": "western saloon wild west town bar"
+  },
+  {
+    "file": "ranchhouse.js",
+    "c": "realestate",
+    "t": "Ranch house",
+    "g": "ranch house porch low roof home fence"
+  },
+  {
+    "file": "rvpark.js",
+    "c": "camping",
+    "t": "RV park",
+    "g": "rv park motorhome caravan campsite pitches"
+  },
+  {
+    "file": "brutalistblock.js",
+    "c": "realestate",
+    "t": "Brutalist block",
+    "g": "brutalist concrete apartment block architecture"
+  },
+  {
+    "file": "palacefacade.js",
+    "c": "realestate",
+    "t": "Palace",
+    "g": "palace royal estate columns garden gates"
+  },
+  {
+    "file": "colosseum.js",
+    "c": "archaeology",
+    "t": "Colosseum",
+    "g": "colosseum arena roman amphitheatre rome"
+  },
+  {
+    "file": "starfort.js",
+    "c": "medieval",
+    "t": "Star fort",
+    "g": "star fort fortress bastions moat plan"
+  },
+  {
+    "file": "threebedplan.js",
+    "c": "realestate",
+    "t": "Three-bedroom plan",
+    "g": "three bedroom floor plan apartment layout"
+  },
+  {
+    "file": "clinicplan.js",
+    "c": "realestate",
+    "t": "Clinic floor plan",
+    "g": "clinic floor plan medical office layout"
+  },
+  {
+    "file": "gymfloorplan.js",
+    "c": "realestate",
+    "t": "Gym floor plan",
+    "g": "gym floor plan fitness club layout"
+  },
+  {
+    "file": "schoolplan.js",
+    "c": "realestate",
+    "t": "School floor plan",
+    "g": "school floor plan classrooms corridor layout"
+  },
+  {
+    "file": "cafeplan.js",
+    "c": "realestate",
+    "t": "Café floor plan",
+    "g": "cafe floor plan coffee shop layout seating"
+  },
+  {
+    "file": "warehouseplan.js",
+    "c": "realestate",
+    "t": "Warehouse floor plan",
+    "g": "warehouse floor plan racking docks layout"
+  },
+  {
+    "file": "weddingseating.js",
+    "c": "realestate",
+    "t": "Event seating plan",
+    "g": "event seating plan banquet tables wedding layout"
+  },
+  {
+    "file": "neighbourhoodplan.js",
+    "c": "realestate",
+    "t": "Neighbourhood plan",
+    "g": "neighbourhood masterplan urban planning district"
+  },
+  {
+    "file": "accessiblehome.js",
+    "c": "realestate",
+    "t": "Accessible home",
+    "g": "accessible home wheelchair ramp wide door"
+  },
+  {
+    "file": "startupgarage.js",
+    "c": "office",
+    "t": "Startup garage",
+    "g": "startup garage business founders idea desk"
+  },
+  {
+    "file": "openoffice.js",
+    "c": "office",
+    "t": "Open-plan office",
+    "g": "open plan office desks team workspace"
+  },
+  {
+    "file": "photobackdrop.js",
+    "c": "marketing",
+    "t": "Influencer setup",
+    "g": "influencer content creator ring light phone"
+  },
+  {
+    "file": "livestreamshop.js",
+    "c": "commerce",
+    "t": "Live shopping",
+    "g": "live shopping stream sell online phone"
+  },
+  {
+    "file": "supplychain.js",
+    "c": "logistics",
+    "t": "Supply chain",
+    "g": "supply chain factory ship truck shop route"
+  },
+  {
+    "file": "fooddeliveryapp.js",
+    "c": "food",
+    "t": "Food delivery app",
+    "g": "food delivery app phone scooter restaurant"
+  },
+  {
+    "file": "ridehailing.js",
+    "c": "transport",
+    "t": "Ride-hailing app",
+    "g": "ride hailing taxi app phone map car"
+  },
+  {
+    "file": "digitaltwin.js",
+    "c": "technology",
+    "t": "Digital twin",
+    "g": "digital twin simulation factory model data"
+  },
+  {
+    "file": "arfurniture.js",
+    "c": "technology",
+    "t": "AR furniture app",
+    "g": "augmented reality furniture app phone sofa"
+  },
+  {
+    "file": "smartcity.js",
+    "c": "city",
+    "t": "Smart city",
+    "g": "smart city connected buildings sensors network"
+  },
+  {
+    "file": "smartfarm.js",
+    "c": "agriculture",
+    "t": "Smart farm",
+    "g": "smart farm drone sensors precision agriculture"
+  },
+  {
+    "file": "datamigration.js",
+    "c": "technology",
+    "t": "Data migration",
+    "g": "data migration transfer servers cloud database"
+  },
+  {
+    "file": "cicdpipeline.js",
+    "c": "technology",
+    "t": "Deployment pipeline",
+    "g": "deployment pipeline devops ci cd software build"
+  },
+  {
+    "file": "codeeditor.js",
+    "c": "technology",
+    "t": "Code editor",
+    "g": "code editor programming window developer"
+  },
+  {
+    "file": "bugfixing.js",
+    "c": "technology",
+    "t": "Bug fixing",
+    "g": "bug fixing software debug testing code"
+  },
+  {
+    "file": "quantumcomputer.js",
+    "c": "technology",
+    "t": "Quantum computer",
+    "g": "quantum computer cryostat chandelier qubit"
+  },
+  {
+    "file": "blockchainlinks.js",
+    "c": "technology",
+    "t": "Blockchain",
+    "g": "blockchain blocks chain crypto ledger"
+  },
+  {
+    "file": "taxreturn.js",
+    "c": "finance",
+    "t": "Tax return",
+    "g": "tax return form calculator coins office"
+  },
+  {
+    "file": "insuranceclaim.js",
+    "c": "finance",
+    "t": "Insurance cover",
+    "g": "insurance cover umbrella car house family protection"
+  },
+  {
+    "file": "jobinterview.js",
+    "c": "work",
+    "t": "Job interview",
+    "g": "job interview recruitment hiring desk chairs"
+  },
+  {
+    "file": "orgchart.js",
+    "c": "office",
+    "t": "Organisation chart",
+    "g": "organisation chart team structure hierarchy"
+  },
+  {
+    "file": "productlaunch.js",
+    "c": "marketing",
+    "t": "Product launch",
+    "g": "product launch rocket box startup release"
+  },
+  {
+    "file": "timeplanner.js",
+    "c": "office",
+    "t": "Project timeline",
+    "g": "project timeline gantt chart planning schedule"
   }
 ]
