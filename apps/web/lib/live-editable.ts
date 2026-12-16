@@ -100,7 +100,7 @@ function posesOf(geo: Sub[][], on: boolean[], curved: boolean, stroked: boolean)
   };
   const size = (g: Sub[]) => { const b = boxOf(g, curved); return b.w * b.h + b.w + b.h; };
   // how far off a point may land, whether lines must keep their thickness, and how many drawings that may take
-  const tries: [number, boolean, number][] = [[0.5, true, 8], [0.9, true, 10], [0.9, false, 10], [1.6, false, 14], [2.5, false, 24], [4, false, 32], [Infinity, false, 32]];
+  const tries: [number, boolean, number][] = [[0.5, true, 8], [0.9, true, 10], [0.9, false, 10], [1.6, false, 14], [2.5, false, 30], [3.5, false, 60], [3.5, false, Infinity]];
   for (const [tol, gentle, most] of tries) {
     const picked: [Sub[], Map<Sub[], Mat>][] = [];
     let left = shapes;
@@ -116,7 +116,7 @@ function posesOf(geo: Sub[][], on: boolean[], curved: boolean, stroked: boolean)
       picked.push(best!);
       left = left.filter((g) => !taken.has(g));
     }
-    if (left.length && tol !== Infinity) continue;
+    if (left.length) continue;
     const poses = picked.map(([base]): Pose => {
       const b = boxOf(base, curved);
       return { base, centre: [b.x + b.w / 2, b.y + b.h / 2], mats: new Map() };
