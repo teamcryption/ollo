@@ -36,6 +36,7 @@ import { useIllustrationTemplates } from '@/lib/lazy';
 import { useAssetEpoch } from '@/lib/libraryIcons';
 import { allow, isPaidPlan } from '@/lib/gate';
 import { useAccount } from '@/lib/account';
+import { liveFile, liveText, restPng, type LiveJob } from '@/lib/live-export';
 
 export type DownloadTarget =
   | { kind: 'icon'; icon: IconEntry; list: IconEntry[]; format: AnimFormat }
@@ -562,9 +563,10 @@ function IllustrationPanel({
   const [bg, setBg] = useState<IllBackground>(defaults.bg);
   const [format, setFormat] = useState<'svg' | 'png' | 'lottie'>('svg');
   const [motionPick, setMotion] = useState<IllMotion>('still');
-  // live (Hairline) illustrations run as Animated, Interactive or Scroll; their downloads are the still
+  // live (Hairline) illustrations run as Animated, Interactive or Scroll, and download that way too
   const [live, setLive] = useState<LiveMode>('animated');
   const [scrollBox, setScrollBox] = useState<HTMLElement | null>(null);
+  const [busy, setBusy] = useState(false);
   const motion: IllMotion = item.live ? 'still' : motionPick;
   // this item's templates (and its neighbours', so ← → are instant) load on demand
   const ready = useIllustrationTemplates([item]);
@@ -596,9 +598,36 @@ function IllustrationPanel({
   };
   const desc = item.g ? `${item.t} scene, isometric. Tags: ${item.g.split(' ').slice(0, 4).join(', ')}.` : `${item.t} scene, isometric.`;
 
+  const ground = BACKGROUNDS[bg]?.[theme] ?? null;
+  const job: LiveJob = { name: item.n, title: item.t, mode: live, style: type, theme, colour: hex, fill, ground };
+  const look = { style: type, theme, colour: hex, fill, ground };
+  const zipped = item.live && live !== 'animated' && format !== 'svg';
+  const answers = live === 'scroll' ? 'the scroll and the pointer' : 'the pointer';
+  const note = !item.live
+    ? null
+    : live === 'animated'
+      ? { svg: 'One SVG that loops by itself, even when placed as an image.', png: 'One animated PNG that loops by itself.', lottie: 'One Lottie JSON that loops in any player.' }[format]
+      : {
+          svg: `One SVG that answers ${answers}. Open it or embed it in a page; placed as a plain image it stays still.`,
+          png: `A PNG can’t react by itself, so this is a ZIP: unzip it and open index.html, which answers ${answers}.`,
+          lottie: `A Lottie file can’t react by itself, so this is a ZIP: unzip it and open index.html, which answers ${answers}.`,
+        }[format];
+
   const doDownload = async () => {
     await ensure();
     if (!allow(isPreviewSvg(item.types[type]), `download ${item.t}`)) return;
+    if (item.live) {
+      setBusy(true);
+      try {
+        const f = await liveFile(job, format);
+        onToast(await save(f.filename, f.data, f.type));
+      } catch {
+        onToast('Download failed: try again');
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     if (format === 'lottie') {
       onToast(await save(`${item.n}.json`, JSON.stringify(illLottie()), 'application/json'));
     } else if (format === 'png') {
@@ -610,6 +639,23 @@ function IllustrationPanel({
   const doCopy = async () => {
     await ensure();
     if (!allow(isPreviewSvg(item.types[type]), `copy ${item.t}`)) return;
+    if (item.live) {
+      setBusy(true);
+      try {
+        if (format === 'png') {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': restPng(job) })]);
+          onToast('Still PNG copied: download it to keep the motion');
+        } else {
+          const ok = await copyText(await liveText(job, format));
+          onToast(!ok ? 'Copy failed' : format === 'svg' ? `${live === 'animated' ? 'Animated' : live === 'scroll' ? 'Scroll' : 'Interactive'} SVG copied to clipboard` : 'Animated Lottie JSON copied to clipboard');
+        }
+      } catch {
+        onToast('Copy failed: clipboard is blocked in this browser');
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     if (format === 'lottie') {
       onToast((await copyText(JSON.stringify(illLottie()))) ? 'Lottie JSON copied to clipboard' : 'Copy failed');
       return;
@@ -638,13 +684,13 @@ function IllustrationPanel({
             <div className="ill-scrollbox" ref={setScrollBox} aria-label="Scroll here to play the illustration">
               <div className="ill-scroll-pad">Scroll to play</div>
               <div className="ill-stage is-live">
-                <LiveIllustration key={`${item.n}-scroll`} name={item.n} mode="scroll" root={scrollBox} style={type} theme={theme} colour={hex} />
+                <LiveIllustration key={`${item.n}-scroll`} name={item.n} mode="scroll" root={scrollBox} {...look} />
               </div>
               <div className="ill-scroll-pad" />
             </div>
           ) : item.live ? (
             <div className="ill-stage is-live">
-              <LiveIllustration key={`${item.n}-${live}`} name={item.n} mode={live} style={type} theme={theme} colour={hex} />
+              <LiveIllustration key={`${item.n}-${live}`} name={item.n} mode={live} {...look} />
             </div>
           ) : (
             <div className="ill-stage">
@@ -748,15 +794,16 @@ function IllustrationPanel({
             />
           )}
           <div className="modal-actions">
-            <button className="btn btn-outline btn-lg" onClick={doCopy}>
+            <button className="btn btn-outline btn-lg" disabled={busy} onClick={doCopy}>
               <UiIcon name="copy" size={20} />
               Copy
             </button>
-            <button className="btn btn-primary btn-lg" onClick={doDownload}>
+            <button className="btn btn-primary btn-lg" disabled={busy} onClick={doDownload}>
               <UiIcon name={locked ? 'lock' : 'download'} size={20} />
-              Download {fmtLabel}
+              {busy ? 'Preparing…' : `Download ${fmtLabel}${zipped ? ' ZIP' : ''}`}
             </button>
           </div>
+          {note && <p className="soon">{note}</p>}
         </div>
       </div>
     </>
