@@ -24718,5 +24718,545 @@
     "c": "travel",
     "t": "Cliffside village",
     "g": "cliffside village terraced houses domes island white"
+  },
+  {
+    "file": "diningroom.js",
+    "c": "home",
+    "t": "Dining room",
+    "g": "dining room interior table chairs chandelier cutaway"
+  },
+  {
+    "file": "walkincloset.js",
+    "c": "home",
+    "t": "Walk-in closet",
+    "g": "walk in closet wardrobe dressing room interior"
+  },
+  {
+    "file": "entrancehall.js",
+    "c": "realestate",
+    "t": "Entrance hall",
+    "g": "entrance hall hallway interior home door coat"
+  },
+  {
+    "file": "musicroom.js",
+    "c": "music",
+    "t": "Music room",
+    "g": "music room grand piano drums interior cutaway"
+  },
+  {
+    "file": "playroomkids.js",
+    "c": "kids",
+    "t": "Playroom",
+    "g": "playroom kids toys slide tent interior cutaway"
+  },
+  {
+    "file": "hosteldorm.js",
+    "c": "travel",
+    "t": "Hostel dorm",
+    "g": "hostel dorm bunk beds backpacker interior"
+  },
+  {
+    "file": "pantryroom.js",
+    "c": "kitchen",
+    "t": "Walk-in pantry",
+    "g": "pantry larder shelves jars baskets storage interior"
+  },
+  {
+    "file": "tradingfloor.js",
+    "c": "finance",
+    "t": "Trading floor",
+    "g": "trading floor stock exchange desks screens"
+  },
+  {
+    "file": "callcentre.js",
+    "c": "office",
+    "t": "Call centre",
+    "g": "call centre support desks headsets partitions"
+  },
+  {
+    "file": "tvstudio.js",
+    "c": "media",
+    "t": "TV studio",
+    "g": "television studio news desk cameras lights set"
+  },
+  {
+    "file": "controlroom.js",
+    "c": "industry",
+    "t": "Control room",
+    "g": "control room operators consoles video wall monitoring"
+  },
+  {
+    "file": "computerlab.js",
+    "c": "education",
+    "t": "Computer lab",
+    "g": "computer lab school computers classroom desks"
+  },
+  {
+    "file": "lecturehall.js",
+    "c": "education",
+    "t": "Lecture hall",
+    "g": "lecture hall auditorium university tiered seats"
+  },
+  {
+    "file": "canteenhall.js",
+    "c": "food",
+    "t": "Cafeteria",
+    "g": "cafeteria canteen school lunch tables serving line"
+  },
+  {
+    "file": "boxinggym.js",
+    "c": "sports",
+    "t": "Boxing gym",
+    "g": "boxing gym ring ropes punch bag"
+  },
+  {
+    "file": "dancestudio.js",
+    "c": "fitness",
+    "t": "Dance studio",
+    "g": "dance studio ballet barre mirror interior"
+  },
+  {
+    "file": "skatepark.js",
+    "c": "sports",
+    "t": "Skatepark",
+    "g": "skatepark halfpipe ramps bowl skateboard"
+  },
+  {
+    "file": "waterpark.js",
+    "c": "play",
+    "t": "Water park",
+    "g": "water park slides pool summer tower"
+  },
+  {
+    "file": "icerinkarena.js",
+    "c": "winter",
+    "t": "Ice rink",
+    "g": "ice rink hockey arena boards goals"
+  },
+  {
+    "file": "athleticstrack.js",
+    "c": "sports",
+    "t": "Athletics track",
+    "g": "athletics running track field stadium lanes"
+  },
+  {
+    "file": "baseballpark.js",
+    "c": "sports",
+    "t": "Baseball field",
+    "g": "baseball field diamond ballpark bases"
+  },
+  {
+    "file": "velodrometrack.js",
+    "c": "sports",
+    "t": "Velodrome",
+    "g": "velodrome cycling track banked arena"
+  },
+  {
+    "file": "racecircuit.js",
+    "c": "sports",
+    "t": "Race circuit",
+    "g": "race circuit motorsport track pit lane"
+  },
+  {
+    "file": "showjumping.js",
+    "c": "equestrian",
+    "t": "Show jumping arena",
+    "g": "show jumping arena equestrian fences horse"
+  },
+  {
+    "file": "zooenclosure.js",
+    "c": "city",
+    "t": "Zoo enclosure",
+    "g": "zoo enclosure animals habitat visitors"
+  },
+  {
+    "file": "petshop.js",
+    "c": "pets",
+    "t": "Pet shop",
+    "g": "pet shop store aquarium kennels interior"
+  },
+  {
+    "file": "jewelleryshop.js",
+    "c": "jewellery",
+    "t": "Jewellery shop",
+    "g": "jewellery shop store glass cases interior"
+  },
+  {
+    "file": "clothingboutique.js",
+    "c": "fashion",
+    "t": "Clothing boutique",
+    "g": "clothing boutique store fashion rails mannequin"
+  },
+  {
+    "file": "shoestore.js",
+    "c": "fashion",
+    "t": "Shoe shop",
+    "g": "shoe shop store footwear shelves interior"
+  },
+  {
+    "file": "opticianshop.js",
+    "c": "optician",
+    "t": "Optician shop",
+    "g": "optician shop glasses frames eyewear store"
+  },
+  {
+    "file": "toyshop.js",
+    "c": "toys",
+    "t": "Toy shop",
+    "g": "toy shop store shelves train teddy"
+  },
+  {
+    "file": "phoneshop.js",
+    "c": "technology",
+    "t": "Phone shop",
+    "g": "phone shop electronics store display tables"
+  },
+  {
+    "file": "furnitureshowroom.js",
+    "c": "retail",
+    "t": "Furniture showroom",
+    "g": "furniture showroom store sofa lamps display"
+  },
+  {
+    "file": "hardwarestore.js",
+    "c": "tools",
+    "t": "Hardware store",
+    "g": "hardware store diy shop tools paint aisles"
+  },
+  {
+    "file": "butchershop.js",
+    "c": "butcher",
+    "t": "Butcher shop",
+    "g": "butcher shop meat counter hooks interior"
+  },
+  {
+    "file": "fishmarket.js",
+    "c": "food",
+    "t": "Fish market",
+    "g": "fish market stall ice seafood counter"
+  },
+  {
+    "file": "nailsalon.js",
+    "c": "salon",
+    "t": "Nail salon",
+    "g": "nail salon manicure beauty shop interior"
+  },
+  {
+    "file": "tattoostudio.js",
+    "c": "work",
+    "t": "Tattoo studio",
+    "g": "tattoo studio parlour chair ink interior"
+  },
+  {
+    "file": "sewingstudio.js",
+    "c": "tailor",
+    "t": "Sewing studio",
+    "g": "sewing studio tailor atelier dress form fabric"
+  },
+  {
+    "file": "potterystudio.js",
+    "c": "craft",
+    "t": "Pottery studio",
+    "g": "pottery studio wheel kiln clay shelves"
+  },
+  {
+    "file": "woodworkshop.js",
+    "c": "wood",
+    "t": "Woodworking shop",
+    "g": "woodworking shop carpentry table saw bench"
+  },
+  {
+    "file": "printshop.js",
+    "c": "work",
+    "t": "Print shop",
+    "g": "print shop printing press paper rolls interior"
+  },
+  {
+    "file": "motorcyclegarage.js",
+    "c": "garage",
+    "t": "Motorcycle garage",
+    "g": "motorcycle garage workshop motorbike lift tools"
+  },
+  {
+    "file": "bikeshop.js",
+    "c": "retail",
+    "t": "Bike shop",
+    "g": "bike shop bicycle store repair stand"
+  },
+  {
+    "file": "tyreshop.js",
+    "c": "automotive",
+    "t": "Tyre shop",
+    "g": "tyre shop tire garage wheels car service"
+  },
+  {
+    "file": "breweryhall.js",
+    "c": "brewing",
+    "t": "Brewery",
+    "g": "brewery beer tanks copper kettle fermenters"
+  },
+  {
+    "file": "coffeeroastery.js",
+    "c": "cafe",
+    "t": "Coffee roastery",
+    "g": "coffee roastery roaster drum beans sacks"
+  },
+  {
+    "file": "riceterraces.js",
+    "c": "agriculture",
+    "t": "Rice terraces",
+    "g": "rice terraces paddy hillside farming asia"
+  },
+  {
+    "file": "vineyardestate.js",
+    "c": "winery",
+    "t": "Vineyard estate",
+    "g": "vineyard estate winery vines rows chateau"
+  },
+  {
+    "file": "orchardrows.js",
+    "c": "agriculture",
+    "t": "Orchard",
+    "g": "orchard apple trees harvest ladder crates"
+  },
+  {
+    "file": "steelworks.js",
+    "c": "factory",
+    "t": "Steelworks",
+    "g": "steelworks foundry ladle furnace molten steel"
+  },
+  {
+    "file": "carassembly.js",
+    "c": "manufacturing",
+    "t": "Car assembly line",
+    "g": "car assembly line factory robots automotive"
+  },
+  {
+    "file": "recyclingplant.js",
+    "c": "energy",
+    "t": "Recycling plant",
+    "g": "recycling plant sorting waste bales conveyor"
+  },
+  {
+    "file": "watertreatment.js",
+    "c": "industry",
+    "t": "Water treatment plant",
+    "g": "water treatment plant clarifier tanks sewage"
+  },
+  {
+    "file": "nuclearstation.js",
+    "c": "energy",
+    "t": "Nuclear power station",
+    "g": "nuclear power station reactor cooling tower"
+  },
+  {
+    "file": "substationyard.js",
+    "c": "electric",
+    "t": "Electrical substation",
+    "g": "electrical substation transformer grid pylons"
+  },
+  {
+    "file": "geothermalplant.js",
+    "c": "energy",
+    "t": "Geothermal plant",
+    "g": "geothermal plant wells steam underground heat"
+  },
+  {
+    "file": "opencastmine.js",
+    "c": "mining",
+    "t": "Open-pit mine",
+    "g": "open pit mine quarry trucks terraces"
+  },
+  {
+    "file": "offshorerig.js",
+    "c": "energy",
+    "t": "Offshore oil platform",
+    "g": "offshore oil platform rig sea derrick"
+  },
+  {
+    "file": "cruiseterminal.js",
+    "c": "travel",
+    "t": "Cruise terminal",
+    "g": "cruise terminal ship port passengers gangway"
+  },
+  {
+    "file": "airportsecurity.js",
+    "c": "airport",
+    "t": "Airport security",
+    "g": "airport security checkpoint scanner xray belt"
+  },
+  {
+    "file": "tollplaza.js",
+    "c": "road",
+    "t": "Toll plaza",
+    "g": "toll plaza motorway booths barrier highway"
+  },
+  {
+    "file": "suspensionbridge.js",
+    "c": "construction",
+    "t": "Suspension bridge",
+    "g": "suspension bridge towers cables road strait"
+  },
+  {
+    "file": "townsquare.js",
+    "c": "city",
+    "t": "Town square",
+    "g": "town square plaza fountain buildings cafe"
+  },
+  {
+    "file": "nightmarket.js",
+    "c": "street",
+    "t": "Night market",
+    "g": "night market street food lanterns stalls"
+  },
+  {
+    "file": "christmasmarket.js",
+    "c": "winter",
+    "t": "Christmas market",
+    "g": "christmas market huts tree lights winter"
+  },
+  {
+    "file": "themepark.js",
+    "c": "fairground",
+    "t": "Amusement park",
+    "g": "amusement theme park rides castle wheel"
+  },
+  {
+    "file": "concertstage.js",
+    "c": "music",
+    "t": "Concert stage",
+    "g": "concert stage festival lights speakers band"
+  },
+  {
+    "file": "weddingvenue.js",
+    "c": "hospitality",
+    "t": "Wedding venue",
+    "g": "wedding venue arch aisle chairs ceremony"
+  },
+  {
+    "file": "exhibitionstand.js",
+    "c": "marketing",
+    "t": "Exhibition stand",
+    "g": "exhibition stand trade show booth expo"
+  },
+  {
+    "file": "artgallery.js",
+    "c": "design",
+    "t": "Art gallery",
+    "g": "art gallery paintings sculpture exhibition room"
+  },
+  {
+    "file": "dinosaurhall.js",
+    "c": "archaeology",
+    "t": "Dinosaur hall",
+    "g": "dinosaur hall museum skeleton fossil exhibit"
+  },
+  {
+    "file": "parliamentchamber.js",
+    "c": "government",
+    "t": "Parliament chamber",
+    "g": "parliament chamber politics seats government"
+  },
+  {
+    "file": "postofficecounter.js",
+    "c": "post office",
+    "t": "Post office",
+    "g": "post office counter parcels mail scale interior"
+  },
+  {
+    "file": "bankbranch.js",
+    "c": "bank",
+    "t": "Bank branch",
+    "g": "bank branch interior counter teller queue"
+  },
+  {
+    "file": "emergencyentrance.js",
+    "c": "medical",
+    "t": "Emergency entrance",
+    "g": "emergency entrance ambulance bay hospital"
+  },
+  {
+    "file": "mriroom.js",
+    "c": "medical",
+    "t": "MRI room",
+    "g": "mri scanner room hospital imaging magnet"
+  },
+  {
+    "file": "physioroom.js",
+    "c": "health",
+    "t": "Physiotherapy room",
+    "g": "physiotherapy room rehab parallel bars ball"
+  },
+  {
+    "file": "blooddonation.js",
+    "c": "health",
+    "t": "Blood donation centre",
+    "g": "blood donation centre chair bag clinic"
+  },
+  {
+    "file": "eyetestroom.js",
+    "c": "optician",
+    "t": "Eye test room",
+    "g": "eye test room optometrist exam chair"
+  },
+  {
+    "file": "deliveryroom.js",
+    "c": "baby",
+    "t": "Maternity room",
+    "g": "maternity room hospital baby cot birth"
+  },
+  {
+    "file": "daycareroom.js",
+    "c": "baby",
+    "t": "Daycare room",
+    "g": "daycare nursery school toddlers mats interior"
+  },
+  {
+    "file": "brownstone.js",
+    "c": "realestate",
+    "t": "Brownstone row",
+    "g": "brownstone townhouse row stoop new york house"
+  },
+  {
+    "file": "tudorhouse.js",
+    "c": "realestate",
+    "t": "Tudor house",
+    "g": "tudor house half timbered gable historic home"
+  },
+  {
+    "file": "shophouserow.js",
+    "c": "realestate",
+    "t": "Shophouses",
+    "g": "shophouse row singapore asian street arcade"
+  },
+  {
+    "file": "riadcourtyard.js",
+    "c": "realestate",
+    "t": "Riad courtyard",
+    "g": "riad courtyard moroccan house patio pool"
+  },
+  {
+    "file": "earthhouse.js",
+    "c": "realestate",
+    "t": "Earth-sheltered house",
+    "g": "earth sheltered house grass roof hobbit home"
+  },
+  {
+    "file": "cubehouses.js",
+    "c": "realestate",
+    "t": "Cube houses",
+    "g": "cube houses tilted modern architecture"
+  },
+  {
+    "file": "capsulehotel.js",
+    "c": "hotel",
+    "t": "Capsule hotel",
+    "g": "capsule hotel pods sleeping japan"
+  },
+  {
+    "file": "roadsidemotel.js",
+    "c": "hotel",
+    "t": "Roadside motel",
+    "g": "roadside motel sign rooms parking retro"
   }
 ]
