@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Plans live only on the server (D1 "ollo-auth", table profile). Until checkout opens, set them here.
+// Plans live only on the server (D1 "ollo-auth", table profile). Payments set them (worker/billing.ts);
+// set one by hand here, for example as a gift. A hand-set plan is not ended by Stripe.
 //
 //   node tools/admin/plan.mjs set <email> <free|pro|lifetime> [YYYY-MM-DD] [--local]
 //       Pro with a date: Pro styles of icon batches released up to that date (a year of updates).
@@ -36,7 +37,7 @@ if (cmd === 'waitlist') {
   d1('SELECT email, plan, datetime(created_at / 1000, \'unixepoch\') AS asked FROM waitlist ORDER BY created_at');
 } else if (cmd === 'show') {
   if (!email) usage();
-  d1(`SELECT u.email, u.emailVerified, p.plan, p.batches_until, p.purchased FROM "user" u LEFT JOIN profile p ON p.user_id = u.id WHERE lower(u.email) = lower(${q(email)})`);
+  d1(`SELECT u.email, u.emailVerified, p.plan, p.plan_source, p.batches_until, p.purchased FROM "user" u LEFT JOIN profile p ON p.user_id = u.id WHERE lower(u.email) = lower(${q(email)})`);
 } else if (cmd === 'set') {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) usage('Give the account email.');
   if (!['free', 'pro', 'lifetime'].includes(plan)) usage('Plan must be free, pro or lifetime.');
@@ -49,7 +50,7 @@ if (cmd === 'waitlist') {
     `INSERT INTO profile (user_id, plan, purchased, batches_until, updated_at) ` +
       `SELECT id, ${q(plan)}, ${purchased}, ${batches}, ${now} FROM "user" WHERE lower(email) = lower(${q(email)}) ` +
       `ON CONFLICT(user_id) DO UPDATE SET plan = excluded.plan, purchased = excluded.purchased, ` +
-      `batches_until = excluded.batches_until, updated_at = excluded.updated_at`,
+      `batches_until = excluded.batches_until, plan_source = NULL, updated_at = excluded.updated_at`,
   );
   d1(`SELECT u.email, p.plan, p.batches_until FROM "user" u JOIN profile p ON p.user_id = u.id WHERE lower(u.email) = lower(${q(email)})`);
   console.log('If no row is shown above, there is no account with that email yet: ask them to sign up first.');

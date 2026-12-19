@@ -49,7 +49,7 @@ async function readJson(req: Request): Promise<Record<string, unknown>> {
   throw new AuthAccessError(400, 'BAD_REQUEST', 'Invalid JSON');
 }
 
-async function limit(env: AuthEnv, key: string, max: number, window = 600) {
+export async function limit(env: AuthEnv, key: string, max: number, window = 600) {
   const r = await createD1AuthRateLimitStorage(env.OLLO_AUTH_DB!, window).consume(key, { window, max });
   if (!r.allowed) throw new AuthAccessError(429, 'RATE_LIMITED', 'Too many tries. Wait a few minutes and try again.');
 }

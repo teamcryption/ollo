@@ -42,7 +42,7 @@ const PAGES: Record<LegalView, { intro: string; sections: [string, ReactNode][] 
     intro: 'The rules for using the ollo website, Figma plugin and assets.',
     sections: [
       ['Accounts', <>You can copy and download free assets without an account. You need one to buy Pro or Lifetime, or to connect the Figma plugin. Keep your sign-in details private; you are responsible for what happens in your account.</>],
-      ['Plans', <>Free is free. Pro and Lifetime are one-time purchases; what each includes is listed on the pricing page and in the Licence.</>],
+      ['Plans', <>Free is free. Pro is billed every year until you cancel; cancelling stops the next payment and Pro stays on until the paid year ends. Lifetime is a one-time purchase. What each includes is listed on the pricing page and in the Licence.</>],
       ['Fair use', <>Don’t scrape, bulk-download or resell the library, or try to get around the plan limits. We may suspend accounts that do.</>],
       ['Changes', <>We may update the service and these terms. If a change matters, we’ll tell you by email or on the site before it applies.</>],
       ['Liability', <>ollo is provided as it is. To the extent the law allows, we are not liable for indirect losses from using it.</>],
@@ -60,7 +60,7 @@ const PAGES: Record<LegalView, { intro: string; sections: [string, ReactNode][] 
         </ul>,
       ],
       ['What we don’t do', <>No ads, no selling or sharing your data, no third-party tracking.</>],
-      ['Where it lives', <>On Cloudflare (hosting and database). Google only sees your sign-in if you choose Google.</>],
+      ['Where it lives', <>On Cloudflare (hosting and database). Google only sees your sign-in if you choose Google. Stripe processes payments: it gets your name, email and card details; we never see your card.</>],
       ['Your choices', <>You can update your details on your account page, or ask us to delete your account and its data.</>],
     ],
   },

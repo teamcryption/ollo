@@ -6,21 +6,19 @@
 // account data at /api/me (apps/web/worker, D1 "ollo-auth", schema in migrations/auth):
 //   user / session      sign up / sign in / 6-digit email code / password reset / Google
 //   profile             role, uses, onboarded, figma_connected (editable); plan, purchased,
-//                       batches_until (read-only here, written by the future payment webhook)
+//                       batches_until (read-only here, written from Stripe by worker/billing.ts)
 //   invoice             read-only
+//   billing             whether checkout is open, seats, renewal date (worker/billing.ts)
 // The session is an HttpOnly cookie; no password, token or card detail is kept by this module.
 //
-// Pricing (Figma "Price Card", seat based): 1, 5 or 15 seats, more on request.
-//   Free      $0, one person
-//   Pro       $9 / $39 / $79 per year: every style and type, plus the next 12 weekly batches
-//   Lifetime  $39 / $149 / $349 once: everything in Pro, every weekly batch forever
+// Plans and prices: lib/plans.ts (shared with the server).
 import { useEffect, useState } from 'react';
 import { clearAssetCache } from './data';
 import { IN_FIGMA, figmaMe, figmaSignOut, figmaTokenReady, onFigmaToken } from './figma';
+import { PLAN_NAME, PRO_BATCHES, SEAT_PRICE, SEATS, type PaidPlan, type Plan, type Seats } from './plans';
 import { legacyHash, navigate } from './router';
 
-export type Plan = 'free' | 'pro' | 'lifetime';
-export type PaidPlan = Exclude<Plan, 'free'>;
+export { PLAN_NAME, PRO_BATCHES, SEAT_PRICE, SEATS, type PaidPlan, type Plan, type Seats };
 export type Role = 'designer' | 'developer' | 'marketing' | 'founder' | 'student';
 export type Use = 'website' | 'figma' | 'code' | 'slides';
 
@@ -37,21 +35,16 @@ export type Account = {
   uses: Use[];
   onboarded: boolean;
   figma?: { connected: string };
-  invoices: { date: string; label: string; amount: number }[];
+  invoices: { id: number; date: string; label: string; amount: number; refunded: boolean; receipt: boolean }[];
+  /** Set once the account has started a payment. */
+  billing?: Billing;
 };
+/** From worker/billing.ts. `credit`: dollars paid for Pro this year, taken off a Lifetime upgrade. */
+export type Billing = { seats: Seats; renews?: string; ending: boolean; pastDue: boolean; credit: number };
 
 /** Every action resolves with a friendly error message, or none on success. */
 export type Result = { error?: string };
 
-/** Seats a paid plan is bought for (Figma "Price Card", Seats 1 / 5 / 15; more = talk to us). */
-export type Seats = 1 | 5 | 15;
-export const SEATS: Seats[] = [1, 5, 15];
-/** USD per plan and seat count. `was` is the price after the launch offer ends. Pro is billed
- *  yearly, Lifetime is paid once. */
-export const SEAT_PRICE: Record<PaidPlan, Record<Seats, { now: number; was: number }>> = {
-  pro: { 1: { now: 9, was: 29 }, 5: { now: 39, was: 119 }, 15: { now: 79, was: 299 } },
-  lifetime: { 1: { now: 39, was: 149 }, 5: { now: 149, was: 529 }, 15: { now: 349, was: 1199 } },
-};
 /** One-seat prices (the default card state). */
 export const PRICE: Record<PaidPlan, { now: number; was: number }> = { pro: SEAT_PRICE.pro[1], lifetime: SEAT_PRICE.lifetime[1] };
 export const BILLING: Record<PaidPlan, 'year' | 'once'> = { pro: 'year', lifetime: 'once' };
@@ -59,10 +52,7 @@ export const BILLING: Record<PaidPlan, 'year' | 'once'> = { pro: 'year', lifetim
 export const billed = (p: PaidPlan) => (BILLING[p] === 'year' ? 'per year' : 'once');
 export const asSeats = (v: unknown): Seats => (v === 5 || v === '5' ? 5 : v === 15 || v === '15' ? 15 : 1);
 export const perSeat = (p: PaidPlan, s: Seats) => SEAT_PRICE[p][s].now / s;
-export const PLAN_NAME: Record<Plan, string> = { free: 'Free', pro: 'Pro', lifetime: 'Lifetime' };
 export const offPercent = (p: PaidPlan, s: Seats = 1) => Math.round((1 - SEAT_PRICE[p][s].now / SEAT_PRICE[p][s].was) * 100);
-/** Pro includes this many weekly batches after purchase. */
-export const PRO_BATCHES = 12;
 
 /* ------------------------------------------------------------------ state */
 
@@ -78,18 +68,18 @@ type Profile = {
 type Invoice = Account['invoices'][number];
 type User = { id: string; name: string; email: string; emailVerified: boolean };
 type Capabilities = { ready: boolean; emailPassword: boolean; google: boolean; passwordReset: boolean; emailVerification: boolean };
-type Me = { user: User | null; profile?: Profile; invoices?: Invoice[]; capabilities?: Capabilities };
+type ServerBilling = { open: boolean; test: boolean; manage?: boolean; seats?: number | null; renews?: string | null; ending?: boolean; pastDue?: boolean; credit?: number };
+type Me = { user: User | null; profile?: Profile; invoices?: Invoice[]; billing?: ServerBilling; capabilities?: Capabilities };
 /** Signed up, waiting for the email code (no session yet). Kept for this tab only. */
 type Pending = { name: string; email: string };
 
 const OLD_KEY = 'ollo-account';
 const PENDING_KEY = 'ollo-pending-signup';
-/** A Figma plugin pairing code waiting for this browser to sign in (ConnectFigma). */
-const FIGMA_CODE_KEY = 'ollo-figma-code';
+/** A page waiting for this browser to sign in: the plugin's approval page, or a checkout. */
+const RESUME_KEY = 'ollo-resume';
+const RESUME_MS = 10 * 60_000;
 /** The old browser-only stand-in checkout stored a fake plan here; it is wiped on load. */
 const OVERLAY_PREFIX = 'ollo-plan-overlay:';
-/** Checkout opens when a payment provider is connected; until then Pro and Lifetime take a waitlist. */
-export const CHECKOUT_OPEN = false;
 
 const listeners = new Set<(a: Account | null) => void>();
 const readyListeners = new Set<(r: boolean) => void>();
@@ -99,6 +89,7 @@ let ready = false;
 let user: User | null = null;
 let profile: Profile | null = null;
 let invoices: Invoice[] = [];
+let billing: ServerBilling | null = null;
 let caps: Capabilities | null = null;
 let pending: Pending | null = null;
 let current: Account | null = null;
@@ -147,7 +138,10 @@ function compute(): Account | null {
       uses: asUses(profile?.uses),
       onboarded: profile?.onboarded ?? false,
       figma: profile?.figma_connected ? { connected: profile.figma_connected } : undefined,
-      invoices: [...invoices].sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0)),
+      invoices,
+      billing: billing?.manage
+        ? { seats: asSeats(billing.seats), renews: billing.renews ?? undefined, ending: !!billing.ending, pastDue: !!billing.pastDue, credit: billing.credit ?? 0 }
+        : undefined,
     };
   }
   if (pending) return { name: pending.name, email: pending.email, verified: false, plan: 'free', uses: [], onboarded: false, invoices: [] };
@@ -165,22 +159,23 @@ function emit() {
   }
   listeners.forEach((f) => f(current));
   readyListeners.forEach((f) => f(ready));
-  if (user && !IN_FIGMA) resumeFigmaConnect();
+  // Back from Google: carry on where they were. The sign-in forms do this themselves (takeResume).
+  if (user && !IN_FIGMA && !/^\/(signin|signup|verify)/.test(location.pathname)) {
+    const to = takeResume();
+    if (to && location.pathname !== to.split('?')[0]) navigate(to);
+  }
 }
 
-/** Signed in after opening the plugin's approval page: go back to it (10 minutes, like the code). */
-function resumeFigmaConnect() {
-  const c = store.get<{ code: string; at: number }>(ls(), FIGMA_CODE_KEY);
-  if (!c) return;
-  store.set(ls(), FIGMA_CODE_KEY, null);
-  if (Date.now() - c.at < 600_000 && !location.pathname.startsWith('/connect-figma')) navigate(`/connect-figma?code=${c.code}`);
+/** On a page that needs an account, while signed out: come back here after signing in or up. */
+export function rememberResume(to: string) {
+  store.set(ls(), RESUME_KEY, { to, at: Date.now() });
 }
-/** On the approval page while signed out: come back here after signing in or signing up. */
-export function rememberFigmaCode(code: string) {
-  store.set(ls(), FIGMA_CODE_KEY, { code, at: Date.now() });
-}
-export function forgetFigmaCode() {
-  store.set(ls(), FIGMA_CODE_KEY, null);
+/** The page to go back to, once; null when there is none or it is older than 10 minutes. */
+export function takeResume(): string | null {
+  const r = store.get<{ to: string; at: number }>(ls(), RESUME_KEY);
+  if (!r) return null;
+  store.set(ls(), RESUME_KEY, null);
+  return Date.now() - r.at < RESUME_MS && /^\/(connect-figma|checkout)\?/.test(r.to) ? r.to : null;
 }
 
 function setPending(p: Pending | null) {
@@ -261,7 +256,8 @@ async function refresh() {
     caps = me.capabilities ?? caps;
     user = me.user;
     profile = me.user ? (me.profile ?? null) : null;
-    invoices = me.user ? (me.invoices ?? []).map((i) => ({ date: i.date, label: i.label, amount: Number(i.amount) })) : [];
+    invoices = me.user ? (me.invoices ?? []).map((i) => ({ id: i.id, date: i.date, label: i.label, amount: Number(i.amount), refunded: !!i.refunded, receipt: !!i.receipt })) : [];
+    billing = me.billing ?? null;
     if (user) setPending(null);
   }
   if (!ready) {
@@ -369,6 +365,15 @@ export function useAuthReady() {
   return r;
 }
 
+/** Whether Pro and Lifetime can be bought now. Null until the server has answered; false keeps the waitlist. */
+export function useCheckoutOpen(): boolean | null {
+  const isReady = useAuthReady();
+  useAccount(); // re-render when the account (and with it the answer) changes
+  return isReady && billing ? billing.open : null;
+}
+/** Stripe test mode: only test cards work. */
+export const checkoutIsTest = () => !!billing?.test;
+
 /** Signed-in user id (null when signed out or not yet confirmed). Used to sync favourites. */
 export function useUserId() {
   const a = useAccount();
@@ -410,8 +415,11 @@ export const initials = (name: string) =>
     .map((w) => w[0]!.toUpperCase())
     .join('') || 'You';
 export const firstName = (a: Account | null) => a?.name.split(/\s+/)[0] || 'there';
-/** Upgrade price from Pro to Lifetime: the difference. */
-export const lifetimeUpgrade = () => PRICE.lifetime.now - PRICE.pro.now;
+/** What Lifetime costs this account: the price less what they paid for Pro this year (as the server charges). */
+export const lifetimeCost = (a: Account | null, seats: Seats) => {
+  const price = SEAT_PRICE.lifetime[seats].now;
+  return a?.plan === 'pro' ? price - Math.min(a.billing?.credit ?? 0, price - 1) : price;
+};
 
 const origin = () => (typeof location === 'undefined' ? '' : location.origin);
 const uid = () => user?.id ?? null;
@@ -440,6 +448,21 @@ async function capabilities(): Promise<Capabilities | null> {
   if (r.data) caps = r.data;
   return caps;
 }
+
+/** Leaves for a Stripe page, and only for one. */
+function leaveForStripe(r: ApiResult<{ url?: string }>): Result {
+  if (r.error) return { error: friendlyBilling(r.error) };
+  try {
+    const u = new URL(r.data?.url ?? '');
+    if (u.protocol !== 'https:' || !u.hostname.endsWith('.stripe.com')) throw 0;
+    location.assign(u.href);
+    return {};
+  } catch {
+    return { error: 'The payment page didn’t open. Nothing was charged; try again.' };
+  }
+}
+/** The billing routes already answer in plain words; 503 there is not "accounts unavailable". */
+const friendlyBilling = (e: ApiError) => (e.code && e.message && e.code !== 'NETWORK' && e.status !== 429 ? e.message : friendly(e));
 
 const sendCode = (email: string) => api('/api/auth/email-otp/send-verification-otp', { body: { email, type: 'email-verification' } });
 
@@ -544,7 +567,21 @@ export const account = {
   finishOnboarding() {
     return updateProfile({ onboarded: true });
   },
-  /** Pro / Lifetime waitlist while checkout is closed (CHECKOUT_OPEN), for the signed-in account. */
+  /** Opens Stripe's payment page for a plan. Resolves only when that failed. */
+  async checkout(plan: PaidPlan, seats: Seats): Promise<Result> {
+    return leaveForStripe(await api<{ url?: string }>('/api/billing/checkout', { body: { plan, seats } }));
+  },
+  /** Opens Stripe's page for the card, seats and cancelling. */
+  async manageBilling(): Promise<Result> {
+    return leaveForStripe(await api<{ url?: string }>('/api/billing/portal', { body: {} }));
+  },
+  /** After paying: asks the server to read the payment from Stripe now, instead of waiting for its event. */
+  async syncBilling(): Promise<{ plan: Plan; pending: boolean } | null> {
+    const r = await api<{ plan: Plan; pending: boolean }>('/api/billing/sync', { body: {} });
+    if (r.data) await refresh();
+    return r.data ?? null;
+  },
+  /** Pro / Lifetime waitlist while checkout is closed (useCheckoutOpen), for the signed-in account. */
   async joinWaitlist(plan: PaidPlan): Promise<Result> {
     const r = await api('/api/waitlist', { body: { plan } });
     return { error: friendly(r.error) };

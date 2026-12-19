@@ -4,7 +4,7 @@
 // "was" + launch pills, and a Batch pass: one tiny ollo icon per weekly batch.
 // Used by the landing page, the pricing page (#subscribe) and onboarding step 3.
 import { useState, type ReactNode } from 'react';
-import { BILLING, CHECKOUT_OPEN, offPercent, perSeat, PRICE, PRO_BATCHES, SEAT_PRICE, SEATS, type PaidPlan, type Plan, type Seats } from '@/lib/account';
+import { BILLING, offPercent, perSeat, PRICE, PRO_BATCHES, SEAT_PRICE, SEATS, type PaidPlan, type Plan, type Seats, useCheckoutOpen } from '@/lib/account';
 import { usePhone } from '@/lib/hooks';
 import { LibIcon, useLibraryIcons } from '@/lib/libraryIcons';
 import { UiIcon } from './ui-icons';
@@ -109,7 +109,7 @@ const money = (n: number) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-U
 const seatLabel = (s: SeatPick) => (s === 'custom' ? 'Custom' : s === 1 ? '1 seat' : `${s} seats`);
 
 export function PriceCards({ actions, only }: { actions: Record<Plan, PlanAction>; only?: Plan }) {
-  const open = CHECKOUT_OPEN;
+  const open = useCheckoutOpen() !== false;
   const svgs = useStripIcons();
   // Each paid card keeps its own seat choice (1, 5, 15 or Custom); the price, per-seat rate,
   // licence line and checkout follow it.
@@ -274,16 +274,19 @@ export function DropsCard() {
   );
 }
 
-export const TrustRow = () => (
+export function TrustRow() {
+  const open = useCheckoutOpen() !== false;
+  return (
   <ul className="trust-row" role="list">
-    {['Commercial licence on every paid plan', CHECKOUT_OPEN ? 'Secure checkout · card, PayPal or Apple Pay' : 'Checkout opens soon · join the waitlist today', '14-day refund if you haven’t downloaded any files'].map((t) => (
+    {['Commercial licence on every paid plan', open ? 'Secure checkout with Stripe' : 'Checkout opens soon · join the waitlist today', '14-day refund if you haven’t downloaded any files'].map((t) => (
       <li key={t}>
         <UiIcon name="check" size={16} strokeWidth={2} />
         {t}
       </li>
     ))}
   </ul>
-);
+  );
+}
 
 const ROWS: [string, ReactNode, ReactNode, ReactNode][] = [
   ['Icons', 'Light and Regular', 'All 5 styles', 'All 5 styles'],

@@ -915,7 +915,7 @@ const QA: [string, string][] = [
   ['What’s free and what’s Pro?', 'Every icon in Light and Regular, some Stroke illustrations and the Figma plugin with Free styles are free forever. Pro adds Bold, Fill and Duotone, animation exports, every illustration type and Figma variants. Lifetime adds every future batch and up to 5 people.'],
   ['How often do new icons and illustrations arrive?', `A new batch ships every week. Pro includes the next ${PRO_BATCHES} batches; Lifetime includes every batch, forever.`],
   ['How does the Figma plugin work?', 'Search inside Figma and click to insert. Each asset becomes a component named after it, with its styles as variants.'],
-  ['Is ollo a subscription? Can I get a refund?', 'No subscription: you pay once and keep everything you’ve unlocked. Not happy within 14 days and haven’t downloaded any files? We refund in full.'],
+  ['Is ollo a subscription? Can I get a refund?', 'Pro renews every year and you can cancel any time. Lifetime is paid once. Everything you’ve downloaded stays yours. Not happy within 14 days and haven’t downloaded any files? We refund in full.'],
   ['Were these icons drawn from scratch?', 'Yes. Every icon and illustration is drawn by hand on our own grid. Nothing is traced or copied from another library.'],
 ];
 

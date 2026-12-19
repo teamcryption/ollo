@@ -3,12 +3,13 @@
 // no account). Signed out, it also lets someone with a plan sign in. Rendered once by the Library shell.
 import { useEffect, useRef, useState } from 'react';
 import { onGate, type GateAsk } from '@/lib/gate';
-import { CHECKOUT_OPEN, useAccount } from '@/lib/account';
+import { useAccount, useCheckoutOpen } from '@/lib/account';
 import { UiIcon } from './ui-icons';
 
 export function GateDialog({ navigate }: { navigate: (to: string) => void }) {
   const [ask, setAsk] = useState<GateAsk | null>(null);
   const acct = useAccount();
+  const open = useCheckoutOpen();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => onGate(setAsk), []);
   useEffect(() => {
@@ -29,7 +30,7 @@ export function GateDialog({ navigate }: { navigate: (to: string) => void }) {
         </span>
         <h2 id="gate-title">This one is in Pro</h2>
         <p>
-          {`Bold, Fill, Duotone, animated exports and the full illustration set come with Pro and Lifetime. ${CHECKOUT_OPEN ? '' : 'Pro opens soon: join the list and get the launch price.'}`}
+          {`Bold, Fill, Duotone, animated exports and the full illustration set come with Pro and Lifetime. ${open !== false ? '' : 'Pro opens soon: join the list and get the launch price.'}`}
         </p>
         <div className="gate-actions">
           <button className="btn btn-primary btn-md" onClick={() => to('/pricing')}>

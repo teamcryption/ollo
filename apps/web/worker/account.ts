@@ -1,12 +1,13 @@
 // ollo account data API (same origin as the site, signed-in only):
-//   GET   /api/me          { user, profile, invoices, capabilities } (user null when signed out)
+//   GET   /api/me          { user, profile, invoices, billing, capabilities } (user null when signed out)
 //   PATCH /api/me          { name?, role?, uses?, onboarded?, figma_connected?, news? }
 //   GET   /api/favourites  { names }  newest first
 //   POST  /api/favourites  { add?: string[], remove?: string[] }
 //   POST  /api/waitlist    { plan: 'pro' | 'lifetime' }  Pro / Lifetime waitlist while checkout is closed
-// Plan / billing columns are never writable from here (future payment webhook only).
+// Plan / billing columns are never writable from here (worker/billing.ts writes them from Stripe).
 import { hasSessionCookie } from './assets';
-import { AuthAccessError, createAuth, getAuthCapabilities, readSession, validateRequestOrigin, type AuthEnv } from './auth';
+import { billingFor, type BillingEnv } from './billing';
+import { AuthAccessError, createAuth, getAuthCapabilities, readSession, validateRequestOrigin } from './auth';
 
 const ROLES = new Set(['designer', 'developer', 'marketing', 'founder', 'student']);
 const USES = new Set(['website', 'figma', 'code', 'slides']);
@@ -42,14 +43,14 @@ async function body(req: Request): Promise<Record<string, unknown>> {
 }
 
 /** A stale tab must not write into the account another tab signed in to (clyro's X-Clyro-Account). */
-function assertSameAccount(req: Request, userId: string) {
+export function assertSameAccount(req: Request, userId: string) {
   const expected = req.headers.get('X-Ollo-Account');
   if (!['GET', 'HEAD'].includes(req.method) && expected !== userId) {
     throw new AuthAccessError(409, 'ACCOUNT_SESSION_CHANGED', 'Your account changed in another tab. Reload ollo and try again.');
   }
 }
 
-export async function handleAccount(req: Request, env: AuthEnv): Promise<Response> {
+export async function handleAccount(req: Request, env: BillingEnv): Promise<Response> {
   const path = new URL(req.url).pathname.replace(/\/+$/, '');
   if (path !== '/api/me' && path !== '/api/favourites' && path !== '/api/waitlist') throw new AuthAccessError(404, 'NOT_FOUND', 'Not found');
   validateRequestOrigin(req, env);
@@ -59,11 +60,14 @@ export async function handleAccount(req: Request, env: AuthEnv): Promise<Respons
 
   if (path === '/api/me' && req.method === 'GET') {
     const capabilities = getAuthCapabilities(env);
-    if (!session) return json({ user: null, capabilities });
+    if (!session) return json({ user: null, billing: await billingFor(env, null), capabilities });
     const u = session.user;
-    const [p, inv] = await db.batch([
-      db.prepare('SELECT role, uses, onboarded, figma_connected, news, plan, purchased, batches_until FROM profile WHERE user_id = ?').bind(u.id),
-      db.prepare('SELECT date, label, amount FROM invoice WHERE user_id = ? ORDER BY date DESC LIMIT 100').bind(u.id),
+    const [[p, inv], billing] = await Promise.all([
+      db.batch([
+        db.prepare('SELECT role, uses, onboarded, figma_connected, news, plan, purchased, batches_until FROM profile WHERE user_id = ?').bind(u.id),
+        db.prepare('SELECT id, date, label, amount, refunded, ref IS NOT NULL AS receipt FROM invoice WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT 100').bind(u.id),
+      ]),
+      billingFor(env, u),
     ]);
     const row = (p!.results[0] as ProfileRow | undefined) ?? null;
     let uses: string[] = [];
@@ -78,10 +82,11 @@ export async function handleAccount(req: Request, env: AuthEnv): Promise<Respons
         onboarded: !!row?.onboarded,
         figma_connected: row?.figma_connected ?? null,
         plan: row?.plan ?? 'free',
-        purchased: row?.purchased ?? null,
+        purchased: row?.purchased?.slice(0, 10) ?? null,
         batches_until: row?.batches_until ?? null,
       },
       invoices: inv!.results,
+      billing,
       capabilities,
     });
   }
