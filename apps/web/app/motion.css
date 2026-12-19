@@ -157,7 +157,7 @@ a:hover > .ollo-logo .spark, .ollo-logo:hover .spark { animation: spark .6s var(
 .lp-field-track svg { display: block; width: 28px; height: 28px; }
 @keyframes field-drift { to { transform: translateX(-720px); } }
 .lp-final-card h2.words { font: 700 40px/48px var(--font-heading); letter-spacing: -.8px; }
-.lp-final-card h2.words .w:nth-last-child(-n+2) { color: var(--color-brand-primary); }
+/* Figma landing v3: the CTA heading is one colour */
 .lp-final-icons span { transition: transform .45s var(--ease-spring), background-color .3s, border-color .3s, color .3s; cursor: default; }
 .lp-final-icons span.is-on { background: var(--color-brand-primary-subtle); border-color: transparent; color: var(--color-brand-primary); transform: translateY(-6px) scale(1.08); }
 .lp-final-icons span.is-on .lib-icon { color: var(--color-brand-primary); }

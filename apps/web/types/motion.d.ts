@@ -6,6 +6,7 @@ declare module '@library/build/src/motion.mjs' {
 declare module '@library/build/src/motion-export.mjs' {
   export function toLottie(svg: string, spec: unknown, opts?: { colour?: string; size?: number; background?: string | null; speed?: number; fps?: number; name?: string }): Record<string, unknown>;
   export function toDotLottie(lottie: unknown, opts?: { id?: string; loop?: boolean; speed?: number }): Uint8Array;
+  export function pathToShapes(d: string): { closed: boolean; v: number[][]; i: number[][]; o: number[][] }[];
   export function frameSvg(svg: string, spec: unknown, ms: number): string;
 }
 
