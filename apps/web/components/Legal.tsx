@@ -60,7 +60,7 @@ const PAGES: Record<LegalView, { intro: string; sections: [string, ReactNode][] 
         </ul>,
       ],
       ['What we don’t do', <>No ads, no selling or sharing your data, no third-party tracking.</>],
-      ['Where it lives', <>On Cloudflare (hosting and database). Google only sees your sign-in if you choose Google. Stripe processes payments: it gets your name, email and card details; we never see your card.</>],
+      ['Where it lives', <>On Cloudflare (hosting and database). Google only sees your sign-in if you choose Google. Stripe processes payments: it gets your name, email and card details, and its payment form loads on the checkout page; we never see your card.</>],
       ['Your choices', <>You can update your details on your account page, or ask us to delete your account and its data.</>],
     ],
   },

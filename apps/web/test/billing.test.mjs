@@ -41,7 +41,7 @@ class FakeStripe {
     if (url.host !== 'api.stripe.com') return new MfResponse('blocked', { status: 599 });
     const route = url.pathname.replace('/v1/', '');
     const q = request.method === 'GET' ? url.searchParams : new URLSearchParams(await request.text());
-    this.calls.push({ method: request.method, route, q: Object.fromEntries(q), auth: request.headers.get('Authorization') });
+    this.calls.push({ method: request.method, route, q: Object.fromEntries(q), version: request.headers.get('Stripe-Version') });
     const reply = (v, status = 200) => MfResponse.json(v, { status });
     const list = (data) => reply({ object: 'list', data });
     const mine = (xs) => xs.filter((x) => x.customer === q.get('customer')).reverse(); // newest first, like Stripe
@@ -72,7 +72,7 @@ class FakeStripe {
       const price = this.prices.find((p) => p.id === q.get('line_items[0][price]'));
       const id = this.id('cs');
       const s = {
-        id, url: `https://checkout.stripe.com/c/pay/${id}`, customer: q.get('customer'), mode: q.get('mode'), status: 'open', payment_status: 'unpaid', created: now(), payment_intent: null,
+        id, client_secret: `${id}_secret`, customer: q.get('customer'), mode: q.get('mode'), status: 'open', payment_status: 'unpaid', created: now(), payment_intent: null,
         amount_total: price?.unit_amount ?? +q.get('line_items[0][price_data][unit_amount]'), price,
         metadata: { app: q.get('metadata[app]'), plan: q.get('metadata[plan]'), seats: q.get('metadata[seats]') },
         params: Object.fromEntries(q),
@@ -176,7 +176,7 @@ async function site(bindings = {}) {
     compatibilityFlags: ['nodejs_compat'],
     d1Databases: ['OLLO_AUTH_DB', 'OLLO_DB'],
     r2Buckets: ['OLLO_R2'],
-    bindings: { BETTER_AUTH_URL: ORIGIN, BETTER_AUTH_SECRET: 'x'.repeat(40), STRIPE_SECRET_KEY: 'sk_live_abc', STRIPE_WEBHOOK_SECRET: WHSEC, ...bindings },
+    bindings: { BETTER_AUTH_URL: ORIGIN, BETTER_AUTH_SECRET: 'x'.repeat(40), STRIPE_SECRET_KEY: 'sk_live_abc', STRIPE_PUBLISHABLE_KEY: 'pk_live_abc', STRIPE_WEBHOOK_SECRET: WHSEC, ...bindings },
     outboundService: (req) => fake.handle(req),
   }));
   running.push(mf);
@@ -218,7 +218,7 @@ const buy = async (s, user, plan, seats = 1) => {
   const r = await user.post('/api/billing/checkout', { plan, seats });
   assert.equal(r.status, 200, JSON.stringify(r.data));
   const session = stripe.sessions.at(-1);
-  assert.equal(r.data.url, session.url);
+  assert.deepEqual(r.data, { clientSecret: session.client_secret, publishableKey: 'pk_live_abc' });
   stripe.pay(session);
   assert.equal(await s.event('checkout.session.completed', { customer: session.customer }), 200);
   return session;
@@ -234,7 +234,13 @@ test('Lifetime: pay, webhook switches the plan on, receipt works, cannot be boug
   assert.equal(session.mode, 'payment');
   assert.equal(session.amount_total, 14900);
   assert.equal(session.params['payment_intent_data[receipt_email]'], 'life@example.com');
-  assert.equal(session.params.success_url, `${ORIGIN}/done?session_id={CHECKOUT_SESSION_ID}`);
+  // the card form is on ollo's own page: no success/cancel address, only a return for bank pages
+  assert.equal(session.params.ui_mode, 'elements');
+  assert.equal(session.params.return_url, `${ORIGIN}/done?session_id={CHECKOUT_SESSION_ID}`);
+  for (const k of ['success_url', 'cancel_url', 'custom_text[submit][message]']) assert.equal(session.params[k], undefined);
+  const release = (v) => v.split('.')[1];
+  const script = /js\.stripe\.com\/(\w+)\//.exec(fs.readFileSync(path.join(web, 'lib/stripe.ts'), 'utf8'))[1];
+  assert.equal(release(stripe.calls.find((c) => c.method === 'POST' && c.route === 'checkout/sessions').version), script, 'server and browser use the same Stripe release');
   assert.ok(!Object.keys(session.params).some((k) => k.startsWith('payment_method_types')));
   const me = await u.me();
   assert.equal(me.profile.plan, 'lifetime');
@@ -414,13 +420,18 @@ test('plans given by hand stay, and are not replaced by a smaller purchase', asy
   assert.equal((await u.post('/api/billing/checkout', { plan: 'lifetime', seats: 1 })).status, 409);
 });
 
-test('who may pay: nobody without both secrets, only testers with a test key, only signed-in same-site requests', async () => {
+test('who may pay: nobody without all three keys, only testers with a test key, only signed-in same-site requests', async () => {
   const off = await site({ STRIPE_WEBHOOK_SECRET: '' });
   const a = await off.signUp('off@example.com');
   assert.equal((await a.me()).billing.open, false);
   assert.equal((await a.post('/api/billing/checkout', { plan: 'pro', seats: 1 })).data.code, 'PAYMENTS_CLOSED');
 
-  const t = await site({ STRIPE_SECRET_KEY: 'sk_test_abc', STRIPE_TESTERS: 'Tester@example.com' });
+  for (const pk of ['', 'pk_test_abc']) {
+    const s = await site({ STRIPE_PUBLISHABLE_KEY: pk });
+    assert.equal((await (await s.signUp('mixed@example.com')).me()).billing.open, false, 'missing key, or keys from different modes');
+  }
+
+  const t = await site({ STRIPE_SECRET_KEY: 'sk_test_abc', STRIPE_PUBLISHABLE_KEY: 'pk_test_abc', STRIPE_TESTERS: 'Tester@example.com' });
   const other = await t.signUp('visitor@example.com');
   assert.equal((await other.me()).billing.open, false);
   assert.equal((await other.post('/api/billing/checkout', { plan: 'pro', seats: 1 })).data.code, 'PAYMENTS_CLOSED');

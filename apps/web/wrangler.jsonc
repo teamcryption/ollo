@@ -1,7 +1,7 @@
 // ollo website on Cloudflare: static site (./out) + accounts on the same origin, like clyro.
 // Build + deploy: `pnpm --filter @library/web deploy`. Icon data comes from the `ollo-api` Worker.
 // Secrets (wrangler secret put): BETTER_AUTH_SECRET, GOOGLE_CLIENT_SECRET, RESEND_API_KEY,
-// STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (payments, docs/payments.md).
+// STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET (payments, docs/payments.md).
 {
   "name": "ollo-web",
   "main": "worker/index.ts",
@@ -39,12 +39,9 @@
     // Public OAuth client id (Google Cloud project "ollo"); empty = Google sign-in off.
     "GOOGLE_CLIENT_ID": "643129437070-88kjnb30s351af72od2k2ft4ofsll6j6.apps.googleusercontent.com",
     // Verified sender for verification codes / reset links, e.g. "ollo <hello@ollo.com>"; empty = email off.
-    "OLLO_AUTH_EMAIL_FROM": "",
-    // Stripe test key only: account emails (comma separated) that may pay with test cards on this site.
-    // Everyone else keeps the waitlist. Not used with a live key.
-    "STRIPE_TESTERS": "",
-    // "on" = Stripe Tax at checkout; add tax registrations in the Stripe Dashboard first.
-    "STRIPE_TAX": ""
+    "OLLO_AUTH_EMAIL_FROM": ""
+    // Optional: "STRIPE_TESTERS": "a@b.com" = with a Stripe test key, who may pay with test cards here.
+    // Optional: "STRIPE_TAX": "on" = Stripe Tax at checkout (add tax registrations in Stripe first).
   },
   "observability": { "enabled": true }
 }

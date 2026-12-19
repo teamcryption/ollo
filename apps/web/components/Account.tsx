@@ -43,6 +43,7 @@ import type { Theme } from '@/lib/hooks';
 import { Logo } from './Logo';
 import { LibIcon, useLibraryIcons } from '@/lib/libraryIcons';
 import { seatText } from '@/lib/plans';
+import { usePayForm } from '@/lib/stripe';
 import { UiIcon, type UiIconName } from './ui-icons';
 
 import { isAccountView, type AccountView } from '@/lib/views';
@@ -963,22 +964,35 @@ function Checkout(p: Props) {
   useEffect(() => {
     if (ready && !a) rememberResume(`/checkout?plan=${plan}&seats=${seats}`);
   }, [ready, a, plan, seats]);
-  // Back button from Stripe's page: the browser may restore this page with the button still busy.
+  // Stripe's form, inside this page. It starts over when the plan or the seats change.
+  const form = usePayForm(open === true && !!a?.verified && !owned, plan, seats);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [code, setCode] = useState('');
+  const [codeError, setCodeError] = useState<string>();
+  const [checking, setChecking] = useState(false);
   useEffect(() => {
-    const shown = (e: PageTransitionEvent) => e.persisted && setBusy(false);
-    window.addEventListener('pageshow', shown);
-    return () => window.removeEventListener('pageshow', shown);
-  }, []);
+    setProblem(null);
+    setCodeError(undefined);
+  }, [plan, seats]);
+  const offers = form.view?.discountAmounts ?? [];
+  const applyCode = async (next: string | null) => {
+    if (checking || busy) return;
+    setChecking(true);
+    setCodeError((await form.promo(next)) ?? undefined);
+    setChecking(false);
+    if (next === null) setCode('');
+  };
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!a || !a.verified) return go(a ? 'verify' : 'signin');
     if (owned || joined || busy || open === null) return;
     setBusy(true);
     if (open) {
-      const r = await account.checkout(plan, seats);
-      if (!r.error) return; // leaving for Stripe's payment page
+      setProblem(null);
+      const r = await form.pay();
+      if ('paid' in r) return navigate(`/done?session_id=${encodeURIComponent(r.paid)}`);
       setBusy(false);
-      return p.onToast(r.error);
+      return setProblem(r.error);
     }
     const r = await account.joinWaitlist(plan);
     setBusy(false);
@@ -1033,18 +1047,43 @@ function Checkout(p: Props) {
           ) : (
             <section className="card">
               <h2 className="card-title">Payment</h2>
-              <p className="card-text">
-                You pay on Stripe’s secure page, by card or any other method it offers in your country. You can enter
-                {upgrade ? ' your details there' : ' a promo code there too'}, and you come straight back to ollo afterwards.
-              </p>
+              {owned ? (
+                <p className="card-text">There is nothing to pay.</p>
+              ) : !a ? (
+                <p className="card-text">Your card form shows here once you’re signed in.</p>
+              ) : (
+                <div className={`pay-form is-${form.state}`} aria-busy={form.state === 'loading'}>
+                  {form.state === 'loading' && (
+                    <div className="pay-skeleton" role="status" aria-label="Loading the payment form">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  )}
+                  {form.state === 'failed' && (
+                    <div className="pay-failed" role="alert">
+                      <p className="card-text">{form.problem}</p>
+                      <button type="button" className="btn btn-outline btn-sm" onClick={form.retry}>
+                        Try again
+                      </button>
+                    </div>
+                  )}
+                  <div ref={form.host} className="pay-host" />
+                </div>
+              )}
               {checkoutIsTest() && (
                 <p className="card-text" role="note">
-                  <b>Test mode.</b> Only Stripe’s test cards work; no real money moves.
+                  <b>Test mode.</b> No real money moves. Card 4242 4242 4242 4242, any future date, any CVC.
+                </p>
+              )}
+              {problem && (
+                <p className="form-error" role="alert">
+                  {problem}
                 </p>
               )}
             </section>
           )}
-          <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy || !a || owned || joined || open === null}>
+          <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy || !a || owned || joined || open === null || (open && (form.state !== 'ready' || !form.view || checking))}>
             {owned
               ? `You already have ${PLAN_NAME[a!.plan]}`
               : open === false
@@ -1054,8 +1093,8 @@ function Checkout(p: Props) {
                     ? 'Joining…'
                     : `Join the ${PLAN_NAME[plan]} waitlist`
                 : busy
-                  ? 'Opening secure payment…'
-                  : `Pay ${money(due)} ${billed(plan)}`}
+                  ? 'Paying…'
+                  : `Pay ${form.view ? form.view.total.total.amount : money(due)} ${offers.length ? 'now' : billed(plan)}`}
           </button>
           {a?.plan === 'pro' && plan === 'pro' && (
             <p className="form-note">
@@ -1064,7 +1103,7 @@ function Checkout(p: Props) {
           )}
           {open !== false && (
             <p className="form-note">
-              Payments are processed by Stripe. Card details never touch ollo’s servers. By paying you agree to the{' '}
+              Your card goes straight to Stripe, encrypted. ollo never sees the number. By paying you agree to the{' '}
               <a href="/terms">Terms</a> and <a href="/refunds">Refund policy</a>.
             </p>
           )}
@@ -1109,17 +1148,49 @@ function Checkout(p: Props) {
                   <dd className="is-brand">−{money(discount)}</dd>
                 </div>
               )}
+              {offers.map((o) => (
+                <div key={o.promotionCode ?? o.displayName}>
+                  <dt>
+                    Code {o.promotionCode ?? o.displayName}{' '}
+                    <button type="button" className="text-link" disabled={busy || checking} onClick={() => void applyCode(null)}>
+                      Remove
+                    </button>
+                  </dt>
+                  <dd className="is-brand">−{o.amount}</dd>
+                </div>
+              ))}
             </dl>
             <hr />
             <div className="total">
               <span>Due today</span>
-              <b>{money(due)}</b>
+              <b aria-live="polite">{form.view ? form.view.total.total.amount : money(due)}</b>
             </div>
             <p className="form-note">
               {plan === 'lifetime'
                 ? `Paid once. Every weekly batch is included, forever.${upgrade ? ' Your Pro renewal stops.' : ''}`
-                : `Renews at ${money(due)} every year until you cancel. New weekly batches included until ${longDate(proBatchesEnd().toISOString().slice(0, 10))}. Upgrade to Lifetime any time.`}
+                : `Renews at ${money(price.now)} every year until you cancel. New weekly batches included until ${longDate(proBatchesEnd().toISOString().slice(0, 10))}. Upgrade to Lifetime any time.`}
             </p>
+            {form.view && !upgrade && !offers.length && (
+              <div className="promo-row">
+                <Field
+                  label="Promo code"
+                  placeholder="Enter code"
+                  autoComplete="off"
+                  maxLength={60}
+                  value={code}
+                  error={codeError}
+                  onChange={(e) => (setCode(e.target.value), setCodeError(undefined))}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'Enter') return;
+                    e.preventDefault(); // apply the code, don't pay
+                    if (code.trim()) void applyCode(code.trim());
+                  }}
+                />
+                <button type="button" className="btn btn-outline btn-md" disabled={!code.trim() || checking || busy} onClick={() => void applyCode(code.trim())}>
+                  {checking ? 'Checking…' : 'Apply'}
+                </button>
+              </div>
+            )}
           </section>
           <div className="included">
             <span className="eyebrow is-muted">INCLUDED IN {plan === 'lifetime' ? 'LIFETIME' : 'PRO'}</span>

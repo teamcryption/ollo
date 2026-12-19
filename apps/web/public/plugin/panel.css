@@ -1057,6 +1057,19 @@ button.text-link.is-muted { cursor: pointer; font-size: 13px; }
 .total b { font: 700 24px/32px var(--font-heading); font-variant-numeric: tabular-nums; }
 .promo-row { display: flex; align-items: flex-end; gap: 8px; }
 .promo-row .field { flex: 1; }
+.promo-row:has(.is-error) { align-items: center; }
+.form-error { font-size: 13px; line-height: 18px; color: var(--color-status-error); }
+/* Stripe's payment fields (lib/stripe.ts) */
+.pay-form { position: relative; min-height: 176px; }
+.pay-form.is-failed { min-height: 0; }
+.pay-form.is-loading .pay-host { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.pay-form.is-failed .pay-host { display: none; }
+.pay-skeleton { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; padding-top: 22px; }
+.pay-skeleton span { height: 42px; border-radius: var(--radius-md); background: var(--color-bg-subtle); animation: pay-wait 1.4s ease-in-out infinite alternate; }
+.pay-skeleton span:first-child { grid-column: 1 / -1; }
+.pay-failed { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+@keyframes pay-wait { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .pay-skeleton span { animation: none; } }
 .included { display: flex; flex-direction: column; gap: 12px; padding: 0 4px; }
 
 .success-mark {

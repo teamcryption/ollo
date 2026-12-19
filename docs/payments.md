@@ -1,6 +1,7 @@
 # Payments (Stripe)
 
-Code: `apps/web/worker/billing.ts` (server), `apps/web/lib/plans.ts` (prices), `apps/web/components/Account.tsx`
+Code: `apps/web/worker/billing.ts` (server), `apps/web/lib/stripe.ts` (the card form inside ollo's checkout
+page), `apps/web/lib/plans.ts` (prices), `apps/web/components/Account.tsx`
 (checkout, done and account pages), `apps/web/migrations/auth/0004_billing.sql`.
 Tests: `pnpm --filter @library/web test`.
 
@@ -27,7 +28,8 @@ Use a Stripe account of its own for ollo (Dashboard → account menu → **Creat
 several). Another product's account also works, because ollo ignores customers it did not create, but the
 payment page, receipts and card statements then carry that account's name.
 
-1. **Key.** Dashboard → Developers → API keys → create a restricted key with **Write** for Customers,
+1. **Keys.** Dashboard → Developers → API keys. Copy the **publishable key** (`pk_…`), and create a
+   restricted **secret key** (`rk_…`; the standard `sk_…` also works) with **Write** for Customers,
    Products, Prices, Checkout Sessions, Subscriptions, Customer portal, and **Read** for Invoices, Charges,
    PaymentIntents, Disputes.
 2. **Webhook.** Developers → Webhooks → Add destination:
@@ -37,21 +39,27 @@ payment page, receipts and card statements then carry that account's name.
      `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`,
      `invoice.payment_failed`, `charge.refunded`, `charge.dispute.closed`
    - Copy its signing secret (`whsec_…`).
-3. **Secrets.** In `apps/web`, each command asks for the value:
+3. **Secrets.** Cloudflare Dashboard → Workers & Pages → **ollo-web** → Settings → Variables and secrets →
+   Add, type **Secret**: `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` (the same three
+   names as clyro, with ollo's values). Or in `apps/web`, where each command asks for the value:
 
    ```powershell
    npx wrangler secret put STRIPE_SECRET_KEY
    ```
 
    ```powershell
+   npx wrangler secret put STRIPE_PUBLISHABLE_KEY
+   ```
+
+   ```powershell
    npx wrangler secret put STRIPE_WEBHOOK_SECRET
    ```
 
-Checkout stays closed (waitlist) until both are set.
+Checkout stays closed (waitlist) until all three are set and the two keys are from the same mode.
 
-- **Test key** (`sk_test_…` / `rk_test_…`): only the account emails in `STRIPE_TESTERS` (`wrangler.jsonc`)
+- **Test key** (`sk_test_…` / `rk_test_…`): only the account emails in `STRIPE_TESTERS` (add it to `vars` in `wrangler.jsonc`)
   can pay, because anyone could use Stripe's test cards. Everyone else keeps the waitlist.
-- **Live key**: opens for everyone at once. Create the key and the webhook again in live mode. Plans bought
+- **Live key**: opens for everyone at once. Copy both keys and create the webhook again in live mode. Plans bought
   with test cards end at the next daily check.
 
 ## Before going live

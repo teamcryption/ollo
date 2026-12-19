@@ -567,9 +567,11 @@ export const account = {
   finishOnboarding() {
     return updateProfile({ onboarded: true });
   },
-  /** Opens Stripe's payment page for a plan. Resolves only when that failed. */
-  async checkout(plan: PaidPlan, seats: Seats): Promise<Result> {
-    return leaveForStripe(await api<{ url?: string }>('/api/billing/checkout', { body: { plan, seats } }));
+  /** Starts a payment for the form on the checkout page (lib/stripe.ts). */
+  async startPayment(plan: PaidPlan, seats: Seats): Promise<{ clientSecret: string; publishableKey: string } | { error: string }> {
+    const r = await api<{ clientSecret?: string; publishableKey?: string }>('/api/billing/checkout', { body: { plan, seats } });
+    if (r.data?.clientSecret && r.data.publishableKey) return { clientSecret: r.data.clientSecret, publishableKey: r.data.publishableKey };
+    return { error: (r.error && friendlyBilling(r.error)) || 'The payment form didn’t load. Nothing was charged; try again.' };
   },
   /** Opens Stripe's page for the card, seats and cancelling. */
   async manageBilling(): Promise<Result> {

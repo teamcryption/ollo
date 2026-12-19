@@ -1,5 +1,5 @@
 // ollo payments on Stripe. Pro is a yearly subscription, Lifetime is paid once (prices: lib/plans.ts).
-//   POST /api/billing/checkout  { plan, seats }  -> { url }   Stripe's payment page
+//   POST /api/billing/checkout  { plan, seats }  -> { clientSecret, publishableKey }   for the form on /checkout
 //   POST /api/billing/portal                     -> { url }   Stripe's page for card, seats, cancelling
 //   POST /api/billing/sync                       -> { plan, pending }   re-reads this account from Stripe
 //   GET  /api/billing/receipt?id=<invoice id>    -> redirect to the receipt
@@ -8,13 +8,14 @@
 // How it works: Stripe is the source of truth. Every path (webhook, return from payment, daily check)
 // runs the same syncCustomer(), which reads the customer's payments and subscriptions from Stripe and
 // writes the resulting plan to D1. So events may arrive late, twice or out of order without harm.
-// Card details are typed on Stripe's page and never reach ollo.
+// The card fields on ollo's checkout page are Stripe's own (lib/stripe.ts), so card details go from the
+// browser to Stripe and never reach ollo.
 //
 // Products and prices are created on first use under fixed ids and lookup keys, so a new Stripe account
 // needs no catalogue setup. Everything ollo makes is named ollo_*; other customers' events are ignored.
 //
-// Secrets (wrangler secret put): STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET. Payments stay off until
-// both are set. With a test key on the real site only STRIPE_TESTERS (emails) can pay, because Stripe's
+// Secrets (wrangler secret put): STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY (same account and mode) and
+// STRIPE_WEBHOOK_SECRET. Payments stay off until all three are set. With a test key on the real site only STRIPE_TESTERS (emails) can pay, because Stripe's
 // test card numbers are public. A live key opens checkout to everyone.
 import { PLAN_NAME, PRO_BATCHES, SEATS, SEAT_PRICE, seatText, type PaidPlan, type Seats } from '../lib/plans';
 import { assertSameAccount } from './account';
@@ -24,6 +25,8 @@ import { limit } from './plugin';
 
 export type BillingEnv = AuthEnv & {
   STRIPE_SECRET_KEY?: string;
+  /** Public by design: it can only send card details to Stripe. */
+  STRIPE_PUBLISHABLE_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
   /** Test key only: comma-separated account emails that may pay with test cards. */
   STRIPE_TESTERS?: string;
@@ -34,6 +37,8 @@ export type Mode = 'test' | 'live';
 
 /** Pinned so answers keep one shape whatever the Stripe account's default is (same version as clyro). */
 const STRIPE_VERSION = '2025-06-30.basil';
+/** Starting a checkout must use the release of the Stripe.js that shows it (SCRIPT in lib/stripe.ts). */
+const CHECKOUT_VERSION = '2026-12-16.endive';
 const DAY = 86_400;
 const LIVE_STATUSES = ['active', 'trialing', 'past_due'];
 
@@ -43,7 +48,8 @@ const json = (v: unknown, status = 200) => Response.json(v, { status, headers: {
 
 export function stripeMode(env: BillingEnv): Mode | null {
   if (!env.STRIPE_WEBHOOK_SECRET?.trim().startsWith('whsec_') || !env.OLLO_AUTH_DB) return null;
-  return (/^(?:sk|rk)_(test|live)_\w+$/.exec(env.STRIPE_SECRET_KEY?.trim() ?? '')?.[1] as Mode | undefined) ?? null;
+  const mode = /^(?:sk|rk)_(test|live)_\w+$/.exec(env.STRIPE_SECRET_KEY?.trim() ?? '')?.[1] as Mode | undefined;
+  return mode && env.STRIPE_PUBLISHABLE_KEY?.trim().startsWith(`pk_${mode}_`) ? mode : null;
 }
 /** Whether this visitor can pay now. False keeps the waitlist. */
 export function paymentsOpen(env: BillingEnv, email?: string | null): boolean {
@@ -70,14 +76,14 @@ export class StripeError extends Error {
 type Obj = Record<string, any>;
 type Params = [string, string | number | boolean][];
 
-async function stripe(env: BillingEnv, method: 'GET' | 'POST' | 'DELETE', path: string, params: Params = [], idempotencyKey?: string): Promise<Obj> {
+async function stripe(env: BillingEnv, method: 'GET' | 'POST' | 'DELETE', path: string, params: Params = [], idempotencyKey?: string, version = STRIPE_VERSION): Promise<Obj> {
   const form = new URLSearchParams(params.map(([k, v]) => [k, String(v)]));
   const res = await fetch(`https://api.stripe.com/v1/${path}${method === 'GET' && params.length ? `?${form}` : ''}`, {
     method,
     signal: AbortSignal.timeout(20_000),
     headers: {
       Authorization: `Bearer ${env.STRIPE_SECRET_KEY?.trim()}`,
-      'Stripe-Version': STRIPE_VERSION,
+      'Stripe-Version': version,
       ...(method === 'POST' ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}),
       ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
     },
@@ -312,7 +318,7 @@ export async function syncCustomer(env: BillingEnv, userId: string, customer: st
 
 /* ------------------------------------------------------------------ actions */
 
-async function startCheckout(env: BillingEnv, origin: string, user: Session['user'], plan: PaidPlan, seats: Seats, customer: string): Promise<string> {
+async function startCheckout(env: BillingEnv, origin: string, user: Session['user'], plan: PaidPlan, seats: Seats, customer: string): Promise<{ clientSecret: string; publishableKey: string }> {
   // Ask Stripe first: a payment finished a moment ago in another tab must not be taken twice.
   const open = (await stripe(env, 'GET', 'checkout/sessions', [['customer', customer], ['status', 'open'], ['limit', 20]])).data ?? [];
   for (const s of open as Obj[]) {
@@ -339,6 +345,8 @@ async function startCheckout(env: BillingEnv, origin: string, user: Session['use
     [`${prefix}[seats]`, seats],
   ];
   const session = await stripe(env, 'POST', 'checkout/sessions', [
+    ['ui_mode', 'elements'],
+    ['integration_identifier', 'ollo_checkout_qhvmztrw'],
     ['mode', plan === 'pro' ? 'subscription' : 'payment'],
     ['customer', customer],
     ['client_reference_id', user.id],
@@ -347,7 +355,6 @@ async function startCheckout(env: BillingEnv, origin: string, user: Session['use
           ['line_items[0][price_data][currency]', 'usd'],
           ['line_items[0][price_data][product]', productId(plan, seats)],
           ['line_items[0][price_data][unit_amount]', cents - credit],
-          ['custom_text[submit][message]', `The $${(credit / 100).toFixed(2)} you paid for Pro this year is already taken off. Your Pro renewal stops when you pay.`],
         ] as Params)
       : ([
           ['line_items[0][price]', price],
@@ -371,10 +378,10 @@ async function startCheckout(env: BillingEnv, origin: string, user: Session['use
       : []),
     // an hour is plenty, and an upgrade price must not be usable months later
     ['expires_at', Math.floor(Date.now() / 1000) + 3600],
-    ['success_url', `${origin}/done?session_id={CHECKOUT_SESSION_ID}`],
-    ['cancel_url', `${origin}/checkout?plan=${plan}&seats=${seats}`],
-  ]);
-  return String(session.url);
+    // used only by payment methods that open their own page (a bank, PayPal…)
+    ['return_url', `${origin}/done?session_id={CHECKOUT_SESSION_ID}`],
+  ], undefined, CHECKOUT_VERSION);
+  return { clientSecret: String(session.client_secret), publishableKey: env.STRIPE_PUBLISHABLE_KEY!.trim() };
 }
 
 const PORTAL_VERSION = '1';
@@ -433,7 +440,7 @@ export async function handleBilling(req: Request, env: BillingEnv): Promise<Resp
   const user = session.user;
   assertSameAccount(req, user.id);
   if (!stripeMode(env)) throw new AuthAccessError(503, 'PAYMENTS_CLOSED', 'Payments aren’t open yet. Nothing was charged.');
-  await limit(env, `billing-${action}:${user.id}`, action === 'sync' ? 60 : 20);
+  await limit(env, `billing-${action}:${user.id}`, action === 'receipt' || action === 'portal' ? 20 : 60);
 
   try {
     if (action === 'receipt') {
@@ -451,11 +458,11 @@ export async function handleBilling(req: Request, env: BillingEnv): Promise<Resp
       if (has?.plan === 'lifetime') throw new AuthAccessError(409, 'ALREADY_OWNED', 'You already have Lifetime. Nothing was charged.');
       const customer = await ensureCustomer(env, user);
       try {
-        return json({ url: await startCheckout(env, origin, user, plan, seats, customer) });
+        return json(await startCheckout(env, origin, user, plan, seats, customer));
       } catch (e) {
         // The stored customer is gone from this Stripe account: make a new one, once.
         if (!(e instanceof StripeError) || e.code !== 'resource_missing' || !/customer/i.test(e.message)) throw e;
-        return json({ url: await startCheckout(env, origin, user, plan, seats, await ensureCustomer(env, user, customer)) });
+        return json(await startCheckout(env, origin, user, plan, seats, await ensureCustomer(env, user, customer)));
       }
     }
     const row = await readRow(env, user.id);
