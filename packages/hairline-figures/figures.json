@@ -26026,5 +26026,65 @@
     "c": "florist",
     "t": "Plant shop",
     "g": "plant shop houseplants shelves hanging"
+  },
+  {
+    "file": "chocolatefactory.js",
+    "c": "chocolatier",
+    "t": "Chocolate factory",
+    "g": "chocolate factory conveyor moulds melting"
+  },
+  {
+    "file": "textilemill.js",
+    "c": "textile",
+    "t": "Textile mill",
+    "g": "textile mill looms weaving factory"
+  },
+  {
+    "file": "papermill.js",
+    "c": "factory",
+    "t": "Paper mill",
+    "g": "paper mill machine rolls pulp"
+  },
+  {
+    "file": "cementplant.js",
+    "c": "industry",
+    "t": "Cement plant",
+    "g": "cement plant kiln silos conveyor"
+  },
+  {
+    "file": "shipyardslip.js",
+    "c": "marine",
+    "t": "Shipyard",
+    "g": "shipyard hull cranes slipway building"
+  },
+  {
+    "file": "aircraftassembly.js",
+    "c": "aviation",
+    "t": "Aircraft assembly",
+    "g": "aircraft assembly hall fuselage wings"
+  },
+  {
+    "file": "batteryfactory.js",
+    "c": "energy",
+    "t": "Battery factory",
+    "g": "battery factory gigafactory cells packs"
+  },
+  {
+    "file": "chipfab.js",
+    "c": "technology",
+    "t": "Chip fab cleanroom",
+    "g": "chip fab cleanroom wafer semiconductor"
+  },
+  {
+    "file": "printfarm.js",
+    "c": "technology",
+    "t": "3D print farm",
+    "g": "3d print farm printers rack production"
+  },
+  {
+    "file": "robotlab.js",
+    "c": "robotics",
+    "t": "Robotics lab",
+    "g": "robotics lab humanoid arm testing"
   }
 ]
