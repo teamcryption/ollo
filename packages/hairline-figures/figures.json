@@ -25498,5 +25498,395 @@
     "c": "office",
     "t": "Project timeline",
     "g": "project timeline gantt chart planning schedule"
+  },
+  {
+    "file": "supermarketplan.js",
+    "c": "realestate",
+    "t": "Supermarket plan",
+    "g": "supermarket floor plan aisles checkout layout"
+  },
+  {
+    "file": "museumplan.js",
+    "c": "realestate",
+    "t": "Museum floor plan",
+    "g": "museum floor plan galleries layout"
+  },
+  {
+    "file": "airportplan.js",
+    "c": "realestate",
+    "t": "Airport terminal plan",
+    "g": "airport terminal plan gates layout"
+  },
+  {
+    "file": "theatreseating.js",
+    "c": "realestate",
+    "t": "Theatre seating plan",
+    "g": "theatre seating plan stalls balcony stage"
+  },
+  {
+    "file": "restaurantkitchenplan.js",
+    "c": "realestate",
+    "t": "Commercial kitchen plan",
+    "g": "commercial kitchen floor plan restaurant layout"
+  },
+  {
+    "file": "datacentreplan.js",
+    "c": "realestate",
+    "t": "Data centre plan",
+    "g": "data centre floor plan racks cooling layout"
+  },
+  {
+    "file": "grannyflat.js",
+    "c": "realestate",
+    "t": "Garden annexe",
+    "g": "garden annexe granny flat backyard house"
+  },
+  {
+    "file": "victorianhouse.js",
+    "c": "realestate",
+    "t": "Victorian house",
+    "g": "victorian house turret bay window painted lady"
+  },
+  {
+    "file": "colonialhouse.js",
+    "c": "realestate",
+    "t": "Colonial house",
+    "g": "colonial house symmetrical shutters portico"
+  },
+  {
+    "file": "mediterraneanvilla.js",
+    "c": "realestate",
+    "t": "Mediterranean villa",
+    "g": "mediterranean villa tiled roof arches terrace"
+  },
+  {
+    "file": "cavehouse.js",
+    "c": "realestate",
+    "t": "Cave house",
+    "g": "cave house cliff dwelling whitewashed terrace"
+  },
+  {
+    "file": "mirrorcabin.js",
+    "c": "realestate",
+    "t": "Mirror cabin",
+    "g": "mirror cabin forest glass retreat"
+  },
+  {
+    "file": "manorhouse.js",
+    "c": "realestate",
+    "t": "Manor house",
+    "g": "manor house country estate driveway"
+  },
+  {
+    "file": "mewshouse.js",
+    "c": "realestate",
+    "t": "Mews houses",
+    "g": "mews houses cobbled lane garage doors"
+  },
+  {
+    "file": "shopwithflat.js",
+    "c": "realestate",
+    "t": "Shop with flat above",
+    "g": "corner shop flat above mixed use building"
+  },
+  {
+    "file": "culdesac.js",
+    "c": "realestate",
+    "t": "Cul-de-sac",
+    "g": "cul de sac suburb street houses"
+  },
+  {
+    "file": "demolitionsite.js",
+    "c": "construction",
+    "t": "Demolition site",
+    "g": "demolition site building wrecking ball rubble"
+  },
+  {
+    "file": "roadworkssite.js",
+    "c": "road",
+    "t": "Roadworks",
+    "g": "roadworks street repair cones roller paving"
+  },
+  {
+    "file": "smartlockapp.js",
+    "c": "realestate",
+    "t": "Smart lock app",
+    "g": "smart lock app phone door access"
+  },
+  {
+    "file": "mortgagesteps.js",
+    "c": "finance",
+    "t": "Mortgage",
+    "g": "mortgage home loan steps house coins"
+  },
+  {
+    "file": "roofinspection.js",
+    "c": "realestate",
+    "t": "Roof inspection",
+    "g": "roof inspection drone survey house"
+  },
+  {
+    "file": "homestaging.js",
+    "c": "realestate",
+    "t": "Home staging",
+    "g": "home staging furniture empty room"
+  },
+  {
+    "file": "rentcalendar.js",
+    "c": "realestate",
+    "t": "Holiday rental",
+    "g": "holiday rental booking calendar house key"
+  },
+  {
+    "file": "insulationhouse.js",
+    "c": "realestate",
+    "t": "House insulation",
+    "g": "house insulation energy saving jacket"
+  },
+  {
+    "file": "heatpumphouse.js",
+    "c": "energy",
+    "t": "Heat pump home",
+    "g": "heat pump home heating pipes ground loop"
+  },
+  {
+    "file": "nightclub.js",
+    "c": "hospitality",
+    "t": "Nightclub",
+    "g": "nightclub dance floor dj booth lights"
+  },
+  {
+    "file": "casinofloor.js",
+    "c": "gaming",
+    "t": "Casino floor",
+    "g": "casino floor roulette slot machines tables"
+  },
+  {
+    "file": "karaokeroom.js",
+    "c": "music",
+    "t": "Karaoke room",
+    "g": "karaoke room microphone screen sofa party"
+  },
+  {
+    "file": "escaperoom.js",
+    "c": "gaming",
+    "t": "Escape room",
+    "g": "escape room puzzle locks secret door"
+  },
+  {
+    "file": "arcaderoom.js",
+    "c": "gaming",
+    "t": "Arcade",
+    "g": "arcade machines game hall claw dance"
+  },
+  {
+    "file": "trampolinepark.js",
+    "c": "play",
+    "t": "Trampoline park",
+    "g": "trampoline park jump foam pit"
+  },
+  {
+    "file": "gokarttrack.js",
+    "c": "sports",
+    "t": "Go-kart track",
+    "g": "go kart track racing tyres indoor"
+  },
+  {
+    "file": "skislope.js",
+    "c": "ski",
+    "t": "Ski slope",
+    "g": "ski slope mountain gates lodge snow"
+  },
+  {
+    "file": "drivingrange.js",
+    "c": "sports",
+    "t": "Driving range",
+    "g": "golf driving range bays nets targets"
+  },
+  {
+    "file": "martialartsdojo.js",
+    "c": "sports",
+    "t": "Martial arts dojo",
+    "g": "martial arts dojo judo karate mats"
+  },
+  {
+    "file": "squashcourt.js",
+    "c": "sports",
+    "t": "Squash court",
+    "g": "squash court glass wall racket"
+  },
+  {
+    "file": "beachvolleyball.js",
+    "c": "sports",
+    "t": "Beach volleyball court",
+    "g": "beach volleyball court net sand"
+  },
+  {
+    "file": "padelcourt.js",
+    "c": "sports",
+    "t": "Padel court",
+    "g": "padel court glass cage racket tennis"
+  },
+  {
+    "file": "cricketground.js",
+    "c": "sports",
+    "t": "Cricket ground",
+    "g": "cricket ground pitch wicket pavilion"
+  },
+  {
+    "file": "esportsarena.js",
+    "c": "gaming",
+    "t": "Esports arena",
+    "g": "esports arena stage gaming screens teams"
+  },
+  {
+    "file": "spinstudio.js",
+    "c": "fitness",
+    "t": "Spin studio",
+    "g": "spin studio indoor cycling class bikes"
+  },
+  {
+    "file": "rowingclub.js",
+    "c": "sports",
+    "t": "Rowing club",
+    "g": "rowing club boathouse shells slipway"
+  },
+  {
+    "file": "surfschool.js",
+    "c": "beach",
+    "t": "Surf school",
+    "g": "surf school hut boards beach"
+  },
+  {
+    "file": "newspaperoffice.js",
+    "c": "media",
+    "t": "Newspaper office",
+    "g": "newspaper office editorial desks presses"
+  },
+  {
+    "file": "radiostudio.js",
+    "c": "broadcast",
+    "t": "Radio studio",
+    "g": "radio studio on air microphone mixing desk"
+  },
+  {
+    "file": "filmset.js",
+    "c": "cinema",
+    "t": "Film set",
+    "g": "film set camera dolly clapper scene"
+  },
+  {
+    "file": "greenscreenstudio.js",
+    "c": "cinema",
+    "t": "Green screen studio",
+    "g": "green screen studio chroma backdrop camera"
+  },
+  {
+    "file": "dressingroomstar.js",
+    "c": "theatre",
+    "t": "Backstage dressing room",
+    "g": "backstage dressing room mirror bulbs costumes"
+  },
+  {
+    "file": "animationstudio.js",
+    "c": "design",
+    "t": "Animation studio",
+    "g": "animation studio drawing tablet storyboard"
+  },
+  {
+    "file": "architectstudio.js",
+    "c": "design",
+    "t": "Architect's studio",
+    "g": "architects studio drawing table models"
+  },
+  {
+    "file": "pressconference.js",
+    "c": "media",
+    "t": "Press conference",
+    "g": "press conference podium microphones journalists"
+  },
+  {
+    "file": "auctionhouse.js",
+    "c": "commerce",
+    "t": "Auction house",
+    "g": "auction house gavel bidders lots"
+  },
+  {
+    "file": "breakroom.js",
+    "c": "office",
+    "t": "Office break room",
+    "g": "office break room kitchenette coffee table"
+  },
+  {
+    "file": "mailroom.js",
+    "c": "office",
+    "t": "Mail room",
+    "g": "mail room post sorting office pigeonholes"
+  },
+  {
+    "file": "trainingroom.js",
+    "c": "work",
+    "t": "Training workshop",
+    "g": "training workshop flipchart team learning"
+  },
+  {
+    "file": "notaryoffice.js",
+    "c": "government",
+    "t": "Law office",
+    "g": "law office lawyer desk books scales"
+  },
+  {
+    "file": "grocerystore.js",
+    "c": "retail",
+    "t": "Greengrocer",
+    "g": "greengrocer fruit vegetables shop crates"
+  },
+  {
+    "file": "cheeseshop.js",
+    "c": "deli",
+    "t": "Cheese shop",
+    "g": "cheese shop wheels counter dairy"
+  },
+  {
+    "file": "sweetshop.js",
+    "c": "dessert",
+    "t": "Sweet shop",
+    "g": "sweet shop candy jars lollipops"
+  },
+  {
+    "file": "perfumeshop.js",
+    "c": "commerce",
+    "t": "Perfume shop",
+    "g": "perfume shop fragrance bottles counter"
+  },
+  {
+    "file": "bridalshop.js",
+    "c": "fashion",
+    "t": "Bridal shop",
+    "g": "bridal shop wedding dress mirrors podium"
+  },
+  {
+    "file": "luggageshop.js",
+    "c": "travel",
+    "t": "Luggage shop",
+    "g": "luggage shop suitcases bags store"
+  },
+  {
+    "file": "lightingshop.js",
+    "c": "home",
+    "t": "Lighting shop",
+    "g": "lighting shop lamps pendants store"
+  },
+  {
+    "file": "carpetshop.js",
+    "c": "textile",
+    "t": "Carpet shop",
+    "g": "carpet shop rugs rolls store"
+  },
+  {
+    "file": "bathroomshowroom.js",
+    "c": "bathroom",
+    "t": "Bathroom showroom",
+    "g": "bathroom showroom tubs taps tiles display"
   }
 ]
