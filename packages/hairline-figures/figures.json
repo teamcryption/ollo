@@ -26116,5 +26116,35 @@
     "c": "street",
     "t": "Flea market",
     "g": "flea market stalls second hand blankets"
+  },
+  {
+    "file": "bubbleteashop.js",
+    "c": "cafe",
+    "t": "Bubble tea shop",
+    "g": "bubble tea shop counter cups straws"
+  },
+  {
+    "file": "doughnutshop.js",
+    "c": "bakery",
+    "t": "Doughnut shop",
+    "g": "doughnut shop fryer glaze display"
+  },
+  {
+    "file": "burgerrestaurant.js",
+    "c": "food",
+    "t": "Burger restaurant",
+    "g": "burger restaurant fast food counter booths"
+  },
+  {
+    "file": "ramenshop.js",
+    "c": "food",
+    "t": "Ramen shop",
+    "g": "ramen shop noodle bar counter japan"
+  },
+  {
+    "file": "foodcourt.js",
+    "c": "food",
+    "t": "Food court",
+    "g": "food court mall kiosks tables"
   }
 ]
