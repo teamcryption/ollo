@@ -26764,5 +26764,533 @@
     "c": "education",
     "t": "Art classroom",
     "g": "art classroom easels still life paint"
+  },
+  {
+    "file": "emptyinbox.js",
+    "c": "technology",
+    "t": "Inbox zero",
+    "g": "inbox zero empty email tray calm"
+  },
+  {
+    "file": "pagenotfound.js",
+    "c": "technology",
+    "t": "Page not found",
+    "g": "page not found 404 error lost signpost"
+  },
+  {
+    "file": "serverdown.js",
+    "c": "technology",
+    "t": "Server down",
+    "g": "server down outage unplugged error"
+  },
+  {
+    "file": "paymentsuccess.js",
+    "c": "finance",
+    "t": "Payment success",
+    "g": "payment success receipt check card"
+  },
+  {
+    "file": "paymentdeclined.js",
+    "c": "finance",
+    "t": "Payment declined",
+    "g": "payment declined card error retry"
+  },
+  {
+    "file": "fileupload.js",
+    "c": "technology",
+    "t": "File upload",
+    "g": "file upload drag drop cloud tray"
+  },
+  {
+    "file": "maintenancemode.js",
+    "c": "technology",
+    "t": "Maintenance mode",
+    "g": "maintenance mode under construction website"
+  },
+  {
+    "file": "passwordreset.js",
+    "c": "security",
+    "t": "Password reset",
+    "g": "password reset key lock account"
+  },
+  {
+    "file": "twofactor.js",
+    "c": "security",
+    "t": "Two-factor login",
+    "g": "two factor login phone code security"
+  },
+  {
+    "file": "softwareupdate.js",
+    "c": "technology",
+    "t": "Software update",
+    "g": "software update download progress laptop"
+  },
+  {
+    "file": "referfriend.js",
+    "c": "marketing",
+    "t": "Refer a friend",
+    "g": "refer a friend invite gift referral"
+  },
+  {
+    "file": "customersurvey.js",
+    "c": "marketing",
+    "t": "Customer survey",
+    "g": "customer survey feedback rating faces"
+  },
+  {
+    "file": "calendarmeeting.js",
+    "c": "work",
+    "t": "Meeting scheduler",
+    "g": "meeting scheduler calendar time slots"
+  },
+  {
+    "file": "timetracking.js",
+    "c": "work",
+    "t": "Time tracking",
+    "g": "time tracking timesheet clock hours"
+  },
+  {
+    "file": "expenseclaim.js",
+    "c": "finance",
+    "t": "Expenses",
+    "g": "expenses claim receipts scan"
+  },
+  {
+    "file": "invoicepaid.js",
+    "c": "finance",
+    "t": "Invoice",
+    "g": "invoice billing paid stamp"
+  },
+  {
+    "file": "budgetplanner.js",
+    "c": "finance",
+    "t": "Budget planner",
+    "g": "budget planner envelopes savings jars"
+  },
+  {
+    "file": "stocksrise.js",
+    "c": "finance",
+    "t": "Stock chart",
+    "g": "stock chart candlestick trading market"
+  },
+  {
+    "file": "cryptowallet.js",
+    "c": "finance",
+    "t": "Crypto wallet",
+    "g": "crypto wallet coins cold storage"
+  },
+  {
+    "file": "retirementplan.js",
+    "c": "finance",
+    "t": "Retirement savings",
+    "g": "retirement savings pension plan nest"
+  },
+  {
+    "file": "crowdfunding.js",
+    "c": "finance",
+    "t": "Crowdfunding",
+    "g": "crowdfunding campaign backers launch goal"
+  },
+  {
+    "file": "ticketbooking.js",
+    "c": "travel",
+    "t": "Ticket booking",
+    "g": "ticket booking seats online app"
+  },
+  {
+    "file": "flightsearch.js",
+    "c": "travel",
+    "t": "Flight search",
+    "g": "flight search globe plane routes"
+  },
+  {
+    "file": "hotelbooking.js",
+    "c": "travel",
+    "t": "Hotel booking",
+    "g": "hotel booking bed bell app"
+  },
+  {
+    "file": "packinglist.js",
+    "c": "travel",
+    "t": "Packing a suitcase",
+    "g": "packing suitcase clothes travel checklist"
+  },
+  {
+    "file": "roadtripmap.js",
+    "c": "travel",
+    "t": "Road trip",
+    "g": "road trip map car route stops"
+  },
+  {
+    "file": "treehousecamp.js",
+    "c": "outdoors",
+    "t": "Rope course",
+    "g": "rope course adventure park treetop bridges"
+  },
+  {
+    "file": "picnicpark.js",
+    "c": "outdoors",
+    "t": "Park picnic",
+    "g": "park picnic blanket basket tree"
+  },
+  {
+    "file": "snowmanyard.js",
+    "c": "winter",
+    "t": "Snowman",
+    "g": "snowman winter yard sled"
+  },
+  {
+    "file": "halloweenporch.js",
+    "c": "retro",
+    "t": "Halloween porch",
+    "g": "halloween porch pumpkins bats house"
+  },
+  {
+    "file": "birthdayparty.js",
+    "c": "hospitality",
+    "t": "Birthday party",
+    "g": "birthday party cake balloons presents"
+  },
+  {
+    "file": "newyearcountdown.js",
+    "c": "hospitality",
+    "t": "New Year countdown",
+    "g": "new year countdown clock fireworks"
+  },
+  {
+    "file": "weddingtable.js",
+    "c": "hospitality",
+    "t": "Wedding table",
+    "g": "wedding table setting flowers candles"
+  },
+  {
+    "file": "thanksdinner.js",
+    "c": "food",
+    "t": "Family dinner",
+    "g": "family dinner table roast dishes"
+  },
+  {
+    "file": "gardenparty.js",
+    "c": "hospitality",
+    "t": "Garden party",
+    "g": "garden party marquee bunting tables"
+  },
+  {
+    "file": "foodtruckpark.js",
+    "c": "food",
+    "t": "Food truck park",
+    "g": "food truck park street food picnic"
+  },
+  {
+    "file": "juicebar.js",
+    "c": "food",
+    "t": "Juice bar",
+    "g": "juice bar smoothies fruit counter"
+  },
+  {
+    "file": "bakerykitchen.js",
+    "c": "bakery",
+    "t": "Bakery kitchen",
+    "g": "bakery kitchen oven dough racks"
+  },
+  {
+    "file": "butterflyhouse.js",
+    "c": "outdoors",
+    "t": "Butterfly house",
+    "g": "butterfly house glass dome insects plants"
+  },
+  {
+    "file": "catcafe.js",
+    "c": "pets",
+    "t": "Cat cafe",
+    "g": "cat cafe shelves cushions coffee"
+  },
+  {
+    "file": "doggrooming.js",
+    "c": "pets",
+    "t": "Dog grooming salon",
+    "g": "dog grooming salon bath dryer"
+  },
+  {
+    "file": "penguincolony.js",
+    "c": "outdoors",
+    "t": "Penguin colony",
+    "g": "penguin colony ice floe sea"
+  },
+  {
+    "file": "elephantwaterhole.js",
+    "c": "outdoors",
+    "t": "Savanna waterhole",
+    "g": "savanna waterhole elephant acacia"
+  },
+  {
+    "file": "dinosaurpark.js",
+    "c": "science",
+    "t": "Dinosaur park",
+    "g": "dinosaur park prehistoric ferns fence"
+  },
+  {
+    "file": "solarsystemroom.js",
+    "c": "space",
+    "t": "Solar system model",
+    "g": "solar system model planets orbit orrery floor"
+  },
+  {
+    "file": "rocketlaunchpad.js",
+    "c": "space",
+    "t": "Launch pad",
+    "g": "rocket launch pad tower gantry"
+  },
+  {
+    "file": "satellitecontrol.js",
+    "c": "space",
+    "t": "Ground station",
+    "g": "ground station dish satellite tracking"
+  },
+  {
+    "file": "microbiologylab.js",
+    "c": "lab",
+    "t": "Microbiology lab",
+    "g": "microbiology lab petri microscope incubator"
+  },
+  {
+    "file": "particlelab.js",
+    "c": "science",
+    "t": "Particle accelerator",
+    "g": "particle accelerator ring detector physics"
+  },
+  {
+    "file": "windfarmsea.js",
+    "c": "energy",
+    "t": "Offshore wind farm",
+    "g": "offshore wind farm turbines sea vessel"
+  },
+  {
+    "file": "tidalbarrage.js",
+    "c": "energy",
+    "t": "Wave power",
+    "g": "wave power buoys generator sea"
+  },
+  {
+    "file": "evchargingpark.js",
+    "c": "energy",
+    "t": "EV charging park",
+    "g": "ev charging park cars canopy"
+  },
+  {
+    "file": "recyclingsorting.js",
+    "c": "home",
+    "t": "Recycling bins",
+    "g": "recycling bins sorting waste glass paper"
+  },
+  {
+    "file": "cleanriver.js",
+    "c": "outdoors",
+    "t": "River clean-up",
+    "g": "river clean up litter boom boat"
+  },
+  {
+    "file": "treeplanting.js",
+    "c": "outdoors",
+    "t": "Tree planting",
+    "g": "tree planting saplings reforestation spade"
+  },
+  {
+    "file": "wildfirewatch.js",
+    "c": "outdoors",
+    "t": "Fire lookout",
+    "g": "fire lookout tower forest watch"
+  },
+  {
+    "file": "icebergsection.js",
+    "c": "outdoors",
+    "t": "Iceberg",
+    "g": "iceberg underwater tip sea ice"
+  },
+  {
+    "file": "riverdelta.js",
+    "c": "outdoors",
+    "t": "River valley",
+    "g": "river valley meander hills bridge"
+  },
+  {
+    "file": "canyonbridge.js",
+    "c": "travel",
+    "t": "Canyon bridge",
+    "g": "canyon bridge rope cliffs river"
+  },
+  {
+    "file": "islandferry.js",
+    "c": "marine",
+    "t": "Island ferry",
+    "g": "island ferry cars harbour ramp"
+  },
+  {
+    "file": "movinghouse.js",
+    "c": "logistics",
+    "t": "Moving day",
+    "g": "moving day van boxes house"
+  },
+  {
+    "file": "carfactorypaint.js",
+    "c": "automotive",
+    "t": "Car paint shop",
+    "g": "car paint shop booth spray robots"
+  },
+  {
+    "file": "garagelift.js",
+    "c": "automotive",
+    "t": "Car repair garage",
+    "g": "car repair garage lift tools mechanic"
+  },
+  {
+    "file": "robotparking.js",
+    "c": "automotive",
+    "t": "Automated parking",
+    "g": "automated parking tower lift cars"
+  },
+  {
+    "file": "drivingschool.js",
+    "c": "automotive",
+    "t": "Driving lesson",
+    "g": "driving lesson cones course car"
+  },
+  {
+    "file": "heliport.js",
+    "c": "air",
+    "t": "Heliport",
+    "g": "heliport helicopter pad hospital"
+  },
+  {
+    "file": "courthouse.js",
+    "c": "government",
+    "t": "Courthouse",
+    "g": "courthouse columns steps justice"
+  },
+  {
+    "file": "townhall.js",
+    "c": "government",
+    "t": "Town hall",
+    "g": "town hall clock tower square"
+  },
+  {
+    "file": "sciencecentre.js",
+    "c": "education",
+    "t": "Science museum",
+    "g": "science museum exhibits hands-on pendulum"
+  },
+  {
+    "file": "examhall.js",
+    "c": "education",
+    "t": "Exam hall",
+    "g": "exam hall desks rows clock"
+  },
+  {
+    "file": "musicfestival.js",
+    "c": "music",
+    "t": "Music festival",
+    "g": "music festival stage tents crowd"
+  },
+  {
+    "file": "onboardingsteps.js",
+    "c": "technology",
+    "t": "App onboarding",
+    "g": "app onboarding welcome steps phone"
+  },
+  {
+    "file": "emptycart.js",
+    "c": "commerce",
+    "t": "Empty cart",
+    "g": "empty cart shopping online store"
+  },
+  {
+    "file": "orderconfirmed.js",
+    "c": "commerce",
+    "t": "Order confirmed",
+    "g": "order confirmed parcel tick delivery"
+  },
+  {
+    "file": "returnparcel.js",
+    "c": "commerce",
+    "t": "Product return",
+    "g": "product return parcel refund loop"
+  },
+  {
+    "file": "flashsale.js",
+    "c": "commerce",
+    "t": "Flash sale",
+    "g": "flash sale discount timer tags"
+  },
+  {
+    "file": "productphotoshoot.js",
+    "c": "photo",
+    "t": "Product photo shoot",
+    "g": "product photo shoot light tent camera"
+  },
+  {
+    "file": "teamchat.js",
+    "c": "comms",
+    "t": "Team chat",
+    "g": "team chat channels messages bubbles"
+  },
+  {
+    "file": "brandidentity.js",
+    "c": "design",
+    "t": "Brand identity",
+    "g": "brand identity cards swatches stationery"
+  },
+  {
+    "file": "moodboard.js",
+    "c": "design",
+    "t": "Mood board",
+    "g": "mood board samples swatches pins"
+  },
+  {
+    "file": "userresearch.js",
+    "c": "design",
+    "t": "User research",
+    "g": "user research interview notes observation"
+  },
+  {
+    "file": "hackathon.js",
+    "c": "technology",
+    "t": "Hackathon",
+    "g": "hackathon team laptops night coding"
+  },
+  {
+    "file": "smartgrid.js",
+    "c": "energy",
+    "t": "Smart meter home",
+    "g": "smart meter home energy usage"
+  },
+  {
+    "file": "iotfactory.js",
+    "c": "industry",
+    "t": "Smart factory",
+    "g": "smart factory sensors robots dashboard"
+  },
+  {
+    "file": "qualitylab.js",
+    "c": "manufacturing",
+    "t": "Quality control",
+    "g": "quality control inspection gauge parts"
+  },
+  {
+    "file": "blacksmithshop.js",
+    "c": "smithing",
+    "t": "Blacksmith's shop",
+    "g": "blacksmiths shop forge anvil hammer bellows"
+  },
+  {
+    "file": "glassblowing.js",
+    "c": "glazier",
+    "t": "Glassblowing studio",
+    "g": "glassblowing studio furnace pipe bench"
+  },
+  {
+    "file": "leatherworkshop.js",
+    "c": "craft",
+    "t": "Leather workshop",
+    "g": "leather workshop hides stitching saddle"
   }
 ]
