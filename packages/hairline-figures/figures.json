@@ -25888,5 +25888,143 @@
     "c": "bathroom",
     "t": "Bathroom showroom",
     "g": "bathroom showroom tubs taps tiles display"
+  },
+  {
+    "file": "lshapedplan.js",
+    "c": "realestate",
+    "t": "L-shaped house plan",
+    "g": "l shaped house floor plan garden patio layout"
+  },
+  {
+    "file": "hotelroomplan.js",
+    "c": "hotel",
+    "t": "Hotel room plan",
+    "g": "hotel room floor plan suite layout"
+  },
+  {
+    "file": "salonplan.js",
+    "c": "realestate",
+    "t": "Salon floor plan",
+    "g": "salon floor plan hairdresser layout chairs"
+  },
+  {
+    "file": "prairiehouse.js",
+    "c": "realestate",
+    "t": "Prairie house",
+    "g": "prairie house horizontal roofs overhang architecture"
+  },
+  {
+    "file": "barnconversion.js",
+    "c": "realestate",
+    "t": "Barn conversion",
+    "g": "barn conversion home glass gable"
+  },
+  {
+    "file": "beachhouse.js",
+    "c": "realestate",
+    "t": "Beach house",
+    "g": "beach house deck dunes coastal home"
+  },
+  {
+    "file": "hanokhouse.js",
+    "c": "realestate",
+    "t": "Hanok",
+    "g": "hanok korean traditional house courtyard"
+  },
+  {
+    "file": "izbahouse.js",
+    "c": "realestate",
+    "t": "Timber izba",
+    "g": "izba russian log house carved windows"
+  },
+  {
+    "file": "floodhouse.js",
+    "c": "realestate",
+    "t": "Flood defence",
+    "g": "flood defence house water barrier"
+  },
+  {
+    "file": "icuroom.js",
+    "c": "medical",
+    "t": "Intensive care room",
+    "g": "intensive care room icu ventilator monitors"
+  },
+  {
+    "file": "ultrasoundroom.js",
+    "c": "medical",
+    "t": "Ultrasound room",
+    "g": "ultrasound room scan pregnancy clinic"
+  },
+  {
+    "file": "vaccinationcentre.js",
+    "c": "health",
+    "t": "Vaccination centre",
+    "g": "vaccination centre booths queue clinic"
+  },
+  {
+    "file": "counsellingroom.js",
+    "c": "health",
+    "t": "Therapy room",
+    "g": "therapy room counselling psychologist sofa"
+  },
+  {
+    "file": "hydrotherapypool.js",
+    "c": "health",
+    "t": "Hydrotherapy pool",
+    "g": "hydrotherapy pool rehab hoist water"
+  },
+  {
+    "file": "fieldhospital.js",
+    "c": "medical",
+    "t": "Field hospital",
+    "g": "field hospital tent beds emergency aid"
+  },
+  {
+    "file": "hearingbooth.js",
+    "c": "health",
+    "t": "Hearing test booth",
+    "g": "hearing test booth audiology headphones"
+  },
+  {
+    "file": "neonatalroom.js",
+    "c": "baby",
+    "t": "Neonatal unit",
+    "g": "neonatal unit incubator hospital newborn"
+  },
+  {
+    "file": "ambulanceinterior.js",
+    "c": "medical",
+    "t": "Ambulance interior",
+    "g": "ambulance interior cutaway stretcher equipment"
+  },
+  {
+    "file": "recordshop.js",
+    "c": "retro",
+    "t": "Record shop",
+    "g": "record shop vinyl crates turntable"
+  },
+  {
+    "file": "musicstore.js",
+    "c": "music",
+    "t": "Instrument shop",
+    "g": "instrument shop guitars drums store"
+  },
+  {
+    "file": "antiqueshop.js",
+    "c": "retro",
+    "t": "Antique shop",
+    "g": "antique shop furniture clocks gramophone"
+  },
+  {
+    "file": "gardencentre.js",
+    "c": "garden",
+    "t": "Garden centre",
+    "g": "garden centre plants pots glasshouse"
+  },
+  {
+    "file": "plantshop.js",
+    "c": "florist",
+    "t": "Plant shop",
+    "g": "plant shop houseplants shelves hanging"
   }
 ]
