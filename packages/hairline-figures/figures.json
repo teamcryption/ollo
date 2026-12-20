@@ -26704,5 +26704,65 @@
     "c": "finance",
     "t": "Investor pitch",
     "g": "investor pitch startup presentation chart"
+  },
+  {
+    "file": "partnershipbridge.js",
+    "c": "work",
+    "t": "Partnership",
+    "g": "partnership bridge collaboration two sides"
+  },
+  {
+    "file": "summitgoal.js",
+    "c": "work",
+    "t": "Reaching the goal",
+    "g": "reaching the goal mountain flag success"
+  },
+  {
+    "file": "ideafactory.js",
+    "c": "design",
+    "t": "Idea factory",
+    "g": "idea factory light bulb creative machine"
+  },
+  {
+    "file": "worklifebalance.js",
+    "c": "work",
+    "t": "Work-life balance",
+    "g": "work life balance scale home office"
+  },
+  {
+    "file": "remoteworkbeach.js",
+    "c": "work",
+    "t": "Remote work",
+    "g": "remote work beach laptop nomad"
+  },
+  {
+    "file": "onlineexam.js",
+    "c": "education",
+    "t": "Online exam",
+    "g": "online exam test laptop timer"
+  },
+  {
+    "file": "sciencefair.js",
+    "c": "education",
+    "t": "Science classroom",
+    "g": "science classroom lab benches experiments school"
+  },
+  {
+    "file": "schoollibrary.js",
+    "c": "education",
+    "t": "School library",
+    "g": "school library shelves reading tables"
+  },
+  {
+    "file": "graduationhall.js",
+    "c": "education",
+    "t": "Graduation",
+    "g": "graduation ceremony stage caps diploma"
+  },
+  {
+    "file": "artclassroom.js",
+    "c": "education",
+    "t": "Art classroom",
+    "g": "art classroom easels still life paint"
   }
 ]
