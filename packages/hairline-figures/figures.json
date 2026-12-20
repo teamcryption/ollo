@@ -26086,5 +26086,35 @@
     "c": "robotics",
     "t": "Robotics lab",
     "g": "robotics lab humanoid arm testing"
+  },
+  {
+    "file": "drivethru.js",
+    "c": "food",
+    "t": "Drive-through",
+    "g": "drive through restaurant lane car window"
+  },
+  {
+    "file": "steakhousegrill.js",
+    "c": "food",
+    "t": "Grill restaurant",
+    "g": "grill restaurant open kitchen steak fire"
+  },
+  {
+    "file": "drycleaners.js",
+    "c": "laundry",
+    "t": "Dry cleaners",
+    "g": "dry cleaners conveyor garments counter"
+  },
+  {
+    "file": "repairshopphone.js",
+    "c": "technology",
+    "t": "Phone repair shop",
+    "g": "phone repair shop screens tools bench"
+  },
+  {
+    "file": "fleamarket.js",
+    "c": "street",
+    "t": "Flea market",
+    "g": "flea market stalls second hand blankets"
   }
 ]
