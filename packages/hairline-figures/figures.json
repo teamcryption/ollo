@@ -27958,5 +27958,527 @@
     "c": "realestate",
     "t": "Self-build stages",
     "g": "self build house stages plot frame finished"
+  },
+  {
+    "file": "aichatbot.js",
+    "c": "technology",
+    "t": "AI chatbot",
+    "g": "ai chatbot chat assistant bubbles robot"
+  },
+  {
+    "file": "aiimagegen.js",
+    "c": "technology",
+    "t": "AI image generator",
+    "g": "ai image generator prompt canvas picture"
+  },
+  {
+    "file": "aiwriting.js",
+    "c": "technology",
+    "t": "AI writing assistant",
+    "g": "ai writing assistant document lines pen"
+  },
+  {
+    "file": "aivoiceclone.js",
+    "c": "technology",
+    "t": "AI voice studio",
+    "g": "ai voice sound wave microphone studio"
+  },
+  {
+    "file": "aitraining.js",
+    "c": "technology",
+    "t": "Model training",
+    "g": "machine learning model training data epochs"
+  },
+  {
+    "file": "aidataset.js",
+    "c": "technology",
+    "t": "Data labelling",
+    "g": "data labelling dataset tagging images"
+  },
+  {
+    "file": "aivision.js",
+    "c": "technology",
+    "t": "Computer vision",
+    "g": "computer vision camera detection boxes objects"
+  },
+  {
+    "file": "aimedical.js",
+    "c": "technology",
+    "t": "AI scan analysis",
+    "g": "ai scan analysis x-ray highlight medical"
+  },
+  {
+    "file": "aisearch.js",
+    "c": "technology",
+    "t": "AI search",
+    "g": "ai search answer magnifier sparkle"
+  },
+  {
+    "file": "aiethics.js",
+    "c": "technology",
+    "t": "AI safety check",
+    "g": "ai safety balance robot shield"
+  },
+  {
+    "file": "aiserverfarm.js",
+    "c": "technology",
+    "t": "AI data centre",
+    "g": "ai data centre racks cooling towers"
+  },
+  {
+    "file": "smartglasses.js",
+    "c": "technology",
+    "t": "Smart glasses",
+    "g": "smart glasses ar lenses display"
+  },
+  {
+    "file": "wearablehealth.js",
+    "c": "technology",
+    "t": "Smart watch health",
+    "g": "smart watch health heart rate rings"
+  },
+  {
+    "file": "smartfridge.js",
+    "c": "home",
+    "t": "Smart fridge",
+    "g": "smart fridge screen food shelves"
+  },
+  {
+    "file": "smartthermostat.js",
+    "c": "home",
+    "t": "Smart thermostat",
+    "g": "smart thermostat dial heating home"
+  },
+  {
+    "file": "smartblinds.js",
+    "c": "home",
+    "t": "Smart blinds",
+    "g": "smart blinds window motor sun"
+  },
+  {
+    "file": "homesecuritycam.js",
+    "c": "home",
+    "t": "Home security system",
+    "g": "home security system cameras sensors house"
+  },
+  {
+    "file": "homeenergyapp.js",
+    "c": "home",
+    "t": "Home energy monitor",
+    "g": "home energy monitor house appliances usage"
+  },
+  {
+    "file": "kitchenrobot.js",
+    "c": "home",
+    "t": "Robot chef",
+    "g": "robot chef kitchen arms cooking"
+  },
+  {
+    "file": "rpabot.js",
+    "c": "technology",
+    "t": "Process automation",
+    "g": "robotic process automation bot forms"
+  },
+  {
+    "file": "chatops.js",
+    "c": "technology",
+    "t": "Smart assistant routines",
+    "g": "smart routine morning automation home"
+  },
+  {
+    "file": "assemblyrobots.js",
+    "c": "manufacturing",
+    "t": "Robot assembly line",
+    "g": "robot assembly line arms car body welding"
+  },
+  {
+    "file": "cobot.js",
+    "c": "robotics",
+    "t": "Collaborative robot",
+    "g": "collaborative robot cobot worker bench"
+  },
+  {
+    "file": "humanoid.js",
+    "c": "robotics",
+    "t": "Humanoid robot",
+    "g": "humanoid robot walking legs arms"
+  },
+  {
+    "file": "robotbarista.js",
+    "c": "robotics",
+    "t": "Robot barista",
+    "g": "robot barista coffee kiosk arm"
+  },
+  {
+    "file": "surgicalrobot.js",
+    "c": "robotics",
+    "t": "Surgical robot",
+    "g": "surgical robot arms console"
+  },
+  {
+    "file": "farmrobot.js",
+    "c": "robotics",
+    "t": "Farm robot",
+    "g": "farm robot weeding crops field"
+  },
+  {
+    "file": "sortingrobot.js",
+    "c": "robotics",
+    "t": "Robot sorting arm",
+    "g": "robot sorting arm parcels conveyor suction"
+  },
+  {
+    "file": "evbattery.js",
+    "c": "automotive",
+    "t": "EV battery pack",
+    "g": "ev battery pack cells skateboard chassis"
+  },
+  {
+    "file": "carsharing.js",
+    "c": "automotive",
+    "t": "Car sharing",
+    "g": "car sharing app parking bay unlock"
+  },
+  {
+    "file": "carrental.js",
+    "c": "automotive",
+    "t": "Car rental desk",
+    "g": "car rental desk keys cars lot"
+  },
+  {
+    "file": "cardesigner.js",
+    "c": "automotive",
+    "t": "Car design studio",
+    "g": "car design studio clay model sketch"
+  },
+  {
+    "file": "windtunnelcar.js",
+    "c": "automotive",
+    "t": "Car wind tunnel",
+    "g": "car wind tunnel airflow lines"
+  },
+  {
+    "file": "cardealership.js",
+    "c": "automotive",
+    "t": "Used car lot",
+    "g": "used car lot flags cars cabin"
+  },
+  {
+    "file": "carservice.js",
+    "c": "automotive",
+    "t": "Car service check",
+    "g": "car service bonnet open check engine"
+  },
+  {
+    "file": "carwashtunnel.js",
+    "c": "automotive",
+    "t": "Car wash tunnel",
+    "g": "car wash tunnel brushes rollers"
+  },
+  {
+    "file": "fuelvsev.js",
+    "c": "automotive",
+    "t": "Petrol vs electric",
+    "g": "petrol vs electric car fuel plug compare"
+  },
+  {
+    "file": "parkingsensor.js",
+    "c": "automotive",
+    "t": "Parking sensors",
+    "g": "parking sensors car reverse waves wall"
+  },
+  {
+    "file": "carkeyfob.js",
+    "c": "automotive",
+    "t": "Keyless entry",
+    "g": "keyless entry car key fob unlock"
+  },
+  {
+    "file": "cartyrechange.js",
+    "c": "automotive",
+    "t": "Tyre change",
+    "g": "tyre change wheel jack car roadside"
+  },
+  {
+    "file": "roadtrip.js",
+    "c": "automotive",
+    "t": "Road trip car",
+    "g": "road trip car roof bags luggage"
+  },
+  {
+    "file": "electrictruck.js",
+    "c": "automotive",
+    "t": "Electric truck",
+    "g": "electric truck lorry charging depot"
+  },
+  {
+    "file": "autonomoustruck.js",
+    "c": "automotive",
+    "t": "Self-driving truck",
+    "g": "self driving truck lidar highway"
+  },
+  {
+    "file": "cartransportship.js",
+    "c": "automotive",
+    "t": "Car carrier ship",
+    "g": "car carrier ship ramp decks cars"
+  },
+  {
+    "file": "carmuseum.js",
+    "c": "automotive",
+    "t": "Car museum",
+    "g": "car museum ramp classic cars"
+  },
+  {
+    "file": "racingpit.js",
+    "c": "automotive",
+    "t": "Racing pit stop",
+    "g": "racing pit stop crew car wheels"
+  },
+  {
+    "file": "cargaragehome.js",
+    "c": "realestate",
+    "t": "Garage with workshop",
+    "g": "home garage workshop car door"
+  },
+  {
+    "file": "smarthomeplan.js",
+    "c": "realestate",
+    "t": "Smart home floor plan",
+    "g": "smart home floor plan devices rooms"
+  },
+  {
+    "file": "propertyai.js",
+    "c": "realestate",
+    "t": "AI property valuation",
+    "g": "ai property valuation house chip chart"
+  },
+  {
+    "file": "offplanflats.js",
+    "c": "realestate",
+    "t": "Off-plan apartments",
+    "g": "off plan apartments model future building"
+  },
+  {
+    "file": "propertymgmt.js",
+    "c": "realestate",
+    "t": "Property management",
+    "g": "property management buildings tools tenants"
+  },
+  {
+    "file": "solarneighbourhood.js",
+    "c": "realestate",
+    "t": "Eco neighbourhood",
+    "g": "eco neighbourhood houses solar green roofs"
+  },
+  {
+    "file": "smallflat.js",
+    "c": "realestate",
+    "t": "Studio apartment",
+    "g": "studio apartment bed kitchen small"
+  },
+  {
+    "file": "officetower.js",
+    "c": "realestate",
+    "t": "Office tower",
+    "g": "office tower glass floors lobby"
+  },
+  {
+    "file": "retailpark.js",
+    "c": "realestate",
+    "t": "Retail park",
+    "g": "retail park big shops car park"
+  },
+  {
+    "file": "studentvillage.js",
+    "c": "realestate",
+    "t": "Student housing",
+    "g": "student housing blocks courtyard bikes"
+  },
+  {
+    "file": "seniorliving.js",
+    "c": "realestate",
+    "t": "Assisted living home",
+    "g": "assisted living home garden ramp"
+  },
+  {
+    "file": "coliving.js",
+    "c": "realestate",
+    "t": "Co-living building",
+    "g": "co living building shared kitchen pods"
+  },
+  {
+    "file": "warehouseconversion.js",
+    "c": "realestate",
+    "t": "Loft conversion warehouse",
+    "g": "warehouse loft conversion apartments brick"
+  },
+  {
+    "file": "heritagehouse.js",
+    "c": "realestate",
+    "t": "Listed building restoration",
+    "g": "listed building restoration scaffold facade"
+  },
+  {
+    "file": "passivehouse.js",
+    "c": "realestate",
+    "t": "Passive house",
+    "g": "passive house insulation airtight energy"
+  },
+  {
+    "file": "smartbuilding.js",
+    "c": "realestate",
+    "t": "Smart building",
+    "g": "smart building sensors floors control"
+  },
+  {
+    "file": "aiorchestra.js",
+    "c": "technology",
+    "t": "AI music generator",
+    "g": "ai music generator notes waveform"
+  },
+  {
+    "file": "aifraud.js",
+    "c": "technology",
+    "t": "AI fraud detection",
+    "g": "ai fraud detection cards scanner red flag"
+  },
+  {
+    "file": "aiagriculture.js",
+    "c": "technology",
+    "t": "AI crop monitoring",
+    "g": "ai crop monitoring drone field map"
+  },
+  {
+    "file": "aitraffic.js",
+    "c": "technology",
+    "t": "Smart traffic lights",
+    "g": "smart traffic lights junction sensors cars"
+  },
+  {
+    "file": "aisupportcenter.js",
+    "c": "technology",
+    "t": "AI help desk",
+    "g": "ai help desk tickets robot headset"
+  },
+  {
+    "file": "aitutor.js",
+    "c": "technology",
+    "t": "AI tutor",
+    "g": "ai tutor student laptop lesson"
+  },
+  {
+    "file": "aidrugdesign.js",
+    "c": "technology",
+    "t": "AI molecule design",
+    "g": "ai molecule design atoms model"
+  },
+  {
+    "file": "aiweather.js",
+    "c": "technology",
+    "t": "AI weather model",
+    "g": "ai weather model globe clouds"
+  },
+  {
+    "file": "aiface.js",
+    "c": "technology",
+    "t": "Emotion recognition",
+    "g": "emotion recognition face camera expression"
+  },
+  {
+    "file": "digitaltwincity.js",
+    "c": "technology",
+    "t": "City digital twin",
+    "g": "digital twin city model data"
+  },
+  {
+    "file": "quantumlab.js",
+    "c": "technology",
+    "t": "Quantum lab",
+    "g": "quantum lab cryostat chandelier"
+  },
+  {
+    "file": "exoskeleton.js",
+    "c": "robotics",
+    "t": "Exoskeleton",
+    "g": "exoskeleton worker lifting suit"
+  },
+  {
+    "file": "snakerobot.js",
+    "c": "robotics",
+    "t": "Pipe inspection robot",
+    "g": "pipe inspection robot crawler"
+  },
+  {
+    "file": "underwaterrobot.js",
+    "c": "robotics",
+    "t": "Underwater drone",
+    "g": "underwater drone rov seabed"
+  },
+  {
+    "file": "spacerobot.js",
+    "c": "robotics",
+    "t": "Space robot arm",
+    "g": "space robot arm satellite capture"
+  },
+  {
+    "file": "cleaningrobot.js",
+    "c": "robotics",
+    "t": "Floor cleaning robot",
+    "g": "floor cleaning robot mall scrubber"
+  },
+  {
+    "file": "hotelrobot.js",
+    "c": "robotics",
+    "t": "Hotel delivery robot",
+    "g": "hotel delivery robot corridor door"
+  },
+  {
+    "file": "cargocar.js",
+    "c": "automotive",
+    "t": "Electric delivery van",
+    "g": "electric delivery van parcels charging"
+  },
+  {
+    "file": "cartrafficjam.js",
+    "c": "automotive",
+    "t": "Traffic jam",
+    "g": "traffic jam cars lanes motorway"
+  },
+  {
+    "file": "carinsurance.js",
+    "c": "automotive",
+    "t": "Car insurance",
+    "g": "car insurance shield car umbrella"
+  },
+  {
+    "file": "cardiagnostics.js",
+    "c": "automotive",
+    "t": "Car diagnostics",
+    "g": "car diagnostics tablet obd engine"
+  },
+  {
+    "file": "camperconversion.js",
+    "c": "automotive",
+    "t": "Van conversion",
+    "g": "van conversion camper build interior"
+  },
+  {
+    "file": "hydrogencar.js",
+    "c": "automotive",
+    "t": "Hydrogen car",
+    "g": "hydrogen car fuel cell tank cutaway"
+  },
+  {
+    "file": "solarcar.js",
+    "c": "automotive",
+    "t": "Solar car",
+    "g": "solar car panels race"
+  },
+  {
+    "file": "flyingcar.js",
+    "c": "automotive",
+    "t": "Flying taxi",
+    "g": "flying taxi air taxi drone vertiport"
   }
 ]
