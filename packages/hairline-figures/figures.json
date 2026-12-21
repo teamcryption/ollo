@@ -28480,5 +28480,539 @@
     "c": "automotive",
     "t": "Flying taxi",
     "g": "flying taxi air taxi drone vertiport"
+  },
+  {
+    "file": "digitalbillboard.js",
+    "c": "marketing",
+    "t": "Digital billboard",
+    "g": "digital billboard led screen city"
+  },
+  {
+    "file": "marketingteam.js",
+    "c": "marketing",
+    "t": "Campaign planning",
+    "g": "campaign planning team table board"
+  },
+  {
+    "file": "contentcalendar.js",
+    "c": "marketing",
+    "t": "Content calendar",
+    "g": "content calendar planning posts schedule"
+  },
+  {
+    "file": "videoproduction.js",
+    "c": "marketing",
+    "t": "Video production set",
+    "g": "video production set camera lights backdrop"
+  },
+  {
+    "file": "brandstore.js",
+    "c": "marketing",
+    "t": "Pop-up store",
+    "g": "pop up store shipping container shop"
+  },
+  {
+    "file": "coupondeal.js",
+    "c": "marketing",
+    "t": "Discount coupon",
+    "g": "discount coupon scissors cut tag"
+  },
+  {
+    "file": "emailnewsletter.js",
+    "c": "marketing",
+    "t": "Newsletter printing",
+    "g": "newsletter mail envelopes sending machine"
+  },
+  {
+    "file": "targetaudience.js",
+    "c": "marketing",
+    "t": "Target audience",
+    "g": "target audience bullseye people arrow"
+  },
+  {
+    "file": "marketresearch.js",
+    "c": "marketing",
+    "t": "Focus group",
+    "g": "focus group room mirror table chairs"
+  },
+  {
+    "file": "productsampling.js",
+    "c": "marketing",
+    "t": "Sampling stand",
+    "g": "product sampling stand cups tray promoter"
+  },
+  {
+    "file": "tradeshowbooth.js",
+    "c": "marketing",
+    "t": "Trade show booth",
+    "g": "trade show booth stand counter screens"
+  },
+  {
+    "file": "mascotcostume.js",
+    "c": "marketing",
+    "t": "Brand mascot",
+    "g": "brand mascot costume figure waving"
+  },
+  {
+    "file": "bankvaultroom.js",
+    "c": "finance",
+    "t": "Bank vault room",
+    "g": "bank vault room round door deposit boxes"
+  },
+  {
+    "file": "atmlobby.js",
+    "c": "finance",
+    "t": "ATM lobby",
+    "g": "atm lobby cash machines glass"
+  },
+  {
+    "file": "moneytransfer.js",
+    "c": "finance",
+    "t": "Money transfer",
+    "g": "money transfer two banks coins bridge"
+  },
+  {
+    "file": "accountant.js",
+    "c": "finance",
+    "t": "Accountant desk",
+    "g": "accountant desk ledger calculator files"
+  },
+  {
+    "file": "financialadvisor.js",
+    "c": "finance",
+    "t": "Financial planning meeting",
+    "g": "financial planning meeting desk chart"
+  },
+  {
+    "file": "stockexchange.js",
+    "c": "finance",
+    "t": "Stock exchange building",
+    "g": "stock exchange building columns ticker"
+  },
+  {
+    "file": "tradingdesk.js",
+    "c": "finance",
+    "t": "Trader desk",
+    "g": "trader desk multiple monitors chart"
+  },
+  {
+    "file": "loanapproval.js",
+    "c": "finance",
+    "t": "Loan approval",
+    "g": "loan approval stamp document money"
+  },
+  {
+    "file": "creditscore.js",
+    "c": "finance",
+    "t": "Credit score",
+    "g": "credit score gauge meter dial"
+  },
+  {
+    "file": "paydaypayroll.js",
+    "c": "finance",
+    "t": "Payroll",
+    "g": "payroll envelopes salary staff"
+  },
+  {
+    "file": "taxoffice.js",
+    "c": "finance",
+    "t": "Tax filing",
+    "g": "tax filing folders forms stamp"
+  },
+  {
+    "file": "budgetfamily.js",
+    "c": "finance",
+    "t": "Household budget",
+    "g": "household budget jars house bills"
+  },
+  {
+    "file": "emergencyfund.js",
+    "c": "finance",
+    "t": "Emergency fund",
+    "g": "emergency fund glass box coins"
+  },
+  {
+    "file": "compoundinterest.js",
+    "c": "finance",
+    "t": "Interest growth",
+    "g": "interest growth coins stacks stairs"
+  },
+  {
+    "file": "dividendtree.js",
+    "c": "finance",
+    "t": "Money tree",
+    "g": "money tree coins leaves pot"
+  },
+  {
+    "file": "assetallocation.js",
+    "c": "finance",
+    "t": "Investment mix",
+    "g": "investment portfolio mix blocks"
+  },
+  {
+    "file": "pensionplan.js",
+    "c": "finance",
+    "t": "Retirement nest egg",
+    "g": "nest egg retirement bird nest coins"
+  },
+  {
+    "file": "splitbill.js",
+    "c": "finance",
+    "t": "Split the bill",
+    "g": "split bill restaurant table coins"
+  },
+  {
+    "file": "goldvault.js",
+    "c": "finance",
+    "t": "Gold reserve",
+    "g": "gold reserve vault bars shelves"
+  },
+  {
+    "file": "microfinance.js",
+    "c": "finance",
+    "t": "Small business loan",
+    "g": "small business loan market stall coins"
+  },
+  {
+    "file": "securityguard.js",
+    "c": "security",
+    "t": "Security desk",
+    "g": "security desk monitors guard lobby"
+  },
+  {
+    "file": "irisscanner.js",
+    "c": "security",
+    "t": "Retina scanner",
+    "g": "retina eye scanner access"
+  },
+  {
+    "file": "securitypatrol.js",
+    "c": "security",
+    "t": "Security patrol car",
+    "g": "security patrol car lights"
+  },
+  {
+    "file": "datacenterlock.js",
+    "c": "security",
+    "t": "Server cage",
+    "g": "server cage locked racks mesh"
+  },
+  {
+    "file": "cyberattack.js",
+    "c": "security",
+    "t": "Cyber attack shield",
+    "g": "cyber attack shield servers bugs"
+  },
+  {
+    "file": "dataencryption.js",
+    "c": "security",
+    "t": "Data encryption",
+    "g": "data encryption lock cube blocks"
+  },
+  {
+    "file": "privacyshield.js",
+    "c": "security",
+    "t": "Privacy settings",
+    "g": "privacy settings sliders toggles shield"
+  },
+  {
+    "file": "backupvault.js",
+    "c": "security",
+    "t": "Data backup vault",
+    "g": "data backup vault drives safe"
+  },
+  {
+    "file": "idbadge.js",
+    "c": "security",
+    "t": "ID badge access",
+    "g": "id badge access reader turnstile"
+  },
+  {
+    "file": "bombdisposal.js",
+    "c": "security",
+    "t": "Bomb disposal robot",
+    "g": "bomb disposal robot tracks arm"
+  },
+  {
+    "file": "bordercontrol.js",
+    "c": "security",
+    "t": "Passport control",
+    "g": "passport control booth gate"
+  },
+  {
+    "file": "homesafe.js",
+    "c": "security",
+    "t": "Home safe in wardrobe",
+    "g": "home safe wardrobe hidden"
+  },
+  {
+    "file": "securefence.js",
+    "c": "security",
+    "t": "Perimeter fence",
+    "g": "perimeter fence sensors posts lights"
+  },
+  {
+    "file": "watchtower.js",
+    "c": "security",
+    "t": "Watchtower",
+    "g": "watchtower searchlight fence"
+  },
+  {
+    "file": "neighbourhoodwatch.js",
+    "c": "security",
+    "t": "Neighbourhood watch",
+    "g": "neighbourhood watch street houses"
+  },
+  {
+    "file": "firealarm.js",
+    "c": "security",
+    "t": "Fire alarm system",
+    "g": "fire alarm smoke detector sprinkler room"
+  },
+  {
+    "file": "emergencyexit.js",
+    "c": "security",
+    "t": "Emergency exit",
+    "g": "emergency exit door push bar stairs"
+  },
+  {
+    "file": "fraudalert.js",
+    "c": "security",
+    "t": "Card fraud alert",
+    "g": "card fraud alert card lock"
+  },
+  {
+    "file": "influencerhaul.js",
+    "c": "marketing",
+    "t": "Unboxing video",
+    "g": "unboxing video box camera ring light table"
+  },
+  {
+    "file": "brandguidelines.js",
+    "c": "marketing",
+    "t": "Brand book",
+    "g": "brand book swatches pages logo"
+  },
+  {
+    "file": "directmail.js",
+    "c": "marketing",
+    "t": "Flyer delivery",
+    "g": "flyer delivery letterbox street houses"
+  },
+  {
+    "file": "storewindow.js",
+    "c": "marketing",
+    "t": "Shop window display",
+    "g": "shop window display mannequins lights"
+  },
+  {
+    "file": "customerreview.js",
+    "c": "marketing",
+    "t": "Customer reviews",
+    "g": "customer reviews stars podium"
+  },
+  {
+    "file": "eventsponsor.js",
+    "c": "marketing",
+    "t": "Event stage banners",
+    "g": "event stage sponsor banners truss"
+  },
+  {
+    "file": "newsletterlaptop.js",
+    "c": "marketing",
+    "t": "Email marketing desk",
+    "g": "email marketing desk laptop envelopes"
+  },
+  {
+    "file": "growthhacking.js",
+    "c": "marketing",
+    "t": "Growth rocket",
+    "g": "growth rocket launch pad chart"
+  },
+  {
+    "file": "salespipeline.js",
+    "c": "marketing",
+    "t": "Sales pipeline",
+    "g": "sales pipeline pipes deals tanks"
+  },
+  {
+    "file": "crm.js",
+    "c": "marketing",
+    "t": "Customer database",
+    "g": "customer database card file drawers"
+  },
+  {
+    "file": "appstorelaunch.js",
+    "c": "marketing",
+    "t": "App launch",
+    "g": "app launch phone rocket stand"
+  },
+  {
+    "file": "localseo.js",
+    "c": "marketing",
+    "t": "Map listing",
+    "g": "local map pin shop listing"
+  },
+  {
+    "file": "chequeclearing.js",
+    "c": "finance",
+    "t": "Cheque deposit",
+    "g": "cheque deposit machine slot"
+  },
+  {
+    "file": "coincollection.js",
+    "c": "finance",
+    "t": "Coin collection",
+    "g": "coin collection album magnifier"
+  },
+  {
+    "file": "financialreport.js",
+    "c": "finance",
+    "t": "Annual report",
+    "g": "annual report binder charts desk"
+  },
+  {
+    "file": "taxcalculation.js",
+    "c": "finance",
+    "t": "Tax calculator desk",
+    "g": "tax calculator receipts desk"
+  },
+  {
+    "file": "pawnshop.js",
+    "c": "finance",
+    "t": "Pawn shop counter",
+    "g": "pawn shop counter display goods"
+  },
+  {
+    "file": "venturecapital.js",
+    "c": "finance",
+    "t": "Startup funding",
+    "g": "startup funding seed sprout coins"
+  },
+  {
+    "file": "bankcardfactory.js",
+    "c": "finance",
+    "t": "Card printing",
+    "g": "card printing machine stack"
+  },
+  {
+    "file": "budgetmeeting.js",
+    "c": "finance",
+    "t": "Budget review",
+    "g": "budget review table pie chart"
+  },
+  {
+    "file": "savingsgoal.js",
+    "c": "finance",
+    "t": "Savings goal",
+    "g": "savings goal thermometer coins"
+  },
+  {
+    "file": "taxrefund.js",
+    "c": "finance",
+    "t": "Refund cheque",
+    "g": "refund envelope cheque mailbox"
+  },
+  {
+    "file": "bankingapp.js",
+    "c": "finance",
+    "t": "Banking kiosk",
+    "g": "banking kiosk screen card slot"
+  },
+  {
+    "file": "securityshutter.js",
+    "c": "security",
+    "t": "Shop security shutter",
+    "g": "shop shutter roller security"
+  },
+  {
+    "file": "evidencelocker.js",
+    "c": "security",
+    "t": "Evidence room",
+    "g": "evidence room shelves boxes cage"
+  },
+  {
+    "file": "securitytraining.js",
+    "c": "security",
+    "t": "Security drill",
+    "g": "fire drill assembly point people"
+  },
+  {
+    "file": "courtroomsecurity.js",
+    "c": "security",
+    "t": "Bag scanner",
+    "g": "bag scanner x-ray tunnel belt"
+  },
+  {
+    "file": "networksecurity.js",
+    "c": "security",
+    "t": "Network firewall rack",
+    "g": "network rack switch cables shield"
+  },
+  {
+    "file": "passwordvault.js",
+    "c": "security",
+    "t": "Password manager",
+    "g": "password manager safe keys"
+  },
+  {
+    "file": "spamfilter.js",
+    "c": "security",
+    "t": "Spam filter",
+    "g": "spam filter sieve emails"
+  },
+  {
+    "file": "safetyinspection.js",
+    "c": "security",
+    "t": "Safety inspection",
+    "g": "safety inspection clipboard hard hat site"
+  },
+  {
+    "file": "cybertraining.js",
+    "c": "security",
+    "t": "Security awareness class",
+    "g": "security training classroom screen lock"
+  },
+  {
+    "file": "creditcardstack.js",
+    "c": "finance",
+    "t": "Card stack wallet",
+    "g": "credit cards fan wallet stack"
+  },
+  {
+    "file": "mortgageoffer.js",
+    "c": "finance",
+    "t": "Home loan approval",
+    "g": "home loan approval house key stamp"
+  },
+  {
+    "file": "pricetagscan.js",
+    "c": "finance",
+    "t": "Price check scanner",
+    "g": "price scanner tag handheld shelf"
+  },
+  {
+    "file": "shareholdermeeting.js",
+    "c": "finance",
+    "t": "Shareholder meeting",
+    "g": "shareholder meeting hall stage chairs"
+  },
+  {
+    "file": "dataprivacyfiles.js",
+    "c": "security",
+    "t": "Locked filing cabinet",
+    "g": "locked filing cabinet bar padlock"
+  },
+  {
+    "file": "doorchainhome.js",
+    "c": "security",
+    "t": "Front door peephole",
+    "g": "front door peephole visitor"
+  },
+  {
+    "file": "securitylight.js",
+    "c": "security",
+    "t": "Motion security light",
+    "g": "motion security light house wall"
   }
 ]
