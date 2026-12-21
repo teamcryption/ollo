@@ -114,8 +114,17 @@ const store = {
     } catch {}
   },
 };
-const ls = () => (typeof window === 'undefined' ? undefined : window.localStorage);
-const ss = () => (typeof window === 'undefined' ? undefined : window.sessionStorage);
+/** Browser storage, or undefined where the page may not use it: inside the Figma plugin (a data: page)
+ *  even reading window.localStorage throws. */
+const storage = (kind: 'localStorage' | 'sessionStorage'): Storage | undefined => {
+  try {
+    return typeof window === 'undefined' ? undefined : window[kind];
+  } catch {
+    return undefined;
+  }
+};
+const ls = () => storage('localStorage');
+const ss = () => storage('sessionStorage');
 
 const RANK: Record<Plan, number> = { free: 0, pro: 1, lifetime: 2 };
 const asRole = (r: unknown): Role | undefined =>
