@@ -27382,5 +27382,455 @@
     "c": "realestate",
     "t": "Property show home",
     "g": "show home estate agent flags garden"
+  },
+  {
+    "file": "bungalowplan.js",
+    "c": "realestate",
+    "t": "Bungalow floor plan",
+    "g": "bungalow floor plan single storey rooms"
+  },
+  {
+    "file": "penthouseplan.js",
+    "c": "realestate",
+    "t": "Penthouse floor plan",
+    "g": "penthouse floor plan terrace lounge"
+  },
+  {
+    "file": "libraryplan.js",
+    "c": "realestate",
+    "t": "Library floor plan",
+    "g": "library floor plan shelves reading tables"
+  },
+  {
+    "file": "parkingplan.js",
+    "c": "realestate",
+    "t": "Car park plan",
+    "g": "car park plan bays lanes layout"
+  },
+  {
+    "file": "weddingplan.js",
+    "c": "realestate",
+    "t": "Banquet seating plan",
+    "g": "banquet seating plan round tables venue"
+  },
+  {
+    "file": "courtyardplan.js",
+    "c": "realestate",
+    "t": "Courtyard house plan",
+    "g": "courtyard house plan rooms atrium tree"
+  },
+  {
+    "file": "basementplan.js",
+    "c": "realestate",
+    "t": "Basement plan",
+    "g": "basement plan cellar stairs storage"
+  },
+  {
+    "file": "stairsection.js",
+    "c": "realestate",
+    "t": "Staircase section",
+    "g": "staircase section two floors railing"
+  },
+  {
+    "file": "archvault.js",
+    "c": "realestate",
+    "t": "Vaulted hall",
+    "g": "vaulted hall arches columns architecture"
+  },
+  {
+    "file": "domebuilding.js",
+    "c": "realestate",
+    "t": "Dome hall",
+    "g": "dome hall rotunda columns"
+  },
+  {
+    "file": "treehousehotel.js",
+    "c": "realestate",
+    "t": "Treetop walkway",
+    "g": "treetop walkway canopy platforms bridge"
+  },
+  {
+    "file": "windmillhome.js",
+    "c": "realestate",
+    "t": "Windmill home",
+    "g": "windmill home converted sails"
+  },
+  {
+    "file": "narrowhouse.js",
+    "c": "realestate",
+    "t": "Narrow house",
+    "g": "narrow house gap infill slim"
+  },
+  {
+    "file": "artdecotower.js",
+    "c": "realestate",
+    "t": "Art Deco tower",
+    "g": "art deco tower stepped crown"
+  },
+  {
+    "file": "mixeduseblock.js",
+    "c": "realestate",
+    "t": "Mixed-use building",
+    "g": "mixed use building shops offices flats"
+  },
+  {
+    "file": "businesspark.js",
+    "c": "realestate",
+    "t": "Business park",
+    "g": "business park campus offices lawn pond"
+  },
+  {
+    "file": "gatedentrance.js",
+    "c": "realestate",
+    "t": "Gated community entrance",
+    "g": "gated community entrance guardhouse barrier"
+  },
+  {
+    "file": "allotments.js",
+    "c": "garden",
+    "t": "Allotment gardens",
+    "g": "allotment gardens sheds vegetable plots"
+  },
+  {
+    "file": "housekeyshandover.js",
+    "c": "realestate",
+    "t": "Key handover",
+    "g": "key handover new home keys ribbon"
+  },
+  {
+    "file": "housecompare.js",
+    "c": "realestate",
+    "t": "Compare homes",
+    "g": "compare homes balance two houses"
+  },
+  {
+    "file": "propertysearch.js",
+    "c": "realestate",
+    "t": "Property search",
+    "g": "property search map pins magnifier"
+  },
+  {
+    "file": "housevaluation.js",
+    "c": "realestate",
+    "t": "House valuation",
+    "g": "house valuation growth coins tape"
+  },
+  {
+    "file": "homeinspection.js",
+    "c": "realestate",
+    "t": "Home inspection",
+    "g": "home inspection checklist ladder house"
+  },
+  {
+    "file": "homefacade.js",
+    "c": "realestate",
+    "t": "Street of terraces",
+    "g": "street of terraces row houses hill"
+  },
+  {
+    "file": "highstreet.js",
+    "c": "realestate",
+    "t": "High street",
+    "g": "high street shops awnings lampposts"
+  },
+  {
+    "file": "pedestrianbridge.js",
+    "c": "realestate",
+    "t": "Footbridge",
+    "g": "footbridge river pedestrian arch"
+  },
+  {
+    "file": "waterfrontflats.js",
+    "c": "realestate",
+    "t": "Waterfront apartments",
+    "g": "waterfront apartments quay boats balconies"
+  },
+  {
+    "file": "greenwalltower.js",
+    "c": "realestate",
+    "t": "Vertical forest tower",
+    "g": "vertical forest tower trees balconies"
+  },
+  {
+    "file": "solarroofhome.js",
+    "c": "energy",
+    "t": "Solar carport",
+    "g": "solar carport electric car charging"
+  },
+  {
+    "file": "rainwaterhouse.js",
+    "c": "energy",
+    "t": "Rainwater harvesting",
+    "g": "rainwater harvesting house tank gutter"
+  },
+  {
+    "file": "atriumoffice.js",
+    "c": "office",
+    "t": "Atrium office",
+    "g": "atrium office floors glass stairs"
+  },
+  {
+    "file": "hotdesking.js",
+    "c": "office",
+    "t": "Hot desks",
+    "g": "hot desks shared long table lockers"
+  },
+  {
+    "file": "serverroomoffice.js",
+    "c": "office",
+    "t": "Print room",
+    "g": "print room copier paper shelves"
+  },
+  {
+    "file": "reception.js",
+    "c": "office",
+    "t": "Reception desk",
+    "g": "reception desk curved counter waiting"
+  },
+  {
+    "file": "officeterrace.js",
+    "c": "office",
+    "t": "Office terrace",
+    "g": "office terrace outdoor seating pergola"
+  },
+  {
+    "file": "innovationhub.js",
+    "c": "office",
+    "t": "Maker space",
+    "g": "maker space benches printers tools"
+  },
+  {
+    "file": "archivebasement.js",
+    "c": "office",
+    "t": "Records archive",
+    "g": "records archive rolling shelves boxes"
+  },
+  {
+    "file": "bookshopcorner.js",
+    "c": "retail",
+    "t": "Comic shop",
+    "g": "comic shop racks figures bins"
+  },
+  {
+    "file": "flowershopstall.js",
+    "c": "retail",
+    "t": "Flower kiosk",
+    "g": "flower kiosk buckets bouquets street"
+  },
+  {
+    "file": "mattressshop.js",
+    "c": "retail",
+    "t": "Bed showroom",
+    "g": "bed showroom mattresses pillows"
+  },
+  {
+    "file": "wardbeds.js",
+    "c": "health",
+    "t": "Hospital ward",
+    "g": "hospital ward beds curtains trolleys"
+  },
+  {
+    "file": "cookeryschool.js",
+    "c": "food",
+    "t": "Cookery school",
+    "g": "cookery school stations hobs mirror"
+  },
+  {
+    "file": "tapasbar.js",
+    "c": "hospitality",
+    "t": "Tapas bar",
+    "g": "tapas bar counter plates barrels"
+  },
+  {
+    "file": "glampingpod.js",
+    "c": "hospitality",
+    "t": "Safari tent lodge",
+    "g": "safari tent lodge deck bed"
+  },
+  {
+    "file": "bathhouse.js",
+    "c": "health",
+    "t": "Hammam",
+    "g": "hammam steam bath dome marble slab"
+  },
+  {
+    "file": "massageroom.js",
+    "c": "health",
+    "t": "Massage room",
+    "g": "massage room table stones towels"
+  },
+  {
+    "file": "coldplunge.js",
+    "c": "health",
+    "t": "Sauna and cold plunge",
+    "g": "sauna and cold plunge tub garden"
+  },
+  {
+    "file": "musicclassroom.js",
+    "c": "education",
+    "t": "Music classroom",
+    "g": "music classroom piano xylophone stools"
+  },
+  {
+    "file": "woodworkclass.js",
+    "c": "education",
+    "t": "Woodwork class",
+    "g": "woodwork class benches vices tools"
+  },
+  {
+    "file": "archdig.js",
+    "c": "science",
+    "t": "Archaeological dig",
+    "g": "archaeological dig trench grid pots"
+  },
+  {
+    "file": "deepseastation.js",
+    "c": "marine",
+    "t": "Underwater habitat",
+    "g": "underwater habitat dome seabed lab"
+  },
+  {
+    "file": "brickworks.js",
+    "c": "industry",
+    "t": "Brickworks",
+    "g": "brickworks kiln chimney stacks"
+  },
+  {
+    "file": "dentistplanhall.js",
+    "c": "realestate",
+    "t": "Event venue plan",
+    "g": "event venue plan stage foyer bar"
+  },
+  {
+    "file": "spaplan.js",
+    "c": "realestate",
+    "t": "Spa floor plan",
+    "g": "spa floor plan pools treatment rooms"
+  },
+  {
+    "file": "dormplan.js",
+    "c": "realestate",
+    "t": "Student flat plan",
+    "g": "student flat plan shared kitchen rooms"
+  },
+  {
+    "file": "nurseryplan.js",
+    "c": "realestate",
+    "t": "Nursery school plan",
+    "g": "nursery school plan play rooms garden"
+  },
+  {
+    "file": "marinaplan.js",
+    "c": "realestate",
+    "t": "Marina layout",
+    "g": "marina layout pontoons berths boats"
+  },
+  {
+    "file": "campusmodel.js",
+    "c": "realestate",
+    "t": "Masterplan model",
+    "g": "masterplan model table towers park river"
+  },
+  {
+    "file": "drawingtube.js",
+    "c": "realestate",
+    "t": "Rolled drawings",
+    "g": "rolled drawings tube blueprint house"
+  },
+  {
+    "file": "scalemodelcut.js",
+    "c": "realestate",
+    "t": "Sectional house model",
+    "g": "sectional house model split halves"
+  },
+  {
+    "file": "interiorsamples.js",
+    "c": "realestate",
+    "t": "Material samples",
+    "g": "material samples tiles wood stone fabric"
+  },
+  {
+    "file": "colourscheme.js",
+    "c": "realestate",
+    "t": "Paint choices",
+    "g": "paint choices wall swatches roller"
+  },
+  {
+    "file": "furnitureplan.js",
+    "c": "realestate",
+    "t": "Furniture plan",
+    "g": "furniture plan sofa table room grid"
+  },
+  {
+    "file": "sunpath.js",
+    "c": "realestate",
+    "t": "Sun path study",
+    "g": "sun path study house arc shadow"
+  },
+  {
+    "file": "sitesurveydrone.js",
+    "c": "realestate",
+    "t": "Site survey",
+    "g": "site survey contours stakes drone"
+  },
+  {
+    "file": "buildingsite.js",
+    "c": "construction",
+    "t": "Apartment block under construction",
+    "g": "apartment block construction floors crane"
+  },
+  {
+    "file": "bricklaying.js",
+    "c": "construction",
+    "t": "Bricklaying",
+    "g": "bricklaying wall courses trowel"
+  },
+  {
+    "file": "concretepour.js",
+    "c": "construction",
+    "t": "Concrete pour",
+    "g": "concrete pour mixer chute formwork"
+  },
+  {
+    "file": "roofinghouse.js",
+    "c": "construction",
+    "t": "Solar panel install",
+    "g": "solar panel installation roof ladder"
+  },
+  {
+    "file": "plumbingwall.js",
+    "c": "construction",
+    "t": "Bathroom renovation",
+    "g": "bathroom renovation pipes tiles tub"
+  },
+  {
+    "file": "kitchenfitting.js",
+    "c": "construction",
+    "t": "Kitchen fitting",
+    "g": "kitchen fitting cabinets worktop install"
+  },
+  {
+    "file": "floorlaying.js",
+    "c": "construction",
+    "t": "Floor laying",
+    "g": "floor laying parquet boards room"
+  },
+  {
+    "file": "landscaping.js",
+    "c": "garden",
+    "t": "Landscaped garden",
+    "g": "landscaped garden path beds pergola"
+  },
+  {
+    "file": "outdoorkitchen.js",
+    "c": "garden",
+    "t": "Outdoor kitchen",
+    "g": "outdoor kitchen grill pizza oven counter"
+  },
+  {
+    "file": "firepitlounge.js",
+    "c": "garden",
+    "t": "Fire pit lounge",
+    "g": "fire pit lounge sunken seats"
   }
 ]
