@@ -27832,5 +27832,131 @@
     "c": "garden",
     "t": "Fire pit lounge",
     "g": "fire pit lounge sunken seats"
+  },
+  {
+    "file": "naturalpool.js",
+    "c": "garden",
+    "t": "Natural swimming pond",
+    "g": "natural swimming pond reeds deck"
+  },
+  {
+    "file": "glacierhike.js",
+    "c": "outdoors",
+    "t": "Glacier crevasse",
+    "g": "glacier crevasse ice ladder climbers"
+  },
+  {
+    "file": "islandcamp.js",
+    "c": "travel",
+    "t": "Desert island",
+    "g": "desert island palm raft chest"
+  },
+  {
+    "file": "overwatervilla.js",
+    "c": "travel",
+    "t": "Overwater villa",
+    "g": "overwater villa lagoon deck thatch"
+  },
+  {
+    "file": "luggagedrop.js",
+    "c": "travel",
+    "t": "Luggage lockers",
+    "g": "luggage lockers station bags doors"
+  },
+  {
+    "file": "bikelane.js",
+    "c": "transport",
+    "t": "Cycle lane",
+    "g": "cycle lane street bikes planters"
+  },
+  {
+    "file": "coldstore.js",
+    "c": "logistics",
+    "t": "Cold storage",
+    "g": "cold storage warehouse racks frozen pallets"
+  },
+  {
+    "file": "raildepot.js",
+    "c": "logistics",
+    "t": "Rail freight terminal",
+    "g": "rail freight terminal wagons gantry"
+  },
+  {
+    "file": "pensionpot.js",
+    "c": "finance",
+    "t": "Compound growth",
+    "g": "compound growth plants coins pots"
+  },
+  {
+    "file": "timemanagement.js",
+    "c": "work",
+    "t": "Time planning",
+    "g": "time planning clock calendar blocks"
+  },
+  {
+    "file": "newsroomset.js",
+    "c": "media",
+    "t": "Weather studio",
+    "g": "weather studio presenter map camera"
+  },
+  {
+    "file": "livestream.js",
+    "c": "media",
+    "t": "Live streaming desk",
+    "g": "live streaming desk camera lights chair"
+  },
+  {
+    "file": "glassroofarcade.js",
+    "c": "realestate",
+    "t": "Shopping arcade",
+    "g": "shopping arcade glass roof shops tiled floor"
+  },
+  {
+    "file": "wineroomhome.js",
+    "c": "realestate",
+    "t": "Hidden bookcase room",
+    "g": "hidden bookcase room secret door study"
+  },
+  {
+    "file": "mezzanineloft.js",
+    "c": "realestate",
+    "t": "Mezzanine studio",
+    "g": "mezzanine studio flat bed ladder kitchen"
+  },
+  {
+    "file": "verandahouse.js",
+    "c": "realestate",
+    "t": "Veranda house",
+    "g": "veranda house porch swing steps"
+  },
+  {
+    "file": "streamhouse.js",
+    "c": "realestate",
+    "t": "House on a bridge",
+    "g": "bridge house river stream glass home"
+  },
+  {
+    "file": "estateagentoffice.js",
+    "c": "realestate",
+    "t": "Estate agent's office",
+    "g": "estate agents office window listings desk"
+  },
+  {
+    "file": "apartmentmailboxes.js",
+    "c": "realestate",
+    "t": "Apartment mailboxes",
+    "g": "apartment mailboxes lobby letters flats"
+  },
+  {
+    "file": "balconygarden.js",
+    "c": "realestate",
+    "t": "Balcony garden",
+    "g": "balcony garden flat planters chair railing"
+  },
+  {
+    "file": "housefoundationplot.js",
+    "c": "realestate",
+    "t": "Self-build stages",
+    "g": "self build house stages plot frame finished"
   }
 ]
