@@ -29572,5 +29572,611 @@
     "c": "medical",
     "t": "Hospital drop-off",
     "g": "hospital drop off zone car canopy wheelchair"
+  },
+  {
+    "file": "keycutting.js",
+    "c": "tools",
+    "t": "Key cutting machine",
+    "g": "key cutting machine blank locksmith"
+  },
+  {
+    "file": "watchbattery.js",
+    "c": "tools",
+    "t": "Watch battery swap",
+    "g": "watch back open battery tweezers"
+  },
+  {
+    "file": "bikepuncture.js",
+    "c": "tools",
+    "t": "Bike puncture repair",
+    "g": "bicycle inner tube puncture patch tyre levers"
+  },
+  {
+    "file": "flatpackassembly.js",
+    "c": "home",
+    "t": "Flat-pack assembly",
+    "g": "flat pack furniture assembly panels allen key"
+  },
+  {
+    "file": "ovenclean.js",
+    "c": "cleaning",
+    "t": "Oven deep clean",
+    "g": "oven door open racks cleaning"
+  },
+  {
+    "file": "carpetclean.js",
+    "c": "cleaning",
+    "t": "Carpet cleaning machine",
+    "g": "carpet cleaner wand extraction"
+  },
+  {
+    "file": "dustbinwash.js",
+    "c": "cleaning",
+    "t": "Wheelie bin wash",
+    "g": "wheelie bin cleaning lid open"
+  },
+  {
+    "file": "coastguardtower.js",
+    "c": "marine",
+    "t": "Coastguard lookout",
+    "g": "coastguard lookout tower binoculars"
+  },
+  {
+    "file": "notarydesk.js",
+    "c": "finance",
+    "t": "Notary signing",
+    "g": "notary stamp signing documents desk"
+  },
+  {
+    "file": "postboxcollect.js",
+    "c": "post",
+    "t": "Postbox collection",
+    "g": "post box collection bag van"
+  },
+  {
+    "file": "scrapyard.js",
+    "c": "industry",
+    "t": "Scrap metal yard",
+    "g": "scrap yard magnet crane car"
+  },
+  {
+    "file": "textilerecycling.js",
+    "c": "textile",
+    "t": "Clothes recycling bank",
+    "g": "clothes bank drop chute"
+  },
+  {
+    "file": "ewaste.js",
+    "c": "technology",
+    "t": "E-waste collection",
+    "g": "electronic waste cage collection"
+  },
+  {
+    "file": "potholefix.js",
+    "c": "road",
+    "t": "Pothole repair",
+    "g": "pothole tarmac roller patch"
+  },
+  {
+    "file": "linepainting.js",
+    "c": "road",
+    "t": "Road line painting",
+    "g": "road marking machine line paint"
+  },
+  {
+    "file": "telephonepole.js",
+    "c": "comms",
+    "t": "Telephone pole",
+    "g": "telephone pole wires crossarm climber"
+  },
+  {
+    "file": "fibrecabinet.js",
+    "c": "comms",
+    "t": "Fibre street cabinet",
+    "g": "street cabinet fibre broadband doors"
+  },
+  {
+    "file": "weddingarch.js",
+    "c": "hospitality",
+    "t": "Wedding arch",
+    "g": "wedding arch flowers aisle chairs"
+  },
+  {
+    "file": "babyshower.js",
+    "c": "baby",
+    "t": "Baby shower gifts",
+    "g": "baby shower gift table balloons"
+  },
+  {
+    "file": "retirementparty.js",
+    "c": "work",
+    "t": "Retirement send-off",
+    "g": "retirement party card cake desk"
+  },
+  {
+    "file": "anniversarydinner.js",
+    "c": "hospitality",
+    "t": "Anniversary dinner",
+    "g": "anniversary dinner table candles two"
+  },
+  {
+    "file": "babyfirststeps.js",
+    "c": "baby",
+    "t": "First steps",
+    "g": "baby first steps walker"
+  },
+  {
+    "file": "toothfairy.js",
+    "c": "kids",
+    "t": "Lost tooth pillow",
+    "g": "tooth pillow coin child bed"
+  },
+  {
+    "file": "schoolrun.js",
+    "c": "kids",
+    "t": "School gate drop-off",
+    "g": "school gate drop off children bags"
+  },
+  {
+    "file": "homework.js",
+    "c": "education",
+    "t": "Homework desk",
+    "g": "homework desk lamp books child"
+  },
+  {
+    "file": "hearingloop.js",
+    "c": "civic",
+    "t": "Hearing loop counter",
+    "g": "hearing loop counter sign"
+  },
+  {
+    "file": "brailledisplay.js",
+    "c": "technology",
+    "t": "Braille display",
+    "g": "braille display pins keyboard"
+  },
+  {
+    "file": "wheelchairlift.js",
+    "c": "transport",
+    "t": "Bus wheelchair ramp",
+    "g": "bus ramp wheelchair kneeling"
+  },
+  {
+    "file": "lashstudio.js",
+    "c": "salon",
+    "t": "Lash bed",
+    "g": "lash extension bed lamp"
+  },
+  {
+    "file": "hairdryerstand.js",
+    "c": "salon",
+    "t": "Salon hood dryer",
+    "g": "hood dryer chair salon"
+  },
+  {
+    "file": "groceryhaul.js",
+    "c": "kitchen",
+    "t": "Unpacking groceries",
+    "g": "grocery bags unpacking fridge cupboard"
+  },
+  {
+    "file": "mealprep.js",
+    "c": "kitchen",
+    "t": "Meal prep boxes",
+    "g": "meal prep containers lids week"
+  },
+  {
+    "file": "sockdrawer.js",
+    "c": "bedroom",
+    "t": "Drawer organiser",
+    "g": "drawer organiser dividers socks"
+  },
+  {
+    "file": "evscooterdock.js",
+    "c": "transport",
+    "t": "E-scooter dock",
+    "g": "e-scooter docking rack charging"
+  },
+  {
+    "file": "parkride.js",
+    "c": "transport",
+    "t": "Park and ride",
+    "g": "park and ride bus car park shelter"
+  },
+  {
+    "file": "dogwalker.js",
+    "c": "pets",
+    "t": "Dog walker",
+    "g": "dog walker leads several dogs"
+  },
+  {
+    "file": "hamstercage.js",
+    "c": "pets",
+    "t": "Hamster cage",
+    "g": "hamster cage wheel tubes"
+  },
+  {
+    "file": "paddlingpool.js",
+    "c": "kids",
+    "t": "Paddling pool",
+    "g": "paddling pool inflatable rings"
+  },
+  {
+    "file": "avalanchefence.js",
+    "c": "winter",
+    "t": "Avalanche fence",
+    "g": "avalanche fence slope snow"
+  },
+  {
+    "file": "lightningrod.js",
+    "c": "weather",
+    "t": "Lightning rod",
+    "g": "lightning conductor rod roof earth"
+  },
+  {
+    "file": "plastering.js",
+    "c": "construction",
+    "t": "Wall plastering",
+    "g": "plaster hawk trowel wall"
+  },
+  {
+    "file": "tilinggrout.js",
+    "c": "construction",
+    "t": "Wall tiling",
+    "g": "tiles spacers grout wall"
+  },
+  {
+    "file": "wallpapering.js",
+    "c": "home",
+    "t": "Wallpapering",
+    "g": "wallpaper roll paste table"
+  },
+  {
+    "file": "doorhinge.js",
+    "c": "tools",
+    "t": "Hanging a door",
+    "g": "door hinges frame plane"
+  },
+  {
+    "file": "windowfitting.js",
+    "c": "construction",
+    "t": "Window fitting",
+    "g": "window frame install wedges"
+  },
+  {
+    "file": "boilerservice.js",
+    "c": "home",
+    "t": "Boiler service",
+    "g": "boiler cupboard cover open"
+  },
+  {
+    "file": "fermentjars.js",
+    "c": "kitchen",
+    "t": "Fermenting jars",
+    "g": "fermenting jars airlock kimchi"
+  },
+  {
+    "file": "dishpit.js",
+    "c": "hospitality",
+    "t": "Restaurant dish station",
+    "g": "dish station rack hood washer"
+  },
+  {
+    "file": "walkinfridge.js",
+    "c": "hospitality",
+    "t": "Walk-in cold room",
+    "g": "walk in cold room door shelves"
+  },
+  {
+    "file": "meditationcorner.js",
+    "c": "health",
+    "t": "Meditation corner",
+    "g": "meditation cushion candle mat"
+  },
+  {
+    "file": "sleepmask.js",
+    "c": "bedroom",
+    "t": "Bedtime routine",
+    "g": "bedside table lamp book glasses"
+  },
+  {
+    "file": "weightedblanket.js",
+    "c": "bedroom",
+    "t": "Weighted blanket",
+    "g": "weighted blanket bed squares"
+  },
+  {
+    "file": "robotmop.js",
+    "c": "appliance",
+    "t": "Robot mop dock",
+    "g": "robot mop dock station"
+  },
+  {
+    "file": "milkdelivery.js",
+    "c": "food",
+    "t": "Doorstep milk",
+    "g": "doorstep milk bottles crate"
+  },
+  {
+    "file": "foodbank.js",
+    "c": "civic",
+    "t": "Food bank shelves",
+    "g": "food bank shelves crates donations"
+  },
+  {
+    "file": "repaircafe.js",
+    "c": "civic",
+    "t": "Repair café table",
+    "g": "repair cafe table toaster tools"
+  },
+  {
+    "file": "toollibrary.js",
+    "c": "civic",
+    "t": "Tool library",
+    "g": "tool library shelf lending drill"
+  },
+  {
+    "file": "bookswap.js",
+    "c": "civic",
+    "t": "Book swap box",
+    "g": "little free library box post"
+  },
+  {
+    "file": "evwallbox.js",
+    "c": "energy",
+    "t": "Home EV charger",
+    "g": "wallbox charger cable car"
+  },
+  {
+    "file": "draughtexcluder.js",
+    "c": "home",
+    "t": "Draught proofing",
+    "g": "draught excluder door strip"
+  },
+  {
+    "file": "doubleglazing.js",
+    "c": "home",
+    "t": "Double glazing",
+    "g": "double glazed window panes"
+  },
+  {
+    "file": "externaldrive.js",
+    "c": "devices",
+    "t": "Backup drive",
+    "g": "external hard drive backup laptop"
+  },
+  {
+    "file": "fitnesswatch.js",
+    "c": "devices",
+    "t": "Fitness watch",
+    "g": "fitness watch strap heart rate"
+  },
+  {
+    "file": "gamecontroller.js",
+    "c": "gaming",
+    "t": "Game controller dock",
+    "g": "game controller charging dock"
+  },
+  {
+    "file": "slateroof.js",
+    "c": "construction",
+    "t": "Slate roofing",
+    "g": "slate roof battens hook"
+  },
+  {
+    "file": "drystonewall.js",
+    "c": "outdoor",
+    "t": "Dry stone wall",
+    "g": "dry stone wall field stones"
+  },
+  {
+    "file": "brickarch.js",
+    "c": "construction",
+    "t": "Brick arch former",
+    "g": "brick arch timber former"
+  },
+  {
+    "file": "dentalaligner.js",
+    "c": "dentist",
+    "t": "Clear aligners",
+    "g": "clear aligner tray teeth model case"
+  },
+  {
+    "file": "bouquetwrap.js",
+    "c": "florist",
+    "t": "Bouquet wrapping",
+    "g": "bouquet wrap paper ribbon stems"
+  },
+  {
+    "file": "flowerfridge.js",
+    "c": "florist",
+    "t": "Flower fridge",
+    "g": "florist fridge buckets glass door"
+  },
+  {
+    "file": "wreathframe.js",
+    "c": "florist",
+    "t": "Wreath frame",
+    "g": "wreath ring frame moss"
+  },
+  {
+    "file": "hottowel.js",
+    "c": "barber",
+    "t": "Hot towel cabinet",
+    "g": "hot towel cabinet rolled towels"
+  },
+  {
+    "file": "cuttingtable.js",
+    "c": "tailor",
+    "t": "Pattern cutting table",
+    "g": "cutting table shears pattern"
+  },
+  {
+    "file": "buttonmachine.js",
+    "c": "tailor",
+    "t": "Button press",
+    "g": "button press machine die"
+  },
+  {
+    "file": "temperingslab.js",
+    "c": "chocolatier",
+    "t": "Chocolate tempering",
+    "g": "tempering marble slab scraper"
+  },
+  {
+    "file": "polishingwheel.js",
+    "c": "jewellery",
+    "t": "Polishing wheel",
+    "g": "jewellery polishing wheel lathe"
+  },
+  {
+    "file": "frankingmachine.js",
+    "c": "post",
+    "t": "Franking machine",
+    "g": "franking machine envelope"
+  },
+  {
+    "file": "projectorbooth.js",
+    "c": "cinema",
+    "t": "Projection booth",
+    "g": "projection booth projector window"
+  },
+  {
+    "file": "checkoutbelt.js",
+    "c": "retail",
+    "t": "Checkout belt",
+    "g": "checkout conveyor belt divider till"
+  },
+  {
+    "file": "guillotinecutter.js",
+    "c": "paper",
+    "t": "Paper guillotine",
+    "g": "paper guillotine blade stack"
+  },
+  {
+    "file": "sewingpattern.js",
+    "c": "sewing",
+    "t": "Sewing pattern",
+    "g": "sewing pattern tissue pins fabric"
+  },
+  {
+    "file": "calligraphydesk.js",
+    "c": "calligraphy",
+    "t": "Calligraphy desk",
+    "g": "calligraphy desk ink nib slope"
+  },
+  {
+    "file": "cobblerpatch.js",
+    "c": "cobbler",
+    "t": "Shoe stretcher",
+    "g": "shoe stretcher wooden screw"
+  },
+  {
+    "file": "plumbingtrap.js",
+    "c": "plumbing",
+    "t": "Sink trap",
+    "g": "sink u bend trap pipe"
+  },
+  {
+    "file": "framewall.js",
+    "c": "optician",
+    "t": "Glasses frame wall",
+    "g": "glasses frame display wall mirror"
+  },
+  {
+    "file": "cameracleaning.js",
+    "c": "camera",
+    "t": "Camera sensor cleaning",
+    "g": "camera sensor swab blower"
+  },
+  {
+    "file": "clickcollect.js",
+    "c": "retail",
+    "t": "Click and collect point",
+    "g": "click and collect counter bags shelf"
+  },
+  {
+    "file": "trolleybay.js",
+    "c": "retail",
+    "t": "Trolley bay",
+    "g": "shopping trolley bay shelter nested"
+  },
+  {
+    "file": "charityshop.js",
+    "c": "retail",
+    "t": "Charity shop rail",
+    "g": "charity shop rail donations bags"
+  },
+  {
+    "file": "portaloo.js",
+    "c": "outdoor",
+    "t": "Portable toilet",
+    "g": "portable toilet cabin door"
+  },
+  {
+    "file": "carbootsale.js",
+    "c": "commerce",
+    "t": "Car boot sale",
+    "g": "car boot sale table open boot"
+  },
+  {
+    "file": "lostproperty.js",
+    "c": "civic",
+    "t": "Lost property shelf",
+    "g": "lost property shelves umbrellas bags tags"
+  },
+  {
+    "file": "receiptroll.js",
+    "c": "commerce",
+    "t": "Till receipt",
+    "g": "till receipt printer roll"
+  },
+  {
+    "file": "vendinglocker.js",
+    "c": "retail",
+    "t": "Pickup tower",
+    "g": "pickup tower kiosk screen door"
+  },
+  {
+    "file": "cakedecorating.js",
+    "c": "bakery",
+    "t": "Cake decorating turntable",
+    "g": "cake turntable piping bag icing"
+  },
+  {
+    "file": "bedtimestory.js",
+    "c": "kids",
+    "t": "Bedtime story",
+    "g": "bunk bed book night light"
+  },
+  {
+    "file": "pillowfort.js",
+    "c": "kids",
+    "t": "Pillow fort",
+    "g": "pillow fort cushions blanket sofa"
+  },
+  {
+    "file": "bubblewand.js",
+    "c": "toys",
+    "t": "Bubble wand",
+    "g": "bubble wand tray bubbles"
+  },
+  {
+    "file": "paperplane.js",
+    "c": "toys",
+    "t": "Paper plane folding",
+    "g": "paper plane fold sheet"
+  },
+  {
+    "file": "sandcastle.js",
+    "c": "outdoor",
+    "t": "Sandcastle",
+    "g": "sandcastle bucket spade towers moat"
+  },
+  {
+    "file": "picnicblanket.js",
+    "c": "outdoor",
+    "t": "Picnic blanket",
+    "g": "picnic blanket basket lid"
   }
 ]
