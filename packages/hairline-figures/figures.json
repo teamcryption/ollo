@@ -27292,5 +27292,95 @@
     "c": "craft",
     "t": "Leather workshop",
     "g": "leather workshop hides stitching saddle"
+  },
+  {
+    "file": "paintersstudio.js",
+    "c": "craft",
+    "t": "Painter's studio",
+    "g": "painters studio easel canvas skylight"
+  },
+  {
+    "file": "sculptorstudio.js",
+    "c": "craft",
+    "t": "Sculptor's studio",
+    "g": "sculptors studio marble block statue"
+  },
+  {
+    "file": "watchrepair.js",
+    "c": "watchmaker",
+    "t": "Watch repair bench",
+    "g": "watch repair bench loupe parts movement"
+  },
+  {
+    "file": "tailorshop.js",
+    "c": "tailor",
+    "t": "Tailor's shop",
+    "g": "tailors shop suits mannequin cloth"
+  },
+  {
+    "file": "postalvan.js",
+    "c": "logistics",
+    "t": "Last-mile delivery",
+    "g": "last mile delivery van parcels street doorstep"
+  },
+  {
+    "file": "airfreight.js",
+    "c": "air",
+    "t": "Air cargo",
+    "g": "air cargo plane loading pallets"
+  },
+  {
+    "file": "customsyard.js",
+    "c": "logistics",
+    "t": "Customs inspection",
+    "g": "customs inspection scanner truck container"
+  },
+  {
+    "file": "grapeharvest.js",
+    "c": "winery",
+    "t": "Grape harvest",
+    "g": "grape harvest vineyard crates tractor"
+  },
+  {
+    "file": "applecider.js",
+    "c": "agriculture",
+    "t": "Cider press",
+    "g": "cider press apples barrel orchard"
+  },
+  {
+    "file": "modelrailway.js",
+    "c": "toys",
+    "t": "Model railway",
+    "g": "model railway layout train village"
+  },
+  {
+    "file": "boardroomtable.js",
+    "c": "office",
+    "t": "Boardroom",
+    "g": "boardroom long table chairs meeting screen"
+  },
+  {
+    "file": "rooftoppool.js",
+    "c": "realestate",
+    "t": "Rooftop pool",
+    "g": "rooftop pool tower deck loungers"
+  },
+  {
+    "file": "liftshaft.js",
+    "c": "realestate",
+    "t": "Lift shaft",
+    "g": "lift shaft elevator building section"
+  },
+  {
+    "file": "scaffoldhouse.js",
+    "c": "construction",
+    "t": "House renovation",
+    "g": "house renovation scaffold builders skip"
+  },
+  {
+    "file": "siteoffice.js",
+    "c": "realestate",
+    "t": "Property show home",
+    "g": "show home estate agent flags garden"
   }
 ]
