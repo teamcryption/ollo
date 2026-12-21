@@ -29014,5 +29014,563 @@
     "c": "security",
     "t": "Motion security light",
     "g": "motion security light house wall"
+  },
+  {
+    "file": "hotelcheckin.js",
+    "c": "hospitality",
+    "t": "Hotel check-in",
+    "g": "hotel check in desk key card guest suitcase"
+  },
+  {
+    "file": "hotelsuite.js",
+    "c": "hospitality",
+    "t": "Hotel suite",
+    "g": "hotel suite bed lounge balcony curtains"
+  },
+  {
+    "file": "hotelcorridor.js",
+    "c": "hospitality",
+    "t": "Hotel corridor",
+    "g": "hotel corridor doors trolley carpet"
+  },
+  {
+    "file": "hotelpool.js",
+    "c": "hospitality",
+    "t": "Hotel pool terrace",
+    "g": "hotel pool terrace loungers umbrellas"
+  },
+  {
+    "file": "hotelbreakfast.js",
+    "c": "hospitality",
+    "t": "Breakfast buffet",
+    "g": "breakfast buffet counter cereals juice toaster"
+  },
+  {
+    "file": "hotelgym.js",
+    "c": "hospitality",
+    "t": "Hotel gym",
+    "g": "hotel gym treadmill weights mirror"
+  },
+  {
+    "file": "roomserviceorder.js",
+    "c": "hospitality",
+    "t": "Room service delivery",
+    "g": "room service trolley door tray cloche"
+  },
+  {
+    "file": "banquethall.js",
+    "c": "hospitality",
+    "t": "Banquet hall",
+    "g": "banquet hall chandeliers round tables stage"
+  },
+  {
+    "file": "conferencehotel.js",
+    "c": "hospitality",
+    "t": "Conference room",
+    "g": "conference room hotel projector tables"
+  },
+  {
+    "file": "restaurantkitchen.js",
+    "c": "hospitality",
+    "t": "Restaurant kitchen line",
+    "g": "restaurant kitchen line chefs pass"
+  },
+  {
+    "file": "finedining.js",
+    "c": "hospitality",
+    "t": "Fine dining table",
+    "g": "fine dining table cloth glasses candle"
+  },
+  {
+    "file": "wineryvisit.js",
+    "c": "hospitality",
+    "t": "Wine tasting room",
+    "g": "wine tasting room barrels glasses"
+  },
+  {
+    "file": "cruisedeck.js",
+    "c": "hospitality",
+    "t": "Cruise ship deck",
+    "g": "cruise ship deck pool funnel loungers"
+  },
+  {
+    "file": "bnbhome.js",
+    "c": "hospitality",
+    "t": "Guest house",
+    "g": "guest house bed and breakfast sign flowers"
+  },
+  {
+    "file": "eventcatering.js",
+    "c": "hospitality",
+    "t": "Event catering",
+    "g": "catering tent tables chafing trays"
+  },
+  {
+    "file": "hotelspa.js",
+    "c": "hospitality",
+    "t": "Spa treatment pool",
+    "g": "spa pool loungers steam room"
+  },
+  {
+    "file": "cocktailmixing.js",
+    "c": "hospitality",
+    "t": "Cocktail bartender",
+    "g": "cocktail shaker bartender bottles"
+  },
+  {
+    "file": "hospitalreception.js",
+    "c": "medical",
+    "t": "Hospital reception",
+    "g": "hospital reception desk waiting chairs"
+  },
+  {
+    "file": "doctoroffice.js",
+    "c": "medical",
+    "t": "Doctor's office",
+    "g": "doctor office desk couch chart"
+  },
+  {
+    "file": "pharmacyrobot.js",
+    "c": "medical",
+    "t": "Pharmacy robot",
+    "g": "pharmacy robot picking boxes shelves"
+  },
+  {
+    "file": "labbloodtest.js",
+    "c": "medical",
+    "t": "Blood test lab",
+    "g": "blood test lab tubes analyser rack"
+  },
+  {
+    "file": "xrayroom.js",
+    "c": "medical",
+    "t": "X-ray room",
+    "g": "x-ray room table arm screen"
+  },
+  {
+    "file": "ctscanner.js",
+    "c": "medical",
+    "t": "CT scanner",
+    "g": "ct scanner ring bed"
+  },
+  {
+    "file": "dentistvisit.js",
+    "c": "medical",
+    "t": "Dental check-up",
+    "g": "dental check up chair lamp tray"
+  },
+  {
+    "file": "childrenward.js",
+    "c": "medical",
+    "t": "Children's ward",
+    "g": "children ward beds toys"
+  },
+  {
+    "file": "surgeryprep.js",
+    "c": "medical",
+    "t": "Pre-op room",
+    "g": "pre op scrub sink gowns"
+  },
+  {
+    "file": "recoveryroom.js",
+    "c": "medical",
+    "t": "Recovery bay",
+    "g": "recovery bay monitor bed curtain"
+  },
+  {
+    "file": "physiotherapygym.js",
+    "c": "medical",
+    "t": "Rehab gym",
+    "g": "rehab gym parallel bars treadmill"
+  },
+  {
+    "file": "medicalhelicopter.js",
+    "c": "medical",
+    "t": "Air ambulance",
+    "g": "air ambulance helicopter helipad stretcher"
+  },
+  {
+    "file": "paramedic.js",
+    "c": "medical",
+    "t": "Paramedic response",
+    "g": "paramedic motorbike kit"
+  },
+  {
+    "file": "nursestation.js",
+    "c": "medical",
+    "t": "Nurse station",
+    "g": "nurse station counter monitors charts"
+  },
+  {
+    "file": "mentalhealth.js",
+    "c": "medical",
+    "t": "Counselling room",
+    "g": "counselling room armchairs plant"
+  },
+  {
+    "file": "vaccinevial.js",
+    "c": "medical",
+    "t": "Vaccine storage",
+    "g": "vaccine fridge vials trays"
+  },
+  {
+    "file": "medicalresearch.js",
+    "c": "medical",
+    "t": "Research lab bench",
+    "g": "research lab bench microscope pipettes"
+  },
+  {
+    "file": "hospitalpharm.js",
+    "c": "medical",
+    "t": "Medicine trolley",
+    "g": "medicine trolley drawers ward"
+  },
+  {
+    "file": "hospitalbedtech.js",
+    "c": "medical",
+    "t": "Smart hospital bed",
+    "g": "smart hospital bed sections adjust"
+  },
+  {
+    "file": "homecare.js",
+    "c": "medical",
+    "t": "Home care visit",
+    "g": "home care nurse visit armchair bag"
+  },
+  {
+    "file": "healthapp.js",
+    "c": "medical",
+    "t": "Health check kiosk",
+    "g": "health check kiosk blood pressure"
+  },
+  {
+    "file": "hospitalcafe.js",
+    "c": "medical",
+    "t": "Hospital pharmacy shelves",
+    "g": "pharmacy shelves rotating carousel"
+  },
+  {
+    "file": "hospitalgarden.js",
+    "c": "medical",
+    "t": "Hospital healing garden",
+    "g": "healing garden benches paths fountain"
+  },
+  {
+    "file": "morgue.js",
+    "c": "medical",
+    "t": "Lab sample freezer",
+    "g": "lab freezer racks cryo"
+  },
+  {
+    "file": "hotelminibar.js",
+    "c": "hospitality",
+    "t": "Hotel room arrival",
+    "g": "hotel room arrival bed towels swan suitcase"
+  },
+  {
+    "file": "hotelvalet.js",
+    "c": "hospitality",
+    "t": "Valet parking",
+    "g": "valet parking podium keys car canopy"
+  },
+  {
+    "file": "hotellaundry.js",
+    "c": "hospitality",
+    "t": "Hotel laundry room",
+    "g": "hotel laundry washers folding linen"
+  },
+  {
+    "file": "hotelrooftop.js",
+    "c": "hospitality",
+    "t": "Rooftop terrace lounge",
+    "g": "rooftop terrace lounge sofas heaters"
+  },
+  {
+    "file": "hotelshuttle.js",
+    "c": "hospitality",
+    "t": "Airport shuttle bus",
+    "g": "airport shuttle minibus luggage hotel"
+  },
+  {
+    "file": "weddingcake.js",
+    "c": "hospitality",
+    "t": "Wedding cake table",
+    "g": "wedding cake tiers table"
+  },
+  {
+    "file": "hostelkitchen.js",
+    "c": "hospitality",
+    "t": "Shared hostel kitchen",
+    "g": "hostel kitchen shared lockers table"
+  },
+  {
+    "file": "bakerycounter.js",
+    "c": "hospitality",
+    "t": "Bakery counter",
+    "g": "bakery counter bread shelves"
+  },
+  {
+    "file": "streetfoodcart.js",
+    "c": "hospitality",
+    "t": "Street food cart",
+    "g": "street food cart umbrella grill"
+  },
+  {
+    "file": "tablebooking.js",
+    "c": "hospitality",
+    "t": "Restaurant reservation",
+    "g": "restaurant reservation podium host book tables"
+  },
+  {
+    "file": "teatime.js",
+    "c": "hospitality",
+    "t": "Afternoon tea",
+    "g": "afternoon tea stand cups teapot"
+  },
+  {
+    "file": "spadayrobe.js",
+    "c": "hospitality",
+    "t": "Spa relaxation lounge",
+    "g": "spa relaxation lounge recliners tea"
+  },
+  {
+    "file": "yogaretreat.js",
+    "c": "hospitality",
+    "t": "Yoga retreat deck",
+    "g": "yoga retreat deck mats palms"
+  },
+  {
+    "file": "gpwaitingroom.js",
+    "c": "medical",
+    "t": "Clinic waiting room",
+    "g": "clinic waiting room chairs ticket screen"
+  },
+  {
+    "file": "bloodpressurecheck.js",
+    "c": "medical",
+    "t": "Blood pressure check",
+    "g": "blood pressure check arm cuff chair"
+  },
+  {
+    "file": "covidtesting.js",
+    "c": "medical",
+    "t": "Test drive-through",
+    "g": "testing drive through car tent swab"
+  },
+  {
+    "file": "medicaldrone.js",
+    "c": "medical",
+    "t": "Medical delivery drone",
+    "g": "medical delivery drone box hospital roof"
+  },
+  {
+    "file": "prostheticlab.js",
+    "c": "medical",
+    "t": "Prosthetic workshop",
+    "g": "prosthetic leg workshop bench"
+  },
+  {
+    "file": "cardiology.js",
+    "c": "medical",
+    "t": "Heart monitor",
+    "g": "heart monitor ecg patient bed"
+  },
+  {
+    "file": "operatingtheatre2.js",
+    "c": "medical",
+    "t": "Robotic theatre lights",
+    "g": "surgical lights theatre ceiling arms"
+  },
+  {
+    "file": "handwashing.js",
+    "c": "medical",
+    "t": "Hand hygiene station",
+    "g": "hand hygiene station sink sanitiser"
+  },
+  {
+    "file": "medicalimaging.js",
+    "c": "medical",
+    "t": "Ultrasound scan",
+    "g": "ultrasound scan couch probe screen"
+  },
+  {
+    "file": "bloodbank.js",
+    "c": "medical",
+    "t": "Blood bank fridge",
+    "g": "blood bank fridge bags"
+  },
+  {
+    "file": "casualty.js",
+    "c": "medical",
+    "t": "A&E triage",
+    "g": "triage desk emergency chairs"
+  },
+  {
+    "file": "pillfactory.js",
+    "c": "medical",
+    "t": "Pill production line",
+    "g": "pill production line press bottles"
+  },
+  {
+    "file": "medicinedelivery.js",
+    "c": "medical",
+    "t": "Prescription delivery",
+    "g": "prescription delivery bag scooter"
+  },
+  {
+    "file": "eyesurgery.js",
+    "c": "medical",
+    "t": "Laser eye surgery",
+    "g": "laser eye surgery bed laser arm"
+  },
+  {
+    "file": "childvaccine.js",
+    "c": "medical",
+    "t": "Paediatric check-up",
+    "g": "paediatric check up scale height chart"
+  },
+  {
+    "file": "radiotherapy.js",
+    "c": "medical",
+    "t": "Radiotherapy machine",
+    "g": "radiotherapy linac gantry bed"
+  },
+  {
+    "file": "hospitalkitchen.js",
+    "c": "medical",
+    "t": "Hospital meal trolley",
+    "g": "hospital meal trolley trays"
+  },
+  {
+    "file": "medicalcourier.js",
+    "c": "medical",
+    "t": "Lab sample tube system",
+    "g": "pneumatic tube station hospital"
+  },
+  {
+    "file": "hotelhousekeeping.js",
+    "c": "hospitality",
+    "t": "Room makeover",
+    "g": "housekeeping bed sheets fresh towels room"
+  },
+  {
+    "file": "hotelluggage.js",
+    "c": "hospitality",
+    "t": "Luggage storage room",
+    "g": "hotel luggage storage room tags shelves"
+  },
+  {
+    "file": "loungeairport.js",
+    "c": "hospitality",
+    "t": "Airport lounge",
+    "g": "airport lounge seats window planes buffet"
+  },
+  {
+    "file": "cruisecabin2.js",
+    "c": "hospitality",
+    "t": "Ship cabin",
+    "g": "ship cabin porthole bunk"
+  },
+  {
+    "file": "traindining.js",
+    "c": "hospitality",
+    "t": "Dining car",
+    "g": "train dining car tables windows"
+  },
+  {
+    "file": "festivalfood.js",
+    "c": "hospitality",
+    "t": "Food stall row",
+    "g": "food stall row awnings queue"
+  },
+  {
+    "file": "mealkitdelivery.js",
+    "c": "hospitality",
+    "t": "Meal kit box",
+    "g": "meal kit box ingredients"
+  },
+  {
+    "file": "cafeterrace.js",
+    "c": "hospitality",
+    "t": "Café terrace",
+    "g": "cafe terrace tables awning street"
+  },
+  {
+    "file": "hoteltowel.js",
+    "c": "hospitality",
+    "t": "Pool towel hut",
+    "g": "pool towel hut stacks"
+  },
+  {
+    "file": "banquetwaiter.js",
+    "c": "hospitality",
+    "t": "Waiter tray service",
+    "g": "waiter tray glasses"
+  },
+  {
+    "file": "outdoorcinema.js",
+    "c": "hospitality",
+    "t": "Open-air cinema",
+    "g": "open air cinema screen deckchairs"
+  },
+  {
+    "file": "hotelkeycard.js",
+    "c": "hospitality",
+    "t": "Key card door lock",
+    "g": "key card door lock hotel"
+  },
+  {
+    "file": "pharmacistlab.js",
+    "c": "medical",
+    "t": "Compounding pharmacy",
+    "g": "compounding pharmacy bench capsules"
+  },
+  {
+    "file": "mobileclinic.js",
+    "c": "medical",
+    "t": "Mobile clinic van",
+    "g": "mobile clinic van side door awning"
+  },
+  {
+    "file": "hospitallift.js",
+    "c": "medical",
+    "t": "Bed lift",
+    "g": "hospital bed lift doors"
+  },
+  {
+    "file": "sterilisation.js",
+    "c": "medical",
+    "t": "Sterilisation room",
+    "g": "sterilisation room autoclave trays"
+  },
+  {
+    "file": "ambulancebay.js",
+    "c": "medical",
+    "t": "Ambulance bay",
+    "g": "ambulance bay canopy doors"
+  },
+  {
+    "file": "hospicecare.js",
+    "c": "medical",
+    "t": "Comfort room",
+    "g": "comfort room bed window garden"
+  },
+  {
+    "file": "vitalsmonitor.js",
+    "c": "medical",
+    "t": "Patient monitor arm",
+    "g": "patient monitor arm bedside"
+  },
+  {
+    "file": "drugtrial.js",
+    "c": "medical",
+    "t": "Clinical trial lab",
+    "g": "clinical trial vials racks fridge"
+  },
+  {
+    "file": "hospitalparking.js",
+    "c": "medical",
+    "t": "Hospital drop-off",
+    "g": "hospital drop off zone car canopy wheelchair"
   }
 ]
