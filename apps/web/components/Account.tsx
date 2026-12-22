@@ -34,7 +34,7 @@ import {
 } from '@/lib/account';
 import { PriceCards, type PlanAction } from './Pricing';
 import { fmt, loadIcons, loadIllustrations, loadIllustrationTemplates, loadIndex, type IconStyle } from '@/lib/data';
-import { IN_FIGMA } from '@/lib/figma';
+import { FIGMA_TEST_SWITCH, IN_FIGMA } from '@/lib/figma';
 import { PLUGIN_SITE, openInBrowser } from '@/lib/plugin-auth';
 import { navigate, readRoute } from '@/lib/router';
 import { illustrationSvg } from '@/lib/illustration';
@@ -1476,6 +1476,8 @@ function PluginSignIn() {
   const previewCode = useMemo(newCode, []);
   const code = pair?.code ?? previewCode;
   const site = PLUGIN_SITE;
+  // a published copy with no sign-in site yet: say so instead of pretending to open the browser
+  const soon = !site && !FIGMA_TEST_SWITCH;
   useEffect(() => {
     if (a && state !== 'connected') setState('connected');
   }, [a, state]);
@@ -1524,7 +1526,18 @@ function PluginSignIn() {
         </button>
       </div>
       <main className="plugin-auth-body" id="main">
-        {state === 'start' && (
+        {state === 'start' && soon && (
+          <>
+            <PairMark />
+            <Heading center title="Sign in is coming soon" sub="Signing in from the plugin opens shortly. Until then, Light and Regular icons and Stroke illustrations (animated too) insert for free." />
+            <div className="stack">
+              <button className="btn btn-primary btn-lg btn-block" onClick={() => go('library')}>
+                Continue with Free styles
+              </button>
+            </div>
+          </>
+        )}
+        {state === 'start' && !soon && (
           <>
             <PairMark />
             <Heading center title="Sign in to ollo" sub="Connect your account to insert Pro styles, animated icons and every Figma variant. Light and Regular work without signing in." />
