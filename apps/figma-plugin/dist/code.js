@@ -80,12 +80,13 @@
     const ordered = [...msg.variants].sort((a, b) => a.label === msg.pick ? -1 : b.label === msg.pick ? 1 : 0);
     let set = (_a = page.children.find((n) => n.type === "COMPONENT_SET" && n.name === msg.name)) != null ? _a : null;
     const LOOP = "ollo-loop";
+    const stale = [];
     if (set)
       for (const v of ordered) {
         const old = set.children.find((c) => c.name === `${msg.prop}=${v.label}`);
-        if (v.motion && (old == null ? void 0 : old.type) === "COMPONENT" && !old.getPluginData(LOOP) && set.children.length > 1) old.remove();
+        if (v.motion && (old == null ? void 0 : old.type) === "COMPONENT" && !old.getPluginData(LOOP)) stale.push(old);
       }
-    const have = new Set(set ? set.children.map((c) => c.name.split("=")[1]) : []);
+    const have = new Set(set ? set.children.filter((c) => !stale.includes(c)).map((c) => c.name.split("=")[1]) : []);
     const fresh = [];
     const moving = [];
     let duration = 0;
@@ -121,6 +122,7 @@
       set.y = spot.y;
     } else {
       for (const c of fresh) set.appendChild(c);
+      for (const c of stale) c.remove();
     }
     const timed = moving.find((n) => {
       var _a2;

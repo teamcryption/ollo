@@ -100,14 +100,16 @@ async function insert(msg: InsertMsg) {
   const ordered = [...msg.variants].sort((a, b) => (a.label === msg.pick ? -1 : b.label === msg.pick ? 1 : 0));
   // Reuse the set if this asset was inserted before; add only the variants it does not have yet.
   let set = page.children.find((n): n is ComponentSetNode => n.type === 'COMPONENT_SET' && n.name === msg.name) ?? null;
-  // A still variant from an older insert is replaced when this one moves.
+  // A still variant from an older insert is replaced when this one moves (removed only after the
+  // new variants are in, so a set whose only variant is replaced is never left empty).
   const LOOP = 'ollo-loop';
+  const stale: SceneNode[] = [];
   if (set)
     for (const v of ordered) {
       const old = set.children.find((c) => c.name === `${msg.prop}=${v.label}`);
-      if (v.motion && old?.type === 'COMPONENT' && !old.getPluginData(LOOP) && set.children.length > 1) old.remove();
+      if (v.motion && old?.type === 'COMPONENT' && !old.getPluginData(LOOP)) stale.push(old);
     }
-  const have = new Set(set ? set.children.map((c) => c.name.split('=')[1]) : []);
+  const have = new Set(set ? set.children.filter((c) => !stale.includes(c)).map((c) => c.name.split('=')[1]) : []);
   const fresh: ComponentNode[] = [];
   const moving: MotionNode[] = [];
   let duration = 0;
@@ -143,6 +145,7 @@ async function insert(msg: InsertMsg) {
     set.y = spot.y;
   } else {
     for (const c of fresh) set.appendChild(c);
+    for (const c of stale) c.remove();
   }
 
   // one loop of the animation: the timeline belongs to the component set (the top-level frame)
