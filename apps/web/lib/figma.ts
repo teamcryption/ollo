@@ -3,6 +3,8 @@
 // instead of copying or downloading it. Messages go to the plugin's code.ts.
 
 import { STATIC_DATA } from './data';
+import { onAccountChange } from './account';
+import { isPaidPlan } from './gate';
 
 type Ollo = { figma?: boolean };
 export const IN_FIGMA = typeof window !== 'undefined' && !!(window as unknown as { __OLLO__?: Ollo }).__OLLO__?.figma;
@@ -10,7 +12,9 @@ export const IN_FIGMA = typeof window !== 'undefined' && !!(window as unknown as
  *  reads the live API, which serves each asset by the visitor's plan, so there is no switch there. */
 export const FIGMA_TEST_SWITCH = IN_FIGMA && STATIC_DATA;
 
-export type FigmaVariant = { label: string; svg: string };
+/** One shape's keyframes (see ShapeMotion in live-editable.ts): moves [t, x, y, rotate°, skewX°, sx, sy], fades [t, opacity]. */
+export type FigmaShapeMotion = { moves?: number[][]; fades?: number[][] };
+export type FigmaVariant = { label: string; svg: string; motion?: Record<string, FigmaShapeMotion>; duration?: number };
 export type FigmaInsert = {
   name: string;
   title: string;
@@ -19,8 +23,17 @@ export type FigmaInsert = {
   variants: FigmaVariant[];
   /** label of the variant to place on the canvas */
   pick: string;
+  /** square size to scale to; 0 keeps the SVG's own size */
   size: number;
   kind: 'icon' | 'illustration';
+};
+
+const isHairlineSheet = (s: CSSStyleSheet) => {
+  try {
+    return [...s.cssRules].some((r) => r.cssText.includes('hairline'));
+  } catch {
+    return false;
+  }
 };
 
 const post = (msg: unknown) => parent.postMessage({ pluginMessage: msg }, '*');
@@ -29,7 +42,7 @@ export function figmaInsert(m: FigmaInsert) {
   post({ type: 'insert', ...m });
 }
 
-/** Pro plan flag kept by the plugin (figma.clientStorage). Until sign-in exists it is a test switch. */
+/** Pro styles and types on: the signed-in account's plan (live API), or the owner build's test switch. */
 let pro = false;
 const listeners = new Set<(pro: boolean) => void>();
 export const figmaPro = () => pro;
@@ -54,7 +67,14 @@ if (IN_FIGMA) {
       listeners.forEach((f) => f(pro));
     }
   });
-  post({ type: 'get-plan' });
+  if (FIGMA_TEST_SWITCH) post({ type: 'get-plan' });
+  else
+    onAccountChange((a) => {
+      const paid = isPaidPlan(a);
+      if (paid === pro) return;
+      pro = paid;
+      listeners.forEach((f) => f(pro));
+    });
   // Follow Figma's light/dark theme (themeColors adds .figma-dark to <html>).
   const sync = () => {
     document.documentElement.dataset.theme = document.documentElement.classList.contains('figma-dark') ? 'dark' : 'light';
@@ -66,12 +86,17 @@ if (IN_FIGMA) {
   // buttons and selects, which squashed the icon tiles and the sort menu. Keep only ollo's styles.
   const ours = (el: Element) =>
     el.hasAttribute('data-ollo') ||
+    el.hasAttribute('data-hairline-style') ||
     /fonts\.googleapis|plugin\/panel\.css/.test(el.getAttribute('href') ?? '') ||
     (el.textContent ?? '').includes('#offline');
   const strip = () => {
     for (const el of document.querySelectorAll('style, link[rel="stylesheet"]')) if (!ours(el)) el.remove();
+    // The live illustration engine adds its palette as a constructed sheet: keep that one, or its
+    // figures lose their colours (faces fall back to black).
     try {
-      if (document.adoptedStyleSheets?.length) document.adoptedStyleSheets = [];
+      const sheets = document.adoptedStyleSheets ?? [];
+      const keep = sheets.filter(isHairlineSheet);
+      if (keep.length !== sheets.length) document.adoptedStyleSheets = keep;
     } catch {}
   };
   strip();

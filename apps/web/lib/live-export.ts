@@ -6,7 +6,7 @@
 //   Lottie       one Lottie JSON           zip: a page that answers, and the Lottie JSON
 // A PNG or a Lottie JSON has no way to hear a pointer or a scroll by itself, hence the page.
 import { figureSource, liveVars, type Kernel, type LiveLook, type LiveMode } from './hairline';
-import { editableFilm, editableSvg } from './live-editable';
+import { editableFilm, editableParts, editableSvg } from './live-editable';
 import { THEME_BG, THEME_INK } from './illustration';
 import {
   H, W, colourKeys, motionOf, recordLap, recordPoses, shownKeys,
@@ -38,6 +38,12 @@ export async function liveFile(job: LiveJob, format: LiveFormat): Promise<LiveFi
   }
   const files = format === 'lottie' ? await lottiePage(job) : await pngPage(job);
   return { filename: `${name}-${mode}-${format}.zip`, data: await zip(files), type: 'application/zip' };
+}
+
+/** For the Figma plugin: the still drawing plus each shape's keyframes, which the plugin writes with
+ *  Figma's motion API (a plugin can't import the CSS-animated SVG that pasting brings in). */
+export async function liveFigmaParts(job: LiveJob) {
+  return editableParts(await recordLap(job.name, job, FPS), { uid: safe(job.name), title: esc(job.title), ground: job.ground });
 }
 
 /** The text the Copy button gives: the SVG for the mode, or the looping Lottie JSON. */

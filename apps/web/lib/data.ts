@@ -1,4 +1,5 @@
 // Client-side data access: the ollo API (same origin on the site) or the legacy static files.
+import { PLUGIN_AUTH, pluginToken, pluginTokenReady } from './plugin-auth';
 import { animateSvg } from '@library/build/src/motion.mjs';
 import { hairlineStyles } from './hairline-styles';
 export { hairlineStyles };
@@ -93,11 +94,17 @@ export const API = (OLLO?.api ?? envApi() ?? siteApi() ?? DEFAULT_API).replace(/
 export const isPreviewSvg = (svg: string | null | undefined) => !!svg && svg.includes('data-ollo-preview');
 
 const cache = new Map<string, Promise<unknown>>();
-function get(url: string) {
-  return fetch(url).then((r) => {
-    if (!r.ok) throw new Error(`${url}: ${r.status}`);
-    return r;
-  });
+async function get(url: string) {
+  // Figma plugin, signed in: the token tells the API which plan to serve
+  let init: RequestInit | undefined;
+  if (PLUGIN_AUTH && url.startsWith(API)) {
+    await pluginTokenReady();
+    const t = pluginToken();
+    if (t) init = { headers: { Authorization: `Bearer ${t}` } };
+  }
+  const r = await fetch(url, init);
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  return r;
 }
 function load<T>(url: string): Promise<T> {
   if (!cache.has(url)) {

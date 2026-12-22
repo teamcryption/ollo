@@ -16,7 +16,8 @@
 //   Lifetime  $39 / $149 / $349 once: everything in Pro, every weekly batch forever
 import { useEffect, useState } from 'react';
 import { clearAssetCache } from './data';
-import { legacyHash } from './router';
+import { legacyHash, navigate } from './router';
+import { PLUGIN_AUTH, PLUGIN_SITE, pluginToken, pluginTokenReady, setPluginToken } from './plugin-auth';
 
 export type Plan = 'free' | 'pro' | 'lifetime';
 export type PaidPlan = Exclude<Plan, 'free'>;
@@ -235,10 +236,47 @@ function friendly(e: ApiError | undefined): string | undefined {
   return msg || 'Something went wrong. Try again.';
 }
 
+/** Inside the Figma plugin: the account behind the plugin's token (worker/plugin.ts). */
+async function pluginMe(): Promise<ApiResult<Me>> {
+  await pluginTokenReady();
+  const t = pluginToken();
+  if (!t) return { data: { user: null } };
+  try {
+    const res = await fetch(`${PLUGIN_SITE}/api/plugin/me`, { headers: { Authorization: `Bearer ${t}` }, cache: 'no-store' });
+    if (res.status === 401) {
+      setPluginToken(null); // signed out on the site, or the token was revoked
+      return { data: { user: null } };
+    }
+    if (!res.ok) return { error: { status: res.status, code: '', message: '' } };
+    const v = (await res.json()) as { user: Omit<User, 'emailVerified'> | null; profile?: Pick<Profile, 'plan' | 'purchased' | 'batches_until'> };
+    if (!v.user) return { data: { user: null } };
+    return {
+      data: {
+        user: { ...v.user, emailVerified: true },
+        profile: { role: null, uses: [], onboarded: true, figma_connected: iso(new Date()), plan: v.profile?.plan ?? 'free', purchased: v.profile?.purchased ?? null, batches_until: v.profile?.batches_until ?? null },
+      },
+    };
+  } catch (e) {
+    return { error: { status: 0, code: 'NETWORK', message: e instanceof Error ? e.message : 'network' } };
+  }
+}
+
+/** After signing in on the site, a Figma approval that was waiting for it opens again. */
+const CONNECT_KEY = 'ollo-connect-figma';
+export function rememberFigmaCode(code: string | null) {
+  store.set(ss(), CONNECT_KEY, code ? { code, at: Date.now() } : null);
+}
+function resumeFigmaConnect() {
+  const c = store.get<{ code: string; at: number }>(ss(), CONNECT_KEY);
+  if (!c) return;
+  rememberFigmaCode(null);
+  if (Date.now() - c.at < 10 * 60_000 && /^[A-Z0-9]{6}$/.test(c.code)) navigate(`/connect-figma?code=${c.code}`);
+}
+
 /** Reload user, profile and invoices from /api/me. */
 async function refresh() {
   const seq = ++loadSeq;
-  const r = await api<Me>('/api/me');
+  const r = PLUGIN_AUTH ? await pluginMe() : await api<Me>('/api/me');
   if (seq !== loadSeq) return;
   if (r.error) {
     // Keep what we had on a network blip; a 401/503 means signed out / unavailable.
@@ -251,6 +289,7 @@ async function refresh() {
     profile = me.user ? (me.profile ?? null) : null;
     invoices = me.user ? (me.invoices ?? []).map((i) => ({ date: i.date, label: i.label, amount: Number(i.amount) })) : [];
     if (user) setPending(null);
+    if (user && !PLUGIN_AUTH) resumeFigmaConnect();
   }
   if (!ready) {
     ready = true;
@@ -300,6 +339,15 @@ function start() {
   void refresh();
   // Another tab may have signed in or out; check again when this one comes back.
   window.addEventListener('focus', () => void refresh());
+}
+
+/** Every account change (sign in, sign out, plan), outside React. */
+export function onAccountChange(f: (a: Account | null) => void) {
+  start();
+  listeners.add(f);
+  return () => {
+    listeners.delete(f);
+  };
 }
 
 export function useAccount() {
@@ -487,6 +535,15 @@ export const account = {
   },
   async signOut(): Promise<Result> {
     setPending(null);
+    if (PLUGIN_AUTH) {
+      const t = pluginToken();
+      setPluginToken(null);
+      if (t) void fetch(`${PLUGIN_SITE}/api/plugin/sign-out`, { method: 'POST', headers: { Authorization: `Bearer ${t}` } }).catch(() => {});
+      user = null;
+      profile = null;
+      emit();
+      return {};
+    }
     const r = await api('/api/auth/sign-out', { body: {} });
     user = null;
     profile = null;
@@ -511,6 +568,41 @@ export const account = {
   },
   connectFigma() {
     return updateProfile({ figma_connected: iso(new Date()) });
+  },
+  /** On the site: approve the code the plugin shows (worker/plugin.ts). */
+  async approveFigma(code: string): Promise<Result> {
+    const r = await api('/api/plugin/approve', { body: { code } });
+    if (r.error) {
+      if (r.error.code === 'CODE_EXPIRED' || r.error.code === 'BAD_CODE') return { error: r.error.message || 'This code has expired. Start again from the plugin.' };
+      return { error: friendly(r.error) };
+    }
+    if (profile) (profile = { ...profile, figma_connected: iso(new Date()) }), emit();
+    return {};
+  },
+  /** In the plugin: a pairing code to approve in the browser, and its secret for claiming. */
+  async startFigmaSignIn(): Promise<{ code: string; secret: string } | { error: string }> {
+    try {
+      const res = await fetch(`${PLUGIN_SITE}/api/plugin/start`, { method: 'POST' });
+      if (!res.ok) return { error: 'Can’t reach ollo right now. Try again.' };
+      return (await res.json()) as { code: string; secret: string };
+    } catch {
+      return { error: 'Can’t reach ollo right now. Check your connection and try again.' };
+    }
+  },
+  /** In the plugin: 'pending' until the code is approved, then signed in. */
+  async claimFigmaSignIn(code: string, secret: string): Promise<'pending' | 'done' | 'expired' | 'offline'> {
+    try {
+      const res = await fetch(`${PLUGIN_SITE}/api/plugin/claim`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, secret }) });
+      if (res.status === 202) return 'pending';
+      if (!res.ok) return res.status === 410 ? 'expired' : 'offline';
+      const v = (await res.json()) as { token?: string };
+      if (!v.token) return 'offline';
+      setPluginToken(v.token);
+      await refresh();
+      return 'done';
+    } catch {
+      return 'offline';
+    }
   },
   disconnectFigma() {
     return updateProfile({ figma_connected: null });

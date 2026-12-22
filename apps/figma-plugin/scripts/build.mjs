@@ -14,7 +14,13 @@ fs.mkdirSync(dist, { recursive: true });
 // Icon data comes from the ollo site on this PC (owner build, with a Pro test switch). OLLO_DATA=api
 // reads the live ollo API instead, as the published plugin does: each asset served by the visitor's plan.
 const DATA = process.env.OLLO_DATA ?? 'http://localhost:3100/data/';
-const OLLO = DATA === 'api' ? { figma: true, start: 'all' } : { data: DATA, figma: true, start: 'all' };
+// OLLO_SITE (with OLLO_DATA=api) turns on sign-in: the ollo site whose /api/plugin/* pairs the plugin
+// with an account and whose /api/v1 serves that account's plan. OLLO_API overrides where assets come from.
+const SITE = process.env.OLLO_SITE?.replace(/\/+$/, '');
+const OLLO =
+  DATA === 'api'
+    ? { figma: true, start: 'all', ...(SITE ? { site: SITE, api: process.env.OLLO_API ?? `${SITE}/api` } : {}) }
+    : { data: DATA, figma: true, start: 'all' };
 
 await build({
   entryPoints: [path.join(root, 'src/code.ts')],

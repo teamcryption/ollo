@@ -19,6 +19,7 @@ const deg = 180 / Math.PI;
 const round = (n: number, k: number) => Math.round(n * k) / k || 0;
 const r2 = (n: number) => round(n, 100);
 const r3 = (n: number) => round(n, 1000);
+const r4 = (n: number) => round(n, 10000);
 const hex = (c: Rgba) => '#' + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
 
 /* ------------------------------------------------------------------ geometry */
@@ -308,8 +309,14 @@ const nested = (g: Sub[]) => {
   return b.some((p, i) => b.some((q, j) => i !== j && p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h));
 };
 
-/** The drawing and its motion, ready to sit inside an <svg>. `uid` keeps its names apart from other files'. */
-export function editableFilm(film: Film, uid: string): string {
+/** One shape's motion as data, for tools that take keyframes rather than CSS (the Figma plugin).
+ *  Times in seconds. `moves`: [t, x, y, rotate°, skewX°, scale x, scale y] about the shape's centre,
+ *  as in the CSS; `fades`: [t, opacity]. */
+export type ShapeMotion = { moves?: number[][]; fades?: number[][] };
+
+/** The drawing and its motion, ready to sit inside an <svg>. `uid` keeps its names apart from other files'.
+ *  With `motion`, the motion is collected there by shape id instead of being written as CSS. */
+export function editableFilm(film: Film, uid: string, motion?: Map<string, ShapeMotion>): string {
   const n = film.frames, css: string[] = [], rules = new Map<string, string>();
   const masks = (s: string) => s.replace(/hl-fd/g, `${uid}-fd`);
   const pct = (t: number) => `${r3((t / n) * 100)}%`;
@@ -347,6 +354,9 @@ export function editableFilm(film: Film, uid: string): string {
         // one animation per shape, moves and fades together: Figma reads only one
         const keys = new Map<string, string[]>();
         const key = (t: number, text: string) => keys.set(pct(t), [...(keys.get(pct(t)) ?? []), text]);
+        const id = `${name}${made ? `-${made + 1}` : ''}`;
+        const data: ShapeMotion = {};
+        const sec = (t: number) => r4(t / film.fps);
         const path = moves(pose, L.curved, n);
         const still = path.every((k) => k.v.every((v, i) => Math.abs(v - (i > 3 ? 1 : 0)) < (i > 3 ? 0.0005 : 0.02)));
         if (!still) {
@@ -356,10 +366,13 @@ export function editableFilm(film: Film, uid: string): string {
           if (path[0].t > 0) key(0, text(path[0].v));
           for (const k of path) key(k.t, text(k.v));
           if (path[path.length - 1].t < n) key(n, text(path[path.length - 1].v));
+          const all = [...(path[0].t > 0 ? [{ t: 0, v: path[0].v }] : []), ...path, ...(path[path.length - 1].t < n ? [{ t: n, v: path[path.length - 1].v }] : [])];
+          data.moves = all.map((k) => [sec(k.t), r2(k.v[0]), r2(k.v[1]), r2(k.v[2]), r2(k.v[3]), round(k.v[4], 1e4), round(k.v[5], 1e4)]);
         }
-        if (show.some((v) => Math.abs(v - show[0]) > 0.004)) for (const k of fades(show)) key(k.t, `opacity:${r2(k.v)}`);
-        const cls = keys.size ? ' class="' + rule([...keys].sort((a, b) => parseFloat(a[0]) - parseFloat(b[0])).map(([t, v]) => `${t}{${v.join(';')}}`).join('')) + '"' : '';
-        out += `<path id="${name}${made ? `-${made + 1}` : ''}"${cls} d="${dOf(pose.base, L.curved)}"${paintAttrs(tint.paint, L)}${show[0] < 0.995 ? ` opacity="${r2(show[0])}"` : ''}/>`;
+        if (show.some((v) => Math.abs(v - show[0]) > 0.004)) for (const k of fades(show)) key(k.t, `opacity:${r2(k.v)}`), (data.fades ??= []).push([sec(k.t), r2(k.v)]);
+        if (motion && (data.moves || data.fades)) motion.set(id, data);
+        const cls = motion ? '' : keys.size ? ' class="' + rule([...keys].sort((a, b) => parseFloat(a[0]) - parseFloat(b[0])).map(([t, v]) => `${t}{${v.join(';')}}`).join('')) + '"' : '';
+        out += `<path id="${id}"${cls} d="${dOf(pose.base, L.curved)}"${paintAttrs(tint.paint, L)}${show[0] < 0.995 ? ` opacity="${r2(show[0])}"` : ''}/>`;
         made++;
       }
       body += mask && out ? `<g${mask}>${out}</g>` : out;
@@ -375,6 +388,16 @@ export function editableFilm(film: Film, uid: string): string {
     }
   }
   return `${css.length ? `<style>${css.join('')}</style>` : ''}${film.defs ? `<defs>${masks(film.defs)}</defs>` : ''}${body}`;
+}
+
+/** For the Figma plugin: the still drawing (frame 0, no CSS) and each shape's motion by id. */
+export function editableParts(film: Film, o: { uid: string; title: string; ground: string | null }) {
+  const motion = new Map<string, ShapeMotion>();
+  const body = editableFilm(film, o.uid, motion);
+  const svg =
+    `<svg id="${o.uid}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none" role="img" aria-label="${o.title}">` +
+    `${o.ground ? `<rect id="${o.uid}-background" width="${W}" height="${H}" fill="${o.ground}"/>` : ''}${body}</svg>`;
+  return { svg, motion: Object.fromEntries(motion), duration: r4(film.frames / film.fps) };
 }
 
 /** The whole file. Its size is the drawing's own, so a design tool brings lines and motion in unscaled. */

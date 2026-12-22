@@ -126,8 +126,11 @@ export async function handleAccount(req: Request, env: AuthEnv): Promise<Respons
       if (b.figma_connected !== null && !(typeof b.figma_connected === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(b.figma_connected))) throw bad('Bad date');
       sets.push('figma_connected = ?'), vals.push(b.figma_connected);
     }
+    // disconnecting Figma on the site signs every plugin install out
+    const unplug = 'figma_connected' in b && b.figma_connected === null;
     const stmts = [db.prepare('INSERT OR IGNORE INTO profile (user_id, updated_at) VALUES (?, ?)').bind(uid, Date.now())];
     if (sets.length) stmts.push(db.prepare(`UPDATE profile SET ${sets.join(', ')}, updated_at = ? WHERE user_id = ?`).bind(...vals, Date.now(), uid));
+    if (unplug) stmts.push(db.prepare('DELETE FROM plugin_token WHERE user_id = ?').bind(uid));
     if ('name' in b) {
       const name = typeof b.name === 'string' ? b.name.trim() : '';
       if (!name || name.length > 100) throw bad('Enter your name');

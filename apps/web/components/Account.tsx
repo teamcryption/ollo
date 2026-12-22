@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   account,
+  rememberFigmaCode,
   firstName,
   initials,
   lifetimeUpgrade,
@@ -34,6 +35,7 @@ import {
 import { PriceCards, type PlanAction } from './Pricing';
 import { fmt, loadIcons, loadIllustrations, loadIllustrationTemplates, loadIndex, type IconStyle } from '@/lib/data';
 import { IN_FIGMA } from '@/lib/figma';
+import { PLUGIN_SITE, openInBrowser } from '@/lib/plugin-auth';
 import { navigate, readRoute } from '@/lib/router';
 import { illustrationSvg } from '@/lib/illustration';
 import type { Theme } from '@/lib/hooks';
@@ -67,7 +69,9 @@ export function AccountScreens(p: Props) {
   const toast = useRef(p.onToast);
   toast.current = p.onToast;
   useEffect(() => onAuthNotice((t) => toast.current(t)), []);
-  if (IN_FIGMA && (p.view === 'signin' || p.view === 'signup')) return <PluginSignIn />;
+  // In the plugin, account pages are the plugin's own: sign in with the browser, or who you are,
+  // your plan and sign out. Billing and settings stay on the site.
+  if (IN_FIGMA) return <PluginSignIn />;
   switch (p.view) {
     case 'signin':
       return <SignIn {...p} />;
@@ -1466,13 +1470,49 @@ const PairMark = () => (
 /** Inside the Figma plugin: sign in with the browser, then the plugin uses the account's plan. */
 function PluginSignIn() {
   const a = useAccount();
-  const [state, setState] = useState<'start' | 'waiting' | 'connected'>(a?.figma ? 'connected' : 'start');
-  const code = useMemo(newCode, []);
-  const site = (typeof window !== 'undefined' && (window as unknown as { __OLLO__?: { site?: string } }).__OLLO__?.site) || '';
-  const open = () => {
-    if (site) window.open(`${site}#connect-figma?code=${code}`, '_blank');
+  const [state, setState] = useState<'start' | 'waiting' | 'connected'>(a ? 'connected' : 'start');
+  const [pair, setPair] = useState<{ code: string; secret: string } | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const previewCode = useMemo(newCode, []);
+  const code = pair?.code ?? previewCode;
+  const site = PLUGIN_SITE;
+  useEffect(() => {
+    if (a && state !== 'connected') setState('connected');
+  }, [a, state]);
+  const open = async () => {
+    setErr(null);
+    if (!site) return setState('waiting'); // local owner build: no server to pair with
+    let p = pair;
+    if (!p) {
+      const r = await account.startFigmaSignIn();
+      if ('error' in r) return setErr(r.error);
+      setPair((p = r));
+    }
+    openInBrowser(`${site}/connect-figma?code=${p.code}`);
     setState('waiting');
   };
+  // ask every 2 s whether the browser approved the code
+  useEffect(() => {
+    if (state !== 'waiting' || !pair) return;
+    let live = true;
+    const tick = async () => {
+      if (!live) return;
+      const r = await account.claimFigmaSignIn(pair.code, pair.secret);
+      if (!live) return;
+      if (r === 'done') return setState('connected');
+      if (r === 'expired') {
+        setPair(null);
+        setState('start');
+        return setErr('That sign-in expired. Start again.');
+      }
+      setTimeout(tick, 2000);
+    };
+    const t = setTimeout(tick, 2000);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [state, pair]);
   return (
     <div className="plugin-auth">
       <div className="plugin-auth-top">
@@ -1500,6 +1540,7 @@ function PluginSignIn() {
             <button className="btn btn-ghost btn-md" onClick={() => go('library')}>
               Continue with Free styles
             </button>
+            {err && <p className="form-note is-center">{err}</p>}
           </>
         )}
         {state === 'waiting' && (
@@ -1515,7 +1556,7 @@ function PluginSignIn() {
               <button className="btn btn-outline btn-md" onClick={open}>
                 Open browser again
               </button>
-              <button className="btn btn-ghost btn-md" onClick={() => setState('start')}>
+              <button className="btn btn-ghost btn-md" onClick={() => (setPair(null), setState('start'))}>
                 Cancel
               </button>
             </div>
@@ -1540,13 +1581,18 @@ function PluginSignIn() {
               <span className="avatar">{initials(a?.name ?? '')}</span>
               <span className="product-text">
                 <b>{a?.name ?? 'You'}</b>
-                <span>{a ? (a.plan === 'free' ? 'Free' : `${PLAN_NAME[a.plan]} · one-time`) : 'Free'}</span>
+                <span>{a ? (a.plan === 'free' ? 'Free' : `${PLAN_NAME[a.plan]} · ${a.plan === 'lifetime' ? 'one-time' : 'yearly'}`) : 'Free'}</span>
               </span>
               {a && a.plan !== 'free' && <span className="badge-pro">{PLAN_NAME[a.plan].toUpperCase()}</span>}
             </div>
             <button className="btn btn-primary btn-lg btn-block" onClick={() => go('library')}>
               Start browsing
             </button>
+            {site && (
+              <button className="btn btn-ghost btn-md" onClick={() => (account.signOut(), setPair(null), setState('start'))}>
+                Sign out of the plugin
+              </button>
+            )}
           </>
         )}
       </main>
@@ -1557,9 +1603,16 @@ function PluginSignIn() {
 /** In the browser: approve the plugin's request. Opened by the plugin with #connect-figma?code=XXXXXX. */
 function ConnectFigma(p: Props) {
   const a = useAccount();
-  const code = (hashParam('code') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'K7Q4MD';
+  // the plugin opens /connect-figma?code=XXXXXX; without a code (site links) this just marks Figma as set up
+  const raw = (hashParam('code') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  const paired = raw.length === 6;
+  const code = paired ? raw : 'K7Q4MD';
   const [done, setDone] = useState(false);
   const [connecting, setConnecting] = useState(false);
+  // signed out: come back here after signing in (account.ts)
+  useEffect(() => {
+    if (!a && paired) rememberFigmaCode(code);
+  }, [a, paired, code]);
   return (
     <FlowLayout center>
       <div className="connect card">
@@ -1589,10 +1642,12 @@ function ConnectFigma(p: Props) {
                     Not you?
                   </button>
                 </div>
-                <div className="code-check">
-                  <span>Check this code matches the one in Figma</span>
-                  <CodeRow code={code} />
-                </div>
+                {paired && (
+                  <div className="code-check">
+                    <span>Check this code matches the one in Figma</span>
+                    <CodeRow code={code} />
+                  </div>
+                )}
                 <div className="perms">
                   <span className="eyebrow is-muted">THE PLUGIN WILL BE ABLE TO</span>
                   <ul className="plan-points">
@@ -1611,7 +1666,7 @@ function ConnectFigma(p: Props) {
                   <button className="btn btn-primary btn-lg" disabled={connecting}
                     onClick={async () => {
                       setConnecting(true);
-                      const r = await account.connectFigma();
+                      const r = paired ? await account.approveFigma(code) : await account.connectFigma();
                       setConnecting(false);
                       if (r.error) return p.onToast(r.error);
                       setDone(true);

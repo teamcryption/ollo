@@ -90,7 +90,21 @@ export function legacyHash(hash: string): string | null {
 
 /** Same-origin <a href="/…"> clicks become history navigation (no full reload). */
 export function interceptLinks(): () => void {
-  if (hashMode()) return () => {};
+  if (hashMode()) {
+    // Single-file pages (the Figma plugin panel, the preview page): a "/…" link would load that path
+    // from nowhere and leave a blank panel, so it changes the hash route instead.
+    const onHashClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.('a');
+      if (!a || a.target || a.hasAttribute('download')) return;
+      const href = a.getAttribute('href') ?? '';
+      if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/api/')) return;
+      e.preventDefault();
+      navigate(href);
+    };
+    document.addEventListener('click', onHashClick);
+    return () => document.removeEventListener('click', onHashClick);
+  }
   const onClick = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element | null)?.closest?.('a');
