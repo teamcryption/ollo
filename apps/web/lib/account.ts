@@ -120,8 +120,16 @@ const store = {
     } catch {}
   },
 };
-const ls = () => (typeof window === 'undefined' ? undefined : window.localStorage);
-const ss = () => (typeof window === 'undefined' ? undefined : window.sessionStorage);
+// Reading either one throws where storage is blocked (the Figma plugin panel runs on a data: URL).
+const storage = (k: 'localStorage' | 'sessionStorage'): Storage | undefined => {
+  try {
+    return typeof window === 'undefined' ? undefined : window[k];
+  } catch {
+    return undefined;
+  }
+};
+const ls = () => storage('localStorage');
+const ss = () => storage('sessionStorage');
 
 const RANK: Record<Plan, number> = { free: 0, pro: 1, lifetime: 2 };
 const asRole = (r: unknown): Role | undefined =>

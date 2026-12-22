@@ -2,14 +2,14 @@
 // Illustrations screen (Figma 33:4883 desktop, 38:11748 tablet, 36:8623 phone).
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
-import { isPaidPlan } from '@/lib/gate';
+import { allow, isPaidPlan } from '@/lib/gate';
 import { useAssetEpoch } from '@/lib/libraryIcons';
 import { fmt, isPreviewSvg, ssrIllustrations, loadIllustrations, loadIllustrationTemplates, searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
 import { useIllustrationTemplates, useNearViewport } from '@/lib/lazy';
 import { illustrationSvg, type IllTheme } from '@/lib/illustration';
 import type { LiveMode } from '@/lib/hairline';
 import { LiveIllustration } from './LiveIllustration';
-import { IN_FIGMA, figmaInsert, figmaPro } from '@/lib/figma';
+import { FIGMA_TEST_SWITCH, IN_FIGMA, figmaInsert, figmaPro } from '@/lib/figma';
 import { nameSvg } from '@/lib/data';
 import type { Theme } from '@/lib/hooks';
 import { UiIcon } from './ui-icons';
@@ -379,14 +379,19 @@ export function Illustrations({
                   if (!IN_FIGMA) return onOpen({ kind: 'illustration', item, list, categories: s.categories });
                   await loadIllustrationTemplates([item.n]).catch(() => {});
                   // Figma plugin: insert as a component with a Type variant (Free: Stroke; Pro: + Fill, Duotone).
-                  const types = (['stroke', 'fill', 'duotone'] as IllType[]).filter((t) => item.types[t] && (figmaPro() || t === 'stroke'));
+                  // Local owner build: Stroke, plus Fill and Duotone with the Pro switch. Live API: the
+                  // types the plan unlocks (a locked one comes back as a preview and is left out).
+                  const types = (['stroke', 'fill', 'duotone'] as IllType[]).filter(
+                    (t) => item.types[t] && !isPreviewSvg(item.types[t]) && (FIGMA_TEST_SWITCH ? figmaPro() || t === 'stroke' : true),
+                  );
+                  if (!allow(!types.length, `insert ${item.t}`)) return;
                   const label = (t: IllType) => t[0].toUpperCase() + t.slice(1);
                   figmaInsert({
                     name: item.n,
                     title: item.t,
                     prop: 'Type',
                     variants: types.map((t) => ({ label: label(t), svg: nameSvg(illustrationSvg(item, { type: t, theme: effTheme, colour: hex }), item.n) })),
-                    pick: types.includes(s.type) ? label(s.type) : 'Stroke',
+                    pick: label(types.includes(s.type) ? s.type : types[0]),
                     size: 260,
                     kind: 'illustration',
                   });

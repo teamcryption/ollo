@@ -38,7 +38,7 @@ import { ACCOUNT_TITLE } from '@/lib/views';
 import { GateDialog } from './GateDialog';
 import { interceptLinks, legacyHash, navigate, setParam, useRoute } from '@/lib/router';
 import { initials, useAccount } from '@/lib/account';
-import { IN_FIGMA, figmaInsert, figmaPro, onFigmaPlan, setFigmaPro } from '@/lib/figma';
+import { FIGMA_TEST_SWITCH, IN_FIGMA, figmaInsert, figmaPro, onFigmaPlan, setFigmaPro } from '@/lib/figma';
 import { ANIM_FORMATS, SWATCHES, Select, copyText, type AnimFormat } from './shared';
 
 type Mode = 'icons' | 'illustrations';
@@ -357,9 +357,11 @@ export function Library({ initial = '/' }: { initial?: string }) {
     const variants = [];
     for (const s of styles) {
       const svg = (await loadIcons([icon], s.id))[icon.n];
-      if (svg) variants.push({ label: s.label, svg: exportIconSvg(svg, size, copyHex, index.tokens.icon.opticalStroke, icon.n) });
+      // the API sends a locked preview for styles the plan doesn't include: those are left out
+      if (svg && !isPreviewSvg(svg)) variants.push({ label: s.label, svg: exportIconSvg(svg, size, copyHex, index.tokens.icon.opticalStroke, icon.n) });
     }
-    const pick = styles.find((s) => s.id === style)?.label ?? 'Regular';
+    if (!allow(!variants.length, `insert ${icon.t}`)) return;
+    const pick = variants.find((v) => v.label === styles.find((s) => s.id === style)?.label)?.label ?? variants.find((v) => v.label === 'Regular')?.label ?? variants[0].label;
     figmaInsert({ name: icon.n, title: icon.t, prop: 'Style', variants, pick, size, kind: 'icon' });
     setCopied(icon.n);
     recent.push(icon.n);
@@ -976,7 +978,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
             <IllustrationFilters s={ill} site={theme} />
           ) : (
             <div className="sheet-menu">
-              {IN_FIGMA && (
+              {FIGMA_TEST_SWITCH && (
                 <button className="switch figma-plan" role="switch" aria-checked={pro} onClick={() => setFigmaPro(!pro)}>
                   <span className="track" aria-hidden="true">
                     <span className="thumb" />

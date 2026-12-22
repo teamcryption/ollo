@@ -11,8 +11,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const web = path.resolve(root, '../web');
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
-// Icon data comes from the ollo site. Override with OLLO_DATA=https://<site>/data/ once hosted.
+// Icon data comes from the ollo site on this PC (owner build, with a Pro test switch). OLLO_DATA=api
+// reads the live ollo API instead, as the published plugin does: each asset served by the visitor's plan.
 const DATA = process.env.OLLO_DATA ?? 'http://localhost:3100/data/';
+const OLLO = DATA === 'api' ? { figma: true, start: 'all' } : { data: DATA, figma: true, start: 'all' };
 
 await build({
   entryPoints: [path.join(root, 'src/code.ts')],
@@ -68,7 +70,7 @@ ${css}
 </head>
 <body>
 <div id="root"></div>
-<script>window.__OLLO__ = { data: ${JSON.stringify(DATA)}, figma: true, start: 'all' };</script>
+<script>window.__OLLO__ = ${JSON.stringify(OLLO)};</script>
 <script>${js}</script>
 </body>
 </html>

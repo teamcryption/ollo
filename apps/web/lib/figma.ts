@@ -2,8 +2,13 @@
 // clicking an icon or illustration inserts it into the Figma file as a component with variants
 // instead of copying or downloading it. Messages go to the plugin's code.ts.
 
+import { STATIC_DATA } from './data';
+
 type Ollo = { figma?: boolean };
 export const IN_FIGMA = typeof window !== 'undefined' && !!(window as unknown as { __OLLO__?: Ollo }).__OLLO__?.figma;
+/** The local owner build reads the static files and has a Pro test switch. The published plugin
+ *  reads the live API, which serves each asset by the visitor's plan, so there is no switch there. */
+export const FIGMA_TEST_SWITCH = IN_FIGMA && STATIC_DATA;
 
 export type FigmaVariant = { label: string; svg: string };
 export type FigmaInsert = {
@@ -35,6 +40,7 @@ export function onFigmaPlan(fn: (pro: boolean) => void) {
   };
 }
 export function setFigmaPro(v: boolean) {
+  if (!FIGMA_TEST_SWITCH) return;
   pro = v;
   post({ type: 'set-plan', pro: v });
   listeners.forEach((f) => f(v));
@@ -43,7 +49,7 @@ export function setFigmaPro(v: boolean) {
 if (IN_FIGMA) {
   window.addEventListener('message', (e) => {
     const m = e.data?.pluginMessage;
-    if (m?.type === 'plan') {
+    if (m?.type === 'plan' && FIGMA_TEST_SWITCH) {
       pro = !!m.pro;
       listeners.forEach((f) => f(pro));
     }
