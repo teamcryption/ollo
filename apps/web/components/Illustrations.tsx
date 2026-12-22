@@ -6,10 +6,11 @@ import { allow, isPaidPlan } from '@/lib/gate';
 import { useAssetEpoch } from '@/lib/libraryIcons';
 import { fmt, isPreviewSvg, ssrIllustrations, loadIllustrations, loadIllustrationTemplates, searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
 import { useIllustrationTemplates, useNearViewport } from '@/lib/lazy';
-import { illustrationSvg, type IllTheme } from '@/lib/illustration';
+import { THEME_BG, illustrationSvg, type IllTheme } from '@/lib/illustration';
+import { liveFigmaParts } from '@/lib/live-export';
 import type { LiveMode } from '@/lib/hairline';
 import { LiveIllustration } from './LiveIllustration';
-import { IN_FIGMA, figmaInsert } from '@/lib/figma';
+import { IN_FIGMA, figmaInsert, type FigmaVariant } from '@/lib/figma';
 import { nameSvg } from '@/lib/data';
 import type { Theme } from '@/lib/hooks';
 import { UiIcon } from './ui-icons';
@@ -386,13 +387,30 @@ export function Illustrations({
                   const types = (['stroke', 'fill', 'duotone'] as IllType[]).filter(open);
                   if (!types.length) return;
                   const label = (t: IllType) => t[0].toUpperCase() + t.slice(1);
+                  onToast?.(`Adding ${item.t} to Figma…`);
+                  // Animated, in the library's own (light) colours whatever the panel's theme: the same
+                  // Figma-safe SVG as Copy (live-editable.ts), so it plays and recolours in Figma.
+                  // A figure that can't be recorded goes in as its still drawing.
+                  const variantFor = async (t: IllType): Promise<FigmaVariant> => {
+                    if (item.live) {
+                      try {
+                        const p = await liveFigmaParts({ name: item.n, title: item.t, mode: 'animated', style: t, theme: 'light', colour: hex, ground: THEME_BG.light });
+                        return { label: label(t), svg: p.svg, motion: p.motion, duration: p.duration };
+                      } catch (e) {
+                        console.warn('ollo: animated insert', item.n, e);
+                      }
+                    }
+                    return { label: label(t), svg: nameSvg(illustrationSvg(item, { type: t, theme: 'light', colour: hex }), item.n) };
+                  };
+                  const variants: FigmaVariant[] = [];
+                  for (const t of types) variants.push(await variantFor(t));
                   figmaInsert({
                     name: item.n,
                     title: item.t,
                     prop: 'Type',
-                    variants: types.map((t) => ({ label: label(t), svg: nameSvg(illustrationSvg(item, { type: t, theme: effTheme, colour: hex }), item.n) })),
-                    pick: types.includes(s.type) ? label(s.type) : 'Stroke',
-                    size: 260,
+                    variants,
+                    pick: label(types.includes(s.type) ? s.type : types[0]),
+                    size: 0, // keep the drawing's own size (400 × 320 animated, 260 × 260 still)
                     kind: 'illustration',
                   });
                   onToast?.(`${item.t} added to Figma`);

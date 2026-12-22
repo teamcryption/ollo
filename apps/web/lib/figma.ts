@@ -8,7 +8,9 @@ export const IN_FIGMA = !!OLLO?.figma;
 /** The ollo site the plugin talks to (its API, sign-in pages and the panel itself). */
 export const FIGMA_SITE = (OLLO?.site || 'https://ollo-web.resentric.workers.dev').replace(/\/+$/, '');
 
-export type FigmaVariant = { label: string; svg: string };
+/** One shape's keyframes (see ShapeMotion in live-editable.ts): moves [t, x, y, rotate°, skewX°, sx, sy], fades [t, opacity]. */
+export type FigmaShapeMotion = { moves?: number[][]; fades?: number[][] };
+export type FigmaVariant = { label: string; svg: string; motion?: Record<string, FigmaShapeMotion>; duration?: number };
 export type FigmaInsert = {
   name: string;
   title: string;
@@ -101,6 +103,14 @@ export async function figmaSignOut() {
   setToken(null);
 }
 
+const isHairlineSheet = (s: CSSStyleSheet) => {
+  try {
+    return [...s.cssRules].some((r) => r.cssText.includes('hairline'));
+  } catch {
+    return false;
+  }
+};
+
 if (IN_FIGMA) {
   window.addEventListener('message', (e) => {
     const m = e.data?.pluginMessage;
@@ -120,12 +130,17 @@ if (IN_FIGMA) {
   // buttons and selects, which squashed the icon tiles and the sort menu. Keep only ollo's styles.
   const ours = (el: Element) =>
     el.hasAttribute('data-ollo') ||
+    el.hasAttribute('data-hairline-style') ||
     /fonts\.googleapis|plugin\/panel\.css/.test(el.getAttribute('href') ?? '') ||
     (el.textContent ?? '').includes('#offline');
   const strip = () => {
     for (const el of document.querySelectorAll('style, link[rel="stylesheet"]')) if (!ours(el)) el.remove();
+    // The live illustration engine adds its palette as a constructed sheet: keep that one, or its
+    // figures lose their colours (faces fall back to black on hover).
     try {
-      if (document.adoptedStyleSheets?.length) document.adoptedStyleSheets = [];
+      const sheets = document.adoptedStyleSheets ?? [];
+      const keep = sheets.filter(isHairlineSheet);
+      if (keep.length !== sheets.length) document.adoptedStyleSheets = keep;
     } catch {}
   };
   strip();
