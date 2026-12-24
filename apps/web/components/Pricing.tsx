@@ -65,7 +65,7 @@ const CARDS: Card[] = [
     batches: {
       title: 'Monthly batches',
       label: '3 batches · 3 months',
-      caption: `The next ${PRO_BATCHES} weekly batches of new icons and illustrations, then the library stays yours.`,
+      caption: `The next ${PRO_BATCHES} weekly batches of new icons and illustrations. Everything you’ve downloaded stays yours.`,
       lit: 8,
       tone: 'soft',
     },
