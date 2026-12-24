@@ -390,12 +390,15 @@ export function Illustrations({
                   onToast?.(`Adding ${item.t} to Figma…`);
                   // Animated, in the library's own (light) colours whatever the panel's theme: the same
                   // Figma-safe SVG as Copy (live-editable.ts), so it plays and recolours in Figma.
+                  // Only the type being placed moves (its keyframes are the slow part); the others wait in the
+                  // component set as stills and become animated when they are inserted (code.ts, `stale`).
                   // A figure that can't be recorded goes in as its still drawing.
+                  const placed = types.includes(s.type) ? s.type : types[0];
                   const variantFor = async (t: IllType): Promise<FigmaVariant> => {
                     if (item.live) {
                       try {
                         const p = await liveFigmaParts({ name: item.n, title: item.t, mode: 'animated', style: t, theme: 'light', colour: hex, ground: THEME_BG.light });
-                        return { label: label(t), svg: p.svg, motion: p.motion, duration: p.duration };
+                        return t === placed ? { label: label(t), svg: p.svg, motion: p.motion, duration: p.duration } : { label: label(t), svg: p.svg };
                       } catch (e) {
                         console.warn('ollo: animated insert', item.n, e);
                       }
@@ -409,7 +412,7 @@ export function Illustrations({
                     title: item.t,
                     prop: 'Type',
                     variants,
-                    pick: label(types.includes(s.type) ? s.type : types[0]),
+                    pick: label(placed),
                     size: 0, // keep the drawing's own size (400 × 320 animated, 260 × 260 still)
                     kind: 'illustration',
                   });

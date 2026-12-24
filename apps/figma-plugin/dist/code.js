@@ -44,21 +44,42 @@
     if (row.length < 6) return { x: Math.max(...row.map((n) => n.x + n.width)) + 40, y: last.y };
     return { x: 0, y: Math.max(...sets.map((n) => n.y + n.height)) + 40 };
   }
-  function animate(root, motion) {
+  var TOLERANCE = { TRANSLATION_X: 0.2, TRANSLATION_Y: 0.2, ROTATION: 0.4, SCALE_X: 4e-3, SCALE_Y: 4e-3, OPACITY: 0.02 };
+  function thin(rows, tolerance) {
+    const keep = /* @__PURE__ */ new Set([0, rows.length - 1]);
+    const spans = [[0, rows.length - 1]];
+    while (spans.length) {
+      const [a, b] = spans.pop();
+      const [t0, v0] = rows[a], [t1, v1] = rows[b];
+      let worst = tolerance, at = -1;
+      for (let i = a + 1; i < b; i++) {
+        const u = t1 === t0 ? 0 : (rows[i][0] - t0) / (t1 - t0);
+        const off = Math.abs(rows[i][1] - (v0 + (v1 - v0) * u));
+        if (off > worst) worst = off, at = i;
+      }
+      if (at > 0) keep.add(at), spans.push([a, at], [at, b]);
+    }
+    return rows.filter((_, i) => keep.has(i));
+  }
+  var breathe = () => new Promise((r) => setTimeout(r, 0));
+  async function animate(root, motion) {
     var _a, _b;
+    let since = Date.now();
     const done = [];
     const byName = /* @__PURE__ */ new Map();
     for (const n of root.findAll(() => true)) if (n.name in motion && !byName.has(n.name)) byName.set(n.name, n);
     for (const [id, m] of Object.entries(motion)) {
       const node = byName.get(id);
       if (!(node == null ? void 0 : node.applyManualKeyframeTrack)) continue;
+      if (Date.now() - since > 60) await breathe(), since = Date.now();
       const track = (name, rows, col, map = (v) => v) => {
-        const vals = rows.map((r) => map(r[col]));
+        const all = rows.map((r) => [r[0], map(r[col])]);
         const rest = name.startsWith("SCALE") ? 1 : 0;
-        if (name !== "OPACITY" && vals.every((v) => Math.abs(v - rest) < 1e-4)) return;
+        if (name !== "OPACITY" && all.every(([, v]) => Math.abs(v - rest) < TOLERANCE[name])) return;
+        const keys = thin(all, TOLERANCE[name]);
         node.applyManualKeyframeTrack(
           { type: "PROPERTY", name },
-          { keyframes: rows.map((r, i) => ({ timelinePosition: r[0], value: { type: "FLOAT", value: vals[i] }, easing: { type: "LINEAR" } })) }
+          { keyframes: keys.map(([t, v]) => ({ timelinePosition: t, value: { type: "FLOAT", value: v }, easing: { type: "LINEAR" } })) }
         );
       };
       try {
@@ -103,7 +124,7 @@
       comp.description = `${msg.title} ${msg.kind}, ${v.label}. ollo library.`;
       if (msg.kind === "icon") for (const n of comp.findAll((x) => x.type === "VECTOR")) n.name = msg.name;
       if (v.motion) {
-        const done = animate(comp, v.motion);
+        const done = await animate(comp, v.motion);
         moving.push(...done);
         duration = Math.max(duration, (_b = v.duration) != null ? _b : 0);
         if (done.length && v.duration) comp.setPluginData(LOOP, String(v.duration));

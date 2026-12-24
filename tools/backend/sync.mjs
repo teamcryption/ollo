@@ -76,6 +76,10 @@ for (const n of [...freeInclude, ...freeExclude])
   if (!illustrations.some((i) => i.n === n)) console.warn(`access.json: no illustration named "${n}"`);
 const isFree = (n, ord) => !freeExclude.has(n) && (ord < (ACCESS.freeFirst ?? 0) || freeInclude.has(n));
 const hairline = readJson('hairline.json');
+// a Windows checkout has CRLF files: send the same bytes from every PC
+const lf = (s) => s.replace(/\r\n/g, '\n');
+hairline.kernel = lf(hairline.kernel);
+for (const f of Object.values(hairline.figures)) f.code = lf(f.code);
 const source = fs.readFileSync(path.join(DATA, '.source'), 'utf8').trim();
 const sha = (source.split('@').pop() || '').trim();
 if (!/^[0-9a-f]{7,40}$/i.test(sha)) throw new Error(`.source has no commit sha: ${source}`);
@@ -89,6 +93,8 @@ for (let k = 0; k < index.chunks; k++) {
 log(`Loaded ${fmt(index.icons.length)} icons (${index.chunks} chunks), ${fmt(motion.length)} motion, ${fmt(illustrations.length)} illustrations, ${fmt(Object.keys(hairline.figures).length)} figures`);
 
 // ---------- rows ----------
+const ROW_MAX = 90_000; // bytes in one statement; D1 stops at 100 KB
+const PIECE = 40_000; // characters per append
 const q = (v) => {
   if (v === null || v === undefined) return 'NULL';
   if (typeof v === 'number') {
@@ -101,7 +107,7 @@ const q = (v) => {
 };
 const json = (v) => (v === undefined || v === null ? null : JSON.stringify(v));
 
-/** table -> { cols, key, rows: [{ key, tuple }] } */
+/** table -> { cols, key, rows: [{ key, tuple, big? }] } */
 const tables = {};
 function table(name, cols, key) {
   tables[name] = { name, cols, key, rows: [] };
@@ -109,7 +115,24 @@ function table(name, cols, key) {
 function row(name, values) {
   const t = tables[name];
   const tuple = `(${t.cols.map((c) => q(values[c])).join(',')})`;
-  t.rows.push({ key: String(values[t.key]), tuple });
+  const r = { key: String(values[t.key]), tuple };
+  if (Buffer.byteLength(tuple) > ROW_MAX) r.big = splitRow(t, values);
+  t.rows.push(r);
+}
+/** A row too large for one D1 statement: the row with its long texts empty, then UPDATEs that append them piece by piece. */
+function splitRow(t, values) {
+  const long = t.cols.filter((c) => typeof values[c] === 'string' && values[c].length > 2_000);
+  const tuple = `(${t.cols.map((c) => q(long.includes(c) ? '' : values[c])).join(',')})`;
+  const appends = [];
+  for (const c of long) {
+    for (let i = 0; i < values[c].length; ) {
+      let end = Math.min(i + PIECE, values[c].length);
+      if (/[\uD800-\uDBFF]/.test(values[c][end - 1]) && end < values[c].length) end--; // keep surrogate pairs whole
+      appends.push(`UPDATE ${t.name} SET ${c} = ${c} || ${q(values[c].slice(i, end))} WHERE ${t.key} = ${q(values[t.key])};`);
+      i = end;
+    }
+  }
+  return { tuple, appends };
 }
 
 table('categories', ['id', 'ord', 'title', 'count'], 'id');
@@ -244,6 +267,36 @@ async function d1Query(sql) {
 const r2Put = (key, file) =>
   run(['r2', 'object', 'put', `${BUCKET}/${key}`, '--file', file, '--content-type', 'application/json', loc], `r2 ${key}`);
 
+// ---------- seed ----------
+// No state on this PC or in R2: a full resend is ~170k row writes, past D1's daily free limit. Ask the
+// database what it holds (counts and text lengths) and keep every part that already matches.
+if (!SKIP_D1 && !FULL && !Object.keys(state.tables).length) {
+  log(`No sync state: comparing with ${DB} (${TARGET}) ...`);
+  const len = (v) => (v === null || v === undefined ? 0 : [...String(v)].length);
+  const seed = (name, match) => {
+    const st = (state.tables[name] = {});
+    for (const r of tables[name].rows) if (match(r.key)) st[r.key] = rowHashes[name][r.key];
+    log(`  ${name}: ${fmt(Object.keys(st).length)} of ${fmt(tables[name].rows.length)} already there`);
+  };
+  const dbMotion = Object.fromEntries((await d1Query('SELECT id, length(spec) l FROM motion')).map((r) => [r.id, r.l]));
+  seed('motion', (k) => dbMotion[k] === len(JSON.stringify(motion[k])));
+  const sig = (xs) => xs.join('|');
+  const group = {};
+  index.icons.forEach((i, ord) => {
+    const g = (group[i.b ?? 'null'] ??= [0, 0, 0, 0, 0, 0, 0]);
+    g[0]++; g[1] += ord; g[2] += len(i.t) + len(i.c) + len(i.g ?? ''); g[3] += len(i.m); g[4] += i.mi ?? 0; g[5] += len(json(outline[i.n])); g[6] += len(json(fill[i.n]));
+  });
+  const dbIcons = Object.fromEntries((await d1Query('SELECT b, count(*) n, sum(ord) o1, sum(length(t)+length(c)+length(g)) tx, sum(coalesce(length(m),0)) m, coalesce(sum(mi),0) mi, sum(coalesce(length(o),0)) o, sum(coalesce(length(f),0)) f FROM icons GROUP BY b')).map((r) => [r.b, sig([r.n, r.o1, r.tx, r.m, r.mi, r.o, r.f])]));
+  const batchOf = new Map(index.icons.map((i) => [i.n, i.b]));
+  const same = new Set(Object.keys(group).filter((b) => dbIcons[b] === sig(group[b])));
+  seed('icons', (k) => same.has(String(batchOf.get(k) ?? 'null')));
+  const dbIll = Object.fromEntries((await d1Query('SELECT n, ord, free, length(t)+length(c)+length(g) tx, coalesce(live,0) live, coalesce(a,0) a, coalesce(length(motion),0) mo, coalesce(length(stroke),0) s, coalesce(length(fill),0) f, coalesce(length(duotone),0) d FROM illustrations')).map((r) => [r.n, sig([r.ord, r.free, r.tx, r.live, r.a, r.mo, r.s, r.f, r.d])]));
+  const illSig = new Map(illustrations.map((it, ord) => [it.n, sig([ord, isFree(it.n, ord) ? 1 : 0, len(it.t) + len(it.c) + len(it.g ?? ''), it.live ?? 0, it.a ?? 0, len(json(it.motion)), len(it.types?.stroke), len(it.types?.fill), len(it.types?.duotone)])]));
+  seed('illustrations', (k) => dbIll[k] === illSig.get(k));
+  const dbFig = Object.fromEntries((await d1Query('SELECT n, length(code) l FROM hairline_figures')).map((r) => [r.n, r.l]));
+  seed('hairline_figures', (k) => dbFig[k] === len(hairline.figures[k].code));
+}
+
 // ---------- plan ----------
 const KEYED = ['categories', 'icons', 'illustrations', 'hairline_figures'];
 const ORDER = ['categories', 'motion', 'icons', 'illustrations', 'hairline_figures', 'meta'];
@@ -304,6 +357,13 @@ function inserts(name, rows, tag, verb = 'INSERT OR REPLACE') {
     size = Buffer.byteLength(head);
   };
   for (const r of rows) {
+    if (r.big) {
+      flush();
+      stmt(`INSERT OR REPLACE INTO ${name} (${t.cols.join(',')}) VALUES ${r.big.tuple};`, tag);
+      for (const a of r.big.appends) stmt(a, tag);
+      cur.updates.push([name, r.key, rowHashes[name][r.key]]);
+      continue;
+    }
     const b = Buffer.byteLength(r.tuple) + 1;
     if (batch.length && size + b > STMT_MAX) flush();
     batch.push(r);

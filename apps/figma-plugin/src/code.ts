@@ -62,22 +62,50 @@ type MotionNode = SceneNode & {
   setTimelineDuration?: (id: string, duration: number) => void;
 };
 
+/** How far a dropped keyframe may be from the line between its neighbours: too little to see. */
+const TOLERANCE: Record<string, number> = { TRANSLATION_X: 0.2, TRANSLATION_Y: 0.2, ROTATION: 0.4, SCALE_X: 0.004, SCALE_Y: 0.004, OPACITY: 0.02 };
+
+/** Keeps only the keyframes one property needs ([time, value] rows). A figure is recorded frame by
+ *  frame, so most of them sit on a straight line; Figma slows down with every one it stores. */
+function thin(rows: [number, number][], tolerance: number): [number, number][] {
+  const keep = new Set([0, rows.length - 1]);
+  const spans: [number, number][] = [[0, rows.length - 1]];
+  while (spans.length) {
+    const [a, b] = spans.pop()!;
+    const [t0, v0] = rows[a], [t1, v1] = rows[b];
+    let worst = tolerance, at = -1;
+    for (let i = a + 1; i < b; i++) {
+      const u = t1 === t0 ? 0 : (rows[i][0] - t0) / (t1 - t0);
+      const off = Math.abs(rows[i][1] - (v0 + (v1 - v0) * u));
+      if (off > worst) (worst = off), (at = i);
+    }
+    if (at > 0) keep.add(at), spans.push([a, at], [at, b]);
+  }
+  return rows.filter((_, i) => keep.has(i));
+}
+
+/** Lets Figma draw and answer clicks between chunks of work. */
+const breathe = () => new Promise<void>((r) => setTimeout(r, 0));
+
 /** Writes each shape's keyframes onto the matching layer (the SVG import names layers by id).
  *  Returns the layers it animated. Shapes Figma can't take (no motion API) stay still. */
-function animate(root: ComponentNode, motion: Record<string, ShapeMotion>): MotionNode[] {
+async function animate(root: ComponentNode, motion: Record<string, ShapeMotion>): Promise<MotionNode[]> {
+  let since = Date.now();
   const done: MotionNode[] = [];
   const byName = new Map<string, MotionNode>();
   for (const n of root.findAll(() => true)) if (n.name in motion && !byName.has(n.name)) byName.set(n.name, n as MotionNode);
   for (const [id, m] of Object.entries(motion)) {
     const node = byName.get(id);
     if (!node?.applyManualKeyframeTrack) continue;
+    if (Date.now() - since > 60) await breathe(), (since = Date.now());
     const track = (name: string, rows: number[][], col: number, map: (v: number) => number = (v) => v) => {
-      const vals = rows.map((r) => map(r[col]));
+      const all = rows.map((r): [number, number] => [r[0], map(r[col])]);
       const rest = name.startsWith('SCALE') ? 1 : 0;
-      if (name !== 'OPACITY' && vals.every((v) => Math.abs(v - rest) < 1e-4)) return;
+      if (name !== 'OPACITY' && all.every(([, v]) => Math.abs(v - rest) < TOLERANCE[name])) return;
+      const keys = thin(all, TOLERANCE[name]);
       node.applyManualKeyframeTrack!(
         { type: 'PROPERTY', name },
-        { keyframes: rows.map((r, i) => ({ timelinePosition: r[0], value: { type: 'FLOAT', value: vals[i] }, easing: { type: 'LINEAR' } })) },
+        { keyframes: keys.map(([t, v]) => ({ timelinePosition: t, value: { type: 'FLOAT', value: v }, easing: { type: 'LINEAR' } })) },
       );
     };
     try {
@@ -126,7 +154,7 @@ async function insert(msg: InsertMsg) {
     comp.description = `${msg.title} ${msg.kind}, ${v.label}. ollo library.`;
     if (msg.kind === 'icon') for (const n of comp.findAll((x) => x.type === 'VECTOR')) n.name = msg.name;
     if (v.motion) {
-      const done = animate(comp, v.motion);
+      const done = await animate(comp, v.motion);
       moving.push(...done);
       duration = Math.max(duration, v.duration ?? 0);
       if (done.length && v.duration) comp.setPluginData(LOOP, String(v.duration));

@@ -28,6 +28,7 @@ const wrangler = (args, quiet = false) =>
 fs.mkdirSync(path.dirname(stateFile), { recursive: true });
 console.log('Fetching sync state from R2 ...');
 if (!wrangler(['r2', 'object', 'get', stateKey, '--file', stateFile, '--remote'], true)) {
+  fs.rmSync(stateFile, { force: true }); // a failed download leaves an empty file
   console.log('No shared state yet: this run compares against the database and sends what differs.');
 }
 

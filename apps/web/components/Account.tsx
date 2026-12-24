@@ -1198,7 +1198,7 @@ function Checkout(p: Props) {
             <ul className="plan-points">
               {(plan === 'lifetime'
                 ? ['Everything in Pro', `Licence for ${seatText(seats)}`, 'Every new icon and illustration, forever', 'Early access to new styles and packs']
-                : ['Bold, Fill and Duotone icon styles', 'Animated icons: Lottie, .lottie and GIF', 'Every illustration type, still or animated', 'Commercial licence', 'Figma plugin with every variant (coming soon)']
+                : ['Bold, Fill and Duotone icon styles', 'Animated icons: Lottie, .lottie and GIF', 'Every illustration type, still or animated', 'Commercial licence', 'Figma plugin, every variant (soon)']
               ).map((x) => (
                 <li key={x}>
                   <UiIcon name="check" size={16} strokeWidth={2} />

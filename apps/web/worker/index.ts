@@ -9,7 +9,7 @@
 import './auth-runtime';
 import { handleAccount } from './account';
 import { handleAssets, type AssetsEnv } from './assets';
-import { authErrorResponse, handleAuthRequest } from './auth';
+import { authErrorResponse, forRequest, handleAuthRequest } from './auth';
 import { dailyBilling, handleBilling, type BillingEnv } from './billing';
 import { handlePage, isDataPage } from './pages';
 import { handlePlugin } from './plugin';
@@ -17,7 +17,8 @@ import { handlePlugin } from './plugin';
 type Env = AssetsEnv & BillingEnv & { ASSETS: Fetcher };
 
 export default {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(request: Request, bindings: Env, ctx: ExecutionContext): Promise<Response> {
+    const env = forRequest(request, bindings);
     const { pathname } = new URL(request.url);
     if (/^\/api\/auth(?:\/|$)/.test(pathname)) return handleAuthRequest(request, env);
     if (pathname === '/api/v1' || pathname.startsWith('/api/v1/')) return handleAssets(request, env, ctx);

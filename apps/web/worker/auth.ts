@@ -38,6 +38,17 @@ function configuredOrigin(env: AuthEnv): string | null {
   }
 }
 
+/**
+ * The site's address for this request. A custom domain added to the Worker in Cloudflare works at
+ * once: only hosts routed to this Worker reach it, so the request's own https origin is trusted.
+ * On *.workers.dev and localhost the configured BETTER_AUTH_URL stays the only address.
+ */
+export function forRequest<E extends AuthEnv>(request: Request, env: E): E {
+  const url = new URL(request.url);
+  if (url.protocol !== 'https:' || url.port || url.hostname.endsWith('.workers.dev') || loopback.has(url.hostname)) return env;
+  return { ...env, BETTER_AUTH_URL: url.origin };
+}
+
 /** What the site can offer. Email (verification codes, password reset) needs Resend + a sender. */
 export function getAuthCapabilities(env: AuthEnv) {
   const ready = Boolean(env.OLLO_AUTH_DB && configuredOrigin(env) && env.BETTER_AUTH_SECRET && env.BETTER_AUTH_SECRET.length >= 32);

@@ -479,3 +479,14 @@ test('daily check: a missed event is caught, and test purchases end on the live 
   assert.equal((await u.me()).profile.plan, 'free');
   assert.equal((await t.me()).profile.plan, 'free');
 });
+
+test('a custom domain added in Cloudflare works at once: sign-up and checkout use its own address', async () => {
+  const s = await site({ BETTER_AUTH_URL: 'https://ollo-web.example.workers.dev' });
+  const u = await s.signUp('domain@example.com');
+  const session = await buy(s, u, 'lifetime', 1);
+  assert.equal(session.params.return_url, `${ORIGIN}/done?session_id={CHECKOUT_SESSION_ID}`);
+  assert.equal((await u.me()).profile.plan, 'lifetime');
+  // another site still cannot act for a signed-in visitor
+  const foreign = await u.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro', seats: 1 }, headers: { Origin: 'https://evil.example' } });
+  assert.equal(foreign.status, 403);
+});
