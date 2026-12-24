@@ -41,6 +41,7 @@ import { navigate, readRoute } from '@/lib/router';
 import { illustrationSvg } from '@/lib/illustration';
 import type { Theme } from '@/lib/hooks';
 import { Logo } from './Logo';
+import { PluginComingSoon } from './ComingSoon';
 import { LibIcon, useLibraryIcons } from '@/lib/libraryIcons';
 import { seatText } from '@/lib/plans';
 import { usePayForm } from '@/lib/stripe';
@@ -97,7 +98,7 @@ export function AccountScreens(p: Props) {
     case 'done':
       return <Done />;
     case 'connect-figma':
-      return <ConnectFigma {...p} />;
+      return <FigmaPage {...p} />;
     case 'account':
       return <AccountBilling {...p} />;
   }
@@ -799,7 +800,7 @@ function Welcome(p: Props) {
           {[
             [<Ic key="c" name="copy" />, 'Copy or download in one click', 'SVG of every icon in Light and Regular; SVG and PNG of the Free illustrations.'],
             [<Ic key="p" name="play" />, 'Animated icons and illustrations', 'Export Lottie, .lottie and GIF with Pro.'],
-            [<FigmaMark key="f" />, 'Use it inside Figma', 'Insert components with every variant from the ollo plugin.'],
+            [<FigmaMark key="f" />, 'Use it inside Figma', 'Coming soon: insert components with every variant from the ollo plugin.'],
           ].map(([icon, t, d]) => (
             <li key={t as string}>
               <Tile>{icon}</Tile>
@@ -1197,7 +1198,7 @@ function Checkout(p: Props) {
             <ul className="plan-points">
               {(plan === 'lifetime'
                 ? ['Everything in Pro', `Licence for ${seatText(seats)}`, 'Every new icon and illustration, forever', 'Early access to new styles and packs']
-                : ['Bold, Fill and Duotone icon styles', 'Animated icons: Lottie, .lottie and GIF', 'Every illustration type, still or animated', 'Figma components with every variant', 'Commercial licence']
+                : ['Bold, Fill and Duotone icon styles', 'Animated icons: Lottie, .lottie and GIF', 'Every illustration type, still or animated', 'Commercial licence', 'Figma plugin with every variant (coming soon)']
               ).map((x) => (
                 <li key={x}>
                   <UiIcon name="check" size={16} strokeWidth={2} />
@@ -1314,7 +1315,7 @@ function Done() {
         <div className="next-steps">
           {[
             [<Ic key="g" name="grid" />, 'Browse Pro styles', 'Bold, Fill and Duotone are now live across the library.', 'Open library', '/icons'],
-            [<FigmaMark key="f" />, 'Connect the Figma plugin', 'Sign in from the plugin to insert every variant.', 'Get the plugin', '/connect-figma'],
+            [<FigmaMark key="f" />, 'Figma plugin', 'Coming soon: your plan will work inside Figma too.', 'See what’s coming', '/connect-figma'],
           ].map(([icon, t, d, cta, href]) => (
             <div key={t as string} className="card next-card">
               <Tile>{icon}</Tile>
@@ -1487,8 +1488,8 @@ function AccountBilling(p: Props) {
                   <FigmaMark />
                 </Tile>
                 <span className="product-text">
-                  <b>{a.figma ? 'Connected' : 'Not connected'}</b>
-                  <span>{a.figma ? `Since ${longDate(a.figma.connected)}` : 'Sign in from the plugin to use your plan in Figma.'}</span>
+                  <b>{a.figma ? 'Connected' : 'Coming soon'}</b>
+                  <span>{a.figma ? `Since ${longDate(a.figma.connected)}` : 'Your plan will work inside Figma too.'}</span>
                 </span>
               </div>
               {a.figma ? (
@@ -1497,7 +1498,7 @@ function AccountBilling(p: Props) {
                 </button>
               ) : (
                 <a className="btn btn-outline btn-sm" href="/connect-figma">
-                  Get the plugin
+                  See what’s coming
                 </a>
               )}
             </section>
@@ -1707,6 +1708,14 @@ function PluginSignIn() {
       </main>
     </div>
   );
+}
+
+/** /connect-figma: the Coming soon page. Only a link from the plugin (with a code) opens the approval. */
+function FigmaPage(p: Props) {
+  // read after the first render, so the prerendered page and the browser agree
+  const [code, setCode] = useState(false);
+  useEffect(() => setCode(!!hashParam('code')), []);
+  return code ? <ConnectFigma {...p} /> : <PluginComingSoon />;
 }
 
 /** In the browser: approve the plugin's request. Opened by the plugin with #connect-figma?code=XXXXXX. */

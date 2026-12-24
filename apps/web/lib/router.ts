@@ -80,6 +80,8 @@ export function legacyHash(hash: string): string | null {
   if (!h) return null;
   const q = new URLSearchParams(qs ?? '');
   if (h === 'home') return '/';
+  // sections of the landing page (/#faq), not screens
+  if (/^(faq|anywhere)$/.test(h) && location.pathname === '/') return null;
   if (h === 'subscribe' || h === 'pro') return '/pricing';
   if (h === 'library') {
     const m = q.get('mode');

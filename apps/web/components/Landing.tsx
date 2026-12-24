@@ -74,6 +74,16 @@ export function Landing(p: Props) {
   const root = useRef<HTMLDivElement>(null);
   useReveal(root, [p.summary, p.illustrations, a]);
   useSmoothScroll();
+  // /#faq and other section links: from another screen, from here, or opened directly
+  useEffect(() => {
+    const jump = () => {
+      const id = location.hash.slice(1);
+      if (location.pathname === '/' && /^[a-z]+$/.test(id)) requestAnimationFrame(() => requestAnimationFrame(() => toSection(id)));
+    };
+    jump();
+    window.addEventListener('ollo:navigate', jump);
+    return () => window.removeEventListener('ollo:navigate', jump);
+  }, []);
   // Phones get the iPhone layout from Figma (156:11302): fewer, stacked sections.
   const phone = usePhone();
   const [menu, setMenu] = useState(false);
@@ -109,11 +119,11 @@ export function Landing(p: Props) {
           {[
             ['Icons', 'icons'],
             ['Illustrations', 'illustrations'],
-            ['Figma plugin', 'anywhere'],
+            ['Figma plugin', '/connect-figma'],
             ['Pricing', 'pricing'],
             ['FAQ', 'faq'],
           ].map(([l, id]) => (
-            <a key={l} className="btn btn-ghost btn-sm" href="/" onClick={(e) => (e.preventDefault(), toSection(id))}>
+            <a key={l} className="btn btn-ghost btn-sm" href={id.startsWith('/') ? id : `/#${id}`} onClick={(e) => id.startsWith('/') || (e.preventDefault(), toSection(id))}>
               <Roll text={l} />
             </a>
           ))}
@@ -153,11 +163,11 @@ export function Landing(p: Props) {
           {[
             ['Icons', 'icons'],
             ['Illustrations', 'illustrations'],
-            ['Figma plugin', 'anywhere'],
+            ['Figma plugin', '/connect-figma'],
             ['Pricing', 'pricing'],
             ['FAQ', 'faq'],
           ].map(([l, id]) => (
-            <a key={id} role="menuitem" href="/" onClick={(e) => (e.preventDefault(), setMenu(false), requestAnimationFrame(() => requestAnimationFrame(() => toSection(id))))}>
+            <a key={id} role="menuitem" href={id.startsWith('/') ? id : `/#${id}`} onClick={(e) => id.startsWith('/') || (e.preventDefault(), setMenu(false), requestAnimationFrame(() => requestAnimationFrame(() => toSection(id))))}>
               {l}
               <UiIcon name="chevron-right" size={16} />
             </a>
@@ -912,9 +922,9 @@ function CodeCard({ svgs }: { svgs: Record<string, string> }) {
 
 const QA: [string, string][] = [
   ['Can I use ollo in commercial projects?', 'Yes. Free and Pro both include a commercial licence for your own and client work. Free asks for a small attribution; Pro doesn’t.'],
-  ['What’s free and what’s Pro?', 'Every icon in Light and Regular, some Stroke illustrations and the Figma plugin with Free styles are free forever. Pro adds Bold, Fill and Duotone, animation exports, every illustration type and Figma variants. Lifetime adds every future batch and up to 5 people.'],
+  ['What’s free and what’s Pro?', 'Every icon in Light and Regular, and some Stroke illustrations are free forever. Pro adds Bold, Fill and Duotone, animation exports and every illustration type. Lifetime adds every future batch and up to 5 people.'],
   ['How often do new icons and illustrations arrive?', `A new batch ships every week. Pro includes the next ${PRO_BATCHES} batches; Lifetime includes every batch, forever.`],
-  ['How does the Figma plugin work?', 'Search inside Figma and click to insert. Each asset becomes a component named after it, with its styles as variants.'],
+  ['When does the Figma plugin arrive?', 'Soon. You will search inside Figma and click to insert, and each asset becomes a component with its styles as variants. Until then, copy an SVG here and paste it straight into Figma.'],
   ['Is ollo a subscription? Can I get a refund?', 'Pro renews every year and you can cancel any time. Lifetime is paid once. Everything you’ve downloaded stays yours. Not happy within 14 days and haven’t downloaded any files? We refund in full.'],
   ['Were these icons drawn from scratch?', 'Yes. Every icon and illustration is drawn by hand on our own grid. Nothing is traced or copied from another library.'],
 ];

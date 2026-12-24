@@ -146,9 +146,9 @@ export function Library({ initial = '/' }: { initial?: string }) {
   // Every screen has its own URL (lib/router.ts). Each page file prerenders its own screen
   // (`initial`), then the real address decides: /icons/animated, /illustrations/<name>, ?q=…
   const [view, setView] = useState<View>(() => routeOf(initial).view);
-  // Dark mode lives inside the product only (the library and the account page); the landing page
+  // Dark mode lives inside the product only (the library, the account page and the Figma plugin page); the landing page
   // and every other page (pricing, sign-in, checkout, legal) are always light.
-  const darkOk = view === 'library' || view === 'account';
+  const darkOk = view === 'library' || view === 'account' || view === 'connect-figma';
   const theme = darkOk ? userTheme : 'light';
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -757,7 +757,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
             </div>
             <a className="btn btn-primary btn-sm" href="/connect-figma">
               <UiIcon name="arrow-up-right" size={16} />
-              Install plugin
+              Coming soon
             </a>
           </div>
           )}

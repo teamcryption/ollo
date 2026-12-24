@@ -37,4 +37,5 @@ export const ACCOUNT_TITLE: Record<string, string> = {
   reset: 'Choose a new password',
   account: 'Your account',
   checkout: 'Checkout',
+  'connect-figma': 'Figma plugin, coming soon',
 };
