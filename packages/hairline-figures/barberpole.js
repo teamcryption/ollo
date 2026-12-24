@@ -24,9 +24,8 @@ const PARTS = [
   { layers: ball, hi: 1 },
 ];
 const pose = () => ({ a: 0, px: 0, py: 0, dx: 0, dy: 0, dz: 0 });
-let stripes = null;
 function deco(P, front, g, t) {
-  if (!stripes) stripes = mk("path", { class: "nf" }, g);
+  const stripes = (g.stripes ??= mk("path", { class: "nf" }, g)); // one per drawing: the same figure can be on a page twice
   const ph = t * Math.PI / 3, segs = [];
   for (let k = 0; k < 6; k++) {
     const b = Math.floor(k / 2) * (2 * Math.PI / 3) + (k % 2) * 0.55 + ph;
