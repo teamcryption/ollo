@@ -38,7 +38,9 @@ export async function handlePage(req: Request, env: Env, ctx: ExecutionContext):
   }
   const html = await env.ASSETS.fetch(new Request(new URL(page.asset, url), { headers: req.headers }));
   if (!html.ok) return html;
-  const canonical = `${url.origin}${path === '/' ? '/' : path}`;
+  // the workers.dev copy names the public address, so search engines list only that one
+  const site = url.hostname.endsWith('.workers.dev') ? 'https://ollolibrary.com' : url.origin;
+  const canonical = `${site}${path === '/' ? '/' : path}`;
   const json = JSON.stringify(page.data).replace(/</g, '\\u003c');
   const out = new HTMLRewriter()
     .on('title', { element: (e) => void e.setInnerContent(page.meta.title) })

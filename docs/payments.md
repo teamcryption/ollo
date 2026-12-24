@@ -33,7 +33,7 @@ payment page, receipts and card statements then carry that account's name.
    Products, Prices, Checkout Sessions, Subscriptions, Customer portal, and **Read** for Invoices, Charges,
    PaymentIntents, Disputes.
 2. **Webhook.** Developers → Webhooks → Add destination:
-   - URL: `https://ollo-web.resentric.workers.dev/api/billing/webhook`
+   - URL: `https://ollo-web.resentric.workers.dev/api/billing/webhook` (keeps working beside ollolibrary.com, so leave it)
    - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
      `checkout.session.async_payment_failed`, `customer.subscription.created`,
      `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`,
