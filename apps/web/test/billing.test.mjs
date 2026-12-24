@@ -490,3 +490,96 @@ test('a custom domain added in Cloudflare works at once: sign-up and checkout us
   const foreign = await u.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro', seats: 1 }, headers: { Origin: 'https://evil.example' } });
   assert.equal(foreign.status, 403);
 });
+
+test('who gets which files: Free is locked, Pro and Lifetime open, a refund locks again (site and plugin)', async () => {
+  const s = await site();
+  const api = path.resolve(web, '../api');
+  const lib = await s.mf.getD1Database('OLLO_DB');
+  for (const f of fs.readdirSync(path.join(api, 'migrations')).sort()) {
+    for (const q of fs.readFileSync(path.join(api, 'migrations', f), 'utf8').replace(/^\s*--.*$/gm, '').split(';')) if (q.trim()) await lib.prepare(q).run();
+  }
+  await lib.exec(fs.readFileSync(path.join(api, 'test/fixture.sql'), 'utf8').trim().replace(/\r\n/g, '\n'));
+  await lib.prepare("UPDATE illustrations SET free = 1 WHERE n = 'envelopemoist'").run();
+  const r2 = await s.mf.getR2Bucket('OLLO_R2');
+  await r2.put('current.json', fs.readFileSync(path.join(api, 'test/fixture/r2/current.json')));
+
+  const preview = (svg) => /<image|data:image/.test(svg);
+  /** What this caller gets as real files. */
+  const open = async (call) => {
+    const get = async (p) => {
+      const r = await call(p);
+      assert.equal(r.status, 200, p);
+      return r.data;
+    };
+    const styles = [];
+    for (const st of ['light', 'regular', 'bold', 'duotone', 'fill']) {
+      const svg = (await get(`/api/v1/icons/svg?style=${st}&names=home`)).home;
+      assert.ok(svg.startsWith('<svg'));
+      if (!preview(svg)) styles.push(st);
+    }
+    const detail = (await get('/api/v1/icons/home')).svg;
+    assert.deepEqual(Object.keys(detail).filter((k) => !preview(detail[k])).sort(), [...styles].sort(), 'icon page agrees');
+    const t = await get('/api/v1/illustrations/templates?names=envelopemoist,cajon');
+    const ills = Object.entries(t).flatMap(([n, o]) => Object.keys(o).filter((k) => !preview(o[k])).map((k) => `${n}:${k}`)).sort();
+    return { styles, ills, figures: Object.keys(await get('/api/v1/hairline/figures?names=petscale,magnet')).sort() };
+  };
+  const LOCKED = { styles: ['light', 'regular'], ills: ['envelopemoist:stroke'], figures: [] };
+  const OPEN = {
+    styles: ['light', 'regular', 'bold', 'duotone', 'fill'],
+    ills: ['cajon:duotone', 'cajon:fill', 'cajon:stroke', 'envelopemoist:duotone', 'envelopemoist:fill', 'envelopemoist:stroke'],
+    figures: ['magnet', 'petscale'],
+  };
+  /** Signs the Figma plugin in to this account; its calls carry only the token. */
+  const plugin = async (u) => {
+    const raw = async (p, init) => {
+      const r = await s.mf.dispatchFetch(ORIGIN + p, init);
+      return { status: r.status, data: JSON.parse(await r.text()) };
+    };
+    const post = (p, body) => raw(p, { method: 'POST', body: JSON.stringify(body) });
+    const { code, secret } = (await post('/api/plugin/start', {})).data;
+    assert.equal((await u.post('/api/plugin/approve', { code })).status, 200);
+    const { token } = (await post('/api/plugin/claim', { code, secret })).data;
+    return (p) => raw(p, { headers: { Authorization: `Bearer ${token}` } });
+  };
+
+  const anon = async (p) => {
+    const r = await s.mf.dispatchFetch(ORIGIN + p);
+    return { status: r.status, data: JSON.parse(await r.text()) };
+  };
+  const free = await s.signUp('free@example.com');
+  const pro = await s.signUp('paid@example.com');
+  const life = await s.signUp('forever@example.com');
+  const proPlugin = await plugin(pro);
+  assert.deepEqual(await open(pro.call), LOCKED, 'before paying');
+  await buy(s, pro, 'pro');
+  await buy(s, life, 'lifetime');
+
+  // paid answers first, so a shared cache would show up as a leak to the others
+  assert.deepEqual(await open(pro.call), OPEN, 'Pro');
+  assert.deepEqual(await open(life.call), OPEN, 'Lifetime');
+  assert.deepEqual(await open(proPlugin), OPEN, 'Pro in the plugin');
+  assert.deepEqual(await open(anon), LOCKED, 'signed out');
+  assert.deepEqual(await open(free.call), LOCKED, 'Free');
+  assert.deepEqual(await open(await plugin(free)), LOCKED, 'Free in the plugin');
+
+  // a Free account cannot make itself Pro
+  for (const p of ['/api/me', '/api/profile', '/api/auth/update-user']) await free.post(p, { plan: 'lifetime', batches_until: null });
+  assert.equal((await free.me()).profile.plan, 'free');
+  assert.deepEqual(await open(free.call), LOCKED, 'Free after trying');
+
+  // an icon batch released after the Pro window stays locked for Pro, open for Lifetime
+  await lib.prepare("UPDATE icons SET b = 1 WHERE n = 'home'").run();
+  await s.db.prepare("UPDATE profile SET batches_until = '2000-01-01' WHERE user_id = ?").bind(pro.id).run();
+  assert.deepEqual((await open(pro.call)).styles, ['light', 'regular'], 'a later batch');
+
+  // the money goes back: locked again, on the site and in the plugin
+  const charge = stripe.charges[0];
+  charge.refunded = true;
+  charge.amount_refunded = charge.amount;
+  stripe.subscriptions[0].status = 'canceled';
+  await s.event('charge.refunded', { customer: charge.customer });
+  await s.event('customer.subscription.deleted', { customer: charge.customer });
+  assert.equal((await pro.me()).profile.plan, 'free');
+  assert.deepEqual(await open(pro.call), LOCKED, 'after the refund');
+  assert.deepEqual(await open(proPlugin), LOCKED, 'plugin after the refund');
+});

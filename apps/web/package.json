@@ -10,7 +10,7 @@
     "prebuild": "node scripts/build-data.mjs",
     "build": "next build",
     "start": "next start -p 3100",
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\"",
     "build:cf": "node scripts/build-cf.mjs",
     "deploy": "node scripts/build-cf.mjs && wrangler d1 migrations apply ollo-auth --remote && wrangler deploy",
     "cf:dev": "wrangler d1 migrations apply ollo-auth --local && wrangler dev --port 8788"

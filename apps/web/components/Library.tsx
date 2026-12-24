@@ -688,7 +688,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
           {acct?.plan !== 'lifetime' && (
             <a className="btn btn-primary btn-md only-wide" href="/pricing" aria-current={view === 'subscribe' ? 'page' : undefined}>
               <UiIcon name="sparkle" size={20} />
-              Get Pro
+              {acct?.plan === 'pro' ? 'Get Lifetime' : 'Get Pro'}
             </a>
           )}
           <button className="icon-btn only-compact" aria-label="Menu" onClick={() => setSheet('menu')}>
@@ -1006,7 +1006,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
                 {acct?.plan !== 'lifetime' && (
                   <a className="btn btn-primary btn-md" href="/pricing" aria-current={view === 'subscribe' ? 'page' : undefined}>
                     <UiIcon name="sparkle" size={20} />
-                    Get Pro
+                    {acct?.plan === 'pro' ? 'Get Lifetime' : 'Get Pro'}
                   </a>
                 )}
               </div>
