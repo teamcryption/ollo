@@ -58,10 +58,11 @@ Signed-out visitors can browse everything, but copying or downloading needs an a
 The rules are in **`packages/assets/access.json`**:
 
 ```json
-"illustrations": { "freeFirst": 200, "include": ["some-name"], "exclude": ["other-name"] }
+"illustrations": { "freeFirst": 0, "include": ["some-name"], "exclude": ["other-name"] }
 ```
 
-- `freeFirst`: the first N illustrations (in the library's order) are Free.
+- `freeFirst`: the first N illustrations (in the library's order, A to Z) are Free. Kept at 0: with a number,
+  every new batch would push some Free ones to Pro. The 200 Free ones are named in `include`.
 - `include` / `exclude`: force a name Free or Pro. Run `pnpm assets:publish` after editing.
 
 The icon rule (Light + Regular free) is enforced by the server in `apps/api/src/access.ts`.

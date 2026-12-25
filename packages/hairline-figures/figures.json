@@ -25498,5 +25498,4685 @@
     "c": "office",
     "t": "Project timeline",
     "g": "project timeline gantt chart planning schedule"
+  },
+  {
+    "file": "supermarketplan.js",
+    "c": "realestate",
+    "t": "Supermarket plan",
+    "g": "supermarket floor plan aisles checkout layout"
+  },
+  {
+    "file": "museumplan.js",
+    "c": "realestate",
+    "t": "Museum floor plan",
+    "g": "museum floor plan galleries layout"
+  },
+  {
+    "file": "airportplan.js",
+    "c": "realestate",
+    "t": "Airport terminal plan",
+    "g": "airport terminal plan gates layout"
+  },
+  {
+    "file": "theatreseating.js",
+    "c": "realestate",
+    "t": "Theatre seating plan",
+    "g": "theatre seating plan stalls balcony stage"
+  },
+  {
+    "file": "restaurantkitchenplan.js",
+    "c": "realestate",
+    "t": "Commercial kitchen plan",
+    "g": "commercial kitchen floor plan restaurant layout"
+  },
+  {
+    "file": "datacentreplan.js",
+    "c": "realestate",
+    "t": "Data centre plan",
+    "g": "data centre floor plan racks cooling layout"
+  },
+  {
+    "file": "grannyflat.js",
+    "c": "realestate",
+    "t": "Garden annexe",
+    "g": "garden annexe granny flat backyard house"
+  },
+  {
+    "file": "victorianhouse.js",
+    "c": "realestate",
+    "t": "Victorian house",
+    "g": "victorian house turret bay window painted lady"
+  },
+  {
+    "file": "colonialhouse.js",
+    "c": "realestate",
+    "t": "Colonial house",
+    "g": "colonial house symmetrical shutters portico"
+  },
+  {
+    "file": "mediterraneanvilla.js",
+    "c": "realestate",
+    "t": "Mediterranean villa",
+    "g": "mediterranean villa tiled roof arches terrace"
+  },
+  {
+    "file": "cavehouse.js",
+    "c": "realestate",
+    "t": "Cave house",
+    "g": "cave house cliff dwelling whitewashed terrace"
+  },
+  {
+    "file": "mirrorcabin.js",
+    "c": "realestate",
+    "t": "Mirror cabin",
+    "g": "mirror cabin forest glass retreat"
+  },
+  {
+    "file": "manorhouse.js",
+    "c": "realestate",
+    "t": "Manor house",
+    "g": "manor house country estate driveway"
+  },
+  {
+    "file": "mewshouse.js",
+    "c": "realestate",
+    "t": "Mews houses",
+    "g": "mews houses cobbled lane garage doors"
+  },
+  {
+    "file": "shopwithflat.js",
+    "c": "realestate",
+    "t": "Shop with flat above",
+    "g": "corner shop flat above mixed use building"
+  },
+  {
+    "file": "culdesac.js",
+    "c": "realestate",
+    "t": "Cul-de-sac",
+    "g": "cul de sac suburb street houses"
+  },
+  {
+    "file": "demolitionsite.js",
+    "c": "construction",
+    "t": "Demolition site",
+    "g": "demolition site building wrecking ball rubble"
+  },
+  {
+    "file": "roadworkssite.js",
+    "c": "road",
+    "t": "Roadworks",
+    "g": "roadworks street repair cones roller paving"
+  },
+  {
+    "file": "smartlockapp.js",
+    "c": "realestate",
+    "t": "Smart lock app",
+    "g": "smart lock app phone door access"
+  },
+  {
+    "file": "mortgagesteps.js",
+    "c": "finance",
+    "t": "Mortgage",
+    "g": "mortgage home loan steps house coins"
+  },
+  {
+    "file": "roofinspection.js",
+    "c": "realestate",
+    "t": "Roof inspection",
+    "g": "roof inspection drone survey house"
+  },
+  {
+    "file": "homestaging.js",
+    "c": "realestate",
+    "t": "Home staging",
+    "g": "home staging furniture empty room"
+  },
+  {
+    "file": "rentcalendar.js",
+    "c": "realestate",
+    "t": "Holiday rental",
+    "g": "holiday rental booking calendar house key"
+  },
+  {
+    "file": "insulationhouse.js",
+    "c": "realestate",
+    "t": "House insulation",
+    "g": "house insulation energy saving jacket"
+  },
+  {
+    "file": "heatpumphouse.js",
+    "c": "energy",
+    "t": "Heat pump home",
+    "g": "heat pump home heating pipes ground loop"
+  },
+  {
+    "file": "nightclub.js",
+    "c": "hospitality",
+    "t": "Nightclub",
+    "g": "nightclub dance floor dj booth lights"
+  },
+  {
+    "file": "casinofloor.js",
+    "c": "gaming",
+    "t": "Casino floor",
+    "g": "casino floor roulette slot machines tables"
+  },
+  {
+    "file": "karaokeroom.js",
+    "c": "music",
+    "t": "Karaoke room",
+    "g": "karaoke room microphone screen sofa party"
+  },
+  {
+    "file": "escaperoom.js",
+    "c": "gaming",
+    "t": "Escape room",
+    "g": "escape room puzzle locks secret door"
+  },
+  {
+    "file": "arcaderoom.js",
+    "c": "gaming",
+    "t": "Arcade",
+    "g": "arcade machines game hall claw dance"
+  },
+  {
+    "file": "trampolinepark.js",
+    "c": "play",
+    "t": "Trampoline park",
+    "g": "trampoline park jump foam pit"
+  },
+  {
+    "file": "gokarttrack.js",
+    "c": "sports",
+    "t": "Go-kart track",
+    "g": "go kart track racing tyres indoor"
+  },
+  {
+    "file": "skislope.js",
+    "c": "ski",
+    "t": "Ski slope",
+    "g": "ski slope mountain gates lodge snow"
+  },
+  {
+    "file": "drivingrange.js",
+    "c": "sports",
+    "t": "Driving range",
+    "g": "golf driving range bays nets targets"
+  },
+  {
+    "file": "martialartsdojo.js",
+    "c": "sports",
+    "t": "Martial arts dojo",
+    "g": "martial arts dojo judo karate mats"
+  },
+  {
+    "file": "squashcourt.js",
+    "c": "sports",
+    "t": "Squash court",
+    "g": "squash court glass wall racket"
+  },
+  {
+    "file": "beachvolleyball.js",
+    "c": "sports",
+    "t": "Beach volleyball court",
+    "g": "beach volleyball court net sand"
+  },
+  {
+    "file": "padelcourt.js",
+    "c": "sports",
+    "t": "Padel court",
+    "g": "padel court glass cage racket tennis"
+  },
+  {
+    "file": "cricketground.js",
+    "c": "sports",
+    "t": "Cricket ground",
+    "g": "cricket ground pitch wicket pavilion"
+  },
+  {
+    "file": "esportsarena.js",
+    "c": "gaming",
+    "t": "Esports arena",
+    "g": "esports arena stage gaming screens teams"
+  },
+  {
+    "file": "spinstudio.js",
+    "c": "fitness",
+    "t": "Spin studio",
+    "g": "spin studio indoor cycling class bikes"
+  },
+  {
+    "file": "rowingclub.js",
+    "c": "sports",
+    "t": "Rowing club",
+    "g": "rowing club boathouse shells slipway"
+  },
+  {
+    "file": "surfschool.js",
+    "c": "beach",
+    "t": "Surf school",
+    "g": "surf school hut boards beach"
+  },
+  {
+    "file": "newspaperoffice.js",
+    "c": "media",
+    "t": "Newspaper office",
+    "g": "newspaper office editorial desks presses"
+  },
+  {
+    "file": "radiostudio.js",
+    "c": "broadcast",
+    "t": "Radio studio",
+    "g": "radio studio on air microphone mixing desk"
+  },
+  {
+    "file": "filmset.js",
+    "c": "cinema",
+    "t": "Film set",
+    "g": "film set camera dolly clapper scene"
+  },
+  {
+    "file": "greenscreenstudio.js",
+    "c": "cinema",
+    "t": "Green screen studio",
+    "g": "green screen studio chroma backdrop camera"
+  },
+  {
+    "file": "dressingroomstar.js",
+    "c": "theatre",
+    "t": "Backstage dressing room",
+    "g": "backstage dressing room mirror bulbs costumes"
+  },
+  {
+    "file": "animationstudio.js",
+    "c": "design",
+    "t": "Animation studio",
+    "g": "animation studio drawing tablet storyboard"
+  },
+  {
+    "file": "architectstudio.js",
+    "c": "design",
+    "t": "Architect's studio",
+    "g": "architects studio drawing table models"
+  },
+  {
+    "file": "pressconference.js",
+    "c": "media",
+    "t": "Press conference",
+    "g": "press conference podium microphones journalists"
+  },
+  {
+    "file": "auctionhouse.js",
+    "c": "commerce",
+    "t": "Auction house",
+    "g": "auction house gavel bidders lots"
+  },
+  {
+    "file": "breakroom.js",
+    "c": "office",
+    "t": "Office break room",
+    "g": "office break room kitchenette coffee table"
+  },
+  {
+    "file": "mailroom.js",
+    "c": "office",
+    "t": "Mail room",
+    "g": "mail room post sorting office pigeonholes"
+  },
+  {
+    "file": "trainingroom.js",
+    "c": "work",
+    "t": "Training workshop",
+    "g": "training workshop flipchart team learning"
+  },
+  {
+    "file": "notaryoffice.js",
+    "c": "government",
+    "t": "Law office",
+    "g": "law office lawyer desk books scales"
+  },
+  {
+    "file": "grocerystore.js",
+    "c": "retail",
+    "t": "Greengrocer",
+    "g": "greengrocer fruit vegetables shop crates"
+  },
+  {
+    "file": "cheeseshop.js",
+    "c": "deli",
+    "t": "Cheese shop",
+    "g": "cheese shop wheels counter dairy"
+  },
+  {
+    "file": "sweetshop.js",
+    "c": "dessert",
+    "t": "Sweet shop",
+    "g": "sweet shop candy jars lollipops"
+  },
+  {
+    "file": "perfumeshop.js",
+    "c": "commerce",
+    "t": "Perfume shop",
+    "g": "perfume shop fragrance bottles counter"
+  },
+  {
+    "file": "bridalshop.js",
+    "c": "fashion",
+    "t": "Bridal shop",
+    "g": "bridal shop wedding dress mirrors podium"
+  },
+  {
+    "file": "luggageshop.js",
+    "c": "travel",
+    "t": "Luggage shop",
+    "g": "luggage shop suitcases bags store"
+  },
+  {
+    "file": "lightingshop.js",
+    "c": "home",
+    "t": "Lighting shop",
+    "g": "lighting shop lamps pendants store"
+  },
+  {
+    "file": "carpetshop.js",
+    "c": "textile",
+    "t": "Carpet shop",
+    "g": "carpet shop rugs rolls store"
+  },
+  {
+    "file": "bathroomshowroom.js",
+    "c": "bathroom",
+    "t": "Bathroom showroom",
+    "g": "bathroom showroom tubs taps tiles display"
+  },
+  {
+    "file": "lshapedplan.js",
+    "c": "realestate",
+    "t": "L-shaped house plan",
+    "g": "l shaped house floor plan garden patio layout"
+  },
+  {
+    "file": "hotelroomplan.js",
+    "c": "hotel",
+    "t": "Hotel room plan",
+    "g": "hotel room floor plan suite layout"
+  },
+  {
+    "file": "salonplan.js",
+    "c": "realestate",
+    "t": "Salon floor plan",
+    "g": "salon floor plan hairdresser layout chairs"
+  },
+  {
+    "file": "prairiehouse.js",
+    "c": "realestate",
+    "t": "Prairie house",
+    "g": "prairie house horizontal roofs overhang architecture"
+  },
+  {
+    "file": "barnconversion.js",
+    "c": "realestate",
+    "t": "Barn conversion",
+    "g": "barn conversion home glass gable"
+  },
+  {
+    "file": "beachhouse.js",
+    "c": "realestate",
+    "t": "Beach house",
+    "g": "beach house deck dunes coastal home"
+  },
+  {
+    "file": "hanokhouse.js",
+    "c": "realestate",
+    "t": "Hanok",
+    "g": "hanok korean traditional house courtyard"
+  },
+  {
+    "file": "izbahouse.js",
+    "c": "realestate",
+    "t": "Timber izba",
+    "g": "izba russian log house carved windows"
+  },
+  {
+    "file": "floodhouse.js",
+    "c": "realestate",
+    "t": "Flood defence",
+    "g": "flood defence house water barrier"
+  },
+  {
+    "file": "icuroom.js",
+    "c": "medical",
+    "t": "Intensive care room",
+    "g": "intensive care room icu ventilator monitors"
+  },
+  {
+    "file": "ultrasoundroom.js",
+    "c": "medical",
+    "t": "Ultrasound room",
+    "g": "ultrasound room scan pregnancy clinic"
+  },
+  {
+    "file": "vaccinationcentre.js",
+    "c": "health",
+    "t": "Vaccination centre",
+    "g": "vaccination centre booths queue clinic"
+  },
+  {
+    "file": "counsellingroom.js",
+    "c": "health",
+    "t": "Therapy room",
+    "g": "therapy room counselling psychologist sofa"
+  },
+  {
+    "file": "hydrotherapypool.js",
+    "c": "health",
+    "t": "Hydrotherapy pool",
+    "g": "hydrotherapy pool rehab hoist water"
+  },
+  {
+    "file": "fieldhospital.js",
+    "c": "medical",
+    "t": "Field hospital",
+    "g": "field hospital tent beds emergency aid"
+  },
+  {
+    "file": "hearingbooth.js",
+    "c": "health",
+    "t": "Hearing test booth",
+    "g": "hearing test booth audiology headphones"
+  },
+  {
+    "file": "neonatalroom.js",
+    "c": "baby",
+    "t": "Neonatal unit",
+    "g": "neonatal unit incubator hospital newborn"
+  },
+  {
+    "file": "ambulanceinterior.js",
+    "c": "medical",
+    "t": "Ambulance interior",
+    "g": "ambulance interior cutaway stretcher equipment"
+  },
+  {
+    "file": "recordshop.js",
+    "c": "retro",
+    "t": "Record shop",
+    "g": "record shop vinyl crates turntable"
+  },
+  {
+    "file": "musicstore.js",
+    "c": "music",
+    "t": "Instrument shop",
+    "g": "instrument shop guitars drums store"
+  },
+  {
+    "file": "antiqueshop.js",
+    "c": "retro",
+    "t": "Antique shop",
+    "g": "antique shop furniture clocks gramophone"
+  },
+  {
+    "file": "gardencentre.js",
+    "c": "garden",
+    "t": "Garden centre",
+    "g": "garden centre plants pots glasshouse"
+  },
+  {
+    "file": "plantshop.js",
+    "c": "florist",
+    "t": "Plant shop",
+    "g": "plant shop houseplants shelves hanging"
+  },
+  {
+    "file": "chocolatefactory.js",
+    "c": "chocolatier",
+    "t": "Chocolate factory",
+    "g": "chocolate factory conveyor moulds melting"
+  },
+  {
+    "file": "textilemill.js",
+    "c": "textile",
+    "t": "Textile mill",
+    "g": "textile mill looms weaving factory"
+  },
+  {
+    "file": "papermill.js",
+    "c": "factory",
+    "t": "Paper mill",
+    "g": "paper mill machine rolls pulp"
+  },
+  {
+    "file": "cementplant.js",
+    "c": "industry",
+    "t": "Cement plant",
+    "g": "cement plant kiln silos conveyor"
+  },
+  {
+    "file": "shipyardslip.js",
+    "c": "marine",
+    "t": "Shipyard",
+    "g": "shipyard hull cranes slipway building"
+  },
+  {
+    "file": "aircraftassembly.js",
+    "c": "aviation",
+    "t": "Aircraft assembly",
+    "g": "aircraft assembly hall fuselage wings"
+  },
+  {
+    "file": "batteryfactory.js",
+    "c": "energy",
+    "t": "Battery factory",
+    "g": "battery factory gigafactory cells packs"
+  },
+  {
+    "file": "chipfab.js",
+    "c": "technology",
+    "t": "Chip fab cleanroom",
+    "g": "chip fab cleanroom wafer semiconductor"
+  },
+  {
+    "file": "printfarm.js",
+    "c": "technology",
+    "t": "3D print farm",
+    "g": "3d print farm printers rack production"
+  },
+  {
+    "file": "robotlab.js",
+    "c": "robotics",
+    "t": "Robotics lab",
+    "g": "robotics lab humanoid arm testing"
+  },
+  {
+    "file": "drivethru.js",
+    "c": "food",
+    "t": "Drive-through",
+    "g": "drive through restaurant lane car window"
+  },
+  {
+    "file": "steakhousegrill.js",
+    "c": "food",
+    "t": "Grill restaurant",
+    "g": "grill restaurant open kitchen steak fire"
+  },
+  {
+    "file": "drycleaners.js",
+    "c": "laundry",
+    "t": "Dry cleaners",
+    "g": "dry cleaners conveyor garments counter"
+  },
+  {
+    "file": "repairshopphone.js",
+    "c": "technology",
+    "t": "Phone repair shop",
+    "g": "phone repair shop screens tools bench"
+  },
+  {
+    "file": "fleamarket.js",
+    "c": "street",
+    "t": "Flea market",
+    "g": "flea market stalls second hand blankets"
+  },
+  {
+    "file": "bubbleteashop.js",
+    "c": "cafe",
+    "t": "Bubble tea shop",
+    "g": "bubble tea shop counter cups straws"
+  },
+  {
+    "file": "doughnutshop.js",
+    "c": "bakery",
+    "t": "Doughnut shop",
+    "g": "doughnut shop fryer glaze display"
+  },
+  {
+    "file": "burgerrestaurant.js",
+    "c": "food",
+    "t": "Burger restaurant",
+    "g": "burger restaurant fast food counter booths"
+  },
+  {
+    "file": "ramenshop.js",
+    "c": "food",
+    "t": "Ramen shop",
+    "g": "ramen shop noodle bar counter japan"
+  },
+  {
+    "file": "foodcourt.js",
+    "c": "food",
+    "t": "Food court",
+    "g": "food court mall kiosks tables"
+  },
+  {
+    "file": "greenhousenursery.js",
+    "c": "garden",
+    "t": "Plant nursery",
+    "g": "plant nursery greenhouse seedlings benches"
+  },
+  {
+    "file": "teaplantation.js",
+    "c": "tea",
+    "t": "Tea plantation",
+    "g": "tea plantation hills bushes pickers"
+  },
+  {
+    "file": "lavenderfield.js",
+    "c": "agriculture",
+    "t": "Lavender field",
+    "g": "lavender field rows farmhouse provence"
+  },
+  {
+    "file": "sunflowerfield.js",
+    "c": "agriculture",
+    "t": "Sunflower field",
+    "g": "sunflower field farm flowers sun"
+  },
+  {
+    "file": "saltpans.js",
+    "c": "industry",
+    "t": "Salt pans",
+    "g": "salt pans evaporation ponds harvest"
+  },
+  {
+    "file": "oysterfarm.js",
+    "c": "fishing",
+    "t": "Oyster farm",
+    "g": "oyster farm racks tide sea"
+  },
+  {
+    "file": "apiaryfield.js",
+    "c": "farm",
+    "t": "Apiary",
+    "g": "apiary beehives meadow honey bees"
+  },
+  {
+    "file": "cattleranch.js",
+    "c": "farm",
+    "t": "Cattle ranch",
+    "g": "cattle ranch corral barn cows windpump"
+  },
+  {
+    "file": "olivemill.js",
+    "c": "food",
+    "t": "Olive oil mill",
+    "g": "olive oil mill press grove stone"
+  },
+  {
+    "file": "eggfarm.js",
+    "c": "farm",
+    "t": "Egg farm",
+    "g": "egg farm hens barn conveyor"
+  },
+  {
+    "file": "beekeepingshop.js",
+    "c": "farmshop",
+    "t": "Farm shop",
+    "g": "farm shop produce eggs honey barn"
+  },
+  {
+    "file": "busdepot.js",
+    "c": "transport",
+    "t": "Bus depot",
+    "g": "bus depot garage fleet charging"
+  },
+  {
+    "file": "truckstop.js",
+    "c": "road",
+    "t": "Truck stop",
+    "g": "truck stop lorries diner fuel highway"
+  },
+  {
+    "file": "railyard.js",
+    "c": "railway",
+    "t": "Rail yard",
+    "g": "rail yard freight trains tracks switches"
+  },
+  {
+    "file": "locoroundhouse.js",
+    "c": "railway",
+    "t": "Roundhouse",
+    "g": "roundhouse turntable locomotive railway shed"
+  },
+  {
+    "file": "hyperloopstation.js",
+    "c": "railway",
+    "t": "Hyperloop station",
+    "g": "hyperloop station tube pod future"
+  },
+  {
+    "file": "airportrunway.js",
+    "c": "airport",
+    "t": "Airport runway",
+    "g": "airport runway take off plane lights"
+  },
+  {
+    "file": "airshipdock.js",
+    "c": "air",
+    "t": "Airship mast",
+    "g": "airship mooring mast dirigible"
+  },
+  {
+    "file": "seaplanedock.js",
+    "c": "air",
+    "t": "Seaplane dock",
+    "g": "seaplane dock pier floats lake"
+  },
+  {
+    "file": "fishingharbour.js",
+    "c": "fishing",
+    "t": "Fishing harbour",
+    "g": "fishing harbour boats quay nets"
+  },
+  {
+    "file": "zebracrossing.js",
+    "c": "road",
+    "t": "Pedestrian crossing",
+    "g": "pedestrian crossing street lights cars"
+  },
+  {
+    "file": "cyclelanestreet.js",
+    "c": "city",
+    "t": "Cycle street",
+    "g": "cycle street bike lane trees city"
+  },
+  {
+    "file": "streetsection.js",
+    "c": "city",
+    "t": "Street cross-section",
+    "g": "street cross section pipes cables underground"
+  },
+  {
+    "file": "waterfront.js",
+    "c": "city",
+    "t": "Waterfront promenade",
+    "g": "waterfront promenade boats trees benches"
+  },
+  {
+    "file": "desertoasis.js",
+    "c": "travel",
+    "t": "Desert oasis",
+    "g": "desert oasis palms tents camels dunes"
+  },
+  {
+    "file": "volcanoisland.js",
+    "c": "travel",
+    "t": "Volcano island",
+    "g": "volcano island lava eruption jungle"
+  },
+  {
+    "file": "waterfallcliff.js",
+    "c": "outdoors",
+    "t": "Waterfall",
+    "g": "waterfall cliff pool rocks nature"
+  },
+  {
+    "file": "mountainlake.js",
+    "c": "outdoors",
+    "t": "Mountain lake",
+    "g": "mountain lake cabin pines peaks"
+  },
+  {
+    "file": "coralreef.js",
+    "c": "marine",
+    "t": "Coral reef",
+    "g": "coral reef fish sea underwater"
+  },
+  {
+    "file": "jungleruins.js",
+    "c": "archaeology",
+    "t": "Jungle ruins",
+    "g": "jungle ruins temple vines lost city"
+  },
+  {
+    "file": "stonecircle.js",
+    "c": "archaeology",
+    "t": "Stone circle",
+    "g": "stone circle standing stones ancient"
+  },
+  {
+    "file": "botanicalgarden.js",
+    "c": "garden",
+    "t": "Botanical garden",
+    "g": "botanical garden palm house glass dome"
+  },
+  {
+    "file": "communitygarden.js",
+    "c": "garden",
+    "t": "Community garden",
+    "g": "community garden raised beds allotment shed"
+  },
+  {
+    "file": "rooftopfarm.js",
+    "c": "agriculture",
+    "t": "Rooftop farm",
+    "g": "rooftop farm city building vegetables"
+  },
+  {
+    "file": "hedgemaze.js",
+    "c": "garden",
+    "t": "Hedge maze",
+    "g": "hedge maze garden labyrinth"
+  },
+  {
+    "file": "zengarden.js",
+    "c": "garden",
+    "t": "Zen garden",
+    "g": "zen garden raked sand rocks"
+  },
+  {
+    "file": "koipond.js",
+    "c": "garden",
+    "t": "Koi pond",
+    "g": "koi pond bridge lily fish garden"
+  },
+  {
+    "file": "hotsprings.js",
+    "c": "travel",
+    "t": "Hot spring",
+    "g": "hot spring onsen rocks bath steam"
+  },
+  {
+    "file": "polarstation.js",
+    "c": "space",
+    "t": "Polar research station",
+    "g": "polar research station antarctica ice modules"
+  },
+  {
+    "file": "skivillage.js",
+    "c": "winter",
+    "t": "Ski village",
+    "g": "ski village chalets gondola snow"
+  },
+  {
+    "file": "medievalvillage.js",
+    "c": "medieval",
+    "t": "Medieval village",
+    "g": "medieval village huts well mill"
+  },
+  {
+    "file": "throneroom.js",
+    "c": "medieval",
+    "t": "Throne room",
+    "g": "throne room castle king banners"
+  },
+  {
+    "file": "pirateshipcove.js",
+    "c": "marine",
+    "t": "Pirate cove",
+    "g": "pirate cove ship treasure island"
+  },
+  {
+    "file": "planecabin.js",
+    "c": "air",
+    "t": "Plane cabin",
+    "g": "plane cabin interior seats aisle windows"
+  },
+  {
+    "file": "cockpitview.js",
+    "c": "air",
+    "t": "Flight simulator",
+    "g": "flight simulator motion platform training"
+  },
+  {
+    "file": "sleepertrain.js",
+    "c": "railway",
+    "t": "Sleeper train cabin",
+    "g": "sleeper train cabin bunks window night"
+  },
+  {
+    "file": "campervaninterior.js",
+    "c": "camping",
+    "t": "Campervan interior",
+    "g": "campervan interior van life bed kitchen"
+  },
+  {
+    "file": "yachtcabin.js",
+    "c": "marine",
+    "t": "Yacht interior",
+    "g": "yacht interior cabin hull cutaway"
+  },
+  {
+    "file": "submarinecutaway.js",
+    "c": "marine",
+    "t": "Submarine cutaway",
+    "g": "submarine cutaway interior decks"
+  },
+  {
+    "file": "spacestationmodule.js",
+    "c": "space",
+    "t": "Space station module",
+    "g": "space station module interior astronaut lab"
+  },
+  {
+    "file": "glampingtent.js",
+    "c": "camping",
+    "t": "Glamping tent",
+    "g": "glamping safari tent bed lantern"
+  },
+  {
+    "file": "gardenroom.js",
+    "c": "garden",
+    "t": "Garden office",
+    "g": "garden office shed studio backyard"
+  },
+  {
+    "file": "patiobbq.js",
+    "c": "garden",
+    "t": "Patio barbecue",
+    "g": "patio barbecue grill table garden"
+  },
+  {
+    "file": "craftroom.js",
+    "c": "craft",
+    "t": "Craft room",
+    "g": "craft room sewing paper shelves table"
+  },
+  {
+    "file": "wetroom.js",
+    "c": "bathroom",
+    "t": "Walk-in shower",
+    "g": "walk in shower wet room glass tiles"
+  },
+  {
+    "file": "kidsbunkroom.js",
+    "c": "bedroom",
+    "t": "Kids' bedroom",
+    "g": "kids bedroom loft bed desk slide"
+  },
+  {
+    "file": "breakfastnook.js",
+    "c": "kitchen",
+    "t": "Breakfast nook",
+    "g": "breakfast nook bench table window"
+  },
+  {
+    "file": "openliving.js",
+    "c": "home",
+    "t": "Open-plan living",
+    "g": "open plan living kitchen dining lounge"
+  },
+  {
+    "file": "rooftopbar.js",
+    "c": "hospitality",
+    "t": "Rooftop bar",
+    "g": "rooftop bar city terrace lights"
+  },
+  {
+    "file": "teahouse.js",
+    "c": "tea",
+    "t": "Tea house",
+    "g": "tea house tatami garden ceremony"
+  },
+  {
+    "file": "cornerpub.js",
+    "c": "bar",
+    "t": "Corner pub",
+    "g": "corner pub building sign lantern beer"
+  },
+  {
+    "file": "beachclub.js",
+    "c": "beach",
+    "t": "Beach bar",
+    "g": "beach bar tiki hut thatch stools"
+  },
+  {
+    "file": "communitycentre.js",
+    "c": "civic",
+    "t": "Community centre",
+    "g": "community centre hall building noticeboard"
+  },
+  {
+    "file": "cinemabuilding.js",
+    "c": "cinema",
+    "t": "Cinema building",
+    "g": "cinema building marquee facade"
+  },
+  {
+    "file": "kindergartenbuilding.js",
+    "c": "education",
+    "t": "Kindergarten",
+    "g": "kindergarten building playground colourful roof"
+  },
+  {
+    "file": "sportshall.js",
+    "c": "sports",
+    "t": "Sports hall",
+    "g": "sports hall gym indoor court building"
+  },
+  {
+    "file": "retirementhome.js",
+    "c": "realestate",
+    "t": "Retirement home",
+    "g": "retirement home senior living garden"
+  },
+  {
+    "file": "coveredmarket.js",
+    "c": "city",
+    "t": "Market hall",
+    "g": "market hall covered food hall iron roof"
+  },
+  {
+    "file": "grainelevator.js",
+    "c": "agriculture",
+    "t": "Grain elevator",
+    "g": "grain elevator prairie railway"
+  },
+  {
+    "file": "embassybuilding.js",
+    "c": "government",
+    "t": "Embassy",
+    "g": "embassy building flag gate diplomat"
+  },
+  {
+    "file": "hydrogenstation.js",
+    "c": "energy",
+    "t": "Hydrogen station",
+    "g": "hydrogen station fuel cell car green energy"
+  },
+  {
+    "file": "carboncapture.js",
+    "c": "energy",
+    "t": "Carbon capture",
+    "g": "carbon capture fans climate plant"
+  },
+  {
+    "file": "batterystorage.js",
+    "c": "energy",
+    "t": "Battery storage site",
+    "g": "battery storage grid containers energy"
+  },
+  {
+    "file": "microgridvillage.js",
+    "c": "energy",
+    "t": "Microgrid",
+    "g": "microgrid village solar wind battery"
+  },
+  {
+    "file": "robotaxi.js",
+    "c": "technology",
+    "t": "Self-driving car",
+    "g": "self driving car autonomous robotaxi sensors"
+  },
+  {
+    "file": "robotwaiter.js",
+    "c": "robotics",
+    "t": "Robot waiter",
+    "g": "robot waiter restaurant tray tables"
+  },
+  {
+    "file": "voiceassistant.js",
+    "c": "technology",
+    "t": "Voice assistant home",
+    "g": "voice assistant smart speaker home"
+  },
+  {
+    "file": "telemedicine.js",
+    "c": "health",
+    "t": "Telemedicine",
+    "g": "telemedicine doctor online phone consult"
+  },
+  {
+    "file": "facerecognition.js",
+    "c": "security",
+    "t": "Face recognition gate",
+    "g": "face recognition gate turnstile scan access"
+  },
+  {
+    "file": "firewallscene.js",
+    "c": "security",
+    "t": "Firewall",
+    "g": "firewall brick wall network security server"
+  },
+  {
+    "file": "cloudbackup.js",
+    "c": "technology",
+    "t": "Cloud backup",
+    "g": "cloud backup storage laptop files"
+  },
+  {
+    "file": "gpucluster.js",
+    "c": "technology",
+    "t": "GPU cluster",
+    "g": "gpu cluster ai training servers chips"
+  },
+  {
+    "file": "databasecluster.js",
+    "c": "technology",
+    "t": "Database cluster",
+    "g": "database cluster replication nodes"
+  },
+  {
+    "file": "microservices.js",
+    "c": "technology",
+    "t": "Microservices",
+    "g": "microservices architecture containers modules"
+  },
+  {
+    "file": "gitbranches.js",
+    "c": "technology",
+    "t": "Version control",
+    "g": "version control git branch merge commits"
+  },
+  {
+    "file": "designsystem.js",
+    "c": "design",
+    "t": "Design system",
+    "g": "design system components tokens library"
+  },
+  {
+    "file": "abtest.js",
+    "c": "marketing",
+    "t": "A/B testing",
+    "g": "ab testing experiment variants conversion"
+  },
+  {
+    "file": "clickheatmap.js",
+    "c": "marketing",
+    "t": "Website heatmap",
+    "g": "website heatmap clicks analytics ux"
+  },
+  {
+    "file": "seoladder.js",
+    "c": "marketing",
+    "t": "SEO ranking",
+    "g": "seo ranking search results climb"
+  },
+  {
+    "file": "socialfeed.js",
+    "c": "marketing",
+    "t": "Social media feed",
+    "g": "social media feed posts likes phone"
+  },
+  {
+    "file": "digitalwallet.js",
+    "c": "finance",
+    "t": "Digital wallet",
+    "g": "digital wallet phone cards pay"
+  },
+  {
+    "file": "posscheckout.js",
+    "c": "commerce",
+    "t": "Shop checkout",
+    "g": "shop checkout till scanner belt bags"
+  },
+  {
+    "file": "investorpitch.js",
+    "c": "finance",
+    "t": "Investor pitch",
+    "g": "investor pitch startup presentation chart"
+  },
+  {
+    "file": "partnershipbridge.js",
+    "c": "work",
+    "t": "Partnership",
+    "g": "partnership bridge collaboration two sides"
+  },
+  {
+    "file": "summitgoal.js",
+    "c": "work",
+    "t": "Reaching the goal",
+    "g": "reaching the goal mountain flag success"
+  },
+  {
+    "file": "ideafactory.js",
+    "c": "design",
+    "t": "Idea factory",
+    "g": "idea factory light bulb creative machine"
+  },
+  {
+    "file": "worklifebalance.js",
+    "c": "work",
+    "t": "Work-life balance",
+    "g": "work life balance scale home office"
+  },
+  {
+    "file": "remoteworkbeach.js",
+    "c": "work",
+    "t": "Remote work",
+    "g": "remote work beach laptop nomad"
+  },
+  {
+    "file": "onlineexam.js",
+    "c": "education",
+    "t": "Online exam",
+    "g": "online exam test laptop timer"
+  },
+  {
+    "file": "sciencefair.js",
+    "c": "education",
+    "t": "Science classroom",
+    "g": "science classroom lab benches experiments school"
+  },
+  {
+    "file": "schoollibrary.js",
+    "c": "education",
+    "t": "School library",
+    "g": "school library shelves reading tables"
+  },
+  {
+    "file": "graduationhall.js",
+    "c": "education",
+    "t": "Graduation",
+    "g": "graduation ceremony stage caps diploma"
+  },
+  {
+    "file": "artclassroom.js",
+    "c": "education",
+    "t": "Art classroom",
+    "g": "art classroom easels still life paint"
+  },
+  {
+    "file": "emptyinbox.js",
+    "c": "technology",
+    "t": "Inbox zero",
+    "g": "inbox zero empty email tray calm"
+  },
+  {
+    "file": "pagenotfound.js",
+    "c": "technology",
+    "t": "Page not found",
+    "g": "page not found 404 error lost signpost"
+  },
+  {
+    "file": "serverdown.js",
+    "c": "technology",
+    "t": "Server down",
+    "g": "server down outage unplugged error"
+  },
+  {
+    "file": "paymentsuccess.js",
+    "c": "finance",
+    "t": "Payment success",
+    "g": "payment success receipt check card"
+  },
+  {
+    "file": "paymentdeclined.js",
+    "c": "finance",
+    "t": "Payment declined",
+    "g": "payment declined card error retry"
+  },
+  {
+    "file": "fileupload.js",
+    "c": "technology",
+    "t": "File upload",
+    "g": "file upload drag drop cloud tray"
+  },
+  {
+    "file": "maintenancemode.js",
+    "c": "technology",
+    "t": "Maintenance mode",
+    "g": "maintenance mode under construction website"
+  },
+  {
+    "file": "passwordreset.js",
+    "c": "security",
+    "t": "Password reset",
+    "g": "password reset key lock account"
+  },
+  {
+    "file": "twofactor.js",
+    "c": "security",
+    "t": "Two-factor login",
+    "g": "two factor login phone code security"
+  },
+  {
+    "file": "softwareupdate.js",
+    "c": "technology",
+    "t": "Software update",
+    "g": "software update download progress laptop"
+  },
+  {
+    "file": "referfriend.js",
+    "c": "marketing",
+    "t": "Refer a friend",
+    "g": "refer a friend invite gift referral"
+  },
+  {
+    "file": "customersurvey.js",
+    "c": "marketing",
+    "t": "Customer survey",
+    "g": "customer survey feedback rating faces"
+  },
+  {
+    "file": "calendarmeeting.js",
+    "c": "work",
+    "t": "Meeting scheduler",
+    "g": "meeting scheduler calendar time slots"
+  },
+  {
+    "file": "timetracking.js",
+    "c": "work",
+    "t": "Time tracking",
+    "g": "time tracking timesheet clock hours"
+  },
+  {
+    "file": "expenseclaim.js",
+    "c": "finance",
+    "t": "Expenses",
+    "g": "expenses claim receipts scan"
+  },
+  {
+    "file": "invoicepaid.js",
+    "c": "finance",
+    "t": "Invoice",
+    "g": "invoice billing paid stamp"
+  },
+  {
+    "file": "budgetplanner.js",
+    "c": "finance",
+    "t": "Budget planner",
+    "g": "budget planner envelopes savings jars"
+  },
+  {
+    "file": "stocksrise.js",
+    "c": "finance",
+    "t": "Stock chart",
+    "g": "stock chart candlestick trading market"
+  },
+  {
+    "file": "cryptowallet.js",
+    "c": "finance",
+    "t": "Crypto wallet",
+    "g": "crypto wallet coins cold storage"
+  },
+  {
+    "file": "retirementplan.js",
+    "c": "finance",
+    "t": "Retirement savings",
+    "g": "retirement savings pension plan nest"
+  },
+  {
+    "file": "crowdfunding.js",
+    "c": "finance",
+    "t": "Crowdfunding",
+    "g": "crowdfunding campaign backers launch goal"
+  },
+  {
+    "file": "ticketbooking.js",
+    "c": "travel",
+    "t": "Ticket booking",
+    "g": "ticket booking seats online app"
+  },
+  {
+    "file": "flightsearch.js",
+    "c": "travel",
+    "t": "Flight search",
+    "g": "flight search globe plane routes"
+  },
+  {
+    "file": "hotelbooking.js",
+    "c": "travel",
+    "t": "Hotel booking",
+    "g": "hotel booking bed bell app"
+  },
+  {
+    "file": "packinglist.js",
+    "c": "travel",
+    "t": "Packing a suitcase",
+    "g": "packing suitcase clothes travel checklist"
+  },
+  {
+    "file": "roadtripmap.js",
+    "c": "travel",
+    "t": "Road trip",
+    "g": "road trip map car route stops"
+  },
+  {
+    "file": "treehousecamp.js",
+    "c": "outdoors",
+    "t": "Rope course",
+    "g": "rope course adventure park treetop bridges"
+  },
+  {
+    "file": "picnicpark.js",
+    "c": "outdoors",
+    "t": "Park picnic",
+    "g": "park picnic blanket basket tree"
+  },
+  {
+    "file": "snowmanyard.js",
+    "c": "winter",
+    "t": "Snowman",
+    "g": "snowman winter yard sled"
+  },
+  {
+    "file": "halloweenporch.js",
+    "c": "retro",
+    "t": "Halloween porch",
+    "g": "halloween porch pumpkins bats house"
+  },
+  {
+    "file": "birthdayparty.js",
+    "c": "hospitality",
+    "t": "Birthday party",
+    "g": "birthday party cake balloons presents"
+  },
+  {
+    "file": "newyearcountdown.js",
+    "c": "hospitality",
+    "t": "New Year countdown",
+    "g": "new year countdown clock fireworks"
+  },
+  {
+    "file": "weddingtable.js",
+    "c": "hospitality",
+    "t": "Wedding table",
+    "g": "wedding table setting flowers candles"
+  },
+  {
+    "file": "thanksdinner.js",
+    "c": "food",
+    "t": "Family dinner",
+    "g": "family dinner table roast dishes"
+  },
+  {
+    "file": "gardenparty.js",
+    "c": "hospitality",
+    "t": "Garden party",
+    "g": "garden party marquee bunting tables"
+  },
+  {
+    "file": "foodtruckpark.js",
+    "c": "food",
+    "t": "Food truck park",
+    "g": "food truck park street food picnic"
+  },
+  {
+    "file": "juicebar.js",
+    "c": "food",
+    "t": "Juice bar",
+    "g": "juice bar smoothies fruit counter"
+  },
+  {
+    "file": "bakerykitchen.js",
+    "c": "bakery",
+    "t": "Bakery kitchen",
+    "g": "bakery kitchen oven dough racks"
+  },
+  {
+    "file": "butterflyhouse.js",
+    "c": "outdoors",
+    "t": "Butterfly house",
+    "g": "butterfly house glass dome insects plants"
+  },
+  {
+    "file": "catcafe.js",
+    "c": "pets",
+    "t": "Cat cafe",
+    "g": "cat cafe shelves cushions coffee"
+  },
+  {
+    "file": "doggrooming.js",
+    "c": "pets",
+    "t": "Dog grooming salon",
+    "g": "dog grooming salon bath dryer"
+  },
+  {
+    "file": "penguincolony.js",
+    "c": "outdoors",
+    "t": "Penguin colony",
+    "g": "penguin colony ice floe sea"
+  },
+  {
+    "file": "elephantwaterhole.js",
+    "c": "outdoors",
+    "t": "Savanna waterhole",
+    "g": "savanna waterhole elephant acacia"
+  },
+  {
+    "file": "dinosaurpark.js",
+    "c": "science",
+    "t": "Dinosaur park",
+    "g": "dinosaur park prehistoric ferns fence"
+  },
+  {
+    "file": "solarsystemroom.js",
+    "c": "space",
+    "t": "Solar system model",
+    "g": "solar system model planets orbit orrery floor"
+  },
+  {
+    "file": "rocketlaunchpad.js",
+    "c": "space",
+    "t": "Launch pad",
+    "g": "rocket launch pad tower gantry"
+  },
+  {
+    "file": "satellitecontrol.js",
+    "c": "space",
+    "t": "Ground station",
+    "g": "ground station dish satellite tracking"
+  },
+  {
+    "file": "microbiologylab.js",
+    "c": "lab",
+    "t": "Microbiology lab",
+    "g": "microbiology lab petri microscope incubator"
+  },
+  {
+    "file": "particlelab.js",
+    "c": "science",
+    "t": "Particle accelerator",
+    "g": "particle accelerator ring detector physics"
+  },
+  {
+    "file": "windfarmsea.js",
+    "c": "energy",
+    "t": "Offshore wind farm",
+    "g": "offshore wind farm turbines sea vessel"
+  },
+  {
+    "file": "tidalbarrage.js",
+    "c": "energy",
+    "t": "Wave power",
+    "g": "wave power buoys generator sea"
+  },
+  {
+    "file": "evchargingpark.js",
+    "c": "energy",
+    "t": "EV charging park",
+    "g": "ev charging park cars canopy"
+  },
+  {
+    "file": "recyclingsorting.js",
+    "c": "home",
+    "t": "Recycling bins",
+    "g": "recycling bins sorting waste glass paper"
+  },
+  {
+    "file": "cleanriver.js",
+    "c": "outdoors",
+    "t": "River clean-up",
+    "g": "river clean up litter boom boat"
+  },
+  {
+    "file": "treeplanting.js",
+    "c": "outdoors",
+    "t": "Tree planting",
+    "g": "tree planting saplings reforestation spade"
+  },
+  {
+    "file": "wildfirewatch.js",
+    "c": "outdoors",
+    "t": "Fire lookout",
+    "g": "fire lookout tower forest watch"
+  },
+  {
+    "file": "icebergsection.js",
+    "c": "outdoors",
+    "t": "Iceberg",
+    "g": "iceberg underwater tip sea ice"
+  },
+  {
+    "file": "riverdelta.js",
+    "c": "outdoors",
+    "t": "River valley",
+    "g": "river valley meander hills bridge"
+  },
+  {
+    "file": "canyonbridge.js",
+    "c": "travel",
+    "t": "Canyon bridge",
+    "g": "canyon bridge rope cliffs river"
+  },
+  {
+    "file": "islandferry.js",
+    "c": "marine",
+    "t": "Island ferry",
+    "g": "island ferry cars harbour ramp"
+  },
+  {
+    "file": "movinghouse.js",
+    "c": "logistics",
+    "t": "Moving day",
+    "g": "moving day van boxes house"
+  },
+  {
+    "file": "carfactorypaint.js",
+    "c": "automotive",
+    "t": "Car paint shop",
+    "g": "car paint shop booth spray robots"
+  },
+  {
+    "file": "garagelift.js",
+    "c": "automotive",
+    "t": "Car repair garage",
+    "g": "car repair garage lift tools mechanic"
+  },
+  {
+    "file": "robotparking.js",
+    "c": "automotive",
+    "t": "Automated parking",
+    "g": "automated parking tower lift cars"
+  },
+  {
+    "file": "drivingschool.js",
+    "c": "automotive",
+    "t": "Driving lesson",
+    "g": "driving lesson cones course car"
+  },
+  {
+    "file": "heliport.js",
+    "c": "air",
+    "t": "Heliport",
+    "g": "heliport helicopter pad hospital"
+  },
+  {
+    "file": "courthouse.js",
+    "c": "government",
+    "t": "Courthouse",
+    "g": "courthouse columns steps justice"
+  },
+  {
+    "file": "townhall.js",
+    "c": "government",
+    "t": "Town hall",
+    "g": "town hall clock tower square"
+  },
+  {
+    "file": "sciencecentre.js",
+    "c": "education",
+    "t": "Science museum",
+    "g": "science museum exhibits hands-on pendulum"
+  },
+  {
+    "file": "examhall.js",
+    "c": "education",
+    "t": "Exam hall",
+    "g": "exam hall desks rows clock"
+  },
+  {
+    "file": "musicfestival.js",
+    "c": "music",
+    "t": "Music festival",
+    "g": "music festival stage tents crowd"
+  },
+  {
+    "file": "onboardingsteps.js",
+    "c": "technology",
+    "t": "App onboarding",
+    "g": "app onboarding welcome steps phone"
+  },
+  {
+    "file": "emptycart.js",
+    "c": "commerce",
+    "t": "Empty cart",
+    "g": "empty cart shopping online store"
+  },
+  {
+    "file": "orderconfirmed.js",
+    "c": "commerce",
+    "t": "Order confirmed",
+    "g": "order confirmed parcel tick delivery"
+  },
+  {
+    "file": "returnparcel.js",
+    "c": "commerce",
+    "t": "Product return",
+    "g": "product return parcel refund loop"
+  },
+  {
+    "file": "flashsale.js",
+    "c": "commerce",
+    "t": "Flash sale",
+    "g": "flash sale discount timer tags"
+  },
+  {
+    "file": "productphotoshoot.js",
+    "c": "photo",
+    "t": "Product photo shoot",
+    "g": "product photo shoot light tent camera"
+  },
+  {
+    "file": "teamchat.js",
+    "c": "comms",
+    "t": "Team chat",
+    "g": "team chat channels messages bubbles"
+  },
+  {
+    "file": "brandidentity.js",
+    "c": "design",
+    "t": "Brand identity",
+    "g": "brand identity cards swatches stationery"
+  },
+  {
+    "file": "moodboard.js",
+    "c": "design",
+    "t": "Mood board",
+    "g": "mood board samples swatches pins"
+  },
+  {
+    "file": "userresearch.js",
+    "c": "design",
+    "t": "User research",
+    "g": "user research interview notes observation"
+  },
+  {
+    "file": "hackathon.js",
+    "c": "technology",
+    "t": "Hackathon",
+    "g": "hackathon team laptops night coding"
+  },
+  {
+    "file": "smartgrid.js",
+    "c": "energy",
+    "t": "Smart meter home",
+    "g": "smart meter home energy usage"
+  },
+  {
+    "file": "iotfactory.js",
+    "c": "industry",
+    "t": "Smart factory",
+    "g": "smart factory sensors robots dashboard"
+  },
+  {
+    "file": "qualitylab.js",
+    "c": "manufacturing",
+    "t": "Quality control",
+    "g": "quality control inspection gauge parts"
+  },
+  {
+    "file": "blacksmithshop.js",
+    "c": "smithing",
+    "t": "Blacksmith's shop",
+    "g": "blacksmiths shop forge anvil hammer bellows"
+  },
+  {
+    "file": "glassblowing.js",
+    "c": "glazier",
+    "t": "Glassblowing studio",
+    "g": "glassblowing studio furnace pipe bench"
+  },
+  {
+    "file": "leatherworkshop.js",
+    "c": "craft",
+    "t": "Leather workshop",
+    "g": "leather workshop hides stitching saddle"
+  },
+  {
+    "file": "paintersstudio.js",
+    "c": "craft",
+    "t": "Painter's studio",
+    "g": "painters studio easel canvas skylight"
+  },
+  {
+    "file": "sculptorstudio.js",
+    "c": "craft",
+    "t": "Sculptor's studio",
+    "g": "sculptors studio marble block statue"
+  },
+  {
+    "file": "watchrepair.js",
+    "c": "watchmaker",
+    "t": "Watch repair bench",
+    "g": "watch repair bench loupe parts movement"
+  },
+  {
+    "file": "tailorshop.js",
+    "c": "tailor",
+    "t": "Tailor's shop",
+    "g": "tailors shop suits mannequin cloth"
+  },
+  {
+    "file": "postalvan.js",
+    "c": "logistics",
+    "t": "Last-mile delivery",
+    "g": "last mile delivery van parcels street doorstep"
+  },
+  {
+    "file": "airfreight.js",
+    "c": "air",
+    "t": "Air cargo",
+    "g": "air cargo plane loading pallets"
+  },
+  {
+    "file": "customsyard.js",
+    "c": "logistics",
+    "t": "Customs inspection",
+    "g": "customs inspection scanner truck container"
+  },
+  {
+    "file": "grapeharvest.js",
+    "c": "winery",
+    "t": "Grape harvest",
+    "g": "grape harvest vineyard crates tractor"
+  },
+  {
+    "file": "applecider.js",
+    "c": "agriculture",
+    "t": "Cider press",
+    "g": "cider press apples barrel orchard"
+  },
+  {
+    "file": "modelrailway.js",
+    "c": "toys",
+    "t": "Model railway",
+    "g": "model railway layout train village"
+  },
+  {
+    "file": "boardroomtable.js",
+    "c": "office",
+    "t": "Boardroom",
+    "g": "boardroom long table chairs meeting screen"
+  },
+  {
+    "file": "rooftoppool.js",
+    "c": "realestate",
+    "t": "Rooftop pool",
+    "g": "rooftop pool tower deck loungers"
+  },
+  {
+    "file": "liftshaft.js",
+    "c": "realestate",
+    "t": "Lift shaft",
+    "g": "lift shaft elevator building section"
+  },
+  {
+    "file": "scaffoldhouse.js",
+    "c": "construction",
+    "t": "House renovation",
+    "g": "house renovation scaffold builders skip"
+  },
+  {
+    "file": "siteoffice.js",
+    "c": "realestate",
+    "t": "Property show home",
+    "g": "show home estate agent flags garden"
+  },
+  {
+    "file": "bungalowplan.js",
+    "c": "realestate",
+    "t": "Bungalow floor plan",
+    "g": "bungalow floor plan single storey rooms"
+  },
+  {
+    "file": "penthouseplan.js",
+    "c": "realestate",
+    "t": "Penthouse floor plan",
+    "g": "penthouse floor plan terrace lounge"
+  },
+  {
+    "file": "libraryplan.js",
+    "c": "realestate",
+    "t": "Library floor plan",
+    "g": "library floor plan shelves reading tables"
+  },
+  {
+    "file": "parkingplan.js",
+    "c": "realestate",
+    "t": "Car park plan",
+    "g": "car park plan bays lanes layout"
+  },
+  {
+    "file": "weddingplan.js",
+    "c": "realestate",
+    "t": "Banquet seating plan",
+    "g": "banquet seating plan round tables venue"
+  },
+  {
+    "file": "courtyardplan.js",
+    "c": "realestate",
+    "t": "Courtyard house plan",
+    "g": "courtyard house plan rooms atrium tree"
+  },
+  {
+    "file": "basementplan.js",
+    "c": "realestate",
+    "t": "Basement plan",
+    "g": "basement plan cellar stairs storage"
+  },
+  {
+    "file": "stairsection.js",
+    "c": "realestate",
+    "t": "Staircase section",
+    "g": "staircase section two floors railing"
+  },
+  {
+    "file": "archvault.js",
+    "c": "realestate",
+    "t": "Vaulted hall",
+    "g": "vaulted hall arches columns architecture"
+  },
+  {
+    "file": "domebuilding.js",
+    "c": "realestate",
+    "t": "Dome hall",
+    "g": "dome hall rotunda columns"
+  },
+  {
+    "file": "treehousehotel.js",
+    "c": "realestate",
+    "t": "Treetop walkway",
+    "g": "treetop walkway canopy platforms bridge"
+  },
+  {
+    "file": "windmillhome.js",
+    "c": "realestate",
+    "t": "Windmill home",
+    "g": "windmill home converted sails"
+  },
+  {
+    "file": "narrowhouse.js",
+    "c": "realestate",
+    "t": "Narrow house",
+    "g": "narrow house gap infill slim"
+  },
+  {
+    "file": "artdecotower.js",
+    "c": "realestate",
+    "t": "Art Deco tower",
+    "g": "art deco tower stepped crown"
+  },
+  {
+    "file": "mixeduseblock.js",
+    "c": "realestate",
+    "t": "Mixed-use building",
+    "g": "mixed use building shops offices flats"
+  },
+  {
+    "file": "businesspark.js",
+    "c": "realestate",
+    "t": "Business park",
+    "g": "business park campus offices lawn pond"
+  },
+  {
+    "file": "gatedentrance.js",
+    "c": "realestate",
+    "t": "Gated community entrance",
+    "g": "gated community entrance guardhouse barrier"
+  },
+  {
+    "file": "allotments.js",
+    "c": "garden",
+    "t": "Allotment gardens",
+    "g": "allotment gardens sheds vegetable plots"
+  },
+  {
+    "file": "housekeyshandover.js",
+    "c": "realestate",
+    "t": "Key handover",
+    "g": "key handover new home keys ribbon"
+  },
+  {
+    "file": "housecompare.js",
+    "c": "realestate",
+    "t": "Compare homes",
+    "g": "compare homes balance two houses"
+  },
+  {
+    "file": "propertysearch.js",
+    "c": "realestate",
+    "t": "Property search",
+    "g": "property search map pins magnifier"
+  },
+  {
+    "file": "housevaluation.js",
+    "c": "realestate",
+    "t": "House valuation",
+    "g": "house valuation growth coins tape"
+  },
+  {
+    "file": "homeinspection.js",
+    "c": "realestate",
+    "t": "Home inspection",
+    "g": "home inspection checklist ladder house"
+  },
+  {
+    "file": "homefacade.js",
+    "c": "realestate",
+    "t": "Street of terraces",
+    "g": "street of terraces row houses hill"
+  },
+  {
+    "file": "highstreet.js",
+    "c": "realestate",
+    "t": "High street",
+    "g": "high street shops awnings lampposts"
+  },
+  {
+    "file": "pedestrianbridge.js",
+    "c": "realestate",
+    "t": "Footbridge",
+    "g": "footbridge river pedestrian arch"
+  },
+  {
+    "file": "waterfrontflats.js",
+    "c": "realestate",
+    "t": "Waterfront apartments",
+    "g": "waterfront apartments quay boats balconies"
+  },
+  {
+    "file": "greenwalltower.js",
+    "c": "realestate",
+    "t": "Vertical forest tower",
+    "g": "vertical forest tower trees balconies"
+  },
+  {
+    "file": "solarroofhome.js",
+    "c": "energy",
+    "t": "Solar carport",
+    "g": "solar carport electric car charging"
+  },
+  {
+    "file": "rainwaterhouse.js",
+    "c": "energy",
+    "t": "Rainwater harvesting",
+    "g": "rainwater harvesting house tank gutter"
+  },
+  {
+    "file": "atriumoffice.js",
+    "c": "office",
+    "t": "Atrium office",
+    "g": "atrium office floors glass stairs"
+  },
+  {
+    "file": "hotdesking.js",
+    "c": "office",
+    "t": "Hot desks",
+    "g": "hot desks shared long table lockers"
+  },
+  {
+    "file": "serverroomoffice.js",
+    "c": "office",
+    "t": "Print room",
+    "g": "print room copier paper shelves"
+  },
+  {
+    "file": "reception.js",
+    "c": "office",
+    "t": "Reception desk",
+    "g": "reception desk curved counter waiting"
+  },
+  {
+    "file": "officeterrace.js",
+    "c": "office",
+    "t": "Office terrace",
+    "g": "office terrace outdoor seating pergola"
+  },
+  {
+    "file": "innovationhub.js",
+    "c": "office",
+    "t": "Maker space",
+    "g": "maker space benches printers tools"
+  },
+  {
+    "file": "archivebasement.js",
+    "c": "office",
+    "t": "Records archive",
+    "g": "records archive rolling shelves boxes"
+  },
+  {
+    "file": "bookshopcorner.js",
+    "c": "retail",
+    "t": "Comic shop",
+    "g": "comic shop racks figures bins"
+  },
+  {
+    "file": "flowershopstall.js",
+    "c": "retail",
+    "t": "Flower kiosk",
+    "g": "flower kiosk buckets bouquets street"
+  },
+  {
+    "file": "mattressshop.js",
+    "c": "retail",
+    "t": "Bed showroom",
+    "g": "bed showroom mattresses pillows"
+  },
+  {
+    "file": "wardbeds.js",
+    "c": "health",
+    "t": "Hospital ward",
+    "g": "hospital ward beds curtains trolleys"
+  },
+  {
+    "file": "cookeryschool.js",
+    "c": "food",
+    "t": "Cookery school",
+    "g": "cookery school stations hobs mirror"
+  },
+  {
+    "file": "tapasbar.js",
+    "c": "hospitality",
+    "t": "Tapas bar",
+    "g": "tapas bar counter plates barrels"
+  },
+  {
+    "file": "glampingpod.js",
+    "c": "hospitality",
+    "t": "Safari tent lodge",
+    "g": "safari tent lodge deck bed"
+  },
+  {
+    "file": "bathhouse.js",
+    "c": "health",
+    "t": "Hammam",
+    "g": "hammam steam bath dome marble slab"
+  },
+  {
+    "file": "massageroom.js",
+    "c": "health",
+    "t": "Massage room",
+    "g": "massage room table stones towels"
+  },
+  {
+    "file": "coldplunge.js",
+    "c": "health",
+    "t": "Sauna and cold plunge",
+    "g": "sauna and cold plunge tub garden"
+  },
+  {
+    "file": "musicclassroom.js",
+    "c": "education",
+    "t": "Music classroom",
+    "g": "music classroom piano xylophone stools"
+  },
+  {
+    "file": "woodworkclass.js",
+    "c": "education",
+    "t": "Woodwork class",
+    "g": "woodwork class benches vices tools"
+  },
+  {
+    "file": "archdig.js",
+    "c": "science",
+    "t": "Archaeological dig",
+    "g": "archaeological dig trench grid pots"
+  },
+  {
+    "file": "deepseastation.js",
+    "c": "marine",
+    "t": "Underwater habitat",
+    "g": "underwater habitat dome seabed lab"
+  },
+  {
+    "file": "brickworks.js",
+    "c": "industry",
+    "t": "Brickworks",
+    "g": "brickworks kiln chimney stacks"
+  },
+  {
+    "file": "dentistplanhall.js",
+    "c": "realestate",
+    "t": "Event venue plan",
+    "g": "event venue plan stage foyer bar"
+  },
+  {
+    "file": "spaplan.js",
+    "c": "realestate",
+    "t": "Spa floor plan",
+    "g": "spa floor plan pools treatment rooms"
+  },
+  {
+    "file": "dormplan.js",
+    "c": "realestate",
+    "t": "Student flat plan",
+    "g": "student flat plan shared kitchen rooms"
+  },
+  {
+    "file": "nurseryplan.js",
+    "c": "realestate",
+    "t": "Nursery school plan",
+    "g": "nursery school plan play rooms garden"
+  },
+  {
+    "file": "marinaplan.js",
+    "c": "realestate",
+    "t": "Marina layout",
+    "g": "marina layout pontoons berths boats"
+  },
+  {
+    "file": "campusmodel.js",
+    "c": "realestate",
+    "t": "Masterplan model",
+    "g": "masterplan model table towers park river"
+  },
+  {
+    "file": "drawingtube.js",
+    "c": "realestate",
+    "t": "Rolled drawings",
+    "g": "rolled drawings tube blueprint house"
+  },
+  {
+    "file": "scalemodelcut.js",
+    "c": "realestate",
+    "t": "Sectional house model",
+    "g": "sectional house model split halves"
+  },
+  {
+    "file": "interiorsamples.js",
+    "c": "realestate",
+    "t": "Material samples",
+    "g": "material samples tiles wood stone fabric"
+  },
+  {
+    "file": "colourscheme.js",
+    "c": "realestate",
+    "t": "Paint choices",
+    "g": "paint choices wall swatches roller"
+  },
+  {
+    "file": "furnitureplan.js",
+    "c": "realestate",
+    "t": "Furniture plan",
+    "g": "furniture plan sofa table room grid"
+  },
+  {
+    "file": "sunpath.js",
+    "c": "realestate",
+    "t": "Sun path study",
+    "g": "sun path study house arc shadow"
+  },
+  {
+    "file": "sitesurveydrone.js",
+    "c": "realestate",
+    "t": "Site survey",
+    "g": "site survey contours stakes drone"
+  },
+  {
+    "file": "buildingsite.js",
+    "c": "construction",
+    "t": "Apartment block under construction",
+    "g": "apartment block construction floors crane"
+  },
+  {
+    "file": "bricklaying.js",
+    "c": "construction",
+    "t": "Bricklaying",
+    "g": "bricklaying wall courses trowel"
+  },
+  {
+    "file": "concretepour.js",
+    "c": "construction",
+    "t": "Concrete pour",
+    "g": "concrete pour mixer chute formwork"
+  },
+  {
+    "file": "roofinghouse.js",
+    "c": "construction",
+    "t": "Solar panel install",
+    "g": "solar panel installation roof ladder"
+  },
+  {
+    "file": "plumbingwall.js",
+    "c": "construction",
+    "t": "Bathroom renovation",
+    "g": "bathroom renovation pipes tiles tub"
+  },
+  {
+    "file": "kitchenfitting.js",
+    "c": "construction",
+    "t": "Kitchen fitting",
+    "g": "kitchen fitting cabinets worktop install"
+  },
+  {
+    "file": "floorlaying.js",
+    "c": "construction",
+    "t": "Floor laying",
+    "g": "floor laying parquet boards room"
+  },
+  {
+    "file": "landscaping.js",
+    "c": "garden",
+    "t": "Landscaped garden",
+    "g": "landscaped garden path beds pergola"
+  },
+  {
+    "file": "outdoorkitchen.js",
+    "c": "garden",
+    "t": "Outdoor kitchen",
+    "g": "outdoor kitchen grill pizza oven counter"
+  },
+  {
+    "file": "firepitlounge.js",
+    "c": "garden",
+    "t": "Fire pit lounge",
+    "g": "fire pit lounge sunken seats"
+  },
+  {
+    "file": "naturalpool.js",
+    "c": "garden",
+    "t": "Natural swimming pond",
+    "g": "natural swimming pond reeds deck"
+  },
+  {
+    "file": "glacierhike.js",
+    "c": "outdoors",
+    "t": "Glacier crevasse",
+    "g": "glacier crevasse ice ladder climbers"
+  },
+  {
+    "file": "islandcamp.js",
+    "c": "travel",
+    "t": "Desert island",
+    "g": "desert island palm raft chest"
+  },
+  {
+    "file": "overwatervilla.js",
+    "c": "travel",
+    "t": "Overwater villa",
+    "g": "overwater villa lagoon deck thatch"
+  },
+  {
+    "file": "luggagedrop.js",
+    "c": "travel",
+    "t": "Luggage lockers",
+    "g": "luggage lockers station bags doors"
+  },
+  {
+    "file": "bikelane.js",
+    "c": "transport",
+    "t": "Cycle lane",
+    "g": "cycle lane street bikes planters"
+  },
+  {
+    "file": "coldstore.js",
+    "c": "logistics",
+    "t": "Cold storage",
+    "g": "cold storage warehouse racks frozen pallets"
+  },
+  {
+    "file": "raildepot.js",
+    "c": "logistics",
+    "t": "Rail freight terminal",
+    "g": "rail freight terminal wagons gantry"
+  },
+  {
+    "file": "pensionpot.js",
+    "c": "finance",
+    "t": "Compound growth",
+    "g": "compound growth plants coins pots"
+  },
+  {
+    "file": "timemanagement.js",
+    "c": "work",
+    "t": "Time planning",
+    "g": "time planning clock calendar blocks"
+  },
+  {
+    "file": "newsroomset.js",
+    "c": "media",
+    "t": "Weather studio",
+    "g": "weather studio presenter map camera"
+  },
+  {
+    "file": "livestream.js",
+    "c": "media",
+    "t": "Live streaming desk",
+    "g": "live streaming desk camera lights chair"
+  },
+  {
+    "file": "glassroofarcade.js",
+    "c": "realestate",
+    "t": "Shopping arcade",
+    "g": "shopping arcade glass roof shops tiled floor"
+  },
+  {
+    "file": "wineroomhome.js",
+    "c": "realestate",
+    "t": "Hidden bookcase room",
+    "g": "hidden bookcase room secret door study"
+  },
+  {
+    "file": "mezzanineloft.js",
+    "c": "realestate",
+    "t": "Mezzanine studio",
+    "g": "mezzanine studio flat bed ladder kitchen"
+  },
+  {
+    "file": "verandahouse.js",
+    "c": "realestate",
+    "t": "Veranda house",
+    "g": "veranda house porch swing steps"
+  },
+  {
+    "file": "streamhouse.js",
+    "c": "realestate",
+    "t": "House on a bridge",
+    "g": "bridge house river stream glass home"
+  },
+  {
+    "file": "estateagentoffice.js",
+    "c": "realestate",
+    "t": "Estate agent's office",
+    "g": "estate agents office window listings desk"
+  },
+  {
+    "file": "apartmentmailboxes.js",
+    "c": "realestate",
+    "t": "Apartment mailboxes",
+    "g": "apartment mailboxes lobby letters flats"
+  },
+  {
+    "file": "balconygarden.js",
+    "c": "realestate",
+    "t": "Balcony garden",
+    "g": "balcony garden flat planters chair railing"
+  },
+  {
+    "file": "housefoundationplot.js",
+    "c": "realestate",
+    "t": "Self-build stages",
+    "g": "self build house stages plot frame finished"
+  },
+  {
+    "file": "aichatbot.js",
+    "c": "technology",
+    "t": "AI chatbot",
+    "g": "ai chatbot chat assistant bubbles robot"
+  },
+  {
+    "file": "aiimagegen.js",
+    "c": "technology",
+    "t": "AI image generator",
+    "g": "ai image generator prompt canvas picture"
+  },
+  {
+    "file": "aiwriting.js",
+    "c": "technology",
+    "t": "AI writing assistant",
+    "g": "ai writing assistant document lines pen"
+  },
+  {
+    "file": "aivoiceclone.js",
+    "c": "technology",
+    "t": "AI voice studio",
+    "g": "ai voice sound wave microphone studio"
+  },
+  {
+    "file": "aitraining.js",
+    "c": "technology",
+    "t": "Model training",
+    "g": "machine learning model training data epochs"
+  },
+  {
+    "file": "aidataset.js",
+    "c": "technology",
+    "t": "Data labelling",
+    "g": "data labelling dataset tagging images"
+  },
+  {
+    "file": "aivision.js",
+    "c": "technology",
+    "t": "Computer vision",
+    "g": "computer vision camera detection boxes objects"
+  },
+  {
+    "file": "aimedical.js",
+    "c": "technology",
+    "t": "AI scan analysis",
+    "g": "ai scan analysis x-ray highlight medical"
+  },
+  {
+    "file": "aisearch.js",
+    "c": "technology",
+    "t": "AI search",
+    "g": "ai search answer magnifier sparkle"
+  },
+  {
+    "file": "aiethics.js",
+    "c": "technology",
+    "t": "AI safety check",
+    "g": "ai safety balance robot shield"
+  },
+  {
+    "file": "aiserverfarm.js",
+    "c": "technology",
+    "t": "AI data centre",
+    "g": "ai data centre racks cooling towers"
+  },
+  {
+    "file": "smartglasses.js",
+    "c": "technology",
+    "t": "Smart glasses",
+    "g": "smart glasses ar lenses display"
+  },
+  {
+    "file": "wearablehealth.js",
+    "c": "technology",
+    "t": "Smart watch health",
+    "g": "smart watch health heart rate rings"
+  },
+  {
+    "file": "smartfridge.js",
+    "c": "home",
+    "t": "Smart fridge",
+    "g": "smart fridge screen food shelves"
+  },
+  {
+    "file": "smartthermostat.js",
+    "c": "home",
+    "t": "Smart thermostat",
+    "g": "smart thermostat dial heating home"
+  },
+  {
+    "file": "smartblinds.js",
+    "c": "home",
+    "t": "Smart blinds",
+    "g": "smart blinds window motor sun"
+  },
+  {
+    "file": "homesecuritycam.js",
+    "c": "home",
+    "t": "Home security system",
+    "g": "home security system cameras sensors house"
+  },
+  {
+    "file": "homeenergyapp.js",
+    "c": "home",
+    "t": "Home energy monitor",
+    "g": "home energy monitor house appliances usage"
+  },
+  {
+    "file": "kitchenrobot.js",
+    "c": "home",
+    "t": "Robot chef",
+    "g": "robot chef kitchen arms cooking"
+  },
+  {
+    "file": "rpabot.js",
+    "c": "technology",
+    "t": "Process automation",
+    "g": "robotic process automation bot forms"
+  },
+  {
+    "file": "chatops.js",
+    "c": "technology",
+    "t": "Smart assistant routines",
+    "g": "smart routine morning automation home"
+  },
+  {
+    "file": "assemblyrobots.js",
+    "c": "manufacturing",
+    "t": "Robot assembly line",
+    "g": "robot assembly line arms car body welding"
+  },
+  {
+    "file": "cobot.js",
+    "c": "robotics",
+    "t": "Collaborative robot",
+    "g": "collaborative robot cobot worker bench"
+  },
+  {
+    "file": "humanoid.js",
+    "c": "robotics",
+    "t": "Humanoid robot",
+    "g": "humanoid robot walking legs arms"
+  },
+  {
+    "file": "robotbarista.js",
+    "c": "robotics",
+    "t": "Robot barista",
+    "g": "robot barista coffee kiosk arm"
+  },
+  {
+    "file": "surgicalrobot.js",
+    "c": "robotics",
+    "t": "Surgical robot",
+    "g": "surgical robot arms console"
+  },
+  {
+    "file": "farmrobot.js",
+    "c": "robotics",
+    "t": "Farm robot",
+    "g": "farm robot weeding crops field"
+  },
+  {
+    "file": "sortingrobot.js",
+    "c": "robotics",
+    "t": "Robot sorting arm",
+    "g": "robot sorting arm parcels conveyor suction"
+  },
+  {
+    "file": "evbattery.js",
+    "c": "automotive",
+    "t": "EV battery pack",
+    "g": "ev battery pack cells skateboard chassis"
+  },
+  {
+    "file": "carsharing.js",
+    "c": "automotive",
+    "t": "Car sharing",
+    "g": "car sharing app parking bay unlock"
+  },
+  {
+    "file": "carrental.js",
+    "c": "automotive",
+    "t": "Car rental desk",
+    "g": "car rental desk keys cars lot"
+  },
+  {
+    "file": "cardesigner.js",
+    "c": "automotive",
+    "t": "Car design studio",
+    "g": "car design studio clay model sketch"
+  },
+  {
+    "file": "windtunnelcar.js",
+    "c": "automotive",
+    "t": "Car wind tunnel",
+    "g": "car wind tunnel airflow lines"
+  },
+  {
+    "file": "cardealership.js",
+    "c": "automotive",
+    "t": "Used car lot",
+    "g": "used car lot flags cars cabin"
+  },
+  {
+    "file": "carservice.js",
+    "c": "automotive",
+    "t": "Car service check",
+    "g": "car service bonnet open check engine"
+  },
+  {
+    "file": "carwashtunnel.js",
+    "c": "automotive",
+    "t": "Car wash tunnel",
+    "g": "car wash tunnel brushes rollers"
+  },
+  {
+    "file": "fuelvsev.js",
+    "c": "automotive",
+    "t": "Petrol vs electric",
+    "g": "petrol vs electric car fuel plug compare"
+  },
+  {
+    "file": "parkingsensor.js",
+    "c": "automotive",
+    "t": "Parking sensors",
+    "g": "parking sensors car reverse waves wall"
+  },
+  {
+    "file": "carkeyfob.js",
+    "c": "automotive",
+    "t": "Keyless entry",
+    "g": "keyless entry car key fob unlock"
+  },
+  {
+    "file": "cartyrechange.js",
+    "c": "automotive",
+    "t": "Tyre change",
+    "g": "tyre change wheel jack car roadside"
+  },
+  {
+    "file": "roadtrip.js",
+    "c": "automotive",
+    "t": "Road trip car",
+    "g": "road trip car roof bags luggage"
+  },
+  {
+    "file": "electrictruck.js",
+    "c": "automotive",
+    "t": "Electric truck",
+    "g": "electric truck lorry charging depot"
+  },
+  {
+    "file": "autonomoustruck.js",
+    "c": "automotive",
+    "t": "Self-driving truck",
+    "g": "self driving truck lidar highway"
+  },
+  {
+    "file": "cartransportship.js",
+    "c": "automotive",
+    "t": "Car carrier ship",
+    "g": "car carrier ship ramp decks cars"
+  },
+  {
+    "file": "carmuseum.js",
+    "c": "automotive",
+    "t": "Car museum",
+    "g": "car museum ramp classic cars"
+  },
+  {
+    "file": "racingpit.js",
+    "c": "automotive",
+    "t": "Racing pit stop",
+    "g": "racing pit stop crew car wheels"
+  },
+  {
+    "file": "cargaragehome.js",
+    "c": "realestate",
+    "t": "Garage with workshop",
+    "g": "home garage workshop car door"
+  },
+  {
+    "file": "smarthomeplan.js",
+    "c": "realestate",
+    "t": "Smart home floor plan",
+    "g": "smart home floor plan devices rooms"
+  },
+  {
+    "file": "propertyai.js",
+    "c": "realestate",
+    "t": "AI property valuation",
+    "g": "ai property valuation house chip chart"
+  },
+  {
+    "file": "offplanflats.js",
+    "c": "realestate",
+    "t": "Off-plan apartments",
+    "g": "off plan apartments model future building"
+  },
+  {
+    "file": "propertymgmt.js",
+    "c": "realestate",
+    "t": "Property management",
+    "g": "property management buildings tools tenants"
+  },
+  {
+    "file": "solarneighbourhood.js",
+    "c": "realestate",
+    "t": "Eco neighbourhood",
+    "g": "eco neighbourhood houses solar green roofs"
+  },
+  {
+    "file": "smallflat.js",
+    "c": "realestate",
+    "t": "Studio apartment",
+    "g": "studio apartment bed kitchen small"
+  },
+  {
+    "file": "officetower.js",
+    "c": "realestate",
+    "t": "Office tower",
+    "g": "office tower glass floors lobby"
+  },
+  {
+    "file": "retailpark.js",
+    "c": "realestate",
+    "t": "Retail park",
+    "g": "retail park big shops car park"
+  },
+  {
+    "file": "studentvillage.js",
+    "c": "realestate",
+    "t": "Student housing",
+    "g": "student housing blocks courtyard bikes"
+  },
+  {
+    "file": "seniorliving.js",
+    "c": "realestate",
+    "t": "Assisted living home",
+    "g": "assisted living home garden ramp"
+  },
+  {
+    "file": "coliving.js",
+    "c": "realestate",
+    "t": "Co-living building",
+    "g": "co living building shared kitchen pods"
+  },
+  {
+    "file": "warehouseconversion.js",
+    "c": "realestate",
+    "t": "Loft conversion warehouse",
+    "g": "warehouse loft conversion apartments brick"
+  },
+  {
+    "file": "heritagehouse.js",
+    "c": "realestate",
+    "t": "Listed building restoration",
+    "g": "listed building restoration scaffold facade"
+  },
+  {
+    "file": "passivehouse.js",
+    "c": "realestate",
+    "t": "Passive house",
+    "g": "passive house insulation airtight energy"
+  },
+  {
+    "file": "smartbuilding.js",
+    "c": "realestate",
+    "t": "Smart building",
+    "g": "smart building sensors floors control"
+  },
+  {
+    "file": "aiorchestra.js",
+    "c": "technology",
+    "t": "AI music generator",
+    "g": "ai music generator notes waveform"
+  },
+  {
+    "file": "aifraud.js",
+    "c": "technology",
+    "t": "AI fraud detection",
+    "g": "ai fraud detection cards scanner red flag"
+  },
+  {
+    "file": "aiagriculture.js",
+    "c": "technology",
+    "t": "AI crop monitoring",
+    "g": "ai crop monitoring drone field map"
+  },
+  {
+    "file": "aitraffic.js",
+    "c": "technology",
+    "t": "Smart traffic lights",
+    "g": "smart traffic lights junction sensors cars"
+  },
+  {
+    "file": "aisupportcenter.js",
+    "c": "technology",
+    "t": "AI help desk",
+    "g": "ai help desk tickets robot headset"
+  },
+  {
+    "file": "aitutor.js",
+    "c": "technology",
+    "t": "AI tutor",
+    "g": "ai tutor student laptop lesson"
+  },
+  {
+    "file": "aidrugdesign.js",
+    "c": "technology",
+    "t": "AI molecule design",
+    "g": "ai molecule design atoms model"
+  },
+  {
+    "file": "aiweather.js",
+    "c": "technology",
+    "t": "AI weather model",
+    "g": "ai weather model globe clouds"
+  },
+  {
+    "file": "aiface.js",
+    "c": "technology",
+    "t": "Emotion recognition",
+    "g": "emotion recognition face camera expression"
+  },
+  {
+    "file": "digitaltwincity.js",
+    "c": "technology",
+    "t": "City digital twin",
+    "g": "digital twin city model data"
+  },
+  {
+    "file": "quantumlab.js",
+    "c": "technology",
+    "t": "Quantum lab",
+    "g": "quantum lab cryostat chandelier"
+  },
+  {
+    "file": "exoskeleton.js",
+    "c": "robotics",
+    "t": "Exoskeleton",
+    "g": "exoskeleton worker lifting suit"
+  },
+  {
+    "file": "snakerobot.js",
+    "c": "robotics",
+    "t": "Pipe inspection robot",
+    "g": "pipe inspection robot crawler"
+  },
+  {
+    "file": "underwaterrobot.js",
+    "c": "robotics",
+    "t": "Underwater drone",
+    "g": "underwater drone rov seabed"
+  },
+  {
+    "file": "spacerobot.js",
+    "c": "robotics",
+    "t": "Space robot arm",
+    "g": "space robot arm satellite capture"
+  },
+  {
+    "file": "cleaningrobot.js",
+    "c": "robotics",
+    "t": "Floor cleaning robot",
+    "g": "floor cleaning robot mall scrubber"
+  },
+  {
+    "file": "hotelrobot.js",
+    "c": "robotics",
+    "t": "Hotel delivery robot",
+    "g": "hotel delivery robot corridor door"
+  },
+  {
+    "file": "cargocar.js",
+    "c": "automotive",
+    "t": "Electric delivery van",
+    "g": "electric delivery van parcels charging"
+  },
+  {
+    "file": "cartrafficjam.js",
+    "c": "automotive",
+    "t": "Traffic jam",
+    "g": "traffic jam cars lanes motorway"
+  },
+  {
+    "file": "carinsurance.js",
+    "c": "automotive",
+    "t": "Car insurance",
+    "g": "car insurance shield car umbrella"
+  },
+  {
+    "file": "cardiagnostics.js",
+    "c": "automotive",
+    "t": "Car diagnostics",
+    "g": "car diagnostics tablet obd engine"
+  },
+  {
+    "file": "camperconversion.js",
+    "c": "automotive",
+    "t": "Van conversion",
+    "g": "van conversion camper build interior"
+  },
+  {
+    "file": "hydrogencar.js",
+    "c": "automotive",
+    "t": "Hydrogen car",
+    "g": "hydrogen car fuel cell tank cutaway"
+  },
+  {
+    "file": "solarcar.js",
+    "c": "automotive",
+    "t": "Solar car",
+    "g": "solar car panels race"
+  },
+  {
+    "file": "flyingcar.js",
+    "c": "automotive",
+    "t": "Flying taxi",
+    "g": "flying taxi air taxi drone vertiport"
+  },
+  {
+    "file": "digitalbillboard.js",
+    "c": "marketing",
+    "t": "Digital billboard",
+    "g": "digital billboard led screen city"
+  },
+  {
+    "file": "marketingteam.js",
+    "c": "marketing",
+    "t": "Campaign planning",
+    "g": "campaign planning team table board"
+  },
+  {
+    "file": "contentcalendar.js",
+    "c": "marketing",
+    "t": "Content calendar",
+    "g": "content calendar planning posts schedule"
+  },
+  {
+    "file": "videoproduction.js",
+    "c": "marketing",
+    "t": "Video production set",
+    "g": "video production set camera lights backdrop"
+  },
+  {
+    "file": "brandstore.js",
+    "c": "marketing",
+    "t": "Pop-up store",
+    "g": "pop up store shipping container shop"
+  },
+  {
+    "file": "coupondeal.js",
+    "c": "marketing",
+    "t": "Discount coupon",
+    "g": "discount coupon scissors cut tag"
+  },
+  {
+    "file": "emailnewsletter.js",
+    "c": "marketing",
+    "t": "Newsletter printing",
+    "g": "newsletter mail envelopes sending machine"
+  },
+  {
+    "file": "targetaudience.js",
+    "c": "marketing",
+    "t": "Target audience",
+    "g": "target audience bullseye people arrow"
+  },
+  {
+    "file": "marketresearch.js",
+    "c": "marketing",
+    "t": "Focus group",
+    "g": "focus group room mirror table chairs"
+  },
+  {
+    "file": "productsampling.js",
+    "c": "marketing",
+    "t": "Sampling stand",
+    "g": "product sampling stand cups tray promoter"
+  },
+  {
+    "file": "tradeshowbooth.js",
+    "c": "marketing",
+    "t": "Trade show booth",
+    "g": "trade show booth stand counter screens"
+  },
+  {
+    "file": "mascotcostume.js",
+    "c": "marketing",
+    "t": "Brand mascot",
+    "g": "brand mascot costume figure waving"
+  },
+  {
+    "file": "bankvaultroom.js",
+    "c": "finance",
+    "t": "Bank vault room",
+    "g": "bank vault room round door deposit boxes"
+  },
+  {
+    "file": "atmlobby.js",
+    "c": "finance",
+    "t": "ATM lobby",
+    "g": "atm lobby cash machines glass"
+  },
+  {
+    "file": "moneytransfer.js",
+    "c": "finance",
+    "t": "Money transfer",
+    "g": "money transfer two banks coins bridge"
+  },
+  {
+    "file": "accountant.js",
+    "c": "finance",
+    "t": "Accountant desk",
+    "g": "accountant desk ledger calculator files"
+  },
+  {
+    "file": "financialadvisor.js",
+    "c": "finance",
+    "t": "Financial planning meeting",
+    "g": "financial planning meeting desk chart"
+  },
+  {
+    "file": "stockexchange.js",
+    "c": "finance",
+    "t": "Stock exchange building",
+    "g": "stock exchange building columns ticker"
+  },
+  {
+    "file": "tradingdesk.js",
+    "c": "finance",
+    "t": "Trader desk",
+    "g": "trader desk multiple monitors chart"
+  },
+  {
+    "file": "loanapproval.js",
+    "c": "finance",
+    "t": "Loan approval",
+    "g": "loan approval stamp document money"
+  },
+  {
+    "file": "creditscore.js",
+    "c": "finance",
+    "t": "Credit score",
+    "g": "credit score gauge meter dial"
+  },
+  {
+    "file": "paydaypayroll.js",
+    "c": "finance",
+    "t": "Payroll",
+    "g": "payroll envelopes salary staff"
+  },
+  {
+    "file": "taxoffice.js",
+    "c": "finance",
+    "t": "Tax filing",
+    "g": "tax filing folders forms stamp"
+  },
+  {
+    "file": "budgetfamily.js",
+    "c": "finance",
+    "t": "Household budget",
+    "g": "household budget jars house bills"
+  },
+  {
+    "file": "emergencyfund.js",
+    "c": "finance",
+    "t": "Emergency fund",
+    "g": "emergency fund glass box coins"
+  },
+  {
+    "file": "compoundinterest.js",
+    "c": "finance",
+    "t": "Interest growth",
+    "g": "interest growth coins stacks stairs"
+  },
+  {
+    "file": "dividendtree.js",
+    "c": "finance",
+    "t": "Money tree",
+    "g": "money tree coins leaves pot"
+  },
+  {
+    "file": "assetallocation.js",
+    "c": "finance",
+    "t": "Investment mix",
+    "g": "investment portfolio mix blocks"
+  },
+  {
+    "file": "pensionplan.js",
+    "c": "finance",
+    "t": "Retirement nest egg",
+    "g": "nest egg retirement bird nest coins"
+  },
+  {
+    "file": "splitbill.js",
+    "c": "finance",
+    "t": "Split the bill",
+    "g": "split bill restaurant table coins"
+  },
+  {
+    "file": "goldvault.js",
+    "c": "finance",
+    "t": "Gold reserve",
+    "g": "gold reserve vault bars shelves"
+  },
+  {
+    "file": "microfinance.js",
+    "c": "finance",
+    "t": "Small business loan",
+    "g": "small business loan market stall coins"
+  },
+  {
+    "file": "securityguard.js",
+    "c": "security",
+    "t": "Security desk",
+    "g": "security desk monitors guard lobby"
+  },
+  {
+    "file": "irisscanner.js",
+    "c": "security",
+    "t": "Retina scanner",
+    "g": "retina eye scanner access"
+  },
+  {
+    "file": "securitypatrol.js",
+    "c": "security",
+    "t": "Security patrol car",
+    "g": "security patrol car lights"
+  },
+  {
+    "file": "datacenterlock.js",
+    "c": "security",
+    "t": "Server cage",
+    "g": "server cage locked racks mesh"
+  },
+  {
+    "file": "cyberattack.js",
+    "c": "security",
+    "t": "Cyber attack shield",
+    "g": "cyber attack shield servers bugs"
+  },
+  {
+    "file": "dataencryption.js",
+    "c": "security",
+    "t": "Data encryption",
+    "g": "data encryption lock cube blocks"
+  },
+  {
+    "file": "privacyshield.js",
+    "c": "security",
+    "t": "Privacy settings",
+    "g": "privacy settings sliders toggles shield"
+  },
+  {
+    "file": "backupvault.js",
+    "c": "security",
+    "t": "Data backup vault",
+    "g": "data backup vault drives safe"
+  },
+  {
+    "file": "idbadge.js",
+    "c": "security",
+    "t": "ID badge access",
+    "g": "id badge access reader turnstile"
+  },
+  {
+    "file": "bombdisposal.js",
+    "c": "security",
+    "t": "Bomb disposal robot",
+    "g": "bomb disposal robot tracks arm"
+  },
+  {
+    "file": "bordercontrol.js",
+    "c": "security",
+    "t": "Passport control",
+    "g": "passport control booth gate"
+  },
+  {
+    "file": "homesafe.js",
+    "c": "security",
+    "t": "Home safe in wardrobe",
+    "g": "home safe wardrobe hidden"
+  },
+  {
+    "file": "securefence.js",
+    "c": "security",
+    "t": "Perimeter fence",
+    "g": "perimeter fence sensors posts lights"
+  },
+  {
+    "file": "watchtower.js",
+    "c": "security",
+    "t": "Watchtower",
+    "g": "watchtower searchlight fence"
+  },
+  {
+    "file": "neighbourhoodwatch.js",
+    "c": "security",
+    "t": "Neighbourhood watch",
+    "g": "neighbourhood watch street houses"
+  },
+  {
+    "file": "firealarm.js",
+    "c": "security",
+    "t": "Fire alarm system",
+    "g": "fire alarm smoke detector sprinkler room"
+  },
+  {
+    "file": "emergencyexit.js",
+    "c": "security",
+    "t": "Emergency exit",
+    "g": "emergency exit door push bar stairs"
+  },
+  {
+    "file": "fraudalert.js",
+    "c": "security",
+    "t": "Card fraud alert",
+    "g": "card fraud alert card lock"
+  },
+  {
+    "file": "influencerhaul.js",
+    "c": "marketing",
+    "t": "Unboxing video",
+    "g": "unboxing video box camera ring light table"
+  },
+  {
+    "file": "brandguidelines.js",
+    "c": "marketing",
+    "t": "Brand book",
+    "g": "brand book swatches pages logo"
+  },
+  {
+    "file": "directmail.js",
+    "c": "marketing",
+    "t": "Flyer delivery",
+    "g": "flyer delivery letterbox street houses"
+  },
+  {
+    "file": "storewindow.js",
+    "c": "marketing",
+    "t": "Shop window display",
+    "g": "shop window display mannequins lights"
+  },
+  {
+    "file": "customerreview.js",
+    "c": "marketing",
+    "t": "Customer reviews",
+    "g": "customer reviews stars podium"
+  },
+  {
+    "file": "eventsponsor.js",
+    "c": "marketing",
+    "t": "Event stage banners",
+    "g": "event stage sponsor banners truss"
+  },
+  {
+    "file": "newsletterlaptop.js",
+    "c": "marketing",
+    "t": "Email marketing desk",
+    "g": "email marketing desk laptop envelopes"
+  },
+  {
+    "file": "growthhacking.js",
+    "c": "marketing",
+    "t": "Growth rocket",
+    "g": "growth rocket launch pad chart"
+  },
+  {
+    "file": "salespipeline.js",
+    "c": "marketing",
+    "t": "Sales pipeline",
+    "g": "sales pipeline pipes deals tanks"
+  },
+  {
+    "file": "crm.js",
+    "c": "marketing",
+    "t": "Customer database",
+    "g": "customer database card file drawers"
+  },
+  {
+    "file": "appstorelaunch.js",
+    "c": "marketing",
+    "t": "App launch",
+    "g": "app launch phone rocket stand"
+  },
+  {
+    "file": "localseo.js",
+    "c": "marketing",
+    "t": "Map listing",
+    "g": "local map pin shop listing"
+  },
+  {
+    "file": "chequeclearing.js",
+    "c": "finance",
+    "t": "Cheque deposit",
+    "g": "cheque deposit machine slot"
+  },
+  {
+    "file": "coincollection.js",
+    "c": "finance",
+    "t": "Coin collection",
+    "g": "coin collection album magnifier"
+  },
+  {
+    "file": "financialreport.js",
+    "c": "finance",
+    "t": "Annual report",
+    "g": "annual report binder charts desk"
+  },
+  {
+    "file": "taxcalculation.js",
+    "c": "finance",
+    "t": "Tax calculator desk",
+    "g": "tax calculator receipts desk"
+  },
+  {
+    "file": "pawnshop.js",
+    "c": "finance",
+    "t": "Pawn shop counter",
+    "g": "pawn shop counter display goods"
+  },
+  {
+    "file": "venturecapital.js",
+    "c": "finance",
+    "t": "Startup funding",
+    "g": "startup funding seed sprout coins"
+  },
+  {
+    "file": "bankcardfactory.js",
+    "c": "finance",
+    "t": "Card printing",
+    "g": "card printing machine stack"
+  },
+  {
+    "file": "budgetmeeting.js",
+    "c": "finance",
+    "t": "Budget review",
+    "g": "budget review table pie chart"
+  },
+  {
+    "file": "savingsgoal.js",
+    "c": "finance",
+    "t": "Savings goal",
+    "g": "savings goal thermometer coins"
+  },
+  {
+    "file": "taxrefund.js",
+    "c": "finance",
+    "t": "Refund cheque",
+    "g": "refund envelope cheque mailbox"
+  },
+  {
+    "file": "bankingapp.js",
+    "c": "finance",
+    "t": "Banking kiosk",
+    "g": "banking kiosk screen card slot"
+  },
+  {
+    "file": "securityshutter.js",
+    "c": "security",
+    "t": "Shop security shutter",
+    "g": "shop shutter roller security"
+  },
+  {
+    "file": "evidencelocker.js",
+    "c": "security",
+    "t": "Evidence room",
+    "g": "evidence room shelves boxes cage"
+  },
+  {
+    "file": "securitytraining.js",
+    "c": "security",
+    "t": "Security drill",
+    "g": "fire drill assembly point people"
+  },
+  {
+    "file": "courtroomsecurity.js",
+    "c": "security",
+    "t": "Bag scanner",
+    "g": "bag scanner x-ray tunnel belt"
+  },
+  {
+    "file": "networksecurity.js",
+    "c": "security",
+    "t": "Network firewall rack",
+    "g": "network rack switch cables shield"
+  },
+  {
+    "file": "passwordvault.js",
+    "c": "security",
+    "t": "Password manager",
+    "g": "password manager safe keys"
+  },
+  {
+    "file": "spamfilter.js",
+    "c": "security",
+    "t": "Spam filter",
+    "g": "spam filter sieve emails"
+  },
+  {
+    "file": "safetyinspection.js",
+    "c": "security",
+    "t": "Safety inspection",
+    "g": "safety inspection clipboard hard hat site"
+  },
+  {
+    "file": "cybertraining.js",
+    "c": "security",
+    "t": "Security awareness class",
+    "g": "security training classroom screen lock"
+  },
+  {
+    "file": "creditcardstack.js",
+    "c": "finance",
+    "t": "Card stack wallet",
+    "g": "credit cards fan wallet stack"
+  },
+  {
+    "file": "mortgageoffer.js",
+    "c": "finance",
+    "t": "Home loan approval",
+    "g": "home loan approval house key stamp"
+  },
+  {
+    "file": "pricetagscan.js",
+    "c": "finance",
+    "t": "Price check scanner",
+    "g": "price scanner tag handheld shelf"
+  },
+  {
+    "file": "shareholdermeeting.js",
+    "c": "finance",
+    "t": "Shareholder meeting",
+    "g": "shareholder meeting hall stage chairs"
+  },
+  {
+    "file": "dataprivacyfiles.js",
+    "c": "security",
+    "t": "Locked filing cabinet",
+    "g": "locked filing cabinet bar padlock"
+  },
+  {
+    "file": "doorchainhome.js",
+    "c": "security",
+    "t": "Front door peephole",
+    "g": "front door peephole visitor"
+  },
+  {
+    "file": "securitylight.js",
+    "c": "security",
+    "t": "Motion security light",
+    "g": "motion security light house wall"
+  },
+  {
+    "file": "hotelcheckin.js",
+    "c": "hospitality",
+    "t": "Hotel check-in",
+    "g": "hotel check in desk key card guest suitcase"
+  },
+  {
+    "file": "hotelsuite.js",
+    "c": "hospitality",
+    "t": "Hotel suite",
+    "g": "hotel suite bed lounge balcony curtains"
+  },
+  {
+    "file": "hotelcorridor.js",
+    "c": "hospitality",
+    "t": "Hotel corridor",
+    "g": "hotel corridor doors trolley carpet"
+  },
+  {
+    "file": "hotelpool.js",
+    "c": "hospitality",
+    "t": "Hotel pool terrace",
+    "g": "hotel pool terrace loungers umbrellas"
+  },
+  {
+    "file": "hotelbreakfast.js",
+    "c": "hospitality",
+    "t": "Breakfast buffet",
+    "g": "breakfast buffet counter cereals juice toaster"
+  },
+  {
+    "file": "hotelgym.js",
+    "c": "hospitality",
+    "t": "Hotel gym",
+    "g": "hotel gym treadmill weights mirror"
+  },
+  {
+    "file": "roomserviceorder.js",
+    "c": "hospitality",
+    "t": "Room service delivery",
+    "g": "room service trolley door tray cloche"
+  },
+  {
+    "file": "banquethall.js",
+    "c": "hospitality",
+    "t": "Banquet hall",
+    "g": "banquet hall chandeliers round tables stage"
+  },
+  {
+    "file": "conferencehotel.js",
+    "c": "hospitality",
+    "t": "Conference room",
+    "g": "conference room hotel projector tables"
+  },
+  {
+    "file": "restaurantkitchen.js",
+    "c": "hospitality",
+    "t": "Restaurant kitchen line",
+    "g": "restaurant kitchen line chefs pass"
+  },
+  {
+    "file": "finedining.js",
+    "c": "hospitality",
+    "t": "Fine dining table",
+    "g": "fine dining table cloth glasses candle"
+  },
+  {
+    "file": "wineryvisit.js",
+    "c": "hospitality",
+    "t": "Wine tasting room",
+    "g": "wine tasting room barrels glasses"
+  },
+  {
+    "file": "cruisedeck.js",
+    "c": "hospitality",
+    "t": "Cruise ship deck",
+    "g": "cruise ship deck pool funnel loungers"
+  },
+  {
+    "file": "bnbhome.js",
+    "c": "hospitality",
+    "t": "Guest house",
+    "g": "guest house bed and breakfast sign flowers"
+  },
+  {
+    "file": "eventcatering.js",
+    "c": "hospitality",
+    "t": "Event catering",
+    "g": "catering tent tables chafing trays"
+  },
+  {
+    "file": "hotelspa.js",
+    "c": "hospitality",
+    "t": "Spa treatment pool",
+    "g": "spa pool loungers steam room"
+  },
+  {
+    "file": "cocktailmixing.js",
+    "c": "hospitality",
+    "t": "Cocktail bartender",
+    "g": "cocktail shaker bartender bottles"
+  },
+  {
+    "file": "hospitalreception.js",
+    "c": "medical",
+    "t": "Hospital reception",
+    "g": "hospital reception desk waiting chairs"
+  },
+  {
+    "file": "doctoroffice.js",
+    "c": "medical",
+    "t": "Doctor's office",
+    "g": "doctor office desk couch chart"
+  },
+  {
+    "file": "pharmacyrobot.js",
+    "c": "medical",
+    "t": "Pharmacy robot",
+    "g": "pharmacy robot picking boxes shelves"
+  },
+  {
+    "file": "labbloodtest.js",
+    "c": "medical",
+    "t": "Blood test lab",
+    "g": "blood test lab tubes analyser rack"
+  },
+  {
+    "file": "xrayroom.js",
+    "c": "medical",
+    "t": "X-ray room",
+    "g": "x-ray room table arm screen"
+  },
+  {
+    "file": "ctscanner.js",
+    "c": "medical",
+    "t": "CT scanner",
+    "g": "ct scanner ring bed"
+  },
+  {
+    "file": "dentistvisit.js",
+    "c": "medical",
+    "t": "Dental check-up",
+    "g": "dental check up chair lamp tray"
+  },
+  {
+    "file": "childrenward.js",
+    "c": "medical",
+    "t": "Children's ward",
+    "g": "children ward beds toys"
+  },
+  {
+    "file": "surgeryprep.js",
+    "c": "medical",
+    "t": "Pre-op room",
+    "g": "pre op scrub sink gowns"
+  },
+  {
+    "file": "recoveryroom.js",
+    "c": "medical",
+    "t": "Recovery bay",
+    "g": "recovery bay monitor bed curtain"
+  },
+  {
+    "file": "physiotherapygym.js",
+    "c": "medical",
+    "t": "Rehab gym",
+    "g": "rehab gym parallel bars treadmill"
+  },
+  {
+    "file": "medicalhelicopter.js",
+    "c": "medical",
+    "t": "Air ambulance",
+    "g": "air ambulance helicopter helipad stretcher"
+  },
+  {
+    "file": "paramedic.js",
+    "c": "medical",
+    "t": "Paramedic response",
+    "g": "paramedic motorbike kit"
+  },
+  {
+    "file": "nursestation.js",
+    "c": "medical",
+    "t": "Nurse station",
+    "g": "nurse station counter monitors charts"
+  },
+  {
+    "file": "mentalhealth.js",
+    "c": "medical",
+    "t": "Counselling room",
+    "g": "counselling room armchairs plant"
+  },
+  {
+    "file": "vaccinevial.js",
+    "c": "medical",
+    "t": "Vaccine storage",
+    "g": "vaccine fridge vials trays"
+  },
+  {
+    "file": "medicalresearch.js",
+    "c": "medical",
+    "t": "Research lab bench",
+    "g": "research lab bench microscope pipettes"
+  },
+  {
+    "file": "hospitalpharm.js",
+    "c": "medical",
+    "t": "Medicine trolley",
+    "g": "medicine trolley drawers ward"
+  },
+  {
+    "file": "hospitalbedtech.js",
+    "c": "medical",
+    "t": "Smart hospital bed",
+    "g": "smart hospital bed sections adjust"
+  },
+  {
+    "file": "homecare.js",
+    "c": "medical",
+    "t": "Home care visit",
+    "g": "home care nurse visit armchair bag"
+  },
+  {
+    "file": "healthapp.js",
+    "c": "medical",
+    "t": "Health check kiosk",
+    "g": "health check kiosk blood pressure"
+  },
+  {
+    "file": "hospitalcafe.js",
+    "c": "medical",
+    "t": "Hospital pharmacy shelves",
+    "g": "pharmacy shelves rotating carousel"
+  },
+  {
+    "file": "hospitalgarden.js",
+    "c": "medical",
+    "t": "Hospital healing garden",
+    "g": "healing garden benches paths fountain"
+  },
+  {
+    "file": "morgue.js",
+    "c": "medical",
+    "t": "Lab sample freezer",
+    "g": "lab freezer racks cryo"
+  },
+  {
+    "file": "hotelminibar.js",
+    "c": "hospitality",
+    "t": "Hotel room arrival",
+    "g": "hotel room arrival bed towels swan suitcase"
+  },
+  {
+    "file": "hotelvalet.js",
+    "c": "hospitality",
+    "t": "Valet parking",
+    "g": "valet parking podium keys car canopy"
+  },
+  {
+    "file": "hotellaundry.js",
+    "c": "hospitality",
+    "t": "Hotel laundry room",
+    "g": "hotel laundry washers folding linen"
+  },
+  {
+    "file": "hotelrooftop.js",
+    "c": "hospitality",
+    "t": "Rooftop terrace lounge",
+    "g": "rooftop terrace lounge sofas heaters"
+  },
+  {
+    "file": "hotelshuttle.js",
+    "c": "hospitality",
+    "t": "Airport shuttle bus",
+    "g": "airport shuttle minibus luggage hotel"
+  },
+  {
+    "file": "weddingcake.js",
+    "c": "hospitality",
+    "t": "Wedding cake table",
+    "g": "wedding cake tiers table"
+  },
+  {
+    "file": "hostelkitchen.js",
+    "c": "hospitality",
+    "t": "Shared hostel kitchen",
+    "g": "hostel kitchen shared lockers table"
+  },
+  {
+    "file": "bakerycounter.js",
+    "c": "hospitality",
+    "t": "Bakery counter",
+    "g": "bakery counter bread shelves"
+  },
+  {
+    "file": "streetfoodcart.js",
+    "c": "hospitality",
+    "t": "Street food cart",
+    "g": "street food cart umbrella grill"
+  },
+  {
+    "file": "tablebooking.js",
+    "c": "hospitality",
+    "t": "Restaurant reservation",
+    "g": "restaurant reservation podium host book tables"
+  },
+  {
+    "file": "teatime.js",
+    "c": "hospitality",
+    "t": "Afternoon tea",
+    "g": "afternoon tea stand cups teapot"
+  },
+  {
+    "file": "spadayrobe.js",
+    "c": "hospitality",
+    "t": "Spa relaxation lounge",
+    "g": "spa relaxation lounge recliners tea"
+  },
+  {
+    "file": "yogaretreat.js",
+    "c": "hospitality",
+    "t": "Yoga retreat deck",
+    "g": "yoga retreat deck mats palms"
+  },
+  {
+    "file": "gpwaitingroom.js",
+    "c": "medical",
+    "t": "Clinic waiting room",
+    "g": "clinic waiting room chairs ticket screen"
+  },
+  {
+    "file": "bloodpressurecheck.js",
+    "c": "medical",
+    "t": "Blood pressure check",
+    "g": "blood pressure check arm cuff chair"
+  },
+  {
+    "file": "covidtesting.js",
+    "c": "medical",
+    "t": "Test drive-through",
+    "g": "testing drive through car tent swab"
+  },
+  {
+    "file": "medicaldrone.js",
+    "c": "medical",
+    "t": "Medical delivery drone",
+    "g": "medical delivery drone box hospital roof"
+  },
+  {
+    "file": "prostheticlab.js",
+    "c": "medical",
+    "t": "Prosthetic workshop",
+    "g": "prosthetic leg workshop bench"
+  },
+  {
+    "file": "cardiology.js",
+    "c": "medical",
+    "t": "Heart monitor",
+    "g": "heart monitor ecg patient bed"
+  },
+  {
+    "file": "operatingtheatre2.js",
+    "c": "medical",
+    "t": "Robotic theatre lights",
+    "g": "surgical lights theatre ceiling arms"
+  },
+  {
+    "file": "handwashing.js",
+    "c": "medical",
+    "t": "Hand hygiene station",
+    "g": "hand hygiene station sink sanitiser"
+  },
+  {
+    "file": "medicalimaging.js",
+    "c": "medical",
+    "t": "Ultrasound scan",
+    "g": "ultrasound scan couch probe screen"
+  },
+  {
+    "file": "bloodbank.js",
+    "c": "medical",
+    "t": "Blood bank fridge",
+    "g": "blood bank fridge bags"
+  },
+  {
+    "file": "casualty.js",
+    "c": "medical",
+    "t": "A&E triage",
+    "g": "triage desk emergency chairs"
+  },
+  {
+    "file": "pillfactory.js",
+    "c": "medical",
+    "t": "Pill production line",
+    "g": "pill production line press bottles"
+  },
+  {
+    "file": "medicinedelivery.js",
+    "c": "medical",
+    "t": "Prescription delivery",
+    "g": "prescription delivery bag scooter"
+  },
+  {
+    "file": "eyesurgery.js",
+    "c": "medical",
+    "t": "Laser eye surgery",
+    "g": "laser eye surgery bed laser arm"
+  },
+  {
+    "file": "childvaccine.js",
+    "c": "medical",
+    "t": "Paediatric check-up",
+    "g": "paediatric check up scale height chart"
+  },
+  {
+    "file": "radiotherapy.js",
+    "c": "medical",
+    "t": "Radiotherapy machine",
+    "g": "radiotherapy linac gantry bed"
+  },
+  {
+    "file": "hospitalkitchen.js",
+    "c": "medical",
+    "t": "Hospital meal trolley",
+    "g": "hospital meal trolley trays"
+  },
+  {
+    "file": "medicalcourier.js",
+    "c": "medical",
+    "t": "Lab sample tube system",
+    "g": "pneumatic tube station hospital"
+  },
+  {
+    "file": "hotelhousekeeping.js",
+    "c": "hospitality",
+    "t": "Room makeover",
+    "g": "housekeeping bed sheets fresh towels room"
+  },
+  {
+    "file": "hotelluggage.js",
+    "c": "hospitality",
+    "t": "Luggage storage room",
+    "g": "hotel luggage storage room tags shelves"
+  },
+  {
+    "file": "loungeairport.js",
+    "c": "hospitality",
+    "t": "Airport lounge",
+    "g": "airport lounge seats window planes buffet"
+  },
+  {
+    "file": "cruisecabin2.js",
+    "c": "hospitality",
+    "t": "Ship cabin",
+    "g": "ship cabin porthole bunk"
+  },
+  {
+    "file": "traindining.js",
+    "c": "hospitality",
+    "t": "Dining car",
+    "g": "train dining car tables windows"
+  },
+  {
+    "file": "festivalfood.js",
+    "c": "hospitality",
+    "t": "Food stall row",
+    "g": "food stall row awnings queue"
+  },
+  {
+    "file": "mealkitdelivery.js",
+    "c": "hospitality",
+    "t": "Meal kit box",
+    "g": "meal kit box ingredients"
+  },
+  {
+    "file": "cafeterrace.js",
+    "c": "hospitality",
+    "t": "Café terrace",
+    "g": "cafe terrace tables awning street"
+  },
+  {
+    "file": "hoteltowel.js",
+    "c": "hospitality",
+    "t": "Pool towel hut",
+    "g": "pool towel hut stacks"
+  },
+  {
+    "file": "banquetwaiter.js",
+    "c": "hospitality",
+    "t": "Waiter tray service",
+    "g": "waiter tray glasses"
+  },
+  {
+    "file": "outdoorcinema.js",
+    "c": "hospitality",
+    "t": "Open-air cinema",
+    "g": "open air cinema screen deckchairs"
+  },
+  {
+    "file": "hotelkeycard.js",
+    "c": "hospitality",
+    "t": "Key card door lock",
+    "g": "key card door lock hotel"
+  },
+  {
+    "file": "pharmacistlab.js",
+    "c": "medical",
+    "t": "Compounding pharmacy",
+    "g": "compounding pharmacy bench capsules"
+  },
+  {
+    "file": "mobileclinic.js",
+    "c": "medical",
+    "t": "Mobile clinic van",
+    "g": "mobile clinic van side door awning"
+  },
+  {
+    "file": "hospitallift.js",
+    "c": "medical",
+    "t": "Bed lift",
+    "g": "hospital bed lift doors"
+  },
+  {
+    "file": "sterilisation.js",
+    "c": "medical",
+    "t": "Sterilisation room",
+    "g": "sterilisation room autoclave trays"
+  },
+  {
+    "file": "ambulancebay.js",
+    "c": "medical",
+    "t": "Ambulance bay",
+    "g": "ambulance bay canopy doors"
+  },
+  {
+    "file": "hospicecare.js",
+    "c": "medical",
+    "t": "Comfort room",
+    "g": "comfort room bed window garden"
+  },
+  {
+    "file": "vitalsmonitor.js",
+    "c": "medical",
+    "t": "Patient monitor arm",
+    "g": "patient monitor arm bedside"
+  },
+  {
+    "file": "drugtrial.js",
+    "c": "medical",
+    "t": "Clinical trial lab",
+    "g": "clinical trial vials racks fridge"
+  },
+  {
+    "file": "hospitalparking.js",
+    "c": "medical",
+    "t": "Hospital drop-off",
+    "g": "hospital drop off zone car canopy wheelchair"
+  },
+  {
+    "file": "keycutting.js",
+    "c": "tools",
+    "t": "Key cutting machine",
+    "g": "key cutting machine blank locksmith"
+  },
+  {
+    "file": "watchbattery.js",
+    "c": "tools",
+    "t": "Watch battery swap",
+    "g": "watch back open battery tweezers"
+  },
+  {
+    "file": "bikepuncture.js",
+    "c": "tools",
+    "t": "Bike puncture repair",
+    "g": "bicycle inner tube puncture patch tyre levers"
+  },
+  {
+    "file": "flatpackassembly.js",
+    "c": "home",
+    "t": "Flat-pack assembly",
+    "g": "flat pack furniture assembly panels allen key"
+  },
+  {
+    "file": "ovenclean.js",
+    "c": "cleaning",
+    "t": "Oven deep clean",
+    "g": "oven door open racks cleaning"
+  },
+  {
+    "file": "carpetclean.js",
+    "c": "cleaning",
+    "t": "Carpet cleaning machine",
+    "g": "carpet cleaner wand extraction"
+  },
+  {
+    "file": "dustbinwash.js",
+    "c": "cleaning",
+    "t": "Wheelie bin wash",
+    "g": "wheelie bin cleaning lid open"
+  },
+  {
+    "file": "coastguardtower.js",
+    "c": "marine",
+    "t": "Coastguard lookout",
+    "g": "coastguard lookout tower binoculars"
+  },
+  {
+    "file": "notarydesk.js",
+    "c": "finance",
+    "t": "Notary signing",
+    "g": "notary stamp signing documents desk"
+  },
+  {
+    "file": "postboxcollect.js",
+    "c": "post",
+    "t": "Postbox collection",
+    "g": "post box collection bag van"
+  },
+  {
+    "file": "scrapyard.js",
+    "c": "industry",
+    "t": "Scrap metal yard",
+    "g": "scrap yard magnet crane car"
+  },
+  {
+    "file": "textilerecycling.js",
+    "c": "textile",
+    "t": "Clothes recycling bank",
+    "g": "clothes bank drop chute"
+  },
+  {
+    "file": "ewaste.js",
+    "c": "technology",
+    "t": "E-waste collection",
+    "g": "electronic waste cage collection"
+  },
+  {
+    "file": "potholefix.js",
+    "c": "road",
+    "t": "Pothole repair",
+    "g": "pothole tarmac roller patch"
+  },
+  {
+    "file": "linepainting.js",
+    "c": "road",
+    "t": "Road line painting",
+    "g": "road marking machine line paint"
+  },
+  {
+    "file": "telephonepole.js",
+    "c": "comms",
+    "t": "Telephone pole",
+    "g": "telephone pole wires crossarm climber"
+  },
+  {
+    "file": "fibrecabinet.js",
+    "c": "comms",
+    "t": "Fibre street cabinet",
+    "g": "street cabinet fibre broadband doors"
+  },
+  {
+    "file": "weddingarch.js",
+    "c": "hospitality",
+    "t": "Wedding arch",
+    "g": "wedding arch flowers aisle chairs"
+  },
+  {
+    "file": "babyshower.js",
+    "c": "baby",
+    "t": "Baby shower gifts",
+    "g": "baby shower gift table balloons"
+  },
+  {
+    "file": "retirementparty.js",
+    "c": "work",
+    "t": "Retirement send-off",
+    "g": "retirement party card cake desk"
+  },
+  {
+    "file": "anniversarydinner.js",
+    "c": "hospitality",
+    "t": "Anniversary dinner",
+    "g": "anniversary dinner table candles two"
+  },
+  {
+    "file": "babyfirststeps.js",
+    "c": "baby",
+    "t": "First steps",
+    "g": "baby first steps walker"
+  },
+  {
+    "file": "toothfairy.js",
+    "c": "kids",
+    "t": "Lost tooth pillow",
+    "g": "tooth pillow coin child bed"
+  },
+  {
+    "file": "schoolrun.js",
+    "c": "kids",
+    "t": "School gate drop-off",
+    "g": "school gate drop off children bags"
+  },
+  {
+    "file": "homework.js",
+    "c": "education",
+    "t": "Homework desk",
+    "g": "homework desk lamp books child"
+  },
+  {
+    "file": "hearingloop.js",
+    "c": "civic",
+    "t": "Hearing loop counter",
+    "g": "hearing loop counter sign"
+  },
+  {
+    "file": "brailledisplay.js",
+    "c": "technology",
+    "t": "Braille display",
+    "g": "braille display pins keyboard"
+  },
+  {
+    "file": "wheelchairlift.js",
+    "c": "transport",
+    "t": "Bus wheelchair ramp",
+    "g": "bus ramp wheelchair kneeling"
+  },
+  {
+    "file": "lashstudio.js",
+    "c": "salon",
+    "t": "Lash bed",
+    "g": "lash extension bed lamp"
+  },
+  {
+    "file": "hairdryerstand.js",
+    "c": "salon",
+    "t": "Salon hood dryer",
+    "g": "hood dryer chair salon"
+  },
+  {
+    "file": "groceryhaul.js",
+    "c": "kitchen",
+    "t": "Unpacking groceries",
+    "g": "grocery bags unpacking fridge cupboard"
+  },
+  {
+    "file": "mealprep.js",
+    "c": "kitchen",
+    "t": "Meal prep boxes",
+    "g": "meal prep containers lids week"
+  },
+  {
+    "file": "sockdrawer.js",
+    "c": "bedroom",
+    "t": "Drawer organiser",
+    "g": "drawer organiser dividers socks"
+  },
+  {
+    "file": "evscooterdock.js",
+    "c": "transport",
+    "t": "E-scooter dock",
+    "g": "e-scooter docking rack charging"
+  },
+  {
+    "file": "parkride.js",
+    "c": "transport",
+    "t": "Park and ride",
+    "g": "park and ride bus car park shelter"
+  },
+  {
+    "file": "dogwalker.js",
+    "c": "pets",
+    "t": "Dog walker",
+    "g": "dog walker leads several dogs"
+  },
+  {
+    "file": "hamstercage.js",
+    "c": "pets",
+    "t": "Hamster cage",
+    "g": "hamster cage wheel tubes"
+  },
+  {
+    "file": "paddlingpool.js",
+    "c": "kids",
+    "t": "Paddling pool",
+    "g": "paddling pool inflatable rings"
+  },
+  {
+    "file": "avalanchefence.js",
+    "c": "winter",
+    "t": "Avalanche fence",
+    "g": "avalanche fence slope snow"
+  },
+  {
+    "file": "lightningrod.js",
+    "c": "weather",
+    "t": "Lightning rod",
+    "g": "lightning conductor rod roof earth"
+  },
+  {
+    "file": "plastering.js",
+    "c": "construction",
+    "t": "Wall plastering",
+    "g": "plaster hawk trowel wall"
+  },
+  {
+    "file": "tilinggrout.js",
+    "c": "construction",
+    "t": "Wall tiling",
+    "g": "tiles spacers grout wall"
+  },
+  {
+    "file": "wallpapering.js",
+    "c": "home",
+    "t": "Wallpapering",
+    "g": "wallpaper roll paste table"
+  },
+  {
+    "file": "doorhinge.js",
+    "c": "tools",
+    "t": "Hanging a door",
+    "g": "door hinges frame plane"
+  },
+  {
+    "file": "windowfitting.js",
+    "c": "construction",
+    "t": "Window fitting",
+    "g": "window frame install wedges"
+  },
+  {
+    "file": "boilerservice.js",
+    "c": "home",
+    "t": "Boiler service",
+    "g": "boiler cupboard cover open"
+  },
+  {
+    "file": "fermentjars.js",
+    "c": "kitchen",
+    "t": "Fermenting jars",
+    "g": "fermenting jars airlock kimchi"
+  },
+  {
+    "file": "dishpit.js",
+    "c": "hospitality",
+    "t": "Restaurant dish station",
+    "g": "dish station rack hood washer"
+  },
+  {
+    "file": "walkinfridge.js",
+    "c": "hospitality",
+    "t": "Walk-in cold room",
+    "g": "walk in cold room door shelves"
+  },
+  {
+    "file": "meditationcorner.js",
+    "c": "health",
+    "t": "Meditation corner",
+    "g": "meditation cushion candle mat"
+  },
+  {
+    "file": "sleepmask.js",
+    "c": "bedroom",
+    "t": "Bedtime routine",
+    "g": "bedside table lamp book glasses"
+  },
+  {
+    "file": "weightedblanket.js",
+    "c": "bedroom",
+    "t": "Weighted blanket",
+    "g": "weighted blanket bed squares"
+  },
+  {
+    "file": "robotmop.js",
+    "c": "appliance",
+    "t": "Robot mop dock",
+    "g": "robot mop dock station"
+  },
+  {
+    "file": "milkdelivery.js",
+    "c": "food",
+    "t": "Doorstep milk",
+    "g": "doorstep milk bottles crate"
+  },
+  {
+    "file": "foodbank.js",
+    "c": "civic",
+    "t": "Food bank shelves",
+    "g": "food bank shelves crates donations"
+  },
+  {
+    "file": "repaircafe.js",
+    "c": "civic",
+    "t": "Repair café table",
+    "g": "repair cafe table toaster tools"
+  },
+  {
+    "file": "toollibrary.js",
+    "c": "civic",
+    "t": "Tool library",
+    "g": "tool library shelf lending drill"
+  },
+  {
+    "file": "bookswap.js",
+    "c": "civic",
+    "t": "Book swap box",
+    "g": "little free library box post"
+  },
+  {
+    "file": "evwallbox.js",
+    "c": "energy",
+    "t": "Home EV charger",
+    "g": "wallbox charger cable car"
+  },
+  {
+    "file": "draughtexcluder.js",
+    "c": "home",
+    "t": "Draught proofing",
+    "g": "draught excluder door strip"
+  },
+  {
+    "file": "doubleglazing.js",
+    "c": "home",
+    "t": "Double glazing",
+    "g": "double glazed window panes"
+  },
+  {
+    "file": "externaldrive.js",
+    "c": "devices",
+    "t": "Backup drive",
+    "g": "external hard drive backup laptop"
+  },
+  {
+    "file": "fitnesswatch.js",
+    "c": "devices",
+    "t": "Fitness watch",
+    "g": "fitness watch strap heart rate"
+  },
+  {
+    "file": "gamecontroller.js",
+    "c": "gaming",
+    "t": "Game controller dock",
+    "g": "game controller charging dock"
+  },
+  {
+    "file": "slateroof.js",
+    "c": "construction",
+    "t": "Slate roofing",
+    "g": "slate roof battens hook"
+  },
+  {
+    "file": "drystonewall.js",
+    "c": "outdoor",
+    "t": "Dry stone wall",
+    "g": "dry stone wall field stones"
+  },
+  {
+    "file": "brickarch.js",
+    "c": "construction",
+    "t": "Brick arch former",
+    "g": "brick arch timber former"
+  },
+  {
+    "file": "dentalaligner.js",
+    "c": "dentist",
+    "t": "Clear aligners",
+    "g": "clear aligner tray teeth model case"
+  },
+  {
+    "file": "bouquetwrap.js",
+    "c": "florist",
+    "t": "Bouquet wrapping",
+    "g": "bouquet wrap paper ribbon stems"
+  },
+  {
+    "file": "flowerfridge.js",
+    "c": "florist",
+    "t": "Flower fridge",
+    "g": "florist fridge buckets glass door"
+  },
+  {
+    "file": "wreathframe.js",
+    "c": "florist",
+    "t": "Wreath frame",
+    "g": "wreath ring frame moss"
+  },
+  {
+    "file": "hottowel.js",
+    "c": "barber",
+    "t": "Hot towel cabinet",
+    "g": "hot towel cabinet rolled towels"
+  },
+  {
+    "file": "cuttingtable.js",
+    "c": "tailor",
+    "t": "Pattern cutting table",
+    "g": "cutting table shears pattern"
+  },
+  {
+    "file": "buttonmachine.js",
+    "c": "tailor",
+    "t": "Button press",
+    "g": "button press machine die"
+  },
+  {
+    "file": "temperingslab.js",
+    "c": "chocolatier",
+    "t": "Chocolate tempering",
+    "g": "tempering marble slab scraper"
+  },
+  {
+    "file": "polishingwheel.js",
+    "c": "jewellery",
+    "t": "Polishing wheel",
+    "g": "jewellery polishing wheel lathe"
+  },
+  {
+    "file": "frankingmachine.js",
+    "c": "post",
+    "t": "Franking machine",
+    "g": "franking machine envelope"
+  },
+  {
+    "file": "projectorbooth.js",
+    "c": "cinema",
+    "t": "Projection booth",
+    "g": "projection booth projector window"
+  },
+  {
+    "file": "checkoutbelt.js",
+    "c": "retail",
+    "t": "Checkout belt",
+    "g": "checkout conveyor belt divider till"
+  },
+  {
+    "file": "guillotinecutter.js",
+    "c": "paper",
+    "t": "Paper guillotine",
+    "g": "paper guillotine blade stack"
+  },
+  {
+    "file": "sewingpattern.js",
+    "c": "sewing",
+    "t": "Sewing pattern",
+    "g": "sewing pattern tissue pins fabric"
+  },
+  {
+    "file": "calligraphydesk.js",
+    "c": "calligraphy",
+    "t": "Calligraphy desk",
+    "g": "calligraphy desk ink nib slope"
+  },
+  {
+    "file": "cobblerpatch.js",
+    "c": "cobbler",
+    "t": "Shoe stretcher",
+    "g": "shoe stretcher wooden screw"
+  },
+  {
+    "file": "plumbingtrap.js",
+    "c": "plumbing",
+    "t": "Sink trap",
+    "g": "sink u bend trap pipe"
+  },
+  {
+    "file": "framewall.js",
+    "c": "optician",
+    "t": "Glasses frame wall",
+    "g": "glasses frame display wall mirror"
+  },
+  {
+    "file": "cameracleaning.js",
+    "c": "camera",
+    "t": "Camera sensor cleaning",
+    "g": "camera sensor swab blower"
+  },
+  {
+    "file": "clickcollect.js",
+    "c": "retail",
+    "t": "Click and collect point",
+    "g": "click and collect counter bags shelf"
+  },
+  {
+    "file": "trolleybay.js",
+    "c": "retail",
+    "t": "Trolley bay",
+    "g": "shopping trolley bay shelter nested"
+  },
+  {
+    "file": "charityshop.js",
+    "c": "retail",
+    "t": "Charity shop rail",
+    "g": "charity shop rail donations bags"
+  },
+  {
+    "file": "portaloo.js",
+    "c": "outdoor",
+    "t": "Portable toilet",
+    "g": "portable toilet cabin door"
+  },
+  {
+    "file": "carbootsale.js",
+    "c": "commerce",
+    "t": "Car boot sale",
+    "g": "car boot sale table open boot"
+  },
+  {
+    "file": "lostproperty.js",
+    "c": "civic",
+    "t": "Lost property shelf",
+    "g": "lost property shelves umbrellas bags tags"
+  },
+  {
+    "file": "receiptroll.js",
+    "c": "commerce",
+    "t": "Till receipt",
+    "g": "till receipt printer roll"
+  },
+  {
+    "file": "vendinglocker.js",
+    "c": "retail",
+    "t": "Pickup tower",
+    "g": "pickup tower kiosk screen door"
+  },
+  {
+    "file": "cakedecorating.js",
+    "c": "bakery",
+    "t": "Cake decorating turntable",
+    "g": "cake turntable piping bag icing"
+  },
+  {
+    "file": "bedtimestory.js",
+    "c": "kids",
+    "t": "Bedtime story",
+    "g": "bunk bed book night light"
+  },
+  {
+    "file": "pillowfort.js",
+    "c": "kids",
+    "t": "Pillow fort",
+    "g": "pillow fort cushions blanket sofa"
+  },
+  {
+    "file": "bubblewand.js",
+    "c": "toys",
+    "t": "Bubble wand",
+    "g": "bubble wand tray bubbles"
+  },
+  {
+    "file": "paperplane.js",
+    "c": "toys",
+    "t": "Paper plane folding",
+    "g": "paper plane fold sheet"
+  },
+  {
+    "file": "sandcastle.js",
+    "c": "outdoor",
+    "t": "Sandcastle",
+    "g": "sandcastle bucket spade towers moat"
+  },
+  {
+    "file": "picnicblanket.js",
+    "c": "outdoor",
+    "t": "Picnic blanket",
+    "g": "picnic blanket basket lid"
   }
 ]
