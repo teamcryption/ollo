@@ -161,11 +161,11 @@ export function liveVars({ style, theme, colour, fill = 1 }: LiveLook): Record<s
   return out;
 }
 
-/** Mounts figure `name` into `stage`. `root` is the scroll box for scroll mode (default: the window). */
+/** Mounts figure `name` into `stage`; null when the visitor's plan doesn't include it. `root` is the scroll box for scroll mode (default: the window). */
 export async function mountLive(stage: HTMLElement, name: string, mode: LiveMode, onRead: (t: string) => void, root?: HTMLElement | null) {
   const figs = await hairlineFigures([name]);
   const fig = figs[name], HL = (window as W).HL!;
-  if (!fig) return () => {};
+  if (!fig) return null;
   stage.setAttribute('data-hairline', fig.name);
   stage.setAttribute('role', 'img');
   stage.setAttribute('aria-label', fig.means);

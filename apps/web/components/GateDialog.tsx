@@ -30,7 +30,7 @@ export function GateDialog({ navigate }: { navigate: (to: string) => void }) {
         </span>
         <h2 id="gate-title">This one is in Pro</h2>
         <p>
-          {`Bold, Fill, Duotone, animated exports and the full illustration set come with Pro and Lifetime. ${open !== false ? '' : 'Pro opens soon: join the list and get the launch price.'}`}
+          {`Fill and Duotone icons, every animated icon and the full illustration set come with Pro and Lifetime.${open !== false ? '' : ' Pro opens soon: join the list and we’ll email you.'}`}
         </p>
         <div className="gate-actions">
           <button className="btn btn-primary btn-md" onClick={() => to('/pricing')}>

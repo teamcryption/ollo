@@ -3,7 +3,7 @@ import { searchIcons } from '../../web/lib/search';
 import { decode, decodeFill, decodeOutline, ICON_STYLES, type FillRecord, type IconStyle, type OutlineRecord } from './decode';
 import { CORS, HttpError, intParam, json, JSON_TYPE, NAME_RE, errorResponse, parseNames, withCors } from './http';
 import { currentVersion, getAttrs, getBatchDates, getFreeIllustrations, getSearchData, metaValue } from './state';
-import { ANON, figureOpen, iconOpen, illustrationOpen, ILL_TYPES, tier, type Access, type IllType } from './access';
+import { ANON, figureOpen, iconOpen, illustrationOpen, ILL_TYPES, RULES, tier, type Access, type IllType } from './access';
 import { lockedIcon, lockedTemplate, rasterReady } from './raster';
 import { hairlineStyles } from '../../web/lib/hairline-styles';
 
@@ -52,6 +52,9 @@ async function handle(req: Request, env: ApiEnv, ctx: ExecutionContext, prefix: 
 
   if (path === '/' || path === '/v1') return finish(req, json(ROOT, 200, { 'Cache-Control': 'public, max-age=3600' }));
   if (path === '/v1/version') return finish(req, await versionInfo(env));
+
+  const film = /^\/v1\/hairline\/preview\/(stroke|fill|duotone)\/([a-z0-9-]{1,80})\.mp4$/.exec(path);
+  if (film) return finish(req, await preview(req, env, `previews/${film[1]}/${film[2]}.mp4`));
 
   const handler = route(path);
   if (!handler) throw new HttpError(404, 'not found');
@@ -106,6 +109,7 @@ const ROOT = {
     '/v1/illustrations/templates?names=',
     '/v1/hairline/kernel',
     '/v1/hairline/figures?names=',
+    '/v1/hairline/preview/:type/:name.mp4',
   ],
 };
 
@@ -124,7 +128,7 @@ async function cached(c: Ctx, ctx: ExecutionContext, handler: Handler): Promise<
   // a paid plan's responses hold vectors: never shared, never served to another plan
   const t = tier(c.access);
   const open = t === 'open';
-  const etag = open ? `"${c.version}"` : `"${c.version}-${t}"`;
+  const etag = open ? `"${c.version}-${RULES}"` : `"${c.version}-${RULES}-${t}"`;
   const asked = c.url.searchParams.get('v');
   const cacheControl = !open
     ? 'private, max-age=300'
@@ -143,7 +147,7 @@ async function cached(c: Ctx, ctx: ExecutionContext, handler: Handler): Promise<
   keyUrl.searchParams.delete('v');
   keyUrl.searchParams.sort();
   keyUrl.searchParams.set('v', c.version);
-  keyUrl.searchParams.set('tier', t);
+  keyUrl.searchParams.set('tier', `${RULES}-${t}`);
   const key = new Request(keyUrl.toString(), { method: 'GET' });
   const cache = caches.default;
 
@@ -330,7 +334,7 @@ const templates: Handler = async ({ url, env, version, access, ctx }) => {
       const own = r[t] ?? null;
       const derived = !own && t !== 'stroke' && !!r.live && !!r.stroke;
       if (!own && !derived) continue;
-      if (illustrationOpen(access, isFree, t)) {
+      if (illustrationOpen(access, isFree)) {
         if (own) types[t] = own;
         else (types[t] = 'derive'), (types.stroke = r.stroke!);
       } else {
@@ -403,6 +407,21 @@ const illustrationList: Handler = async ({ env, version }) => {
   for (const it of items) if (free.has(it.n)) it.f = 1;
   return json(items);
 };
+
+/** A figure's recorded lap (tools/previews): pixels, so anyone may see it move. Safari plays only with ranges. */
+async function preview(req: Request, env: ApiEnv, key: string): Promise<Response> {
+  const wants = req.headers.has('Range');
+  const obj = await env.ASSETS.get(key, wants ? { range: req.headers } : undefined).catch(() => null);
+  if (!obj) throw new HttpError(404, 'no preview');
+  const headers = new Headers({ 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=2592000', ETag: obj.httpEtag });
+  const r = obj.range as { offset?: number; length?: number; suffix?: number } | undefined;
+  if (!wants || !r) return new Response(obj.body, { headers });
+  const start = r.suffix !== undefined ? Math.max(0, obj.size - r.suffix) : (r.offset ?? 0);
+  const length = r.suffix !== undefined ? obj.size - start : (r.length ?? obj.size - start);
+  headers.set('Content-Range', `bytes ${start}-${start + length - 1}/${obj.size}`);
+  headers.set('Content-Length', String(length));
+  return new Response(obj.body, { status: 206, headers });
+}
 
 const kernel: Handler = async ({ env }) => {
   const code = await metaValue<string>(env, 'hairline_kernel');

@@ -47,13 +47,14 @@ Only the Stroke type is drawn; Fill and Duotone are derived from it automaticall
 
 | | Free account | Pro | Lifetime |
 |---|---|---|---|
-| Icons, Light + Regular | every icon | every icon | every icon |
-| Icons, Bold / Fill / Duotone | preview only | batches released up to the plan's date | everything |
-| Animated icon exports (Lottie, GIF) and PNG | — | yes | yes |
-| Illustrations marked Free, Stroke | yes | yes | yes |
-| Other illustrations and types | preview only | yes | yes |
+| Icons, Light + Regular + Bold | every icon | every icon | every icon |
+| Icons, Fill / Duotone | preview only | batches released up to the plan's date | everything |
+| Animated icons in the free set | every format | every format | every format |
+| Other animated icons | plays, no export | yes | yes |
+| Illustrations marked Free, every type | yes | yes | yes |
+| Other illustrations | picture and preview video | yes | yes |
 
-Signed-out visitors can browse everything, but copying or downloading needs an account.
+Free assets need no account; buying a plan does.
 
 The rules are in **`packages/assets/access.json`**:
 
@@ -62,10 +63,17 @@ The rules are in **`packages/assets/access.json`**:
 ```
 
 - `freeFirst`: the first N illustrations (in the library's order, A to Z) are Free. Kept at 0: with a number,
-  every new batch would push some Free ones to Pro. The 200 Free ones are named in `include`.
+  every new batch would push some Free ones to Pro. The 240 Free ones are named in `include`, spread over 143 categories.
 - `include` / `exclude`: force a name Free or Pro. Run `pnpm assets:publish` after editing.
 
-The icon rule (Light + Regular free) is enforced by the server in `apps/api/src/access.ts`.
+- The free animated icons are listed in `apps/web/lib/free-animated.ts`. This lock is in the site's buttons only:
+  the motion data itself is public, because the icons play for everyone.
+
+**Preview videos.** A Pro illustration moves for a free visitor as a recorded video. After adding illustrations run
+`node tools/previews/record.mjs --workers 3` (only new or changed ones are recorded) and
+`node tools/previews/upload.mjs`. Without a video the tile keeps its still picture.
+
+The icon rule (Light + Regular + Bold free) is enforced by the server in `apps/api/src/access.ts`.
 Locked assets never leave the server as vectors: visitors without access get a low-resolution
 picture (`data-ollo-preview`), so nothing Pro can be copied from the page or the network tab.
 

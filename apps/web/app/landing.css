@@ -247,7 +247,7 @@ button.lp-tile:hover { background: var(--color-bg-muted); border-color: var(--co
 .drops-stack > span:nth-child(2) { left: 30px; }
 .drops-stack > span:nth-child(3) { left: 60px; transform: rotate(-5deg); }
 .drops-stack > span.is-brand { background: var(--color-brand-primary); border-color: transparent; color: #fff; }
-.drops-stack .lib-icon { width: 18px; height: 18px; }
+.drops-stack .lib-icon { width: 18px; height: 18px; color: inherit; }
 .drops-text { display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; color: var(--color-text-tertiary); text-align: left; }
 .drops-text b { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
 

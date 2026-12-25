@@ -27,10 +27,10 @@ import { LibIcon, useLibraryIcons } from '@/lib/libraryIcons';
 import { BrandMark, type BrandId } from './BrandMarks';
 import { FigmaMark } from './Account';
 import { LiveIllustration } from './LiveIllustration';
+import { SiteFooter } from './SiteFooter';
 import { Logo } from './Logo';
 import { PricingBlock, type PlanAction } from './Pricing';
 import { copyText } from './shared';
-import { SOCIAL } from './social-marks';
 import { navigate } from '@/lib/router';
 import { UiIcon, type UiIconName } from './ui-icons';
 
@@ -52,7 +52,7 @@ const STYLES: [IconStyle, string][] = [
   ['duotone', 'Duotone'],
 ];
 const SHOW = ['home', 'user', 'bell', 'search', 'heart', 'mail', 'lock', 'folder', 'calendar', 'chat'];
-const PRO_STYLE = new Set<IconStyle>(['bold', 'fill', 'duotone']);
+const PRO_STYLE = new Set<IconStyle>(['fill', 'duotone']);
 
 
 export function Landing(p: Props) {
@@ -66,7 +66,7 @@ export function Landing(p: Props) {
     id === 'free'
       ? { onClick: () => navigate('/icons'), current: a?.plan === 'free' }
       : {
-          onClick: (seats) => navigate(`/checkout?plan=${id}&seats=${seats}`),
+          onClick: () => navigate(`/checkout?plan=${id}`),
           current: a?.plan === id,
           included: id === 'pro' && a?.plan === 'lifetime',
         };
@@ -94,10 +94,10 @@ export function Landing(p: Props) {
       <a className="lp-bar" href="/icons">
         {latest > 0 && <span className="badge-new">BATCH {latest}</span>}
         {phone ? (
-          <span className="lp-bar-short">{latestCount ? `${fmt(latestCount)} new icons this week` : `${fmt(icons)} icons in the library`}</span>
+          <span className="lp-bar-short">{latestCount ? `${fmt(latestCount)} new icons added` : `${fmt(icons)} icons in the library`}</span>
         ) : (
           <span>
-            {latestCount ? `${fmt(latestCount)} new icons this week. ` : ''}
+            {latestCount ? `${fmt(latestCount)} new icons added. ` : ''}
             {fmt(icons)} icons and {fmt(ills)} illustrations in the library now.
           </span>
         )}
@@ -237,7 +237,7 @@ export function Landing(p: Props) {
           <div className="lp-pfooter-cols">
             {[
               ['PRODUCT', [['Icons', '/icons'], ['Illustrations', '/illustrations'], ['Figma plugin', '/connect-figma'], ['Pricing', '/pricing']]],
-              ['COMPANY', [['About', '/#faq'], ['Contact', '/#faq'], ['Terms', '/terms'], ['Privacy', '/privacy']]],
+              ['COMPANY', [['About', '/#faq'], ['Contact', '/#faq'], ['Terms', '/terms'], ['Privacy', '/privacy'], ['Refunds', '/refunds'], ['Licence', '/licence']]],
             ].map(([h, items]) => (
               <div key={h as string} className="lp-footer-col">
                 <span>{h as string}</span>
@@ -252,37 +252,7 @@ export function Landing(p: Props) {
           <span className="lp-pfooter-copy">© {new Date().getFullYear()} ollo. Every asset drawn from scratch.</span>
         </footer>
       ) : (
-      <footer className="lp-footer">
-        <div className="lp-footer-cols">
-          <div className="lp-footer-brand">
-            <Logo />
-            <p>Hand-drawn icons and isometric illustrations, still, animated and live. For Figma, code and every screen in between.</p>
-          </div>
-          {[
-            ['PRODUCT', [['Icons', '/icons'], ['Illustrations', '/illustrations'], ['Figma plugin', '/connect-figma'], ['Pricing', '/pricing']]],
-            ['DEVELOPERS', [['Docs', '/#anywhere'], ['React', '/#anywhere'], ['SVG and CDN', '/icons']]],
-            ['COMPANY', [['About', '/#faq'], ['Contact', '/#faq']]],
-            ['LEGAL', [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refund policy', '/refunds']]],
-          ].map(([h, items]) => (
-            <div key={h as string} className="lp-footer-col">
-              <span>{h as string}</span>
-              {(items as string[][]).map(([l, href]) => (
-                <a key={l} href={href}>
-                  {l}
-                </a>
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className="lp-footer-bottom">
-          <span>© {new Date().getFullYear()} ollo. Every asset drawn from scratch.</span>
-          <span className="lp-social" aria-hidden="true">
-            {SOCIAL.map(([n, svg]) => (
-              <span key={n} title={n} dangerouslySetInnerHTML={{ __html: svg }} />
-            ))}
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
       )}
     </div>
   );
@@ -391,7 +361,7 @@ function Hero({ icons, ills, onSearch, phone }: { icons: number; ills: number; o
         </a>
       </div>
       <div className="rv" data-reveal="" style={{ ['--i' as string]: 8 }}>
-        <Ticks items={phone ? ['Light and Regular free forever', 'Commercial licence · 14-day refund'] : ['Light and Regular free forever', 'Commercial licence', '14-day refund']} />
+        <Ticks items={phone ? ['Light, Regular and Bold free forever', 'Commercial licence · 14-day refund'] : ['Light, Regular and Bold free forever', 'Commercial licence', '14-day refund']} />
       </div>
     </section>
   );
@@ -552,7 +522,7 @@ function Showcase({
           </div>
           <div className="lp-ill-stage">
             {ill?.live ? (
-              <LiveIllustration key={ill.n + type} name={ill.n} mode="interactive" style={type} theme={theme} colour={null} tags={false} />
+              <LiveIllustration key={ill.n + type} name={ill.n} mode="animated" style={type} theme={theme} colour={null} tags={false} still={<IllView item={ill} type={type} theme={theme} />} />
             ) : (
               <IllView item={ill} type={type} theme={theme} />
             )}
@@ -601,7 +571,7 @@ function IconsSection({ svgs, icons, phone }: { svgs: Record<string, string>; ic
         />
         <Points
           items={[
-            ['Light, Regular, Bold, Fill and Duotone', 'Switch style without switching icon. Light and Regular are free.'],
+            ['Light, Regular, Bold, Fill and Duotone', 'Switch style without switching icon. Light, Regular and Bold are free.'],
             ['Optical stroke at every size', '16, 20, 24 and 32 px each get their own stroke weight, never a scaled one.'],
             ['One colour, every shade', 'Recolour once. Duotone tints follow the same colour automatically.'],
           ]}
@@ -676,7 +646,7 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
               <a key={it.n} className="lp-pcard rv" data-reveal="" style={{ ['--i' as string]: i }} href="/illustrations">
                 <span className="lp-pcard-preview">
                   {it.live ? (
-                    <LiveIllustration name={it.n} mode="scroll" style={t} theme={theme} colour={null} tags={false} />
+                    <LiveIllustration name={it.n} mode="animated" style={t} theme={theme} colour={null} tags={false} still={<IllView item={it} type={t} theme={theme} />} />
                   ) : (
                     <IllView item={it} type={t} theme={theme} />
                   )}
@@ -695,7 +665,7 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
         </a>
       </section>
     );
-  // Cards 1–3 are still until the pointer moves over them; card 4 loops its animation.
+  // Every card loops its animation; a pointer over one takes it by hand.
   return (
     <section className="lp-section is-surface" id="illustrations">
       <Head
@@ -709,7 +679,7 @@ function IllustrationsSection({ illustrations, industries, theme, ills, phone }:
           <a key={it.n} className="lp-ill-item rv" data-reveal="" style={{ ['--i' as string]: i }} href="/illustrations">
             <span className="lp-ill-frame">
               {it.live ? (
-                <LiveIllustration name={it.n} mode={anim ? 'animated' : 'interactive'} style={t} theme={theme} colour={null} tags={false} />
+                <LiveIllustration name={it.n} mode="animated" style={t} theme={theme} colour={null} tags={false} still={<IllView item={it} type={t} theme={theme} />} />
               ) : (
                 <IllView item={it} type={t} theme={theme} />
               )}
@@ -922,8 +892,8 @@ function CodeCard({ svgs }: { svgs: Record<string, string> }) {
 
 const QA: [string, string][] = [
   ['Can I use ollo in commercial projects?', 'Yes. Free and Pro both include a commercial licence for your own and client work. Free asks for a small attribution; Pro doesn’t.'],
-  ['What’s free and what’s Pro?', 'Every icon in Light and Regular, and some Stroke illustrations are free forever. Pro adds Bold, Fill and Duotone, animation exports and every illustration type. Lifetime adds every future batch and up to 5 people.'],
-  ['How often do new icons and illustrations arrive?', `A new batch ships every week. Pro includes the next ${PRO_BATCHES} batches; Lifetime includes every batch, forever.`],
+  ['What’s free and what’s Pro?', 'Every icon in Light, Regular and Bold, a set of animated icons and the illustrations marked Free are free forever. Pro adds Fill and Duotone, every animated icon and every illustration. Lifetime is the same as Pro, paid once, with every future batch.'],
+  ['How often do new illustrations arrive?', `A new batch of illustrations ships every month. Pro includes ${PRO_BATCHES} batches a year; Lifetime includes every batch, forever.`],
   ['When does the Figma plugin arrive?', 'Soon. You will search inside Figma and click to insert, and each asset becomes a component with its styles as variants. Until then, copy an SVG here and paste it straight into Figma.'],
   ['Is ollo a subscription? Can I get a refund?', 'Pro renews every year and you can cancel any time. Lifetime is paid once. Everything you’ve downloaded stays yours. Not happy within 14 days and haven’t downloaded any files? We refund in full.'],
   ['Were these icons drawn from scratch?', 'Yes. Every icon and illustration is drawn by hand on our own grid. Nothing is traced or copied from another library.'],
@@ -933,7 +903,7 @@ const QA: [string, string][] = [
 const QA_PHONE: [string, string][] = [
   ['Can I use ollo commercially?', 'Yes. Free and Pro both include a commercial licence. Free asks for a small attribution.'],
   [QA[1][0], QA[1][1]],
-  ['How often do new assets arrive?', QA[2][1]],
+  [QA[2][0], QA[2][1]],
   [QA[4][0], QA[4][1]],
 ];
 
@@ -1055,7 +1025,7 @@ function FinalCta({ theme, phone }: { theme: Theme; phone: boolean }) {
       </div>
       )}
       <Words text="Ship screens that look finished." />
-      <p>{phone ? 'Every icon in Light and Regular, free forever.' : 'Start with every icon in Light and Regular, free forever. Upgrade for motion, every style and every illustration type.'}</p>
+      <p>{phone ? 'Every icon in Light, Regular and Bold, free forever.' : 'Start with every icon in Light, Regular and Bold, free forever. Upgrade for motion, every style and every illustration.'}</p>
       <div className="lp-ctas">
         <a className="btn btn-primary btn-lg lp-final-btn" href="/icons">
           <UiIcon name="arrow-up-right" size={20} />
@@ -1065,7 +1035,7 @@ function FinalCta({ theme, phone }: { theme: Theme; phone: boolean }) {
           <Roll text="See pricing" />
         </a>
       </div>
-      {!phone && <Ticks items={['Commercial licence', '14-day refund', 'New batches every week']} />}
+      {!phone && <Ticks items={['Commercial licence', '14-day refund', 'New illustrations every month']} />}
     </div>
   );
 }

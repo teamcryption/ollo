@@ -223,14 +223,15 @@ function board() {
 const css = (c: Rgba, dim: number) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${c[3] * dim})`;
 const paths = new WeakMap<Sub[], Path2D>();
 
-function paint(ctx: CanvasRenderingContext2D, film: Film, f: number, ground: string | null, colours?: { fill: Rgba[]; stroke: Rgba[] }[]) {
+export function paint(ctx: CanvasRenderingContext2D, film: Film, f: number, ground: string | null, colours?: { fill: Rgba[]; stroke: Rgba[] }[]) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   if (ground) {
     ctx.fillStyle = ground;
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   }
-  ctx.setTransform(PNG_SCALE, 0, 0, PNG_SCALE, 0, 0);
+  const k = ctx.canvas.width / W;
+  ctx.setTransform(k, 0, 0, k, 0, 0);
   ctx.lineJoin = ctx.lineCap = 'round';
   film.layers.forEach((L, i) => {
     if (!L.on[f]) return;

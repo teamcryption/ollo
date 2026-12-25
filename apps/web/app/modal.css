@@ -28,8 +28,20 @@
 .ill-tile.is-skeleton { animation: pulse 1.2s ease-in-out infinite alternate; }
 /* live tiles (Interactive, Scroll): the figure's own stage, on the tile's theme ground */
 .ill-tile.is-live { position: relative; }
-.ill-live { width: 100%; height: 100%; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+.ill-live { position: relative; width: 100%; height: 100%; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
 .ill-live > [data-hairline] { width: 100%; }
+/* the still drawing under a figure, until the figure (or its film) is on screen */
+.ill-live-still { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.ill-live-still.is-off { visibility: hidden; }
+.ill-live-still > .lp-ill { width: 100%; height: 100%; }
+/* a recorded figure: black on white, laid on the card and tinted to the picked colour */
+.ill-film { position: relative; display: block; width: 100%; aspect-ratio: 5 / 4; isolation: isolate; opacity: 0; mix-blend-mode: multiply; background: #fff; }
+.ill-film.is-on { opacity: 1; }
+.ill-film video { display: block; width: 100%; height: 100%; }
+.ill-film i { position: absolute; inset: 0; mix-blend-mode: screen; }
+.ill-film.is-dark { mix-blend-mode: screen; background: #000; }
+.ill-film.is-dark video { filter: invert(1); }
+.ill-film.is-dark i { mix-blend-mode: multiply; }
 .ill-tag {
   position: absolute; top: 12px; z-index: 1; pointer-events: none;
   font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: 11px; line-height: 16px; letter-spacing: .02em;
@@ -116,7 +128,7 @@
 .btn-lg { height: 48px; padding: 0 var(--space-20); gap: var(--space-8); border-radius: var(--radius-md); font-size: 14px; line-height: 20px; }
 .modal-actions .btn-outline { flex: 0 0 150px; }
 .modal-actions .btn-primary { flex: 1; }
-.soon { font-size: 12px; line-height: 16px; color: var(--color-text-tertiary); padding: 0 4px; }
+.modal-note { font-size: 12px; line-height: 16px; color: var(--color-text-tertiary); padding: 0 4px; }
 .modal-nav {
   position: fixed; top: 50%; z-index: 51; width: 48px; height: 48px; margin-top: -24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; background: var(--color-bg-surface-raised); color: var(--color-icon-default);

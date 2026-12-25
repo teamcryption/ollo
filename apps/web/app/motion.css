@@ -46,6 +46,10 @@ html { scroll-behavior: smooth; }
   41% { transform: translate(-10px, 10px) scale(.8); opacity: 0; }
   100% { transform: none; opacity: 1; }
 }
+/* the popup's Download: the arrow drops into its tray instead of flying off sideways; the rest keep still */
+.modal-actions .btn:is(:hover, :focus-visible):not(:disabled) > svg:first-child:not(:only-child) { animation: none; }
+.modal-actions .btn-primary:hover:not(:disabled) > svg:first-child:not(:only-child) { animation: icon-dip .45s var(--ease-out); }
+@keyframes icon-dip { 0%, 100% { transform: none; } 45% { transform: translateY(3px); } }
 .btn-shine { position: relative; overflow: hidden; isolation: isolate; }
 .btn-shine::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%); transform: translateX(-120%); animation: shine 3.6s var(--ease-out) 1.4s infinite; pointer-events: none; }
 .btn-shine:hover::after { animation-duration: 1.2s; }

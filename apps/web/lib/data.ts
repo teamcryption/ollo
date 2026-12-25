@@ -57,7 +57,7 @@ export type Illustration = {
   live?: 1;
   /** Creation order of the live figures (higher = newer); absent on the older samples. */
   a?: number;
-  /** 1 = free (Stroke, still and live); every other illustration and type needs Pro. */
+  /** 1 = free in every type, still and live; every other illustration needs Pro. */
   f?: 1;
 };
 

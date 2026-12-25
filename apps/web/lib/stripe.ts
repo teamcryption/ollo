@@ -3,7 +3,7 @@
 // details go from the browser to Stripe and never reach ollo. Stripe.js must come from js.stripe.com
 // itself (card security rules); it is loaded only when the form is shown.
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { account, type PaidPlan, type Seats } from './account';
+import { account, type PaidPlan } from './account';
 
 /** The parts of Stripe's checkout session the page shows. */
 export type PayView = {
@@ -33,7 +33,8 @@ const factory = () => (window as unknown as { Stripe?: Factory }).Stripe;
 let loading: Promise<Factory> | null = null;
 let made: { key: string; stripe: StripeJs } | null = null;
 
-async function loadStripe(key: string): Promise<StripeJs> {
+/** Starts fetching Stripe.js; safe to call any number of times. */
+function script(): Promise<Factory> {
   loading ??= new Promise<Factory>((resolve, reject) => {
     const done = () => {
       const f = factory();
@@ -50,7 +51,11 @@ async function loadStripe(key: string): Promise<StripeJs> {
     loading = null;
     throw e;
   });
-  const create = await loading;
+  return loading;
+}
+
+async function loadStripe(key: string): Promise<StripeJs> {
+  const create = await script();
   if (made?.key !== key) made = { key, stripe: create(key) };
   return made.stripe;
 }
@@ -88,8 +93,8 @@ function look(host: HTMLElement) {
 // One checkout is started at a time: each start closes the account's earlier open one, so two at once
 // could close each other.
 let starting: Promise<unknown> = Promise.resolve();
-function startInTurn(plan: PaidPlan, seats: Seats, wanted: () => boolean) {
-  const mine = starting.then(() => (wanted() ? account.startPayment(plan, seats) : null));
+function startInTurn(plan: PaidPlan, wanted: () => boolean) {
+  const mine = starting.then(() => (wanted() ? account.startPayment(plan) : null));
   starting = mine.catch(() => null);
   return mine;
 }
@@ -107,14 +112,17 @@ export type PayForm = {
   promo: (code: string | null) => Promise<string | null>;
 };
 
-/** The payment form for a plan. Starts over when the plan or the seats change. */
-export function usePayForm(enabled: boolean, plan: PaidPlan, seats: Seats): PayForm {
+/** The payment form for a plan. Starts over when the plan changes. */
+export function usePayForm(enabled: boolean, plan: PaidPlan): PayForm {
   const host = useRef<HTMLDivElement>(null);
   const actions = useRef<Actions | null>(null);
   const [state, setState] = useState<PayForm['state']>('loading');
   const [problem, setProblem] = useState<string | null>(null);
   const [view, setView] = useState<PayView | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const started = useRef(false);
+  // Stripe's script comes down while the account loads and the checkout starts, not after them.
+  useEffect(() => void script().catch(() => {}), []);
   useEffect(() => {
     if (!enabled) return;
     let live = true;
@@ -128,9 +136,11 @@ export function usePayForm(enabled: boolean, plan: PaidPlan, seats: Seats): PayF
       setProblem(why);
       setState('failed');
     };
-    // a short wait, so clicking through plans and seats starts one checkout, not five
+    // The first checkout starts at once; after that a short wait, so switching plans back and forth starts one, not five.
+    const wait = started.current ? 300 : 0;
     const timer = setTimeout(async () => {
-      const start = await startInTurn(plan, seats, () => live);
+      started.current = true;
+      const start = await startInTurn(plan, () => live);
       if (!live || !start) return;
       if ('error' in start) return fail(start.error);
       try {
@@ -156,14 +166,14 @@ export function usePayForm(enabled: boolean, plan: PaidPlan, seats: Seats): PayF
       } catch {
         fail('The payment form didn’t load. Check your connection, or turn off a blocker for this page, then try again.');
       }
-    }, 300);
+    }, wait);
     return () => {
       live = false;
       clearTimeout(timer);
       actions.current = null;
       element?.destroy();
     };
-  }, [enabled, plan, seats, attempt]);
+  }, [enabled, plan, attempt]);
 
   return {
     host,

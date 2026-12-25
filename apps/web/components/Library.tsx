@@ -22,7 +22,8 @@ import {
   isPreviewSvg,
   ssrIcons,
 } from '@/lib/data';
-import { allow } from '@/lib/gate';
+import { allow, isPaidPlan } from '@/lib/gate';
+import { isFreeAnimated } from '@/lib/free-animated';
 import { useFavourites, useLocalList, useTheme } from '@/lib/hooks';
 import { warmSearch } from '@/lib/search';
 import { useAssetEpoch } from '@/lib/libraryIcons';
@@ -93,15 +94,13 @@ function titleOf(r: Routed): string {
   return `${LEGAL_TITLE[r.view as LegalView] ?? ACCOUNT_TITLE[r.view] ?? cap(r.view)} · ${base}`;
 }
 
-// Free plan: Light and Regular. Bold, Fill and Duotone are Pro (marked in the style chips).
-const PRO_STYLES = new Set<IconStyle>(['bold', 'fill', 'duotone']);
+// Free plan: Light, Regular and Bold. Fill and Duotone are Pro (marked in the style chips).
+const PRO_STYLES = new Set<IconStyle>(['fill', 'duotone']);
 // Icon motion pops outlines in and draws lines on, so it only exists for the line styles.
 const STILL_STYLES = new Set<IconStyle>(['fill', 'duotone']);
 
 const TILE_ICON: Record<TileSize, number> = { S: 24, M: 32, L: 40 };
 const PAGE = 36; // fallback before the grid has measured itself
-// Scrolling keeps adding pages (AJAX); "Load more" stays as the fallback if the observer can't fire.
-const AUTO_LOADS = Infinity;
 /** How far below the viewport the next page starts loading, so tiles are ready before they show. */
 const PRELOAD_MARGIN = '0px 0px 1200px 0px';
 
@@ -132,7 +131,9 @@ export function Library({ initial = '/' }: { initial?: string }) {
   const [tile, setTile] = useState<TileSize>('M');
   const [sort, setSort] = useState<Sort>('popular');
   const [shown, setShown] = useState(PAGE);
-  const [autoLoads, setAutoLoads] = useState(0);
+  // the visible page could not be fetched, even after a few tries
+  const [stuck, setStuck] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const gridWrap = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
   const page = useRef({ size: PAGE, cols: 1 });
@@ -246,7 +247,6 @@ export function Library({ initial = '/' }: { initial?: string }) {
   if (lastFilterKey !== filterKey) {
     setLastFilterKey(filterKey);
     setShown(page.current.size);
-    setAutoLoads(0);
   }
   useEffect(() => {
     // New results start at the top. Jump there instantly: a smooth scroll back up would pass the
@@ -254,7 +254,6 @@ export function Library({ initial = '/' }: { initial?: string }) {
     const grid = gridWrap.current?.querySelector<HTMLElement>('.icon-grid');
     if (grid && grid.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setShown(measure().size);
-    setAutoLoads(0);
   }, [collection, deferredQuery, sort, mode, animated, motionKind, index, measure]);
   useEffect(() => {
     const onResize = () => {
@@ -415,7 +414,20 @@ export function Library({ initial = '/' }: { initial?: string }) {
   const svgEpoch = useRef(epoch);
   useEffect(() => {
     let live = true;
-    loadIcons(visible, style).then((d) => {
+    // A dropped request must not end the scrolling: ask again after 0.6 s, 1.8 s and 5.4 s, then offer a button.
+    const ask = async () => {
+      for (let wait = 600; ; wait *= 3) {
+        try {
+          return await loadIcons(visible, style);
+        } catch (e) {
+          if (!live || wait > 5400) throw e;
+          await new Promise((r) => setTimeout(r, wait));
+          if (!live) throw e;
+        }
+      }
+    };
+    setStuck(false);
+    ask().then((d) => {
       if (!live) return;
       const switched = svgStyle.current !== style || svgEpoch.current !== epoch;
       svgStyle.current = style;
@@ -425,33 +437,39 @@ export function Library({ initial = '/' }: { initial?: string }) {
       // Warm the next page in the background so scrolling never waits on the network.
       const next = list.slice(visible.length, visible.length + page.current.size);
       if (next.length) loadIcons(next, style).catch(() => {});
-    });
+    }, () => live && setStuck(true));
     return () => {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, style, epoch]);
+  }, [visible, style, epoch, attempt]);
+  // back online: carry on by itself
+  useEffect(() => {
+    if (!stuck) return;
+    const again = () => setAttempt((a) => a + 1);
+    window.addEventListener('online', again);
+    return () => window.removeEventListener('online', again);
+  }, [stuck]);
   const more = visible.length < list.length;
-  // Scrolling near the end adds a page, up to AUTO_LOADS times; then "Load more" takes over.
+  // Scrolling near the end adds a page; "Load more" does the same by hand.
   // Only add a page once the grid is really drawn (index + this page's SVGs in). While the grid shows
   // its skeleton the sentinel sits right under it and would otherwise keep firing without end.
   const pageDrawn = !!index && !!svgs && drawnFor === visible;
   useEffect(() => {
     const el = sentinel.current;
-    if (!el || !more || !pageDrawn || autoLoads >= AUTO_LOADS) return;
+    if (!el || !more || !pageDrawn) return;
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect(); // one page per observation; the effect re-arms after it renders
         setShown((v) => roundRows(v + page.current.size));
-        setAutoLoads((a) => a + 1);
       },
       { rootMargin: PRELOAD_MARGIN },
     );
     io.observe(el);
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [more, pageDrawn, autoLoads, shown]);
+  }, [more, pageDrawn, shown]);
   const searchPlaceholder =
     mode === 'icons' ? `Search ${total ? fmt(total) : ''} icons` : `Search ${fmt(ill.items?.length ?? 0)} illustrations`;
 
@@ -716,8 +734,8 @@ export function Library({ initial = '/' }: { initial?: string }) {
             as="h1"
             actions={{
               free: { onClick: () => navigate('/icons'), current: acct?.plan === 'free' },
-              pro: { onClick: (s) => navigate(`/checkout?plan=pro&seats=${s}`), current: acct?.plan === 'pro', included: acct?.plan === 'lifetime' },
-              lifetime: { onClick: (s) => navigate(`/checkout?plan=lifetime&seats=${s}`), current: acct?.plan === 'lifetime' },
+              pro: { onClick: () => navigate('/checkout?plan=pro'), current: acct?.plan === 'pro', included: acct?.plan === 'lifetime' },
+              lifetime: { onClick: () => navigate('/checkout?plan=lifetime'), current: acct?.plan === 'lifetime' },
             }}
           />
         </main>
@@ -890,6 +908,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
                 svgs={svgs}
                 motion={animated ? motion : null}
                 autoplay={autoplay}
+                animatedOpen={isPaidPlan(acct)}
                 colourHex={colourHex}
                 tile={tile}
                 copied={copied}
@@ -912,16 +931,16 @@ export function Library({ initial = '/' }: { initial?: string }) {
                   <span>
                     Showing {fmt(visible.length)} of {fmt(list.length)} {animated ? 'animated icons' : 'icons'}
                   </span>
-                  {more && autoLoads >= AUTO_LOADS && (
-                    <button
-                      className="btn btn-outline btn-md"
-                      onClick={() => {
-                        setShown((v) => roundRows(v + page.current.size));
-                        setAutoLoads(0);
-                      }}
-                    >
-                      Load more
+                  {stuck ? (
+                    <button className="btn btn-outline btn-sm" onClick={() => setAttempt((a) => a + 1)}>
+                      Connection dropped. Try again
                     </button>
+                  ) : (
+                    more && (
+                      <button className="btn btn-outline btn-sm" disabled={!pageDrawn} onClick={() => setShown((v) => roundRows(v + page.current.size))}>
+                        {pageDrawn ? 'Load more' : 'Loading…'}
+                      </button>
+                    )
                   )}
                 </div>
               )}
@@ -1000,7 +1019,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
                 </>
               )}
               <div className="sheet-actions">
-                <a className="btn btn-outline btn-md" href={acct ? '#account' : '#signin'}>
+                <a className="btn btn-outline btn-md" href={acct ? '/account' : '/signin'}>
                   {acct ? 'Account' : 'Sign in'}
                 </a>
                 {acct?.plan !== 'lifetime' && (
@@ -1050,6 +1069,7 @@ function IconGrid({
   svgs,
   motion,
   autoplay,
+  animatedOpen,
   colourHex,
   tile,
   copied,
@@ -1062,6 +1082,8 @@ function IconGrid({
   svgs: Record<string, string> | null;
   motion: Record<string, MotionSpec> | null;
   autoplay: boolean;
+  /** the plan opens every animated icon, not only the free set */
+  animatedOpen: boolean;
   colourHex: string;
   tile: TileSize;
   copied: string | null;
@@ -1096,6 +1118,7 @@ function IconGrid({
             icon={i}
             svg={svgs?.[i.n]}
             spec={spec}
+            pro={!!spec && !animatedOpen && !isFreeAnimated(i.n)}
             playing={!!spec && (autoplay || hover === i.n)}
             colourHex={colourHex}
             px={px}
@@ -1115,6 +1138,7 @@ const IconTile = memo(function IconTile({
   icon: i,
   svg,
   spec,
+  pro,
   playing,
   colourHex,
   px,
@@ -1126,6 +1150,7 @@ const IconTile = memo(function IconTile({
   icon: IconEntry;
   svg?: string;
   spec?: MotionSpec;
+  pro: boolean;
   playing: boolean;
   colourHex: string;
   px: number;
@@ -1137,14 +1162,14 @@ const IconTile = memo(function IconTile({
   // Building the animated SVG is costly; do it once per icon/colour/size, not on every render.
   const animated = useMemo(() => (svg && spec && playing ? svgDataUrl(animatedIconSvg(svg, spec, colourHex, px)) : null), [svg, spec, playing, colourHex, px]);
   const inner = useMemo(() => (svg ? { __html: svg } : null), [svg]);
-  const locked = isPreviewSvg(svg);
+  const locked = pro || isPreviewSvg(svg);
   return (
     <li>
       <button
         className={`icon-tile${copied ? ' is-copied' : ''}`}
         onClick={() => onTile(i)}
         title={title}
-        aria-label={spec ? `${i.t}, open download options` : locked ? `${i.t}, Pro` : `Copy ${i.t} SVG`}
+        aria-label={spec ? `${i.t}${locked ? ', Pro' : ''}, open download options` : locked ? `${i.t}, Pro` : `Copy ${i.t} SVG`}
         style={{ color: colourHex, ['--px' as string]: `${px}px` }}
         onMouseEnter={spec ? () => onHover(i.n) : undefined}
         onMouseLeave={spec ? () => onHover(null) : undefined}

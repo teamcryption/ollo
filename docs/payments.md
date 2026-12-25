@@ -7,14 +7,16 @@ Tests: `pnpm --filter @library/web test`.
 
 ## What is sold
 
-| Plan | 1 / 5 / 15 seats | How |
+| Plan | Price | How |
 |---|---|---|
-| Pro | $9 / $39 / $79 per year | Yearly subscription. Each paid year includes the next 12 weekly batches. |
-| Lifetime | $39 / $149 / $349 | Paid once. |
+| Pro | $19 per year | Yearly subscription. New illustrations every month while it is on. |
+| Lifetime | $99 | Paid once. New illustrations every month, forever. |
+
+Each plan is for one person; there are no seats. Nothing is promised about new icons.
 
 - Pro to Lifetime: what was paid for Pro in the current year comes off, and the Pro renewal is cancelled.
-- Seat changes, card, tax ID and cancelling: **Account → Manage billing** (Stripe's customer portal). More
-  seats start at once and are charged pro rata; fewer seats or cancelling take effect when the paid year ends.
+- Card, tax ID and cancelling: **Account → Manage billing** (Stripe's customer portal). Cancelling takes
+  effect when the paid year ends.
 - A **full** refund in the Stripe Dashboard, or a lost dispute, ends the plan by itself (and stops Pro's
   renewal). A partial refund changes nothing.
 - To change a price, edit `lib/plans.ts` and deploy. Existing Pro customers keep their price.
@@ -68,7 +70,7 @@ Checkout stays closed (waitlist) until all three are set and the two keys are fr
   "Successful payments" so Pro receipts are emailed; billing reminders for renewals if wanted.
 - Tax: none is added now. If you must collect VAT, GST or sales tax, add registrations in Stripe Tax, then
   set `STRIPE_TAX` to `on` in `wrangler.jsonc`.
-- Try each of these once with test card `4242 4242 4242 4242`: buy Pro, change seats, upgrade to Lifetime, refund.
+- Try each of these once with test card `4242 4242 4242 4242`: buy Pro, upgrade to Lifetime, refund.
 - People who asked to be told: `node tools/admin/plan.mjs waitlist`.
 
 A plan can still be given by hand: `node tools/admin/plan.mjs set <email> <plan>`. Stripe never ends those.

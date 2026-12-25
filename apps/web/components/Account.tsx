@@ -13,16 +13,10 @@ import {
   initials,
   lifetimeCost,
   longDate,
-  offPercent,
   onAuthNotice,
   PLAN_NAME,
   PRICE,
-  SEAT_PRICE,
-  SEATS,
-  asSeats,
   billed,
-  type Seats,
-  proBatchesEnd,
   useAccount,
   useAuthReady,
   type PaidPlan,
@@ -43,7 +37,6 @@ import type { Theme } from '@/lib/hooks';
 import { Logo } from './Logo';
 import { PluginComingSoon } from './ComingSoon';
 import { LibIcon, useLibraryIcons } from '@/lib/libraryIcons';
-import { seatText } from '@/lib/plans';
 import { usePayForm } from '@/lib/stripe';
 import { UiIcon, type UiIconName } from './ui-icons';
 
@@ -275,7 +268,7 @@ function AuthShowcase({ theme, iconCount, illustrationCount }: Pick<Props, 'them
             [`${Math.floor((iconCount || 80000) / 1000)}k+`, 'icons'],
             [fmt(illustrationCount || 3240), 'illustrations'],
             ['5', 'icon styles'],
-            ['Weekly', 'new batches'],
+            ['Monthly', 'new illustrations'],
           ].map(([a, b]) => (
             <span key={b}>
               <b>{a}</b>
@@ -497,7 +490,7 @@ function SignUp(p: Props) {
           error={errs.password}
           helper="At least 8 characters, with a number or symbol."
         />
-        <Checkbox label="Email me when new icon batches land (weekly)" checked={news} onChange={setNews} />
+        <Checkbox label="Email me when new illustrations land (monthly)" checked={news} onChange={setNews} />
         <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy}>
           Create account
         </button>
@@ -792,14 +785,14 @@ function Welcome(p: Props) {
           <span className="eyebrow">WELCOME TO OLLO</span>
           <h1>Hi {firstName(a)}, your library is ready</h1>
           <p>
-            Every one of the {fmt(p.iconCount || 80000)}+ icons in Light and Regular, plus the illustrations marked Free, is
+            Every one of the {fmt(p.iconCount || 80000)}+ icons in Light, Regular and Bold, plus the illustrations marked Free, is
             yours on the Free plan. Answer two quick questions and we’ll put what you need first.
           </p>
         </div>
         <ul className="feature-list" role="list">
           {[
-            [<Ic key="c" name="copy" />, 'Copy or download in one click', 'SVG of every icon in Light and Regular; SVG and PNG of the Free illustrations.'],
-            [<Ic key="p" name="play" />, 'Animated icons and illustrations', 'Export Lottie, .lottie and GIF with Pro.'],
+            [<Ic key="c" name="copy" />, 'Copy or download in one click', 'SVG of every icon in Light, Regular and Bold; SVG and PNG of the Free illustrations.'],
+            [<Ic key="p" name="play" />, 'Animated icons and illustrations', 'A free set to start with; every one with Pro, as SVG, Lottie, .lottie or GIF.'],
             [<FigmaMark key="f" />, 'Use it inside Figma', 'Coming soon: insert components with every variant from the ollo plugin.'],
           ].map(([icon, t, d]) => (
             <li key={t as string}>
@@ -895,23 +888,22 @@ function SetupUse() {
 
 const money = (n: number) => `$${n.toFixed(2)}`;
 const planParam = (): PaidPlan => (hashParam('plan') === 'lifetime' ? 'lifetime' : 'pro');
-const seatsParam = (): Seats => asSeats(hashParam('seats'));
 
-/** Plan step: the three seat-based cards; on phones, tabs show one card at a time. */
+/** Plan step: the three cards; on phones, tabs show one card at a time. */
 function SetupPlan() {
   const open = useCheckoutOpen() !== false;
   const [tab, setTab] = useState<Plan>('pro');
   const free = () => (account.finishOnboarding(), go('library'));
-  const buy = (plan: PaidPlan, seats: Seats) => navigate(`/checkout?plan=${plan}&seats=${seats}`);
+  const buy = (plan: PaidPlan) => navigate(`/checkout?plan=${plan}`);
   const actions: Record<Plan, PlanAction> = {
     free: { label: 'Continue with Free', onClick: free },
-    pro: { label: open ? 'Continue with Pro' : undefined, onClick: (s) => buy('pro', s) },
-    lifetime: { label: open ? 'Continue with Lifetime' : undefined, onClick: (s) => buy('lifetime', s) },
+    pro: { label: open ? 'Continue with Pro' : undefined, onClick: () => buy('pro') },
+    lifetime: { label: open ? 'Continue with Lifetime' : undefined, onClick: () => buy('lifetime') },
   };
   return (
     <FlowLayout wide="pricing" right={<Skip />}>
       <Steps step={3} />
-      <Heading title="Choose your plan" sub="Start free. Pro renews yearly, Lifetime is paid once. Pick 1, 5 or 15 seats; you can upgrade any time." />
+      <Heading title="Choose your plan" sub="Start free. Pro renews yearly, Lifetime is paid once. You can upgrade any time." />
       <div className="mode-switch is-full only-phone" role="tablist" aria-label="Plan">
         {(['free', 'pro', 'lifetime'] as Plan[]).map((p) => (
           <button key={p} role="tab" aria-selected={tab === p} className="seg seg-md" onClick={() => setTab(p)}>
@@ -944,29 +936,25 @@ function Checkout(p: Props) {
   const open = useCheckoutOpen();
   const ready = useAuthReady();
   const [plan, setPlan] = useState<PaidPlan>('pro');
-  const [picked, setSeats] = useState<Seats>(1);
+  const [known, setKnown] = useState(false);
   // From the address, after the first render: the prerendered page does not know it.
   useEffect(() => {
     setPlan(planParam());
-    setSeats(seatsParam());
+    setKnown(true);
   }, []);
   const [busy, setBusy] = useState(false);
   const [joined, setJoined] = useState(false);
   const upgrade = a?.plan === 'pro' && plan === 'lifetime';
-  // an upgrade covers at least the seats they already have
-  const minSeats = upgrade ? (a?.billing?.seats ?? 1) : 1;
-  const seats = picked < minSeats ? minSeats : picked;
-  const price = SEAT_PRICE[plan][seats];
-  const list = upgrade ? price.now : price.was;
-  const due = plan === 'lifetime' ? lifetimeCost(a, seats) : price.now;
+  const list = PRICE[plan];
+  const due = plan === 'lifetime' ? lifetimeCost(a) : list;
   const discount = list - due;
   const owned = a?.plan === plan || a?.plan === 'lifetime';
   // Signed out: come back to this plan after signing in or signing up.
   useEffect(() => {
-    if (ready && !a) rememberResume(`/checkout?plan=${plan}&seats=${seats}`);
-  }, [ready, a, plan, seats]);
-  // Stripe's form, inside this page. It starts over when the plan or the seats change.
-  const form = usePayForm(open === true && !!a?.verified && !owned, plan, seats);
+    if (ready && !a) rememberResume(`/checkout?plan=${plan}`);
+  }, [ready, a, plan]);
+  // Stripe's form, inside this page. It starts over when the plan changes.
+  const form = usePayForm(known && open === true && !!a?.verified && !owned, plan);
   const [problem, setProblem] = useState<string | null>(null);
   const [code, setCode] = useState('');
   const [codeError, setCodeError] = useState<string>();
@@ -974,7 +962,7 @@ function Checkout(p: Props) {
   useEffect(() => {
     setProblem(null);
     setCodeError(undefined);
-  }, [plan, seats]);
+  }, [plan]);
   const offers = form.view?.discountAmounts ?? [];
   const applyCode = async (next: string | null) => {
     if (checking || busy) return;
@@ -1097,11 +1085,6 @@ function Checkout(p: Props) {
                   ? 'Paying…'
                   : `Pay ${form.view ? form.view.total.total.amount : money(due)} ${offers.length ? 'now' : billed(plan)}`}
           </button>
-          {a?.plan === 'pro' && plan === 'pro' && (
-            <p className="form-note">
-              Need more seats? <a href="/account">Change them on your account page</a>.
-            </p>
-          )}
           {open !== false && (
             <p className="form-note">
               Your card goes straight to Stripe, encrypted. ollo never sees the number. By paying you agree to the{' '}
@@ -1120,32 +1103,25 @@ function Checkout(p: Props) {
                 <span className="product-name">
                   ollo {PLAN_NAME[plan]} <span className="badge-pro">{plan === 'lifetime' ? 'LIFETIME' : 'PRO'}</span>
                 </span>
-                <span>{plan === 'lifetime' ? `One-time payment · ${seatText(seats)} · every weekly batch, forever` : `Billed yearly · ${seatText(seats)} · the next 12 weekly batches`}</span>
+                <span>{plan === 'lifetime' ? 'One-time payment · new illustrations every month, forever' : 'Billed yearly · new illustrations every month'}</span>
               </span>
             </div>
             <div className="mode-switch is-full" role="radiogroup" aria-label="Plan">
               {(['pro', 'lifetime'] as PaidPlan[]).map((id) => (
                 <button type="button" key={id} role="radio" aria-checked={plan === id} aria-selected={plan === id} className="seg seg-md" onClick={() => setPlan(id)}>
-                  {PLAN_NAME[id]} · ${SEAT_PRICE[id][seats].now}
-                </button>
-              ))}
-            </div>
-            <div className="mode-switch is-full" role="radiogroup" aria-label="Seats">
-              {SEATS.map((n) => (
-                <button type="button" key={n} role="radio" aria-checked={seats === n} aria-selected={seats === n} disabled={n < minSeats} className="seg seg-md" onClick={() => setSeats(n)}>
-                  {seatText(n)}
+                  {PLAN_NAME[id]} · ${PRICE[id]}
                 </button>
               ))}
             </div>
             <hr />
             <dl className="lines">
               <div>
-                <dt>{upgrade ? `Lifetime, ${seatText(seats)}` : `${PLAN_NAME[plan]}, ${seatText(seats)}, ${plan === 'pro' ? 'per year' : 'one-time'}`}</dt>
+                <dt>{PLAN_NAME[plan]}, {plan === 'pro' ? 'per year' : 'one-time'}</dt>
                 <dd>{money(list)}</dd>
               </div>
               {discount > 0 && (
                 <div>
-                  <dt>{upgrade ? 'Paid for Pro this year' : `Launch offer, ${offPercent(plan, seats)}% off`}</dt>
+                  <dt>Paid for Pro this year</dt>
                   <dd className="is-brand">−{money(discount)}</dd>
                 </div>
               )}
@@ -1168,8 +1144,8 @@ function Checkout(p: Props) {
             </div>
             <p className="form-note">
               {plan === 'lifetime'
-                ? `Paid once. Every weekly batch is included, forever.${upgrade ? ' Your Pro renewal stops.' : ''}`
-                : `Renews at ${money(price.now)} every year until you cancel. New weekly batches included until ${longDate(proBatchesEnd().toISOString().slice(0, 10))}. Upgrade to Lifetime any time.`}
+                ? `Paid once. New illustrations every month are included, forever.${upgrade ? ' Your Pro renewal stops.' : ''}`
+                : `Renews at ${money(list)} every year until you cancel. New illustrations every month while Pro is on. Upgrade to Lifetime any time.`}
             </p>
             {form.view && !upgrade && !offers.length && (
               <div className="promo-row">
@@ -1197,8 +1173,8 @@ function Checkout(p: Props) {
             <span className="eyebrow is-muted">INCLUDED IN {plan === 'lifetime' ? 'LIFETIME' : 'PRO'}</span>
             <ul className="plan-points">
               {(plan === 'lifetime'
-                ? ['Everything in Pro', `Licence for ${seatText(seats)}`, 'Every new icon and illustration, forever', 'Early access to new styles and packs']
-                : ['Bold, Fill and Duotone icon styles', 'Animated icons: Lottie, .lottie and GIF', 'Every illustration type, still or animated', 'Commercial licence', 'Figma plugin, every variant (soon)']
+                ? ['Everything in Pro', 'New illustrations every month, forever', 'Pay once, no renewals', 'Early access to new styles and packs']
+                : ['Fill and Duotone icon styles', 'Every animated icon: Lottie, .lottie and GIF', 'Every illustration, still or animated', 'New illustrations every month', 'Commercial licence', 'Figma plugin, every variant (soon)']
               ).map((x) => (
                 <li key={x}>
                   <UiIcon name="check" size={16} strokeWidth={2} />
@@ -1278,7 +1254,7 @@ function Done() {
   }
   const plan = a.plan;
   const paid = a.invoices.find((i) => !i.refunded)?.amount;
-  const until = plan === 'lifetime' ? 'Forever' : a.batchesUntil ? longDate(a.batchesUntil) : '3 months';
+  const until = plan === 'lifetime' ? 'Forever' : a.batchesUntil ? longDate(a.batchesUntil) : 'While Pro is on';
   return (
     <FlowLayout center wide="plan" right={right}>
       <div className="done">
@@ -1290,15 +1266,15 @@ function Done() {
           <h1>You’re all set, {firstName(a)}</h1>
           <p>
             {plan === 'lifetime'
-              ? 'Lifetime is yours: every style, animation and Figma variant, plus every weekly batch, forever. Your receipt is on your account page.'
-              : `Pro is on: every style, animation and Figma variant. New batches arrive weekly until ${until}. Your receipt is on your account page.`}
+              ? 'Lifetime is yours: every style, animation and Figma variant, plus new illustrations every month, forever. Your receipt is on your account page.'
+              : 'Pro is on: every style, animation and Figma variant. New illustrations arrive every month. Your receipt is on your account page.'}
           </p>
         </div>
         <dl className="done-summary">
           <div>
             <dt>Plan</dt>
             <dd>
-              {PLAN_NAME[plan]} · {a.billing ? seatText(a.billing.seats) : plan === 'pro' ? 'yearly' : 'one-time'}
+              {PLAN_NAME[plan]} · {plan === 'pro' ? 'yearly' : 'one-time'}
             </dd>
           </div>
           {paid !== undefined && (
@@ -1308,13 +1284,13 @@ function Done() {
             </div>
           )}
           <div>
-            <dt>New batches until</dt>
+            <dt>New illustrations until</dt>
             <dd>{until}</dd>
           </div>
         </dl>
         <div className="next-steps">
           {[
-            [<Ic key="g" name="grid" />, 'Browse Pro styles', 'Bold, Fill and Duotone are now live across the library.', 'Open library', '/icons'],
+            [<Ic key="g" name="grid" />, 'Browse Pro styles', 'Fill, Duotone and every animation are now live across the library.', 'Open library', '/icons'],
             [<FigmaMark key="f" />, 'Figma plugin', 'Coming soon: your plan will work inside Figma too.', 'See what’s coming', '/connect-figma'],
           ].map(([icon, t, d, cta, href]) => (
             <div key={t as string} className="card next-card">
@@ -1408,7 +1384,7 @@ function AccountBilling(p: Props) {
         <div className="account-col">
           <div className="flow-heading">
             <h1>Plan and billing</h1>
-            <p>Your plan, new batches, card and receipts.</p>
+            <p>Your plan, card and receipts.</p>
           </div>
           <section className="card">
             <div className="plan-row">
@@ -1417,20 +1393,20 @@ function AccountBilling(p: Props) {
               </Tile>
               <div className="plan-row-text">
                 <span className="plan-row-name">
-                  {paid ? `${PLAN_NAME[a.plan]} · ${a.billing ? seatText(a.billing.seats) : a.plan === 'pro' ? 'yearly' : 'one-time'}` : 'Free'}
+                  {paid ? `${PLAN_NAME[a.plan]} · ${a.plan === 'pro' ? 'yearly' : 'one-time'}` : 'Free'}
                   <span className={paid ? 'badge-pro' : 'badge-neutral'}>{PLAN_NAME[a.plan].toUpperCase()}</span>
                 </span>
                 <span>
                   {a.plan === 'lifetime'
-                    ? `Paid once${a.purchased ? ` on ${longDate(a.purchased)}` : ''}. Every style, animation and Figma variant, plus every weekly batch, forever.`
+                    ? `Paid once${a.purchased ? ` on ${longDate(a.purchased)}` : ''}. Every style, animation and Figma variant, plus new illustrations every month, forever.`
                     : a.plan === 'pro'
-                      ? `${a.purchased ? `Since ${longDate(a.purchased)}. ` : ''}${a.billing?.renews ? `${a.billing.ending ? 'Ends' : 'Renews'} on ${longDate(a.billing.renews)}. ` : ''}Every style, animation and Figma variant. New weekly batches included${a.batchesUntil ? ` until ${longDate(a.batchesUntil)}` : ''}.`
-                      : 'Light and Regular icons, some Stroke illustrations and the Figma plugin with Free styles.'}
+                      ? `${a.purchased ? `Since ${longDate(a.purchased)}. ` : ''}${a.billing?.renews ? `${a.billing.ending ? 'Ends' : 'Renews'} on ${longDate(a.billing.renews)}. ` : ''}Every style, animation and Figma variant, plus new illustrations every month.`
+                      : 'Light, Regular and Bold icons, plus the animated icons and illustrations marked Free.'}
                 </span>
               </div>
               {(!paid || a.billing) && (
                 <div className="plan-row-price">
-                  <b>{paid ? `$${SEAT_PRICE[a.plan as PaidPlan][a.billing!.seats].now}` : '$0'}</b>
+                  <b>{paid ? `$${PRICE[a.plan as PaidPlan]}` : '$0'}</b>
                   <span>{paid ? (a.plan === 'pro' ? 'per year' : 'paid once') : 'forever'}</span>
                 </div>
               )}
@@ -1442,11 +1418,11 @@ function AccountBilling(p: Props) {
             )}
             <div className="card-actions">
               {a.plan === 'lifetime' ? (
-                <span className="card-text">You own everything, including every future batch.</span>
+                <span className="card-text">You own everything, including every future illustration.</span>
               ) : a.plan === 'pro' ? (
                 <>
-                  <a className="btn btn-outline btn-md" href={`/checkout?plan=lifetime&seats=${a.billing?.seats ?? 1}`}>
-                    Upgrade to Lifetime · ${lifetimeCost(a, a.billing?.seats ?? 1)}
+                  <a className="btn btn-outline btn-md" href="/checkout?plan=lifetime">
+                    Upgrade to Lifetime · ${lifetimeCost(a)}
                   </a>
                   <a className="btn btn-ghost btn-md" href="/pricing">
                     Compare plans
@@ -1474,7 +1450,7 @@ function AccountBilling(p: Props) {
                 {!a.billing
                   ? 'No card on file. You only add one when you upgrade.'
                   : a.plan === 'pro'
-                    ? 'Change your card or seats, add a tax ID, or cancel on Stripe’s secure page.'
+                    ? 'Change your card, add a tax ID, or cancel on Stripe’s secure page.'
                     : 'Your billing details and receipts are on Stripe’s secure page.'}
               </p>
               <button className="btn btn-outline btn-sm" disabled={!a.billing || leaving} onClick={manage}>
@@ -1647,7 +1623,7 @@ function PluginSignIn() {
         {state === 'start' && (
           <>
             <PairMark />
-            <Heading center title="Sign in to ollo" sub="Connect your account to insert Pro styles, animated icons and every Figma variant. Light and Regular work without signing in." />
+            <Heading center title="Sign in to ollo" sub="Connect your account to insert Pro styles, animated icons and every Figma variant. Light, Regular and Bold work without signing in." />
             {error && <p className="form-error is-center" role="alert">{error}</p>}
             <div className="stack">
               <button className="btn btn-primary btn-lg btn-block" onClick={open}>
@@ -1690,7 +1666,7 @@ function PluginSignIn() {
             <Heading
               center
               title="You’re connected"
-              sub={`Signed in as ${a?.name ?? 'you'}. ${a && a.plan !== 'free' ? `You own ${PLAN_NAME[a.plan]}, so every style, animation and variant inserts straight into this file.` : 'You’re on Free: Light and Regular insert into this file.'}`}
+              sub={`Signed in as ${a?.name ?? 'you'}. ${a && a.plan !== 'free' ? `You own ${PLAN_NAME[a.plan]}, so every style, animation and variant inserts straight into this file.` : 'You’re on Free: Light, Regular and Bold insert into this file.'}`}
             />
             <div className="who">
               <span className="avatar">{initials(a?.name ?? '')}</span>

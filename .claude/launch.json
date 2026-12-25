@@ -4,14 +4,40 @@
     {
       "name": "web",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["apps/web/scripts/dev.mjs"],
+      "runtimeArgs": [
+        "apps/web/scripts/dev.mjs"
+      ],
       "port": 3100
     },
     {
       "name": "web-cf",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@library/web", "exec", "wrangler", "dev", "--port", "8788"],
+      "runtimeArgs": [
+        "--filter",
+        "@library/web",
+        "exec",
+        "wrangler",
+        "dev",
+        "--port",
+        "8788"
+      ],
       "port": 8788
+    },
+    {
+      "name": "web-cf-data",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@library/web",
+        "exec",
+        "wrangler",
+        "dev",
+        "--port",
+        "8789",
+        "--persist-to",
+        "../api/.wrangler/state"
+      ],
+      "port": 8789
     }
   ]
 }

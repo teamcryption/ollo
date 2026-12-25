@@ -1,7 +1,8 @@
 'use client';
 // "Figma plugin · Coming soon" (Figma 412:14739 light, 412:14854 dark): where every plugin link on
 // the site goes until the plugin is approved. The drawings are the frame's own exports, with their
-// colours tied to the theme. The two parcels drop in on the frame's 2 s loop (app/account.css).
+// colours tied to the theme. One 6 s loop (app/account.css): the
+// cursor drags the scene onto the canvas, its lines draw, the parcels drop in, the size tag pops.
 import type { ReactNode } from 'react';
 import { Logo } from './Logo';
 import { UiIcon } from './ui-icons';
@@ -23,7 +24,7 @@ const Glyph = ({ box, w = 1, tone, solid, lines = [] }: { box: 24 | 32; w?: numb
     {tone && <path d={tone} fill="currentColor" fillOpacity={0.25} />}
     {solid && <path d={solid} fill="currentColor" fillRule="evenodd" clipRule="evenodd" />}
     {lines.map((d) => (
-      <path key={d} d={d} stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+      <path pathLength={1} key={d} d={d} stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
     ))}
   </svg>
 );
@@ -50,31 +51,31 @@ const TILES: [string, ReactNode][] = [
 const Delivery = () => (
   <svg className="soon-scene" width="260" height="260" viewBox="0 0 260 260" aria-hidden="true">
     <g transform="translate(31.4 76.78)">
-      <path d="M98.6 0.6L196.6 57.18L98.6 113.76L0.6 57.18L98.6 0.6Z" />
-      <path d="M196.6 66.232L98.6 122.822V113.762L196.6 57.182V66.232Z" />
-      <path d="M0.6 66.232L98.6 122.822V113.762L0.6 57.182V66.232Z" />
+      <path pathLength={1} d="M98.6 0.6L196.6 57.18L98.6 113.76L0.6 57.18L98.6 0.6Z" />
+      <path pathLength={1} d="M196.6 66.232L98.6 122.822V113.762L196.6 57.182V66.232Z" />
+      <path pathLength={1} d="M0.6 66.232L98.6 122.822V113.762L0.6 57.182V66.232Z" />
     </g>
     <g transform="translate(62.76 74.51)">
-      <path d="M39.8 0.6L79 23.23L39.8 45.87L0.6 23.23L39.8 0.6Z" />
-      <path d="M79 57.1828L39.8 79.8128V45.8628L79 23.2328V57.1828Z" />
-      <path d="M0.6 57.1828L39.8 79.8128V45.8628L0.6 23.2328V57.1828Z" />
-      <path className="is-line" d="M59.3999 11.9164L20.1999 34.5464V68.4964" />
+      <path pathLength={1} d="M39.8 0.6L79 23.23L39.8 45.87L0.6 23.23L39.8 0.6Z" />
+      <path pathLength={1} d="M79 57.1828L39.8 79.8128V45.8628L79 23.2328V57.1828Z" />
+      <path pathLength={1} d="M0.6 57.1828L39.8 79.8128V45.8628L0.6 23.2328V57.1828Z" />
+      <path pathLength={1} className="is-line" d="M59.3999 11.9164L20.1999 34.5464V68.4964" />
     </g>
     <g transform="translate(76.49 59.8)">
       <g className="soon-drop">
-        <path d="M26.08 0.6L51.56 15.31L26.08 30.02L0.6 15.31L26.08 0.6Z" />
-        <path d="M51.56 37.9409L26.08 52.6509V30.0209L51.56 15.3109V37.9409Z" />
-        <path d="M0.6 37.9409L26.08 52.6509V30.0209L0.6 15.3109V37.9409Z" />
-        <path className="is-line" d="M38.82 7.95547L13.34 22.6655V45.2955" />
+        <path pathLength={1} d="M26.08 0.6L51.56 15.31L26.08 30.02L0.6 15.31L26.08 0.6Z" />
+        <path pathLength={1} d="M51.56 37.9409L26.08 52.6509V30.0209L51.56 15.3109V37.9409Z" />
+        <path pathLength={1} d="M0.6 37.9409L26.08 52.6509V30.0209L0.6 15.3109V37.9409Z" />
+        <path pathLength={1} className="is-line" d="M38.82 7.95547L13.34 22.6655V45.2955" />
       </g>
     </g>
     <g transform="translate(141.15 94.87)">
       <g className="soon-slide">
-        <path d="M31.96 0.6L59.4 16.44L28.04 34.55L0.6 18.71L31.96 0.6Z" />
-        <path d="M59.3999 41.3433L28.0399 59.4433V34.5533L59.3999 16.4433V41.3433Z" />
-        <path d="M0.6 43.6064L28.04 59.4464V34.5464L0.6 18.7064V43.6064Z" />
-        <path className="is-line" d="M45.68 8.52139L14.32 26.6314" />
-        <path className="is-line" d="M43.7199 25.496V50.396" />
+        <path pathLength={1} d="M31.96 0.6L59.4 16.44L28.04 34.55L0.6 18.71L31.96 0.6Z" />
+        <path pathLength={1} d="M59.3999 41.3433L28.0399 59.4433V34.5533L59.3999 16.4433V41.3433Z" />
+        <path pathLength={1} d="M0.6 43.6064L28.04 59.4464V34.5464L0.6 18.7064V43.6064Z" />
+        <path pathLength={1} className="is-line" d="M45.68 8.52139L14.32 26.6314" />
+        <path pathLength={1} className="is-line" d="M43.7199 25.496V50.396" />
       </g>
     </g>
   </svg>
@@ -94,14 +95,15 @@ export function PluginComingSoon() {
       <main className="soon-main" id="main">
         <div className="soon-canvas" aria-hidden="true">
           <div className="soon-styles">
-            {STYLES.map(([name, icon]) => (
-              <span key={name}>
+            {STYLES.map(([name, icon], i) => (
+              <span key={name} style={{ ['--i' as string]: i }}>
                 {icon}
                 {name}
               </span>
             ))}
           </div>
           <div className="soon-pick">
+            <span className="soon-ghost" />
             <span className="soon-name">Delivery</span>
             <Delivery />
             <i /><i /><i /><i />
@@ -112,8 +114,10 @@ export function PluginComingSoon() {
             <span className="soon-tag is-user">ollo</span>
           </div>
           <div className="soon-tiles">
-            {TILES.map(([name, icon]) => (
-              <span key={name}>{icon}</span>
+            {TILES.map(([name, icon], i) => (
+              <span key={name} className={`is-${name}`} style={{ ['--i' as string]: i }}>
+                {icon}
+              </span>
             ))}
           </div>
         </div>

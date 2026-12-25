@@ -8,17 +8,17 @@
 //   profile             role, uses, onboarded, figma_connected (editable); plan, purchased,
 //                       batches_until (read-only here, written from Stripe by worker/billing.ts)
 //   invoice             read-only
-//   billing             whether checkout is open, seats, renewal date (worker/billing.ts)
+//   billing             whether checkout is open, renewal date (worker/billing.ts)
 // The session is an HttpOnly cookie; no password, token or card detail is kept by this module.
 //
 // Plans and prices: lib/plans.ts (shared with the server).
 import { useEffect, useState } from 'react';
 import { clearAssetCache } from './data';
 import { IN_FIGMA, figmaMe, figmaSignOut, figmaTokenReady, onFigmaToken } from './figma';
-import { PLAN_NAME, PRO_BATCHES, SEAT_PRICE, SEATS, type PaidPlan, type Plan, type Seats } from './plans';
+import { PLAN_NAME, PRICE, PRO_BATCHES, type PaidPlan, type Plan } from './plans';
 import { legacyHash, navigate } from './router';
 
-export { PLAN_NAME, PRO_BATCHES, SEAT_PRICE, SEATS, type PaidPlan, type Plan, type Seats };
+export { PLAN_NAME, PRICE, PRO_BATCHES, type PaidPlan, type Plan };
 export type Role = 'designer' | 'developer' | 'marketing' | 'founder' | 'student';
 export type Use = 'website' | 'figma' | 'code' | 'slides';
 
@@ -29,7 +29,7 @@ export type Account = {
   plan: Plan;
   /** ISO date the plan was bought */
   purchased?: string;
-  /** ISO date new weekly batches stop (Pro). Lifetime: none (forever). */
+  /** ISO date new illustrations stop (Pro: the end of the paid year). Lifetime: none (forever). */
   batchesUntil?: string;
   role?: Role;
   uses: Use[];
@@ -40,19 +40,14 @@ export type Account = {
   billing?: Billing;
 };
 /** From worker/billing.ts. `credit`: dollars paid for Pro this year, taken off a Lifetime upgrade. */
-export type Billing = { seats: Seats; renews?: string; ending: boolean; pastDue: boolean; credit: number };
+export type Billing = { renews?: string; ending: boolean; pastDue: boolean; credit: number };
 
 /** Every action resolves with a friendly error message, or none on success. */
 export type Result = { error?: string };
 
-/** One-seat prices (the default card state). */
-export const PRICE: Record<PaidPlan, { now: number; was: number }> = { pro: SEAT_PRICE.pro[1], lifetime: SEAT_PRICE.lifetime[1] };
 export const BILLING: Record<PaidPlan, 'year' | 'once'> = { pro: 'year', lifetime: 'once' };
 /** "per year" / "once", for checkout buttons and billing lines. */
 export const billed = (p: PaidPlan) => (BILLING[p] === 'year' ? 'per year' : 'once');
-export const asSeats = (v: unknown): Seats => (v === 5 || v === '5' ? 5 : v === 15 || v === '15' ? 15 : 1);
-export const perSeat = (p: PaidPlan, s: Seats) => SEAT_PRICE[p][s].now / s;
-export const offPercent = (p: PaidPlan, s: Seats = 1) => Math.round((1 - SEAT_PRICE[p][s].now / SEAT_PRICE[p][s].was) * 100);
 
 /* ------------------------------------------------------------------ state */
 
@@ -68,7 +63,7 @@ type Profile = {
 type Invoice = Account['invoices'][number];
 type User = { id: string; name: string; email: string; emailVerified: boolean };
 type Capabilities = { ready: boolean; emailPassword: boolean; google: boolean; passwordReset: boolean; emailVerification: boolean };
-type ServerBilling = { open: boolean; test: boolean; manage?: boolean; seats?: number | null; renews?: string | null; ending?: boolean; pastDue?: boolean; credit?: number };
+type ServerBilling = { open: boolean; test: boolean; manage?: boolean; renews?: string | null; ending?: boolean; pastDue?: boolean; credit?: number };
 type Me = { user: User | null; profile?: Profile; invoices?: Invoice[]; billing?: ServerBilling; capabilities?: Capabilities };
 /** Signed up, waiting for the email code (no session yet). Kept for this tab only. */
 type Pending = { name: string; email: string };
@@ -149,7 +144,7 @@ function compute(): Account | null {
       figma: profile?.figma_connected ? { connected: profile.figma_connected } : undefined,
       invoices,
       billing: billing?.manage
-        ? { seats: asSeats(billing.seats), renews: billing.renews ?? undefined, ending: !!billing.ending, pastDue: !!billing.pastDue, credit: billing.credit ?? 0 }
+        ? { renews: billing.renews ?? undefined, ending: !!billing.ending, pastDue: !!billing.pastDue, credit: billing.credit ?? 0 }
         : undefined,
     };
   }
@@ -410,12 +405,6 @@ export function onAuthNotice(f: (t: string) => void) {
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 export const longDate = (s: string) =>
   new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-/** Date new batches stop for a Pro bought today. */
-export const proBatchesEnd = (from = new Date()) => {
-  const d = new Date(from);
-  d.setDate(d.getDate() + PRO_BATCHES * 7);
-  return d;
-};
 export const initials = (name: string) =>
   name
     .split(/\s+/)
@@ -425,8 +414,8 @@ export const initials = (name: string) =>
     .join('') || 'You';
 export const firstName = (a: Account | null) => a?.name.split(/\s+/)[0] || 'there';
 /** What Lifetime costs this account: the price less what they paid for Pro this year (as the server charges). */
-export const lifetimeCost = (a: Account | null, seats: Seats) => {
-  const price = SEAT_PRICE.lifetime[seats].now;
+export const lifetimeCost = (a: Account | null) => {
+  const price = PRICE.lifetime;
   return a?.plan === 'pro' ? price - Math.min(a.billing?.credit ?? 0, price - 1) : price;
 };
 
@@ -577,12 +566,12 @@ export const account = {
     return updateProfile({ onboarded: true });
   },
   /** Starts a payment for the form on the checkout page (lib/stripe.ts). */
-  async startPayment(plan: PaidPlan, seats: Seats): Promise<{ clientSecret: string; publishableKey: string } | { error: string }> {
-    const r = await api<{ clientSecret?: string; publishableKey?: string }>('/api/billing/checkout', { body: { plan, seats } });
+  async startPayment(plan: PaidPlan): Promise<{ clientSecret: string; publishableKey: string } | { error: string }> {
+    const r = await api<{ clientSecret?: string; publishableKey?: string }>('/api/billing/checkout', { body: { plan } });
     if (r.data?.clientSecret && r.data.publishableKey) return { clientSecret: r.data.clientSecret, publishableKey: r.data.publishableKey };
     return { error: (r.error && friendlyBilling(r.error)) || 'The payment form didn’t load. Nothing was charged; try again.' };
   },
-  /** Opens Stripe's page for the card, seats and cancelling. */
+  /** Opens Stripe's page for the card and cancelling. */
   async manageBilling(): Promise<Result> {
     return leaveForStripe(await api<{ url?: string }>('/api/billing/portal', { body: {} }));
   },

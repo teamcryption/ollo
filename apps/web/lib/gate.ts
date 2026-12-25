@@ -1,8 +1,8 @@
 'use client';
 // What a visitor may take from the library (the server decides what it sends; this decides what
 // the buttons do):
-//   everyone          copy and download the free assets (Light / Regular icons, free illustrations),
-//                     with no account
+//   everyone          copy and download the free assets (Light / Regular / Bold icons, the free
+//                     animated icons, the illustrations marked Free), with no account
 //   Pro / Lifetime    everything their plan opens; buying a plan is what needs an account
 // A locked asset is one the API sent as a raster preview (isPreviewSvg).
 import type { Account } from './account';

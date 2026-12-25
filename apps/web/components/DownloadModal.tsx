@@ -36,6 +36,7 @@ import { useIllustrationTemplates } from '@/lib/lazy';
 import { useAssetEpoch } from '@/lib/libraryIcons';
 import { allow, isPaidPlan } from '@/lib/gate';
 import { useAccount } from '@/lib/account';
+import { isFreeAnimated } from '@/lib/free-animated';
 import { liveFile, liveText, restPng, type LiveJob } from '@/lib/live-export';
 
 export type DownloadTarget =
@@ -303,6 +304,14 @@ function download(name: string, data: string | Blob, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+const dataUrl = (b: Blob) =>
+  new Promise<string>((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result as string);
+    r.onerror = () => rej(r.error);
+    r.readAsDataURL(b);
+  });
+
 async function svgToPng(svg: string, px: number): Promise<Blob> {
   const img = new Image();
   img.src = svgDataUrl(svg);
@@ -406,12 +415,30 @@ function IconPanel({
   const [busy, setBusy] = useState(false);
   const bgHex = BACKGROUNDS[bg]?.light ?? null;
   const lottie = () => toLottie(base!, spec!, { colour: exportHex, size, background: bgHex, speed, name: icon.n });
-  const canCopy = format === 'svg' || format === 'lottie';
   const acct = useAccount();
-  // Free: animated SVG of Light / Regular. Lottie, .lottie and GIF (and the Pro styles) need Pro.
-  const locked = isPreviewSvg(base) || (format !== 'svg' && !isPaidPlan(acct));
+  // Free: the everyday set (lib/free-animated.ts), in every format. Every other animated icon needs a plan.
+  const locked = isPreviewSvg(base) || (!isPaidPlan(acct) && !isFreeAnimated(icon.n));
+  const makeGif = () => toGif(base!.replace(/currentColor/g, exportHex), { ...spec!, duration: spec!.duration / speed }, { size: Math.max(size, 48) * 2, background: bgHex });
   const doCopy = async () => {
     if (!allow(locked, `copy ${icon.t}`)) return;
+    if (!base || !spec) return;
+    if (format === 'gif') {
+      setBusy(true);
+      try {
+        // Clipboards have no GIF type: the moving picture goes as rich text (mail, docs, chat) and a
+        // still PNG goes next to it for apps that only take pictures. Handed over as promises, so the
+        // click still counts once the GIF is drawn.
+        const html = makeGif().then(async (gif) => new Blob([`<img src="${await dataUrl(gif)}" alt="${icon.t}">`], { type: 'text/html' }));
+        const still = svgToPng(base.replace(/currentColor/g, exportHex), Math.max(size, 48) * 2);
+        await navigator.clipboard.write([new ClipboardItem({ 'text/html': html, 'image/png': still })]);
+        onToast('GIF copied: paste it into a doc, mail or chat');
+      } catch {
+        onToast('Copy failed: use Download instead');
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     const text = format === 'svg' ? exportSvg() : JSON.stringify(lottie());
     onToast((await copyText(text)) ? `${format === 'svg' ? 'Animated SVG' : 'Lottie JSON'} copied to clipboard` : 'Copy failed');
   };
@@ -427,9 +454,7 @@ function IconPanel({
     } else {
       setBusy(true);
       try {
-        const svg = base.replace(/currentColor/g, exportHex);
-        const gif = await toGif(svg, { ...spec, duration: spec.duration / speed }, { size: Math.max(size, 48) * 2, background: bgHex });
-        msg = await save(`${icon.n}.gif`, gif, 'image/gif');
+        msg = await save(`${icon.n}.gif`, await makeGif(), 'image/gif');
       } finally {
         setBusy(false);
       }
@@ -514,22 +539,21 @@ function IconPanel({
           <Seg
             label="Format"
             value={format}
-            options={ANIM_FORMATS.map((f) => ({ ...f, label: f.id !== 'svg' && !isPaidPlan(acct) ? `${f.label} · Pro` : f.label }))}
+            options={ANIM_FORMATS}
             onChange={setFormat}
           />
           <div className="modal-actions">
             <button
               className="btn btn-outline btn-lg"
-              disabled={!canCopy}
-              title={canCopy ? undefined : `${fmtLabel} is a file: use Download`}
+              disabled={busy || !base || !spec}
+              title={format === 'dotlottie' ? 'Copies the Lottie JSON: a .lottie is a file, use Download for it' : undefined}
               onClick={doCopy}
             >
               <UiIcon name="copy" size={20} />
-              Copy
+              {format === 'dotlottie' ? 'Copy JSON' : 'Copy'}
             </button>
             <button className="btn btn-primary btn-lg" disabled={busy || !base || !spec} onClick={doDownload}>
-              <UiIcon name="download" size={20} />
-              {locked && <UiIcon name="lock" size={18} />}
+              <UiIcon name={locked ? 'lock' : 'download'} size={20} />
               {busy ? 'Rendering GIF…' : `Download ${fmtLabel}`}
             </button>
           </div>
@@ -585,11 +609,14 @@ function IllustrationPanel({
   const hex = colour === 'ink' ? null : colour === 'custom' ? custom : ILL_SWATCHES.find((s) => s.id === colour)!.hex;
   const opts = { type, theme, colour: hex, fill, background: bg };
   const previewSvg = illustrationSvg(item, { ...opts, motion });
+  // eslint-disable-next-line @next/next/no-img-element
+  const still = ready ? <img src={svgDataUrl(previewSvg)} alt="" /> : null;
   const exportSvg = () => nameSvg(illustrationSvg(item, { ...opts, motion: format === 'png' ? 'still' : motion }), item.n);
   const cat = categories.find((c) => c.id === item.c)?.title ?? item.c;
   const fav = isFavourite(`ill:${item.n}`);
-  // a type the plan doesn't open came as a raster preview template
-  const locked = isPreviewSvg(item.types[type]);
+  const paid = isPaidPlan(useAccount());
+  // free in every type, or paid in every type
+  const locked = item.live ? !(paid || item.f) : isPreviewSvg(item.types[type]);
   const fmtLabel = format === 'svg' ? 'SVG' : format === 'png' ? 'PNG' : 'Lottie';
   const illLottie = () => {
     const svg = illustrationSvg(item, { ...opts, motion: 'still' });
@@ -615,7 +642,7 @@ function IllustrationPanel({
 
   const doDownload = async () => {
     await ensure();
-    if (!allow(isPreviewSvg(item.types[type]), `download ${item.t}`)) return;
+    if (!allow(locked, `download ${item.t}`)) return;
     if (item.live) {
       setBusy(true);
       try {
@@ -638,7 +665,7 @@ function IllustrationPanel({
   };
   const doCopy = async () => {
     await ensure();
-    if (!allow(isPreviewSvg(item.types[type]), `copy ${item.t}`)) return;
+    if (!allow(locked, `copy ${item.t}`)) return;
     if (item.live) {
       setBusy(true);
       try {
@@ -680,17 +707,17 @@ function IllustrationPanel({
           <button className="modal-nav-in modal-prev-in only-phone" aria-label="Previous" onClick={() => go(-1)}>
             <UiIcon name="chevron-left" size={16} />
           </button>
-          {item.live && live === 'scroll' ? (
+          {item.live && live === 'scroll' && !locked ? (
             <div className="ill-scrollbox" ref={setScrollBox} aria-label="Scroll here to play the illustration">
               <div className="ill-scroll-pad">Scroll to play</div>
               <div className="ill-stage is-live">
-                <LiveIllustration key={`${item.n}-scroll`} name={item.n} mode="scroll" root={scrollBox} {...look} />
+                <LiveIllustration key={`${item.n}-scroll`} name={item.n} mode="scroll" root={scrollBox} still={still} {...look} />
               </div>
               <div className="ill-scroll-pad" />
             </div>
           ) : item.live ? (
             <div className="ill-stage is-live">
-              <LiveIllustration key={`${item.n}-${live}`} name={item.n} mode={live} {...look} />
+              <LiveIllustration key={`${item.n}-${live}-${locked}`} name={item.n} mode={live} locked={locked} still={still} {...look} />
             </div>
           ) : (
             <div className="ill-stage">
@@ -803,7 +830,7 @@ function IllustrationPanel({
               {busy ? 'Preparing…' : `Download ${fmtLabel}${zipped ? ' ZIP' : ''}`}
             </button>
           </div>
-          {note && <p className="soon">{note}</p>}
+          {note && <p className="modal-note">{note}</p>}
         </div>
       </div>
     </>

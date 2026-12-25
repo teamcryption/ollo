@@ -1,6 +1,6 @@
 // ollo payments on Stripe. Pro is a yearly subscription, Lifetime is paid once (prices: lib/plans.ts).
-//   POST /api/billing/checkout  { plan, seats }  -> { clientSecret, publishableKey }   for the form on /checkout
-//   POST /api/billing/portal                     -> { url }   Stripe's page for card, seats, cancelling
+//   POST /api/billing/checkout  { plan }  -> { clientSecret, publishableKey }   for the form on /checkout
+//   POST /api/billing/portal                     -> { url }   Stripe's page for card and cancelling
 //   POST /api/billing/sync                       -> { plan, pending }   re-reads this account from Stripe
 //   GET  /api/billing/receipt?id=<invoice id>    -> redirect to the receipt
 //   POST /api/billing/webhook                    Stripe events (signed; no ollo session)
@@ -17,7 +17,7 @@
 // Secrets (wrangler secret put): STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY (same account and mode) and
 // STRIPE_WEBHOOK_SECRET. Payments stay off until all three are set. With a test key on the real site only STRIPE_TESTERS (emails) can pay, because Stripe's
 // test card numbers are public. A live key opens checkout to everyone.
-import { PLAN_NAME, PRO_BATCHES, SEATS, SEAT_PRICE, seatText, type PaidPlan, type Seats } from '../lib/plans';
+import { PLAN_NAME, PRICE, type PaidPlan } from '../lib/plans';
 import { assertSameAccount } from './account';
 import { hasSessionCookie } from './assets';
 import { AuthAccessError, createAuth, readSession, validateRequestOrigin, type AuthEnv, type Session } from './auth';
@@ -97,25 +97,25 @@ const idOf = (v: unknown): string | null => (typeof v === 'string' ? v : ((v as 
 
 /* ------------------------------------------------------------------ catalogue */
 
-const productId = (plan: PaidPlan, seats: Seats) => `ollo_${plan}_${seats}`;
+const productId = (plan: PaidPlan) => (plan === 'pro' ? 'ollo_pro_yearly' : 'ollo_lifetime_once');
 const priceCache = new Map<string, string>();
 
-/** The Stripe price for a plan and seat count, made on first use. */
-async function ensurePrice(env: BillingEnv, plan: PaidPlan, seats: Seats): Promise<string> {
-  const cents = SEAT_PRICE[plan][seats].now * 100;
-  const key = `ollo_${plan}_${seats}`;
+/** The Stripe price for a plan, made on first use. */
+async function ensurePrice(env: BillingEnv, plan: PaidPlan): Promise<string> {
+  const cents = PRICE[plan] * 100;
+  const key = productId(plan);
   const cacheKey = `${stripeMode(env)}:${key}:${cents}`;
   const cached = priceCache.get(cacheKey);
   if (cached) return cached;
   const found = (await stripe(env, 'GET', 'prices', [['lookup_keys[]', key], ['active', true], ['limit', 1]])).data?.[0];
   let id: string | undefined = found?.unit_amount === cents ? found.id : undefined;
   if (!id) {
-    const product = productId(plan, seats);
+    const product = productId(plan);
     try {
       await stripe(env, 'POST', 'products', [
         ['id', product],
-        ['name', `ollo ${PLAN_NAME[plan]}, ${seatText(seats)}`],
-        ['description', plan === 'pro' ? `Every icon and illustration style, with the next ${PRO_BATCHES} weekly batches` : 'Every icon and illustration style, with every weekly batch forever'],
+        ['name', `ollo ${PLAN_NAME[plan]}`],
+        ['description', plan === 'pro' ? 'Every icon and illustration, with new illustrations every month while Pro is on' : 'Every icon and illustration, with new illustrations every month, forever'],
         ['statement_descriptor', 'OLLO ICONS'],
         ['metadata[app]', 'ollo'],
       ]);
@@ -131,7 +131,6 @@ async function ensurePrice(env: BillingEnv, plan: PaidPlan, seats: Seats): Promi
         ['lookup_key', key],
         ['transfer_lookup_key', true],
         ['metadata[app]', 'ollo'],
-        ['metadata[seats]', seats],
       ])
     ).id as string;
   }
@@ -146,7 +145,6 @@ type CustomerRow = {
   mode: Mode;
   customer_id: string;
   plan: PaidPlan | null;
-  seats: number | null;
   status: string | null;
   period_end: number | null;
   cancel_at_period_end: number;
@@ -155,10 +153,11 @@ type CustomerRow = {
 const readRow = (env: BillingEnv, userId: string) =>
   env.OLLO_AUTH_DB!.prepare('SELECT * FROM billing_customer WHERE user_id = ? AND mode = ?').bind(userId, stripeMode(env)).first<CustomerRow>();
 
-/** `replace`: a stored customer that this Stripe account no longer has (deleted, or other keys). */
-async function ensureCustomer(env: BillingEnv, user: Session['user'], replace?: string): Promise<string> {
+/** `replace`: a stored customer that this Stripe account no longer has (deleted, or other keys).
+ *  `fresh`: made just now, so Stripe holds nothing else about them. */
+async function ensureCustomer(env: BillingEnv, user: Session['user'], replace?: string): Promise<{ id: string; fresh: boolean }> {
   const row = await readRow(env, user.id);
-  if (row && row.customer_id !== replace) return row.customer_id;
+  if (row && row.customer_id !== replace) return { id: row.customer_id, fresh: false };
   const made = await stripe(
     env,
     'POST',
@@ -166,14 +165,14 @@ async function ensureCustomer(env: BillingEnv, user: Session['user'], replace?: 
     [['email', user.email], ...(user.name ? ([['name', user.name]] as Params) : []), ['metadata[app]', 'ollo'], ['metadata[ollo_user_id]', user.id]],
     `ollo-customer-${user.id}${replace ? `-after-${replace}` : ''}`,
   );
-  await env
+  const saved = await env
     .OLLO_AUTH_DB!.prepare(
       `INSERT INTO billing_customer (user_id, mode, customer_id) VALUES (?, ?, ?)
        ON CONFLICT(user_id, mode) DO UPDATE SET customer_id = excluded.customer_id, synced_at = 0 WHERE customer_id <> excluded.customer_id`,
     )
     .bind(user.id, stripeMode(env), made.id)
     .run();
-  return made.id as string;
+  return { id: made.id as string, fresh: saved.meta.changes > 0 };
 }
 
 /* ------------------------------------------------------------------ sync */
@@ -181,7 +180,6 @@ async function ensureCustomer(env: BillingEnv, user: Session['user'], replace?: 
 export type InvoiceLine = { ref: string; date: string; label: string; cents: number; refunded: boolean };
 export type Snapshot = {
   plan: PaidPlan | null;
-  seats: Seats | null;
   status: string | null;
   /** ISO dates */
   purchased: string | null;
@@ -193,19 +191,21 @@ export type Snapshot = {
   /** A bank payment that Stripe has not confirmed yet. */
   pending: boolean;
   invoices: InvoiceLine[];
+  /** Checkouts started and not finished. */
+  open: string[];
   /** Subscriptions to end in Stripe: replaced by Lifetime, or fully refunded. */
   end: string[];
 };
 const isoDate = (unix: number) => new Date(unix * 1000).toISOString().slice(0, 10);
-const asSeats = (v: unknown): Seats => SEATS.find((s) => s === Number(v)) ?? 1;
 
 /** What the customer owns, from what Stripe holds. `charges`: payment id -> its charge (refunded = money fully back). */
 export function snapshotOf(stripeData: { sessions: Obj[]; subscriptions: Obj[]; invoices: Obj[]; refunded: Set<string> }): Snapshot {
   const { sessions, subscriptions, invoices, refunded } = stripeData;
-  const snap: Snapshot = { plan: null, seats: null, status: null, purchased: null, batchesUntil: null, subscriptionId: null, periodEnd: null, cancelAtPeriodEnd: false, credit: 0, pending: false, invoices: [], end: [] };
+  const snap: Snapshot = { plan: null, status: null, purchased: null, batchesUntil: null, subscriptionId: null, periodEnd: null, cancelAtPeriodEnd: false, credit: 0, pending: false, invoices: [], open: [], end: [] };
 
-  // Lifetime: one-time payments. The most seats win.
+  // Lifetime: one-time payments. The first one counts.
   for (const s of sessions) {
+    if (s.metadata?.app === 'ollo' && s.status === 'open') snap.open.push(s.id);
     if (s.metadata?.app !== 'ollo' || s.mode !== 'payment' || s.status !== 'complete') continue;
     const payment = idOf(s.payment_intent);
     if (s.payment_status === 'unpaid') {
@@ -213,18 +213,16 @@ export function snapshotOf(stripeData: { sessions: Obj[]; subscriptions: Obj[]; 
       continue;
     }
     const back = !!payment && refunded.has(payment);
-    const seats = asSeats(s.metadata.seats);
     const created = Number(s.created) || 0;
-    if (s.amount_total > 0 && payment) snap.invoices.push({ ref: payment, date: isoDate(created), label: `Lifetime, ${seatText(seats)}`, cents: s.amount_total, refunded: back });
-    if (back || seats <= (snap.seats ?? 0)) continue;
-    Object.assign(snap, { plan: 'lifetime', seats, status: 'paid', purchased: isoDate(created) });
+    if (s.amount_total > 0 && payment) snap.invoices.push({ ref: payment, date: isoDate(created), label: 'Lifetime', cents: s.amount_total, refunded: back });
+    if (back || (snap.purchased && snap.purchased <= isoDate(created))) continue;
+    Object.assign(snap, { plan: 'lifetime', status: 'paid', purchased: isoDate(created) });
   }
 
   // Pro: the yearly subscription and what was paid for it.
   for (const sub of subscriptions) {
     if (sub.metadata?.app !== 'ollo') continue;
     const item = sub.items?.data?.[0];
-    const seats = asSeats(item?.price?.metadata?.seats);
     const start = Number(item?.current_period_start ?? sub.current_period_start) || Number(sub.start_date) || 0;
     const end = Number(item?.current_period_end ?? sub.current_period_end) || null;
     let credit = 0;
@@ -245,11 +243,10 @@ export function snapshotOf(stripeData: { sessions: Obj[]; subscriptions: Obj[]; 
     }
     Object.assign(snap, {
       plan: 'pro',
-      seats,
       status: sub.status,
       purchased: isoDate(Number(sub.start_date) || start),
-      // each paid year brings the next 12 weekly batches
-      batchesUntil: isoDate(start + PRO_BATCHES * 7 * DAY),
+      // new illustrations keep coming until the paid year ends; a renewal moves the date on
+      batchesUntil: isoDate(end ?? start + 365 * DAY),
       subscriptionId: sub.id,
       periodEnd: end,
       cancelAtPeriodEnd: !!sub.cancel_at_period_end || !!sub.cancel_at,
@@ -287,8 +284,8 @@ export async function syncCustomer(env: BillingEnv, userId: string, customer: st
     const source = mode === 'live' ? 'stripe' : 'stripe_test';
     await db.batch([
       db
-        .prepare('UPDATE billing_customer SET plan = ?, seats = ?, status = ?, subscription_id = ?, period_end = ?, cancel_at_period_end = ?, credit = ? WHERE user_id = ? AND mode = ?')
-        .bind(snap.plan, snap.seats, snap.status, snap.subscriptionId, snap.periodEnd, snap.cancelAtPeriodEnd ? 1 : 0, snap.credit, userId, mode),
+        .prepare('UPDATE billing_customer SET plan = ?, status = ?, subscription_id = ?, period_end = ?, cancel_at_period_end = ?, credit = ? WHERE user_id = ? AND mode = ?')
+        .bind(snap.plan, snap.status, snap.subscriptionId, snap.periodEnd, snap.cancelAtPeriodEnd ? 1 : 0, snap.credit, userId, mode),
       db.prepare('INSERT OR IGNORE INTO profile (user_id, updated_at) VALUES (?, ?)').bind(userId, started),
       snap.plan
         ? db
@@ -318,31 +315,37 @@ export async function syncCustomer(env: BillingEnv, userId: string, customer: st
 
 /* ------------------------------------------------------------------ actions */
 
-async function startCheckout(env: BillingEnv, origin: string, user: Session['user'], plan: PaidPlan, seats: Seats, customer: string): Promise<{ clientSecret: string; publishableKey: string }> {
+/** Reads the customer and closes their unfinished checkouts, so nothing can be paid twice. */
+async function settle(env: BillingEnv, userId: string, customer: string): Promise<Snapshot> {
+  const own = await syncCustomer(env, userId, customer);
+  const closed = await Promise.all(
+    own.open.map((id) =>
+      stripe(env, 'POST', `checkout/sessions/${id}/expire`).then(
+        () => true,
+        (e) => {
+          if (e instanceof StripeError && e.status === 400) return false; // paid or expired since we looked
+          throw e;
+        },
+      ),
+    ),
+  );
+  return closed.every(Boolean) ? own : syncCustomer(env, userId, customer);
+}
+
+async function startCheckout(env: BillingEnv, origin: string, user: Session['user'], plan: PaidPlan, { id: customer, fresh }: { id: string; fresh: boolean }): Promise<{ clientSecret: string; publishableKey: string }> {
   // Ask Stripe first: a payment finished a moment ago in another tab must not be taken twice.
-  const open = (await stripe(env, 'GET', 'checkout/sessions', [['customer', customer], ['status', 'open'], ['limit', 20]])).data ?? [];
-  for (const s of open as Obj[]) {
-    try {
-      await stripe(env, 'POST', `checkout/sessions/${s.id}/expire`);
-    } catch (e) {
-      if (e instanceof StripeError && e.status === 400) continue; // just paid or expired; the sync below sees it
-      throw e;
-    }
-  }
-  const own = await syncCustomer(env, user.id, customer);
-  if (own.pending) throw new AuthAccessError(409, 'PAYMENT_PENDING', 'Your bank is still confirming an earlier payment. We’ll switch your plan on as soon as it clears.');
+  // A customer made just now has nothing to look up, which makes their first checkout quicker.
+  const [price, own] = await Promise.all([ensurePrice(env, plan), fresh ? null : settle(env, user.id, customer)]);
+  if (own?.pending) throw new AuthAccessError(409, 'PAYMENT_PENDING', 'Your bank is still confirming an earlier payment. We’ll switch your plan on as soon as it clears.');
   const profile = await env.OLLO_AUTH_DB!.prepare('SELECT plan FROM profile WHERE user_id = ?').bind(user.id).first<{ plan: string }>();
   if (profile?.plan === 'lifetime') throw new AuthAccessError(409, 'ALREADY_OWNED', 'You already have Lifetime. Nothing was charged.');
-  if (profile?.plan === 'pro' && plan === 'pro') throw new AuthAccessError(409, 'ALREADY_OWNED', 'You already have Pro. Change seats from your account page.');
-  if (plan === 'lifetime' && own.plan === 'pro' && seats < (own.seats ?? 1)) throw new AuthAccessError(409, 'TOO_FEW_SEATS', `Your Pro plan has ${seatText(own.seats ?? 1)}. Choose at least as many for Lifetime.`);
+  if (profile?.plan === 'pro' && plan === 'pro') throw new AuthAccessError(409, 'ALREADY_OWNED', 'You already have Pro. Nothing was charged.');
 
-  const cents = SEAT_PRICE[plan][seats].now * 100;
-  const credit = plan === 'lifetime' && own.plan === 'pro' ? Math.min(own.credit, cents - 100) : 0;
-  const price = await ensurePrice(env, plan, seats);
+  const cents = PRICE[plan] * 100;
+  const credit = plan === 'lifetime' && own?.plan === 'pro' ? Math.min(own.credit, cents - 100) : 0;
   const meta = (prefix: string): Params => [
     [`${prefix}[app]`, 'ollo'],
     [`${prefix}[plan]`, plan],
-    [`${prefix}[seats]`, seats],
   ];
   const session = await stripe(env, 'POST', 'checkout/sessions', [
     ['ui_mode', 'elements'],
@@ -353,7 +356,7 @@ async function startCheckout(env: BillingEnv, origin: string, user: Session['use
     ...(credit > 0
       ? ([
           ['line_items[0][price_data][currency]', 'usd'],
-          ['line_items[0][price_data][product]', productId(plan, seats)],
+          ['line_items[0][price_data][product]', productId(plan)],
           ['line_items[0][price_data][unit_amount]', cents - credit],
         ] as Params)
       : ([
@@ -367,7 +370,7 @@ async function startCheckout(env: BillingEnv, origin: string, user: Session['use
       : ([
           ...meta('payment_intent_data[metadata]'),
           ['payment_intent_data[receipt_email]', user.email],
-          ['payment_intent_data[description]', `ollo Lifetime, ${seatText(seats)}`],
+          ['payment_intent_data[description]', 'ollo Lifetime'],
           ['payment_intent_data[statement_descriptor_suffix]', 'OLLO'],
         ] as Params)),
     ...(env.STRIPE_TAX === 'on'
@@ -384,13 +387,12 @@ async function startCheckout(env: BillingEnv, origin: string, user: Session['use
   return { clientSecret: String(session.client_secret), publishableKey: env.STRIPE_PUBLISHABLE_KEY!.trim() };
 }
 
-const PORTAL_VERSION = '1';
-/** ollo's own portal settings (not the Stripe account's default): card, receipts, seats, cancel at year end. */
+const PORTAL_VERSION = '2';
+/** ollo's own portal settings (not the Stripe account's default): card, receipts, cancel at year end. */
 async function portalConfiguration(env: BillingEnv, origin: string): Promise<string> {
   const found = ((await stripe(env, 'GET', 'billing_portal/configurations', [['active', true], ['limit', 100]])).data ?? []) as Obj[];
   const mine = found.find((c) => c.metadata?.app === 'ollo' && c.metadata?.version === PORTAL_VERSION);
   if (mine) return mine.id;
-  const prices = await Promise.all(SEATS.map((s) => ensurePrice(env, 'pro', s)));
   const made = await stripe(env, 'POST', 'billing_portal/configurations', [
     ['business_profile[headline]', 'Your ollo plan and receipts'],
     ['business_profile[terms_of_service_url]', `${origin}/terms`],
@@ -402,17 +404,6 @@ async function portalConfiguration(env: BillingEnv, origin: string): Promise<str
     ['features[payment_method_update][enabled]', true],
     ['features[subscription_cancel][enabled]', true],
     ['features[subscription_cancel][mode]', 'at_period_end'],
-    ['features[subscription_update][enabled]', true],
-    ['features[subscription_update][default_allowed_updates][0]', 'price'],
-    ['features[subscription_update][proration_behavior]', 'always_invoice'],
-    ['features[subscription_update][schedule_at_period_end][conditions][0][type]', 'decreasing_item_amount'],
-    ...SEATS.flatMap(
-      (s, i) =>
-        [
-          [`features[subscription_update][products][${i}][product]`, productId('pro', s)],
-          [`features[subscription_update][products][${i}][prices][0]`, prices[i]!],
-        ] as Params,
-    ),
     ['metadata[app]', 'ollo'],
     ['metadata[version]', PORTAL_VERSION],
   ]);
@@ -450,19 +441,18 @@ export async function handleBilling(req: Request, env: BillingEnv): Promise<Resp
     }
     if (action === 'checkout') {
       if (!paymentsOpen(env, user.email)) throw new AuthAccessError(503, 'PAYMENTS_CLOSED', 'Payments aren’t open yet. Nothing was charged.');
-      const b = (await req.json().catch(() => null)) as { plan?: unknown; seats?: unknown } | null;
+      const b = (await req.json().catch(() => null)) as { plan?: unknown } | null;
       const plan = b?.plan === 'pro' || b?.plan === 'lifetime' ? b.plan : null;
-      const seats = SEATS.find((s) => s === b?.seats);
-      if (!plan || !seats) throw new AuthAccessError(400, 'BAD_REQUEST', 'Choose Pro or Lifetime, for 1, 5 or 15 seats.');
+      if (!plan) throw new AuthAccessError(400, 'BAD_REQUEST', 'Choose Pro or Lifetime.');
       const has = await env.OLLO_AUTH_DB!.prepare('SELECT plan FROM profile WHERE user_id = ?').bind(user.id).first<{ plan: string }>();
       if (has?.plan === 'lifetime') throw new AuthAccessError(409, 'ALREADY_OWNED', 'You already have Lifetime. Nothing was charged.');
       const customer = await ensureCustomer(env, user);
       try {
-        return json(await startCheckout(env, origin, user, plan, seats, customer));
+        return json(await startCheckout(env, origin, user, plan, customer));
       } catch (e) {
         // The stored customer is gone from this Stripe account: make a new one, once.
         if (!(e instanceof StripeError) || e.code !== 'resource_missing' || !/customer/i.test(e.message)) throw e;
-        return json(await startCheckout(env, origin, user, plan, seats, await ensureCustomer(env, user, customer)));
+        return json(await startCheckout(env, origin, user, plan, await ensureCustomer(env, user, customer.id)));
       }
     }
     const row = await readRow(env, user.id);
@@ -496,7 +486,6 @@ export async function billingFor(env: BillingEnv, user: { id: string; email: str
     ...base,
     manage: true,
     plan: row.plan,
-    seats: row.seats,
     renews: row.period_end ? isoDate(row.period_end) : null,
     ending: !!row.cancel_at_period_end,
     pastDue: row.status === 'past_due',

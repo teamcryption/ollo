@@ -211,6 +211,7 @@ button.text-link.is-muted { cursor: pointer; font-size: 13px; }
 
 .checkout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px; align-items: start; }
 .checkout-main, .checkout-side { display: flex; flex-direction: column; gap: 20px; }
+.checkout-side { position: sticky; top: 24px; }
 .card {
   display: flex; flex-direction: column; gap: 16px; padding: 24px;
   background: var(--color-bg-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg);
@@ -339,7 +340,7 @@ button.text-link.is-muted { cursor: pointer; font-size: 13px; }
   .auth { padding: 0; }
   .auth-col { padding: 16px 24px 24px; }
   .checkout { grid-template-columns: 1fr; }
-  .checkout-side { order: -1; }
+  .checkout-side { order: -1; position: static; }
   .next-steps { grid-template-columns: 1fr; }
   .account-page { padding: 24px; }
   .account-col { max-width: none; }
@@ -424,21 +425,50 @@ button.text-link.is-muted { cursor: pointer; font-size: 13px; }
 .soon-scene { display: block; }
 .soon-scene path { fill: var(--color-bg-surface); stroke: var(--color-text-primary); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .soon-scene .is-line { fill: none; }
-.soon-drop { animation: soon-fade-a 2s linear infinite, soon-drop 2s linear infinite; }
-.soon-slide { animation: soon-fade-b 2s linear infinite, soon-slide 2s linear infinite; }
-@keyframes soon-fade-a { 0% { opacity: 0; } 10% { opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .5, 1); } 20%, 100% { opacity: 1; } }
+/* One 6 s loop. 0-20% the cursor drags the scene in, 8-32% its lines draw, then the parcels land,
+   the size tag pops, and it all lets go at the end. */
+.soon-pick { animation: soon-drag 6s cubic-bezier(.3, .8, .3, 1) infinite; }
+.soon-ghost { position: absolute; inset: 0; border: 1.5px dashed var(--color-brand-primary); opacity: 0; animation: soon-ghost 6s linear infinite; }
+.soon-scene path { stroke-dasharray: 1; animation: soon-draw 6s ease-in-out infinite; }
+.soon-tag.is-size { animation: soon-tag 6s ease-out infinite; }
+.soon-cursor { transform-origin: 4px 4px; animation: soon-press 6s ease-out infinite; }
+.soon-drop { animation: soon-fade-a 6s linear infinite, soon-drop 6s linear infinite; }
+.soon-slide { animation: soon-fade-b 6s linear infinite, soon-slide 6s linear infinite; }
+@keyframes soon-drag { 0% { transform: translate(-90px, 46px) rotate(-3deg) scale(.86); opacity: 0; } 6% { opacity: 1; } 20%, 94% { transform: none; opacity: 1; } 100% { transform: scale(.97); opacity: 0; } }
+@keyframes soon-ghost { 0%, 4% { opacity: 0; } 8%, 16% { opacity: .5; } 24%, 100% { opacity: 0; } }
+@keyframes soon-draw { 0%, 8% { stroke-dashoffset: 1; } 34%, 100% { stroke-dashoffset: 0; } }
+@keyframes soon-tag { 0%, 20% { transform: translateX(-50%) scale(.6); opacity: 0; } 26%, 100% { transform: translateX(-50%); opacity: 1; } }
+@keyframes soon-press { 0%, 17% { transform: scale(.86); } 23%, 100% { transform: none; } }
+/* the style list lights up row by row; each heart beats in turn */
+.soon-styles span { animation: soon-row 6s ease-in-out infinite; animation-delay: calc(var(--i) * 1.2s); }
+.soon-styles svg { animation: soon-beat 6s ease-in-out infinite; animation-delay: calc(var(--i) * 1.2s); }
+@keyframes soon-row { 0%, 20% { color: var(--color-brand-primary); } 26%, 94% { color: var(--color-text-secondary); } 100% { color: var(--color-brand-primary); } }
+@keyframes soon-beat { 0%, 14%, 100% { transform: none; } 4% { transform: scale(1.28); } 8% { transform: scale(.95); } 11% { transform: scale(1.12); } }
+/* the tiles pop in, then every icon does its own thing */
+.soon-tiles span { animation: soon-pop .5s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(var(--i) * 80ms + .2s); transition: border-color .2s; }
+@keyframes soon-pop { from { transform: scale(.7); opacity: 0; } }
+.soon-tiles svg { animation: 3s ease-in-out infinite; animation-delay: calc(var(--i) * .35s + .8s); }
+.soon-tiles .is-home svg, .soon-tiles .is-calendar svg { animation-name: soon-hop; }
+.soon-tiles .is-bell svg { animation-name: soon-ring; transform-origin: 50% 15%; }
+.soon-tiles .is-mail svg { animation-name: soon-tilt; }
+.soon-tiles .is-search svg { animation-name: soon-scan; }
+.soon-tiles .is-chat svg { animation-name: soon-beat; }
+@keyframes soon-hop { 0%, 30%, 100% { transform: none; } 10% { transform: translateY(-5px); } 20% { transform: translateY(1px); } }
+@keyframes soon-ring { 0%, 35%, 100% { transform: none; } 7% { transform: rotate(14deg); } 14% { transform: rotate(-11deg); } 21% { transform: rotate(7deg); } 28% { transform: rotate(-3deg); } }
+@keyframes soon-tilt { 0%, 35%, 100% { transform: none; } 12% { transform: rotate(-8deg) translateY(-3px); } 24% { transform: rotate(4deg); } }
+@keyframes soon-scan { 0%, 40%, 100% { transform: none; } 10% { transform: translate(4px, -3px); } 20% { transform: translate(5px, 3px); } 30% { transform: translate(-3px, 2px); } }
+@media (prefers-reduced-motion: reduce) { .soon *, .soon *::before { animation: none !important; } }
+@keyframes soon-fade-a { 0%, 30% { opacity: 0; } 34%, 100% { opacity: 1; } }
 @keyframes soon-drop {
-  0% { transform: translateY(-60px); }
-  10% { transform: translateY(-60px); animation-timing-function: ease-in; }
+  0%, 30% { transform: translateY(-60px); animation-timing-function: ease-in; }
   40% { transform: none; animation-timing-function: ease-out; }
-  50% { transform: translateY(-8px); animation-timing-function: ease-in; }
-  60%, 100% { transform: none; }
+  44% { transform: translateY(-8px); animation-timing-function: ease-in; }
+  48%, 100% { transform: none; }
 }
-@keyframes soon-fade-b { 0% { opacity: 0; } 60% { opacity: 0; animation-timing-function: ease-out; } 75%, 100% { opacity: 1; } }
+@keyframes soon-fade-b { 0%, 44% { opacity: 0; } 50%, 100% { opacity: 1; } }
 @keyframes soon-slide {
-  0% { transform: translate(40px, 23px); }
-  60% { transform: translate(40px, 23px); animation-timing-function: cubic-bezier(.45, 1.45, .8, 1); }
-  95%, 100% { transform: none; }
+  0%, 44% { transform: translate(40px, 23px); animation-timing-function: cubic-bezier(.45, 1.45, .8, 1); }
+  58%, 100% { transform: none; }
 }
 .soon-tiles { display: grid; grid-template-columns: repeat(2, 80px); gap: 10px; flex-shrink: 0; }
 .soon-tiles span { height: 80px; display: grid; place-items: center; background: var(--color-bg-surface); border: 1px solid var(--color-border-subtle); border-radius: 16px; }

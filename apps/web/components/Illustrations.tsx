@@ -18,8 +18,11 @@ import type { DownloadTarget } from './DownloadModal';
 import { Select } from './shared';
 import { CreateConcept } from './CreateConcept';
 import { Roll } from '@/lib/motion';
+import { mixFree } from '@/lib/mix-free';
 
 type IllType = 'stroke' | 'fill' | 'duotone';
+/** Which illustrations to list: everything, the free ones, or the ones that come with a plan. */
+type Tier = 'all' | 'free' | 'paid';
 type Kind = 'all' | 'static' | 'interactive' | 'scroll';
 const KINDS: { id: Kind; label: string; short?: string }[] = [
   { id: 'all', label: 'All' },
@@ -85,13 +88,13 @@ export function useIllustrationState() {
   const [colour, setColour] = useState('ink');
   const [custom, setCustom] = useState('#3A57FF');
   const [theme, setTheme] = useState<'auto' | IllTheme>('auto');
-  const [sort, setSort] = useState<'popular' | 'az'>('popular');
+  const [tier, setTier] = useState<Tier>('all');
   const [creating, setCreating] = useState(false);
   const epoch = useAssetEpoch();
   useEffect(() => {
     // the first page the server put in the page paints at once; the full list replaces it
     if (epoch === 0) setItems((cur) => cur ?? ssrIllustrations());
-    loadIllustrations().then(setItems);
+    loadIllustrations().then((l) => setItems(mixFree(l)));
   }, [epoch]);
   const categories: Category[] = useMemo(() => {
     const c = new Map<string, number>();
@@ -100,7 +103,7 @@ export function useIllustrationState() {
   }, [items]);
   return {
     items, collection, setCollection, kind, setKind, type, setType,
-    colour, setColour, custom, setCustom, theme, setTheme, sort, setSort, categories, creating, setCreating,
+    colour, setColour, custom, setCustom, theme, setTheme, tier, setTier, categories, creating, setCreating,
   };
 }
 export type IllState = ReturnType<typeof useIllustrationState>;
@@ -129,10 +132,20 @@ function StyleChips({ s }: { s: IllState }) {
       {(['stroke', 'fill', 'duotone'] as IllType[]).map((t) => (
         <button key={t} role="radio" aria-checked={s.type === t} className="chip" onClick={() => s.setType(t)}>
           {t[0].toUpperCase() + t.slice(1)}
-          {t !== 'stroke' && <span className="badge-pro">PRO</span>}
         </button>
       ))}
     </div>
+  );
+}
+
+/** Free / Paid, in place of a sort menu: what people ask first is what they can take. */
+function TierSelect({ s, cls = '' }: { s: IllState; cls?: string }) {
+  return (
+    <Select label="Show" className={cls} value={s.tier} onChange={(v) => s.setTier(v as Tier)}>
+      <option value="all">Free &amp; paid</option>
+      <option value="free">Free</option>
+      <option value="paid">Paid</option>
+    </Select>
   );
 }
 
@@ -171,6 +184,10 @@ function CreateButton({ s, block }: { s: IllState; block?: boolean }) {
 export function IllustrationFilters({ s, site }: { s: IllState; site: Theme }) {
   return (
     <div className="sheet-filters">
+      <div className="sheet-group sheet-row">
+        <span className="filter-label">Free or paid</span>
+        <TierSelect s={s} />
+      </div>
       <div className="sheet-group">
         <span className="filter-label">Style</span>
         <StyleChips s={s} />
@@ -205,19 +222,18 @@ export function Illustrations({
   theme: Theme;
 }) {
   const [tile, setTile] = useState<'S' | 'M' | 'L'>('M');
-  const all = s.items ?? [];
+  const all = useMemo(() => (s.items ?? []).filter((i) => s.tier === 'all' || (s.tier === 'free') === !!i.f), [s.items, s.tier]);
   const liveCount = all.filter((i) => i.live).length;
   const kindCount = (k: Kind) => (k === 'all' || k === 'static' ? all.length : isLive(k) ? liveCount : 0);
   // A search in one industry with no hits falls back to every industry, like icons do.
   const searched = useMemo(() => {
     const titles = new Map(s.categories.map((c) => [c.id, c.title]));
     const pick = (inIndustry: boolean) => {
-      let l = s.items ?? [];
+      let l = all;
       if (inIndustry && s.collection !== 'all') l = l.filter((i) => i.c === s.collection);
       if (isLive(s.kind)) l = l.filter((i) => i.live);
       // Same relevance search as icons: names, titles, tags, industry, plurals and synonyms.
       if (query.trim()) l = searchIcons(l, query, titles);
-      else if (s.sort === 'az') l = [...l].sort((a, b) => a.t.localeCompare(b.t));
       return l;
     };
     const here = pick(true);
@@ -225,11 +241,11 @@ export function Illustrations({
     const everywhere = pick(false);
     if (!here.length) return { list: everywhere, fallback: everywhere.length > 0, elsewhere: 0 };
     return { list: here, fallback: false, elsewhere: everywhere.length - here.length };
-  }, [s.items, s.collection, s.kind, s.sort, s.categories, query]);
+  }, [all, s.collection, s.kind, s.categories, query]);
   const list = searched.list;
 
   // Page by page: a filter change starts over at one page; scrolling near the end adds the next.
-  const listKey = `${s.collection}|${s.kind}|${s.sort}|${query}|${s.items ? s.items.length : 0}`;
+  const listKey = `${s.collection}|${s.kind}|${s.tier}|${query}|${s.items ? s.items.length : 0}`;
   const [shown, setShown] = useState(ILL_PAGE);
   const [lastKey, setLastKey] = useState(listKey);
   if (lastKey !== listKey) {
@@ -307,10 +323,7 @@ export function Illustrations({
           <UiIcon name="sliders" size={16} />
           Filters
         </button>
-        <Select label="Sort" className="only-wide" value={s.sort} onChange={(v) => s.setSort(v as 'popular' | 'az')}>
-          <option value="popular">Most popular</option>
-          <option value="az">Name A–Z</option>
-        </Select>
+        <TierSelect s={s} cls="only-wide" />
       </div>
 
       <div className="kind-tabs only-desktop" role="tablist" aria-label="Kind">
@@ -469,10 +482,15 @@ const IllCard = memo(function IllCard({
 /** The figure (and its code) loads once the tile nears the viewport. */
 function LiveCard({ item, live, type, theme, colour, onOpen }: { item: Illustration; live: LiveMode; type: IllType; theme: IllTheme; colour: string | null; onOpen: () => void }) {
   const [ref, near] = useNearViewport<HTMLDivElement>();
+  const ready = useIllustrationTemplates([item], near, TYPE_ONLY[type]);
+  const still = useMemo(() => (ready ? illustrationSvg(item, { type, theme, colour }) : ''), [ready, item, type, theme, colour]);
   return (
     <div className="ill-card" ref={ref}>
       <span className="ill-tile is-live" onClick={onOpen}>
-        {near && <LiveIllustration name={item.n} mode={live} style={type} theme={theme} colour={colour} />}
+        {near && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <LiveIllustration name={item.n} mode={live} style={type} theme={theme} colour={colour} still={still && <img src={svgDataUrl(still)} alt="" />} />
+        )}
       </span>
       <button className="ill-name ill-name-btn" onClick={onOpen} aria-label={`${item.t}, open download options`}>
         {item.t}
@@ -494,8 +512,10 @@ function StillCard({ item, animate, canPlay, type, theme, colour, onOpen }: { it
     () => (ready && animate && hover && item.motion ? illustrationSvg(item, { type, theme, colour, motion: 'float' }) : null),
     [ready, animate, hover, item, type, theme, colour],
   );
-  const playing = animate && hover && !!item.live && canPlay;
-  const locked = ready && isPreviewSvg(item.types[type]);
+  const playing = animate && hover && !!item.live;
+  const locked = !canPlay;
+  // eslint-disable-next-line @next/next/no-img-element
+  const picture = ready ? <img src={svgDataUrl(moving ?? still)} alt="" /> : null;
   return (
     <button
       ref={ref}
@@ -505,15 +525,14 @@ function StillCard({ item, animate, canPlay, type, theme, colour, onOpen }: { it
       onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
       onBlur={() => setHover(false)}
-      aria-label={`${item.t}, open download options`}
+      aria-label={`${item.t}${locked ? ', Pro' : ''}, open download options`}
     >
       <span className={`ill-tile theme-${theme}${playing ? ' is-live' : ''}${!ready && !playing ? ' is-skeleton' : ''}`}>
         {playing ? (
-          <LiveIllustration name={item.n} mode="animated" style={type} theme={theme} colour={colour} />
-        ) : ready ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img src={svgDataUrl(moving ?? still)} alt="" />
-        ) : null}
+          <LiveIllustration name={item.n} mode="animated" style={type} theme={theme} colour={colour} locked={locked} still={picture} />
+        ) : (
+          picture
+        )}
         {locked && (
           <span className="tile-lock" title="Pro">
             <UiIcon name="lock" size={12} />

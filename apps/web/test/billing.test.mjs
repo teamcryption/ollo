@@ -63,7 +63,7 @@ class FakeStripe {
     if (r === 'prices' && m === 'GET') return list(this.prices.filter((p) => p.lookup_key === q.get('lookup_keys[]')));
     if (r === 'prices') {
       for (const p of this.prices) if (p.lookup_key === q.get('lookup_key')) p.lookup_key = null;
-      const p = { id: this.id('price'), product: q.get('product'), unit_amount: +q.get('unit_amount'), lookup_key: q.get('lookup_key'), interval: q.get('recurring[interval]'), metadata: { app: 'ollo', seats: q.get('metadata[seats]') } };
+      const p = { id: this.id('price'), product: q.get('product'), unit_amount: +q.get('unit_amount'), lookup_key: q.get('lookup_key'), interval: q.get('recurring[interval]'), metadata: { app: 'ollo' } };
       this.prices.push(p);
       return reply(p);
     }
@@ -74,7 +74,7 @@ class FakeStripe {
       const s = {
         id, client_secret: `${id}_secret`, customer: q.get('customer'), mode: q.get('mode'), status: 'open', payment_status: 'unpaid', created: now(), payment_intent: null,
         amount_total: price?.unit_amount ?? +q.get('line_items[0][price_data][unit_amount]'), price,
-        metadata: { app: q.get('metadata[app]'), plan: q.get('metadata[plan]'), seats: q.get('metadata[seats]') },
+        metadata: { app: q.get('metadata[app]'), plan: q.get('metadata[plan]') },
         params: Object.fromEntries(q),
       };
       this.sessions.push(s);
@@ -214,8 +214,8 @@ async function site(bindings = {}) {
   }
   return { mf, db, signUp, event };
 }
-const buy = async (s, user, plan, seats = 1) => {
-  const r = await user.post('/api/billing/checkout', { plan, seats });
+const buy = async (s, user, plan) => {
+  const r = await user.post('/api/billing/checkout', { plan });
   assert.equal(r.status, 200, JSON.stringify(r.data));
   const session = stripe.sessions.at(-1);
   assert.deepEqual(r.data, { clientSecret: session.client_secret, publishableKey: 'pk_live_abc' });
@@ -230,9 +230,9 @@ test('Lifetime: pay, webhook switches the plan on, receipt works, cannot be boug
   const s = await site();
   const u = await s.signUp('life@example.com');
   assert.equal((await u.me()).billing.open, true);
-  const session = await buy(s, u, 'lifetime', 5);
+  const session = await buy(s, u, 'lifetime');
   assert.equal(session.mode, 'payment');
-  assert.equal(session.amount_total, 14900);
+  assert.equal(session.amount_total, 9900);
   assert.equal(session.params['payment_intent_data[receipt_email]'], 'life@example.com');
   // the card form is on ollo's own page: no success/cancel address, only a return for bank pages
   assert.equal(session.params.ui_mode, 'elements');
@@ -245,12 +245,11 @@ test('Lifetime: pay, webhook switches the plan on, receipt works, cannot be boug
   const me = await u.me();
   assert.equal(me.profile.plan, 'lifetime');
   assert.equal(me.profile.batches_until, null);
-  assert.equal(me.billing.seats, 5);
-  assert.deepEqual(me.invoices.map((i) => [i.label, i.amount, i.refunded]), [['Lifetime, 5 seats', 149, 0]]);
+  assert.deepEqual(me.invoices.map((i) => [i.label, i.amount, i.refunded]), [['Lifetime', 99, 0]]);
   const receipt = await u.call(`/api/billing/receipt?id=${me.invoices[0].id}`);
   assert.equal(receipt.status, 302);
   assert.match(receipt.headers.get('Location'), /^https:\/\/pay\.stripe\.com\/receipts\/pi_/);
-  assert.equal((await u.post('/api/billing/checkout', { plan: 'pro', seats: 1 })).status, 409);
+  assert.equal((await u.post('/api/billing/checkout', { plan: 'pro' })).status, 409);
   // the same event again changes nothing
   await s.event('checkout.session.completed', { customer: session.customer });
   assert.equal((await u.me()).invoices.length, 1);
@@ -272,22 +271,22 @@ test('Pro: yearly subscription, renewal brings 12 more batches, cancel at year e
   const session = await buy(s, u, 'pro');
   assert.equal(session.mode, 'subscription');
   assert.equal(session.price.interval, 'year');
-  assert.equal(session.amount_total, 900);
+  assert.equal(session.amount_total, 1900);
   const day = (t) => new Date(t * 1000).toISOString().slice(0, 10);
   let me = await u.me();
   assert.equal(me.profile.plan, 'pro');
-  assert.equal(me.profile.batches_until, day(now() + 84 * DAY));
+  assert.equal(me.profile.batches_until, day(now() + 365 * DAY));
   assert.equal(me.billing.renews, day(now() + 365 * DAY));
-  assert.equal((await u.post('/api/billing/checkout', { plan: 'pro', seats: 5 })).status, 409);
+  assert.equal((await u.post('/api/billing/checkout', { plan: 'pro' })).status, 409);
 
   const sub = stripe.subscriptions[0];
   const item = sub.items.data[0];
   item.current_period_start = now() + 365 * DAY;
   item.current_period_end = now() + 730 * DAY;
-  stripe.invoice(sub, 900, item.current_period_start);
+  stripe.invoice(sub, 1900, item.current_period_start);
   await s.event('invoice.paid', { customer: sub.customer });
   me = await u.me();
-  assert.equal(me.profile.batches_until, day(now() + (365 + 84) * DAY));
+  assert.equal(me.profile.batches_until, day(now() + 730 * DAY));
   assert.equal(me.invoices.length, 2);
 
   sub.cancel_at_period_end = true;
@@ -302,23 +301,22 @@ test('Pro: yearly subscription, renewal brings 12 more batches, cancel at year e
   sub.status = 'canceled';
   await s.event('customer.subscription.deleted', { customer: sub.customer });
   assert.equal((await u.me()).profile.plan, 'free');
-  assert.equal((await u.post('/api/billing/checkout', { plan: 'pro', seats: 1 })).status, 200, 'can buy again');
+  assert.equal((await u.post('/api/billing/checkout', { plan: 'pro' })).status, 200, 'can buy again');
 });
 
 test('Pro to Lifetime: what was paid for Pro comes off, and the renewal stops', async () => {
   const s = await site();
   const u = await s.signUp('up@example.com');
-  await buy(s, u, 'pro', 5);
-  assert.equal((await u.me()).billing.credit, 39);
-  assert.equal((await u.post('/api/billing/checkout', { plan: 'lifetime', seats: 1 })).status, 409, 'not fewer seats than Pro');
-  const session = await buy(s, u, 'lifetime', 5);
-  assert.equal(session.amount_total, 14900 - 3900);
+  await buy(s, u, 'pro');
+  assert.equal((await u.me()).billing.credit, 19);
+  const session = await buy(s, u, 'lifetime');
+  assert.equal(session.amount_total, 9900 - 1900);
   assert.equal(session.params.allow_promotion_codes, undefined);
   assert.equal(stripe.subscriptions[0].status, 'canceled');
   // the cancellation's own event arrives afterwards
   await s.event('customer.subscription.deleted', { customer: session.customer });
   const me = await u.me();
-  assert.deepEqual([me.profile.plan, me.billing.seats], ['lifetime', 5]);
+  assert.equal(me.profile.plan, 'lifetime');
 });
 
 test('full refunds and lost disputes end the plan; a partial refund does not', async () => {
@@ -357,13 +355,13 @@ test('full refunds and lost disputes end the plan; a partial refund does not', a
 test('the return page works without the webhook, and waits for slow bank payments', async () => {
   const s = await site();
   const u = await s.signUp('sync@example.com');
-  await u.post('/api/billing/checkout', { plan: 'lifetime', seats: 1 });
+  await u.post('/api/billing/checkout', { plan: 'lifetime' });
   assert.deepEqual((await u.post('/api/billing/sync')).data, { plan: 'free', pending: false });
   const session = stripe.sessions[0];
   session.status = 'complete';
   session.payment_intent = { id: 'pi_slow', status: 'processing' };
   assert.deepEqual((await u.post('/api/billing/sync')).data, { plan: 'free', pending: true });
-  assert.equal((await u.post('/api/billing/checkout', { plan: 'lifetime', seats: 1 })).data.code, 'PAYMENT_PENDING');
+  assert.equal((await u.post('/api/billing/checkout', { plan: 'lifetime' })).data.code, 'PAYMENT_PENDING');
   stripe.pay(session);
   assert.deepEqual((await u.post('/api/billing/sync')).data, { plan: 'lifetime', pending: false });
 });
@@ -371,11 +369,11 @@ test('the return page works without the webhook, and waits for slow bank payment
 test('a second checkout closes the first one, and a payment made in another tab is noticed', async () => {
   const s = await site();
   const u = await s.signUp('tabs@example.com');
-  await u.post('/api/billing/checkout', { plan: 'pro', seats: 1 });
-  await u.post('/api/billing/checkout', { plan: 'lifetime', seats: 1 });
+  await u.post('/api/billing/checkout', { plan: 'pro' });
+  await u.post('/api/billing/checkout', { plan: 'lifetime' });
   assert.deepEqual(stripe.sessions.map((x) => x.status), ['expired', 'open']);
   stripe.pay(stripe.sessions[1]); // no webhook yet
-  const again = await u.post('/api/billing/checkout', { plan: 'lifetime', seats: 1 });
+  const again = await u.post('/api/billing/checkout', { plan: 'lifetime' });
   assert.equal(again.data.code, 'ALREADY_OWNED');
   assert.equal(stripe.sessions.length, 2);
 });
@@ -400,7 +398,7 @@ test('webhook: rejects bad signatures, ignores other products and the other mode
 test('another product’s payments on the same Stripe account never count', async () => {
   const s = await site();
   const u = await s.signUp('shared@example.com');
-  await u.post('/api/billing/checkout', { plan: 'pro', seats: 1 });
+  await u.post('/api/billing/checkout', { plan: 'pro' });
   const customer = stripe.customers[0].id;
   stripe.subscriptions.push({ id: 'sub_other', customer, status: 'active', start_date: now(), metadata: {}, items: { data: [{ price: { metadata: {} } }] } });
   assert.deepEqual((await u.post('/api/billing/sync')).data, { plan: 'free', pending: false });
@@ -410,21 +408,21 @@ test('another product’s payments on the same Stripe account never count', asyn
 test('plans given by hand stay, and are not replaced by a smaller purchase', async () => {
   const s = await site();
   const u = await s.signUp('gift@example.com');
-  await u.post('/api/billing/checkout', { plan: 'pro', seats: 1 });
+  await u.post('/api/billing/checkout', { plan: 'pro' });
   await s.db.prepare(`UPDATE profile SET plan = 'lifetime', plan_source = NULL WHERE user_id = ?`).bind(u.id).run();
   await u.post('/api/billing/sync');
   assert.equal((await u.me()).profile.plan, 'lifetime');
   stripe.pay(stripe.sessions[0]);
   await u.post('/api/billing/sync');
   assert.equal((await u.me()).profile.plan, 'lifetime');
-  assert.equal((await u.post('/api/billing/checkout', { plan: 'lifetime', seats: 1 })).status, 409);
+  assert.equal((await u.post('/api/billing/checkout', { plan: 'lifetime' })).status, 409);
 });
 
 test('who may pay: nobody without all three keys, only testers with a test key, only signed-in same-site requests', async () => {
   const off = await site({ STRIPE_WEBHOOK_SECRET: '' });
   const a = await off.signUp('off@example.com');
   assert.equal((await a.me()).billing.open, false);
-  assert.equal((await a.post('/api/billing/checkout', { plan: 'pro', seats: 1 })).data.code, 'PAYMENTS_CLOSED');
+  assert.equal((await a.post('/api/billing/checkout', { plan: 'pro' })).data.code, 'PAYMENTS_CLOSED');
 
   for (const pk of ['', 'pk_test_abc']) {
     const s = await site({ STRIPE_PUBLISHABLE_KEY: pk });
@@ -434,37 +432,34 @@ test('who may pay: nobody without all three keys, only testers with a test key, 
   const t = await site({ STRIPE_SECRET_KEY: 'sk_test_abc', STRIPE_PUBLISHABLE_KEY: 'pk_test_abc', STRIPE_TESTERS: 'Tester@example.com' });
   const other = await t.signUp('visitor@example.com');
   assert.equal((await other.me()).billing.open, false);
-  assert.equal((await other.post('/api/billing/checkout', { plan: 'pro', seats: 1 })).data.code, 'PAYMENTS_CLOSED');
+  assert.equal((await other.post('/api/billing/checkout', { plan: 'pro' })).data.code, 'PAYMENTS_CLOSED');
   const tester = await t.signUp('tester@example.com');
   assert.deepEqual((await tester.me()).billing, { open: true, test: true });
-  assert.equal((await tester.post('/api/billing/checkout', { plan: 'pro', seats: 1 })).status, 200);
-  assert.equal((await tester.post('/api/billing/checkout', { plan: 'pro', seats: 2 })).status, 400);
-  assert.equal((await tester.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro', seats: 1 }, headers: { Origin: 'https://evil.test' } })).status, 403);
-  assert.equal((await tester.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro', seats: 1 }, headers: { Cookie: '' } })).status, 401);
-  assert.equal((await tester.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro', seats: 1 }, headers: { 'X-Ollo-Account': 'someone-else' } })).status, 409);
+  assert.equal((await tester.post('/api/billing/checkout', { plan: 'pro' })).status, 200);
+  assert.equal((await tester.post('/api/billing/checkout', { plan: 'team' })).status, 400);
+  assert.equal((await tester.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro' }, headers: { Origin: 'https://evil.test' } })).status, 403);
+  assert.equal((await tester.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro' }, headers: { Cookie: '' } })).status, 401);
+  assert.equal((await tester.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro' }, headers: { 'X-Ollo-Account': 'someone-else' } })).status, 409);
 });
 
 test('billing page, outages and a customer deleted in Stripe', async () => {
   const s = await site();
   const u = await s.signUp('portal@example.com');
   assert.equal((await u.post('/api/billing/portal')).status, 404);
-  await buy(s, u, 'pro', 5);
+  await buy(s, u, 'pro');
   for (let i = 0; i < 2; i++) assert.match((await u.post('/api/billing/portal')).data.url, /^https:\/\/billing\.stripe\.com\//);
   assert.equal(stripe.configurations.length, 1, 'one portal configuration, reused');
   const params = stripe.configurations[0].params;
-  for (const [i, seats] of [1, 5, 15].entries()) {
-    const id = params[`features[subscription_update][products][${i}][prices][0]`];
-    assert.equal(stripe.prices.find((p) => p.id === id).product, `ollo_pro_${seats}`);
-  }
+  assert.ok(!Object.keys(params).some((k) => k.includes('[products]')), 'one Pro price: nothing to switch to');
   stripe.down = true;
   const r = await u.post('/api/billing/portal');
   assert.deepEqual([r.status, r.data.code], [502, 'STRIPE_UNAVAILABLE']);
 
   stripe.down = false;
   const v = await s.signUp('deleted@example.com');
-  await v.post('/api/billing/checkout', { plan: 'pro', seats: 1 });
+  await v.post('/api/billing/checkout', { plan: 'pro' });
   stripe.customers = stripe.customers.filter((c) => c.email !== 'deleted@example.com');
-  assert.equal((await v.post('/api/billing/checkout', { plan: 'pro', seats: 1 })).status, 200, 'a new customer is made');
+  assert.equal((await v.post('/api/billing/checkout', { plan: 'pro' })).status, 200, 'a new customer is made');
 });
 
 test('daily check: a missed event is caught, and test purchases end on the live key', async () => {
@@ -483,11 +478,11 @@ test('daily check: a missed event is caught, and test purchases end on the live 
 test('a custom domain added in Cloudflare works at once: sign-up and checkout use its own address', async () => {
   const s = await site({ BETTER_AUTH_URL: 'https://ollo-web.example.workers.dev' });
   const u = await s.signUp('domain@example.com');
-  const session = await buy(s, u, 'lifetime', 1);
+  const session = await buy(s, u, 'lifetime');
   assert.equal(session.params.return_url, `${ORIGIN}/done?session_id={CHECKOUT_SESSION_ID}`);
   assert.equal((await u.me()).profile.plan, 'lifetime');
   // another site still cannot act for a signed-in visitor
-  const foreign = await u.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro', seats: 1 }, headers: { Origin: 'https://evil.example' } });
+  const foreign = await u.call('/api/billing/checkout', { method: 'POST', body: { plan: 'pro' }, headers: { Origin: 'https://evil.example' } });
   assert.equal(foreign.status, 403);
 });
 
@@ -523,7 +518,7 @@ test('who gets which files: Free is locked, Pro and Lifetime open, a refund lock
     const ills = Object.entries(t).flatMap(([n, o]) => Object.keys(o).filter((k) => !preview(o[k])).map((k) => `${n}:${k}`)).sort();
     return { styles, ills, figures: Object.keys(await get('/api/v1/hairline/figures?names=petscale,magnet')).sort() };
   };
-  const LOCKED = { styles: ['light', 'regular'], ills: ['envelopemoist:stroke'], figures: [] };
+  const LOCKED = { styles: ['light', 'regular', 'bold'], ills: ['envelopemoist:duotone', 'envelopemoist:fill', 'envelopemoist:stroke'], figures: [] };
   const OPEN = {
     styles: ['light', 'regular', 'bold', 'duotone', 'fill'],
     ills: ['cajon:duotone', 'cajon:fill', 'cajon:stroke', 'envelopemoist:duotone', 'envelopemoist:fill', 'envelopemoist:stroke'],
@@ -570,7 +565,7 @@ test('who gets which files: Free is locked, Pro and Lifetime open, a refund lock
   // an icon batch released after the Pro window stays locked for Pro, open for Lifetime
   await lib.prepare("UPDATE icons SET b = 1 WHERE n = 'home'").run();
   await s.db.prepare("UPDATE profile SET batches_until = '2000-01-01' WHERE user_id = ?").bind(pro.id).run();
-  assert.deepEqual((await open(pro.call)).styles, ['light', 'regular'], 'a later batch');
+  assert.deepEqual((await open(pro.call)).styles, ['light', 'regular', 'bold'], 'a later batch');
 
   // the money goes back: locked again, on the site and in the plugin
   const charge = stripe.charges[0];

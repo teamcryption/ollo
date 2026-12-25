@@ -8,6 +8,7 @@
 // Only plan-independent data goes in (free styles and templates), so the HTML can be cached publicly.
 import { handleApi } from '../../api/src/index';
 import type { AssetsEnv } from './assets';
+import { mixFree } from '../lib/mix-free';
 
 type Env = AssetsEnv & { ASSETS: Fetcher };
 type Meta = { title: string; description: string };
@@ -45,14 +46,13 @@ export async function handlePage(req: Request, env: Env, ctx: ExecutionContext):
   const out = new HTMLRewriter()
     .on('title', { element: (e) => void e.setInnerContent(page.meta.title) })
     .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', page.meta.description) })
+    .on('meta[property="og:title"], meta[name="twitter:title"]', { element: (e) => void e.setAttribute('content', page.meta.title) })
+    .on('meta[property="og:description"], meta[name="twitter:description"]', { element: (e) => void e.setAttribute('content', page.meta.description) })
     .on('head', {
       element(e) {
         e.append(
           `<link rel="canonical" href="${esc(canonical)}">` +
-            `<meta property="og:title" content="${esc(page.meta.title)}">` +
-            `<meta property="og:description" content="${esc(page.meta.description)}">` +
             `<meta property="og:url" content="${esc(canonical)}">` +
-            `<meta property="og:type" content="website">` +
             `<script id="ollo-ssr" type="application/json">${json}</script>`,
           { html: true },
         );
@@ -136,12 +136,12 @@ async function build(path: string, url: URL, env: Env, ctx: ExecutionContext): P
       };
     }
     if (!url.searchParams.get('q')) {
-      const { results } = await env.OLLO_DB.prepare(
-        'SELECT n, t, c, g, live, a, motion, free, stroke FROM illustrations ORDER BY ord LIMIT ?',
-      )
-        .bind(FIRST_ILLUSTRATIONS)
-        .all<IllRow>();
-      data.illustrations = results.map((r) => ({
+      // the same order the page gives its full list: one free, two paid (lib/mix-free.ts)
+      const pick = (free: 0 | 1, n: number) =>
+        env.OLLO_DB.prepare(`SELECT n, t, c, g, live, a, motion, free, stroke FROM illustrations WHERE coalesce(free, 0) = ${free} ORDER BY ord LIMIT ?`).bind(n);
+      const [free, paid] = await env.OLLO_DB.batch<IllRow>([pick(1, FIRST_ILLUSTRATIONS / 3), pick(0, (FIRST_ILLUSTRATIONS * 2) / 3)]);
+      const first = mixFree([...free.results, ...paid.results].map((r) => ({ ...r, ...(r.free && { f: 1 as const }) })));
+      data.illustrations = first.map((r) => ({
         n: r.n,
         t: r.t,
         c: r.c,

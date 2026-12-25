@@ -13,9 +13,15 @@ const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-br
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
 const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
 
+// The card a shared link shows. public/share.png is made by tools/share/make.mjs. The Worker adds each
+// data page's own og:title, og:description and og:url (worker/pages.ts); the picture is the same everywhere.
+const SHARE = { url: 'https://ollolibrary.com/share.png', width: 1200, height: 630, alt: 'ollo: hand-drawn icons and isometric illustrations' };
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ollolibrary.com'),
   title: 'ollo · Icons & Illustrations',
   description: 'Original icons and illustrations, static and animated. Copy SVG in one click.',
+  openGraph: { siteName: 'ollo', type: 'website', images: [SHARE] },
+  twitter: { card: 'summary_large_image', images: [SHARE] },
 };
 
 export const viewport: Viewport = {

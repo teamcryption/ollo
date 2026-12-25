@@ -1,8 +1,8 @@
 // Who may have which asset as vectors. The one place the Free / Pro / Lifetime rules live
 // (they mirror the pricing cards in apps/web/components/Pricing.tsx):
-//   Free (and signed out)  every icon in Light and Regular; illustrations marked free, in Stroke
-//   Pro                    + Bold, Fill, Duotone and every illustration type, for the icon batches
-//                          released until `batchesUntil` (12 weekly batches after purchase)
+//   Free (and signed out)  every icon in Light, Regular and Bold; illustrations marked free, in every type
+//   Pro                    + Fill, Duotone and every illustration, for the icon batches released
+//                          until `batchesUntil` (while the plan is paid for)
 //   Lifetime               everything, forever
 // Anything not open comes back as a raster preview (raster.ts): it looks the same on screen and
 // recolours, but holds no paths to copy.
@@ -12,7 +12,7 @@ export type Plan = 'anon' | 'free' | 'pro' | 'lifetime';
 export type Access = { plan: Plan; batchesUntil?: string | null };
 export const ANON: Access = { plan: 'anon' };
 
-export const FREE_ICON_STYLES: readonly IconStyle[] = ['light', 'regular'];
+export const FREE_ICON_STYLES: readonly IconStyle[] = ['light', 'regular', 'bold'];
 export type IllType = 'stroke' | 'fill' | 'duotone';
 export const ILL_TYPES: readonly IllType[] = ['stroke', 'fill', 'duotone'];
 
@@ -29,12 +29,14 @@ export function iconOpen(a: Access, style: IconStyle, batch: number | null | und
   return !released || released <= a.batchesUntil;
 }
 
-export function illustrationOpen(a: Access, free: boolean, type: IllType): boolean {
-  return isPaid(a) || (free && type === 'stroke');
-}
+/** An illustration is free in every type, or paid in every type. */
+export const illustrationOpen = (a: Access, free: boolean) => isPaid(a) || free;
 
 /** Hairline figure code (a live illustration) is the asset itself: paid plans, or a free figure. */
 export const figureOpen = (a: Access, free: boolean) => isPaid(a) || free;
+
+/** Raise when the rules above change: responses cached under the old rules are then not used. */
+export const RULES = '2';
 
 /** Responses differ only by this key, so caches never hand one plan's vectors to another. */
 export function tier(a: Access): string {

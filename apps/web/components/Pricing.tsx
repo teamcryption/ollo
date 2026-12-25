@@ -1,10 +1,10 @@
 'use client';
-// Seat-based pricing from Figma (landing v3 › "Section · Pricing", Design System › "Price Card" and
-// "Pricing Banner"): Free / Pro / Lifetime cards with a plan token (heart in Light, Bold, Fill),
-// "was" + launch pills, and a Batch pass: one tiny ollo icon per weekly batch.
+// Pricing (Figma landing v3 › "Section · Pricing", Design System › "Price Card" and "Pricing Banner"):
+// Free / Pro / Lifetime cards with a plan token (heart in Light, Bold, Fill) and a Batch pass: one tiny
+// ollo icon per monthly illustration batch. One price per plan, one person per plan.
 // Used by the landing page, the pricing page (#subscribe) and onboarding step 3.
 import { useState, type ReactNode } from 'react';
-import { BILLING, offPercent, perSeat, PRICE, PRO_BATCHES, SEAT_PRICE, SEATS, type PaidPlan, type Plan, type Seats, useCheckoutOpen } from '@/lib/account';
+import { PRICE, PRO_BATCHES, type Plan, useCheckoutOpen } from '@/lib/account';
 import { usePhone } from '@/lib/hooks';
 import { LibIcon, useLibraryIcons } from '@/lib/libraryIcons';
 import { UiIcon } from './ui-icons';
@@ -34,6 +34,8 @@ type Card = {
   token: [string, 'light' | 'bold' | 'fill'];
   price: string;
   unit: string;
+  /** The small pill under the price. */
+  note: string;
   batches: { title: string; label: string; caption: string; lit: number; tone: 'none' | 'soft' | 'strong' };
   cta: string;
   points: [string, boolean][];
@@ -46,11 +48,13 @@ const CARDS: Card[] = [
     token: ['sprout', 'light'],
     price: '$0',
     unit: 'forever',
-    batches: { title: 'Weekly batches', label: 'Not included', caption: 'Weekly batches come with Pro and Lifetime.', lit: 0, tone: 'none' },
+    note: 'No card needed',
+    batches: { title: 'Monthly illustration batches', label: 'Not included', caption: 'New monthly batches come with Pro and Lifetime.', lit: 0, tone: 'none' },
     cta: 'Browse library',
     points: [
-      ['Every icon in Light and Regular', true],
-      ['Some Illustrations in Stroke, animations.', true],
+      ['Every icon in Light, Regular and Bold', true],
+      ['Illustrations marked Free, in every style', true],
+      ['A set of free animated icons', true],
       ['Copy SVG and JSX, SVG and PNG', true],
       ['Figma plugin, free styles (soon)', true],
       ['Commercial use with attribution', true],
@@ -60,37 +64,38 @@ const CARDS: Card[] = [
     id: 'pro',
     audience: 'For designers, developers and freelancers.',
     token: ['rocket', 'bold'],
-    price: `$${PRICE.pro.now}`,
+    price: `$${PRICE.pro}`,
     unit: '/year',
+    note: 'Billed yearly, cancel any time',
     batches: {
-      title: 'Weekly batches',
-      label: `${PRO_BATCHES} batches · 3 months`,
-      caption: `The next ${PRO_BATCHES} weekly batches of new icons and illustrations. Everything you’ve downloaded stays yours.`,
-      lit: 8,
+      title: 'Monthly illustration batches',
+      label: `${PRO_BATCHES} a year`,
+      caption: 'A new batch of illustrations every month while your plan is on. Everything you’ve downloaded stays yours.',
+      lit: PRO_BATCHES,
       tone: 'soft',
     },
     cta: 'Get Pro',
     points: [
       ['Everything in Free', true],
-      ['Bold, Fill and Duotone styles', true],
-      ['Animated icons: Lottie, .lottie and GIF', true],
-      ['Every illustration type, animated and live', true],
+      ['Fill and Duotone icons', true],
+      ['Every animated icon: SVG, Lottie, .lottie and GIF', true],
+      ['Every illustration, animated and live', true],
       ['Figma plugin, every variant (soon)', true],
       ['Unlimited client projects, no attribution', true],
-      ['No new batches after month 3', false],
     ],
   },
   {
     id: 'lifetime',
-    audience: 'For founders, studios and teams who build for years.',
+    audience: 'For people who build for years.',
     token: ['crown', 'fill'],
-    price: `$${PRICE.lifetime.now}`,
+    price: `$${PRICE.lifetime}`,
     unit: '/once',
-    batches: { title: 'Weekly batches', label: '∞  Forever', caption: 'Every weekly batch of new icons and illustrations, every year, at no extra cost.', lit: STRIP_SLOTS, tone: 'strong' },
+    note: 'Pay once, no renewal',
+    batches: { title: 'Monthly illustration batches', label: '∞  Forever', caption: 'Every monthly batch of new illustrations, every year, at no extra cost.', lit: STRIP_SLOTS, tone: 'strong' },
     cta: 'Get Lifetime',
     points: [
       ['Everything in Pro', true],
-      ['Every new icon and illustration, forever', true],
+      ['Every new illustration batch, forever', true],
       ['Early access to new styles and packs', true],
       ['Priority icon requests', true],
     ],
@@ -102,30 +107,17 @@ function useStripIcons() {
 }
 
 /** `current`: the visitor's plan ("Your plan"); `included`: a lower plan their plan already covers. */
-export type PlanAction = { label?: string; onClick: (seats: Seats) => void; current?: boolean; included?: boolean };
-
-type SeatPick = Seats | 'custom';
-const money = (n: number) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
-const seatLabel = (s: SeatPick) => (s === 'custom' ? 'Custom' : s === 1 ? '1 seat' : `${s} seats`);
+export type PlanAction = { label?: string; onClick: () => void; current?: boolean; included?: boolean };
 
 export function PriceCards({ actions, only }: { actions: Record<Plan, PlanAction>; only?: Plan }) {
   const open = useCheckoutOpen() !== false;
   const svgs = useStripIcons();
-  // Each paid card keeps its own seat choice (1, 5, 15 or Custom); the price, per-seat rate,
-  // licence line and checkout follow it.
-  const [pick, setPick] = useState<Record<PaidPlan, SeatPick>>({ pro: 1, lifetime: 1 });
   return (
     <div className={`price-cards${only ? ' is-single' : ''}`}>
       {CARDS.filter((c) => !only || c.id === only).map((c) => {
         const paid = c.id !== 'free';
         const life = c.id === 'lifetime';
         const a = actions[c.id];
-        const s: SeatPick = paid ? pick[c.id as PaidPlan] : 1;
-        const custom = s === 'custom';
-        const sp = paid && !custom ? SEAT_PRICE[c.id as PaidPlan][s] : null;
-        const points: [string, boolean][] = paid
-          ? [c.points[0], [custom ? 'License for your whole team' : `License for ${seatLabel(s)}`, true], ...c.points.slice(1)]
-          : c.points;
         return (
           <article key={c.id} className={`price-card plan-${c.id}${life ? ' force-dark' : ''}`} aria-label={`${c.id} plan`}>
             {life && <PriceField svgs={svgs} />}
@@ -138,62 +130,23 @@ export function PriceCards({ actions, only }: { actions: Record<Plan, PlanAction
             </header>
             <p className="pc-aud">{c.audience}</p>
             <div className="pc-price">
-              <span className="pc-amount">{custom ? 'Custom' : sp ? money(sp.now) : c.price}</span>
-              {!custom && <span className="pc-unit">{c.unit}</span>}
+              <span className="pc-amount">{c.price}</span>
+              <span className="pc-unit">{c.unit}</span>
             </div>
             <div className="pc-pills">
-              {sp ? (
-                <>
-                  <span className="pc-was">was {money(sp.was)}</span>
-                  <span className="pc-launch">Launch −{offPercent(c.id as PaidPlan, s as Seats)}%</span>
-                  <span className="pc-save">Save {money(sp.was - sp.now)}</span>
-                </>
-              ) : custom ? (
-                <span className="pc-save">For teams over 15 seats</span>
-              ) : (
-                <span className="pc-save">No card needed</span>
-              )}
+              <span className="pc-save">{c.note}</span>
             </div>
-            {paid && <p className="pc-per">
-              {custom
-                ? 'Volume pricing, invoices and one shared licence.'
-                : paid
-                  ? `${money(perSeat(c.id as PaidPlan, s as Seats))} per seat, ${BILLING[c.id as PaidPlan] === 'year' ? 'billed yearly' : 'pay once'}`
-                  : ''}
-            </p>}
-            {paid ? (
-              <div className="mode-switch seg-fill pc-seats" role="radiogroup" aria-label={`${c.id} seats`}>
-                {([...SEATS, 'custom'] as SeatPick[]).map((v) => (
-                  <button
-                    key={v}
-                    role="radio"
-                    aria-checked={s === v}
-                    aria-selected={s === v}
-                    className="seg seg-sm"
-                    onClick={() => setPick((p) => ({ ...p, [c.id]: v }))}
-                  >
-                    {seatLabel(v)}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="mode-switch seg-fill pc-seats is-static">
-                <span className="seg seg-sm" aria-selected="true">
-                  Just you · 1 seat
-                </span>
-              </div>
-            )}
             <BatchPass card={c} svgs={svgs} />
             <button
               className={`btn btn-lg btn-block ${c.id === 'free' ? 'btn-outline' : 'btn-primary'}`}
-              onClick={() => (custom ? (location.hash = 'contact') : a.onClick(s as Seats))}
-              disabled={(a.current || a.included) && !custom}
+              onClick={a.onClick}
+              disabled={a.current || a.included}
             >
-              {(a.current || a.included) && !custom ? <UiIcon name="check" size={18} /> : <UiIcon name="arrow-up-right" size={18} />}
-              {!custom && a.current ? 'Your plan' : !custom && a.included ? 'Included in your plan' : <Roll text={custom ? 'Talk to us' : (a.label ?? (open || !paid ? c.cta : `Join the ${c.id === 'pro' ? 'Pro' : 'Lifetime'} waitlist`))} />}
+              <UiIcon name={a.current || a.included ? 'check' : 'arrow-up-right'} size={18} />
+              {a.current ? 'Your plan' : a.included ? 'Included in your plan' : <Roll text={a.label ?? (open || !paid ? c.cta : `Join the ${c.id === 'pro' ? 'Pro' : 'Lifetime'} waitlist`)} />}
             </button>
             <ul className="pc-points">
-              {points.map(([t, ok]) => (
+              {c.points.map(([t, ok]) => (
                 <li key={t} className={ok ? undefined : 'is-no'}>
                   <UiIcon name={ok ? 'check' : 'close'} size={18} />
                   {t}
@@ -267,8 +220,8 @@ export function DropsCard() {
         </span>
       </span>
       <span className="drops-text">
-        <b>New icons and illustrations every week</b>
-        Pro includes the next {PRO_BATCHES} batches. Lifetime gets every batch, forever, at no extra cost.
+        <b>New illustrations every month</b>
+        Pro includes {PRO_BATCHES} batches a year. Lifetime gets every batch, forever, at no extra cost.
       </span>
     </div>
   );
@@ -289,16 +242,15 @@ export function TrustRow() {
 }
 
 const ROWS: [string, ReactNode, ReactNode, ReactNode][] = [
-  ['Icons', 'Light and Regular', 'All 5 styles', 'All 5 styles'],
-  ['Animated icons (Lottie, .lottie, GIF)', null, true, true],
-  ['Illustrations', 'Some, in Stroke', 'Every type', 'Every type'],
-  ['Live and scroll illustrations', null, true, true],
+  ['Icons', 'Light, Regular and Bold', 'All 5 styles', 'All 5 styles'],
+  ['Animated icons (SVG, Lottie, .lottie, GIF)', 'A free set', 'All of them', 'All of them'],
+  ['Illustrations (Stroke, Fill, Duotone)', 'The ones marked Free', 'All of them', 'All of them'],
+  ['Animated, interactive and scroll illustrations', 'The ones marked Free', true, true],
   ['Figma plugin (soon)', 'Free styles', 'Every variant', 'Every variant'],
   ['Commercial use', 'With attribution', true, true],
   ['Client projects', null, 'Unlimited', 'Unlimited'],
-  ['Seats', '1', '1, 5 or 15', '1, 5 or 15'],
-  ['New weekly batches', null, 'Next 3 months', 'Forever'],
-  ['Price (1 seat)', '$0', `$${PRICE.pro.now} per year`, `$${PRICE.lifetime.now} once`],
+  ['New illustration batches', null, `${PRO_BATCHES} a year`, 'Forever'],
+  ['Price', '$0', `$${PRICE.pro} per year`, `$${PRICE.lifetime} once`],
 ];
 
 export function CompareTable() {
@@ -345,7 +297,7 @@ export function CompareTable() {
   );
 }
 
-/** The whole pricing block: heading, weekly-batches card, cards, trust row and compare table. */
+/** The whole pricing block: heading, monthly-batches card, cards, trust row and compare table. */
 export function PricingBlock({ actions, as = 'h2', id, compare = true, drops = true }: { actions: Record<Plan, PlanAction>; as?: 'h1' | 'h2'; id?: string; compare?: boolean; drops?: boolean }) {
   const H = as;
   // Phones (Figma 157:11642): left-aligned head, Free / Pro / Lifetime tabs over one card, trust line scrolls.
@@ -355,11 +307,9 @@ export function PricingBlock({ actions, as = 'h2', id, compare = true, drops = t
     <section className={`pricing-block${phone ? ' is-phone' : ''}`} id={id} aria-labelledby="pricing-h">
       <div className={`lp-head${phone ? '' : ' is-center'}`}>
         <span className="eyebrow">PRICING</span>
-        <H id="pricing-h">{phone ? 'Pricing for any team size.' : 'Simple pricing for one person or a whole team.'}</H>
+        <H id="pricing-h">{phone ? 'Simple pricing.' : 'Simple pricing, no surprises.'}</H>
         <p>
-          {phone
-            ? 'Start free. Pro renews yearly, Lifetime is paid once. Pick 1, 5 or 15 seats.'
-            : 'Start free. Pro renews yearly, Lifetime is paid once. Pick 1, 5 or 15 seats, or talk to us for more.'}
+          Start free. Pro is ${PRICE.pro} a year, Lifetime is ${PRICE.lifetime} once.
         </p>
       </div>
       {drops && <DropsCard />}

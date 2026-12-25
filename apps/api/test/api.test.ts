@@ -47,13 +47,13 @@ beforeAll(async () => {
 
 describe('access: Free and signed out get previews of Pro assets', () => {
   const isPreview = (svg: string) => svg.includes('data-ollo-preview') && !svg.includes('<path');
-  it('icons: Light and Regular are vectors, Bold/Fill/Duotone are raster previews', async () => {
+  it('icons: Light, Regular and Bold are vectors, Fill/Duotone are raster previews', async () => {
     const names = expected.names.join(',');
     for (const style of STYLES) {
       const { body } = await get(`/v1/icons/svg?style=${style}&names=${names}`, 'anon');
       for (const n of expected.names) {
         if (!svgs[n]![style]) continue;
-        if (style === 'light' || style === 'regular') expect(body[n]).toBe(svgs[n]![style]);
+        if (style !== 'fill' && style !== 'duotone') expect(body[n]).toBe(svgs[n]![style]);
         else expect(isPreview(body[n]), `${n} ${style}`).toBe(true);
       }
     }
@@ -61,37 +61,39 @@ describe('access: Free and signed out get previews of Pro assets', () => {
   it('icon detail locks the Pro styles too', async () => {
     const { body } = await get('/v1/icons/home', { plan: 'free' });
     expect(body.svg.regular).toBe(svgs.home!.regular);
-    expect(isPreview(body.svg.bold)).toBe(true);
+    expect(body.svg.bold).toBe(svgs.home!.bold);
+    expect(isPreview(body.svg.fill)).toBe(true);
   });
   it('Pro opens batches released until batchesUntil', async () => {
-    const pro = await get('/v1/icons/svg?style=bold&names=home', { plan: 'pro', batchesUntil: '2999-01-01' });
-    expect(pro.body.home).toBe(svgs.home!.bold);
+    const pro = await get('/v1/icons/svg?style=fill&names=home', { plan: 'pro', batchesUntil: '2999-01-01' });
+    expect(pro.body.home).toBe(svgs.home!.fill);
     expect(pro.res.headers.get('cache-control')).toBe('private, max-age=300');
     expect(pro.res.headers.get('etag')).toContain('-pro-');
   });
-  it('illustrations: free ones open in Stroke only, the rest are preview templates', async () => {
+  it('illustrations: free ones open in every type, the rest are preview templates', async () => {
     const { body: list } = await get('/v1/illustrations', 'anon');
     expect(list.find((i: { n: string }) => i.n === 'envelopemoist').f).toBe(1);
     const names = Object.keys(expected.templates);
     const { body } = await get(`/v1/illustrations/templates?names=${names.join(',')}`, 'anon');
     for (const n of names) {
-      for (const [t, tpl] of Object.entries(body[n] as Record<string, string>)) {
-        if (n === 'envelopemoist' && t === 'stroke') expect(tpl).toBe((expected.templates as any)[n].stroke);
-        else expect(isPreview(tpl), `${n} ${t}`).toBe(true);
-        expect(tpl).toContain('{{background}}');
-      }
+      if (n === 'envelopemoist') expect(body[n]).toEqual({ stroke: (expected.templates as any)[n].stroke, fill: 'derive', duotone: 'derive' });
+      else
+        for (const [t, tpl] of Object.entries(body[n] as Record<string, string>)) {
+          expect(isPreview(tpl), `${n} ${t}`).toBe(true);
+          expect(tpl).toContain('{{background}}');
+        }
       expect(Object.keys(body[n]).sort()).toEqual(['duotone', 'fill', 'stroke']);
     }
     // previews are stored in D1 once and served from there (same bytes next time)
     const { n: stored } = (await env.DB.prepare('SELECT count(*) AS n FROM ill_previews').first<{ n: number }>())!;
-    expect(stored).toBe(names.length * 3 - 1);
+    expect(stored).toBe((names.length - 1) * 3);
     const again = await get(`/v1/illustrations/templates?names=${names.join(',')}&x=2`, 'anon');
     expect(again.body).toEqual(body);
   });
   it('illustrations: types= returns only the asked types', async () => {
     const names = Object.keys(expected.templates);
     const { body } = await get(`/v1/illustrations/templates?types=fill&names=${names.join(',')}`, 'anon');
-    for (const n of names) expect(Object.keys(body[n])).toEqual(['fill']);
+    for (const n of names) expect(Object.keys(body[n])).toEqual(n === 'envelopemoist' ? ['fill', 'stroke'] : ['fill']);
     const paid = await get(`/v1/illustrations/templates?types=fill&names=${names.join(',')}`);
     for (const n of names) expect(paid.body[n]).toEqual({ fill: 'derive', stroke: (expected.templates as any)[n].stroke });
     expect((await call('/v1/illustrations/templates?types=bold&names=cajon')).status).toBe(400);
@@ -99,6 +101,31 @@ describe('access: Free and signed out get previews of Pro assets', () => {
   it('hairline figures: none of these are free', async () => {
     const { body } = await get('/v1/hairline/figures?names=petscale,magnet', 'anon');
     expect(body).toEqual({});
+  });
+});
+
+describe('/v1/hairline/preview: a figure\'s recorded lap', () => {
+  const path = '/v1/hairline/preview/stroke/magnet.mp4';
+  it('is open to everyone, whole or in ranges', async () => {
+    await env.ASSETS.put('previews/stroke/magnet.mp4', new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]));
+    const whole = await call(path);
+    expect(whole.status).toBe(200);
+    expect(whole.headers.get('content-type')).toBe('video/mp4');
+    expect((await whole.arrayBuffer()).byteLength).toBe(10);
+    for (const [ask, range, bytes] of [
+      ['bytes=0-1', 'bytes 0-1/10', [0, 1]],
+      ['bytes=7-', 'bytes 7-9/10', [7, 8, 9]],
+      ['bytes=-2', 'bytes 8-9/10', [8, 9]],
+    ] as const) {
+      const part = await call(path, { headers: { Range: ask } });
+      expect(part.status, ask).toBe(206);
+      expect(part.headers.get('content-range')).toBe(range);
+      expect([...new Uint8Array(await part.arrayBuffer())]).toEqual(bytes);
+    }
+  });
+  it('404 when there is none, and nothing but the three types', async () => {
+    expect((await call('/v1/hairline/preview/fill/nothere.mp4')).status).toBe(404);
+    expect((await call('/v1/hairline/preview/bold/magnet.mp4')).status).toBe(404);
   });
 });
 
@@ -118,7 +145,7 @@ describe('version + snapshots', () => {
     const res = await call(path);
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toBe('application/json; charset=utf-8');
-    expect(res.headers.get('etag')).toBe(`"${V}"`);
+    expect(res.headers.get('etag')).toBe(`"${V}-2"`);
     expect(res.headers.get('vary')).toBe('Accept-Encoding');
     expect(await res.text()).toBe(raw);
   });
@@ -280,9 +307,9 @@ describe('http behaviour', () => {
     expect((await call('/v1/categories?v=old-1')).headers.get('cache-control')).toBe('public, max-age=60');
   });
   it('ETag / If-None-Match -> 304', async () => {
-    const res = await call('/v1/categories', { headers: { 'If-None-Match': `W/"${V}"` } });
+    const res = await call('/v1/categories', { headers: { 'If-None-Match': `W/"${V}-2"` } });
     expect(res.status).toBe(304);
-    expect(res.headers.get('etag')).toBe(`"${V}"`);
+    expect(res.headers.get('etag')).toBe(`"${V}-2"`);
     expect(res.headers.get('access-control-allow-origin')).toBe('*');
   });
   it('edge cache hit serves identical body', async () => {
