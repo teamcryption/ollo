@@ -21,12 +21,12 @@ for (const style of ['stroke', 'fill', 'duotone']) {
 }
 console.log(`${list.length} to upload`);
 // Small groups, each tried again after a pause: storage answers a few of thousands of uploads with a 500.
-const GROUP = 250;
+const GROUP = 60;
 for (let i = 0, tries = 0; i < list.length; ) {
   const part = list.slice(i, i + GROUP), json = path.join(OUT, 'put.json');
   fs.writeFileSync(json, JSON.stringify(part.map(({ key, file }) => ({ key, file }))));
   const r = spawnSync(
-    `npx wrangler r2 bulk put ollo-assets --filename "${json}" --content-type video/mp4 --cache-control "public, max-age=2592000" --remote --concurrency 20`,
+    `npx wrangler r2 bulk put ollo-assets --filename "${json}" --content-type video/mp4 --cache-control "public, max-age=2592000" --remote --concurrency 8`,
     { cwd: path.join(HERE, '../../apps/api'), shell: true, encoding: 'utf8', env: { ...process.env, CI: '1' } },
   );
   if (r.status !== 0) {
