@@ -6,6 +6,7 @@ import { allow, isPaidPlan } from '@/lib/gate';
 import { useAssetEpoch } from '@/lib/libraryIcons';
 import { fmt, isPreviewSvg, ssrIllustrations, loadIllustrations, loadIllustrationTemplates, searchIcons, svgDataUrl, type Category, type Illustration } from '@/lib/data';
 import { useIllustrationTemplates, useNearViewport } from '@/lib/lazy';
+import { industryTitle } from '@/lib/industries';
 import { THEME_BG, illustrationSvg, type IllTheme } from '@/lib/illustration';
 import { liveFigmaParts } from '@/lib/live-export';
 import type { LiveMode } from '@/lib/hairline';
@@ -37,43 +38,6 @@ const COLOURS = [
   { id: 'amber', label: 'Amber', hex: '#F5A524' },
   { id: 'pink', label: 'Pink', hex: '#E93D82' },
 ];
-// Category ids from the illustration meta → industry names for the Collections panel.
-const INDUSTRY: Record<string, string> = {
-  technology: 'SaaS & Tech',
-  business: 'Marketing & Analytics',
-  commerce: 'E-commerce',
-  security: 'Security',
-  finance: 'Finance & Fintech',
-  health: 'Healthcare',
-  education: 'Education',
-  travel: 'Travel',
-  food: 'Food & Delivery',
-  logistics: 'Logistics',
-  energy: 'Energy',
-  realestate: 'Real Estate',
-  agriculture: 'Agriculture',
-  fitness: 'Fitness',
-  design: 'Design',
-  media: 'Media & Events',
-  science: 'Science',
-  construction: 'Construction',
-  automotive: 'Automotive',
-  fashion: 'Fashion & Retail',
-  hospitality: 'Hospitality',
-  marketing: 'Marketing',
-  office: 'Office & Legal',
-  gaming: 'Gaming',
-  government: 'Government',
-  home: 'Home & Living',
-  transport: 'Transport',
-  manufacturing: 'Manufacturing',
-  music: 'Music',
-  pets: 'Pets',
-  sports: 'Sports',
-  kids: 'Kids & Toys',
-  space: 'Space',
-  outdoors: 'Outdoors',
-};
 /** Tiles added per page as the grid scrolls (plus their templates, in one request). */
 const ILL_PAGE = 24;
 
@@ -99,7 +63,7 @@ export function useIllustrationState() {
   const categories: Category[] = useMemo(() => {
     const c = new Map<string, number>();
     for (const i of items ?? []) c.set(i.c, (c.get(i.c) ?? 0) + 1);
-    return [...c].map(([id, count]) => ({ id, title: INDUSTRY[id] ?? id[0].toUpperCase() + id.slice(1), count }));
+    return [...c].map(([id, count]) => ({ id, title: industryTitle(id), count }));
   }, [items]);
   return {
     items, collection, setCollection, kind, setKind, type, setType,
@@ -108,10 +72,10 @@ export function useIllustrationState() {
 }
 export type IllState = ReturnType<typeof useIllustrationState>;
 
-export function IllustrationSidebar({ s }: { s: IllState }) {
+export function IllustrationSidebar({ s, onPick }: { s: IllState; onPick: (id: string) => void }) {
   const total = s.items?.length ?? 0;
   const row = (id: string, label: string, n: number, icon?: boolean) => (
-    <button key={id} className="coll" aria-current={s.collection === id ? 'true' : undefined} onClick={() => s.setCollection(id)}>
+    <button key={id} className="coll" aria-current={s.collection === id ? 'true' : undefined} onClick={() => onPick(id)}>
       {icon && <UiIcon name="grid" size={18} />}
       <span className="coll-label">{label}</span>
       <span className="coll-count">{fmt(n)}</span>
@@ -206,6 +170,7 @@ export function IllustrationFilters({ s, site }: { s: IllState; site: Theme }) {
 
 export function Illustrations({
   s,
+  heading,
   query,
   searchField,
   openFilters,
@@ -214,6 +179,8 @@ export function Illustrations({
   theme,
 }: {
   s: IllState;
+  /** The title over the whole library, when the address asks for another one than "All illustrations". */
+  heading?: string;
   query: string;
   searchField: React.ReactNode;
   openFilters: () => void;
@@ -303,8 +270,8 @@ export function Illustrations({
 
       <div className="title-row">
         <div className="title">
-          <h1>{title}</h1>
-          <p className="only-desktop">{fmt(list.length)} isometric illustrations in Stroke, Fill and Duotone, still or animated</p>
+          <h1>{s.collection === 'all' ? (heading ?? title) : `${industryTitle(s.collection)} illustrations`}</h1>
+          <p className="only-desktop">{s.items ? fmt(list.length) : 'Original'} isometric illustrations in Stroke, Fill and Duotone, still or animated</p>
           <p className="only-tablet">{fmt(list.length)} illustrations</p>
           <p className="only-phone result-count">{fmt(list.length)} illustrations</p>
         </div>

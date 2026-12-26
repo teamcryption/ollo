@@ -5,6 +5,7 @@
 //   /                      landing                 /pricing                 plans
 //   /icons                 icon library            /icons/animated          animated icons
 //   /icons/<name>          library, that icon      /illustrations           illustration library
+//   /icons/category/<id>   one category         /illustrations/category/<id>, /illustrations/animated
 //   /illustrations/<name>  that illustration open  /signin /signup …        account screens
 //   /licence /terms /privacy /refunds              legal pages
 // Old #hash links (#library, #signin …) are moved to their path on load.

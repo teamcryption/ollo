@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Figtree, JetBrains_Mono } from 'next/font/google';
+import { META } from '@/lib/seo';
 import './tokens.css';
 import './globals.css';
 import './modal.css';
@@ -18,8 +19,7 @@ const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrai
 const SHARE = { url: 'https://ollolibrary.com/share.png', width: 1200, height: 630, alt: 'ollo: hand-drawn icons and isometric illustrations' };
 export const metadata: Metadata = {
   metadataBase: new URL('https://ollolibrary.com'),
-  title: 'ollo · Icons & Illustrations',
-  description: 'Original icons and illustrations, static and animated. Copy SVG in one click.',
+  ...META.home,
   openGraph: { siteName: 'ollo', type: 'website', images: [SHARE] },
   twitter: { card: 'summary_large_image', images: [SHARE] },
 };

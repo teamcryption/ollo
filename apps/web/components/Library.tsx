@@ -20,7 +20,9 @@ import {
   type MotionSpec,
   type Summary,
   isPreviewSvg,
+  ssrCategoryTitle,
   ssrIcons,
+  ssrTitle,
 } from '@/lib/data';
 import { allow, isPaidPlan } from '@/lib/gate';
 import { isFreeAnimated } from '@/lib/free-animated';
@@ -36,10 +38,12 @@ import { PricingBlock } from './Pricing';
 import { AccountScreens, isAccountView, type AccountView } from './Account';
 import { LEGAL_TITLE, LegalPage, NotFound, isLegalView, type LegalView } from './Legal';
 import { ACCOUNT_TITLE } from '@/lib/views';
+import { META, iconCategoryName } from '@/lib/seo';
 import { GateDialog } from './GateDialog';
 import { interceptLinks, legacyHash, navigate, setParam, useRoute } from '@/lib/router';
 import { initials, useAccount } from '@/lib/account';
 import { IN_FIGMA, figmaInsert } from '@/lib/figma';
+import { industryTitle } from '@/lib/industries';
 import { ANIM_FORMATS, SWATCHES, Select, copyText, type AnimFormat } from './shared';
 
 type Mode = 'icons' | 'illustrations';
@@ -57,12 +61,12 @@ const MOTION_KINDS: { id: MotionKind; label: string }[] = [
 
 
 type View = 'home' | 'library' | 'subscribe' | 'notfound' | LegalView | AccountView;
-type Routed = { view: View; mode: Mode; animated: boolean; item: string | null };
+type Routed = { view: View; mode: Mode; animated: boolean; item: string | null; category: string | null };
 const NAME = /^[a-z0-9-]{1,80}$/;
 /** Path → screen. Unknown paths are a real 404 (the Worker also answers them with status 404). */
 function routeOf(path: string): Routed {
   const seg = path.split('/').filter(Boolean);
-  const r: Routed = { view: 'library', mode: 'icons', animated: false, item: null };
+  const r: Routed = { view: 'library', mode: 'icons', animated: false, item: null, category: null };
   const [a, b] = seg;
   if (!a) {
     const o = typeof window === 'undefined' ? undefined : (window as unknown as { __OLLO__?: { preview?: boolean; figma?: boolean } }).__OLLO__;
@@ -71,6 +75,8 @@ function routeOf(path: string): Routed {
   // The preview page and the plugin open on the library at "/", so the landing also answers at /home.
   if (a === 'home' && seg.length === 1) return { ...r, view: 'home' };
   if (a === 'pricing' && seg.length === 1) return { ...r, view: 'subscribe' };
+  if ((a === 'icons' || a === 'illustrations') && b === 'category' && seg.length === 3 && NAME.test(seg[2])) return { ...r, mode: a, category: seg[2] };
+  if (a === 'illustrations' && b === 'animated' && seg.length === 2) return { ...r, mode: 'illustrations', animated: true };
   if (a === 'icons' && seg.length <= 2) {
     if (b === 'animated') return { ...r, animated: true };
     if (!b || NAME.test(b)) return { ...r, item: b ?? null };
@@ -83,13 +89,14 @@ function routeOf(path: string): Routed {
 const cap = (s: string) => s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
 function titleOf(r: Routed): string {
   const base = 'ollo';
-  if (r.view === 'home') return 'ollo · Icons & Illustrations';
-  if (r.view === 'subscribe') return `Pricing · ${base}`;
+  if (r.view === 'home') return META.home.title;
+  if (r.view === 'subscribe') return META.pricing.title;
   if (r.view === 'notfound') return `Page not found · ${base}`;
   if (r.view === 'library') {
-    if (r.mode === 'illustrations') return r.item ? `${cap(r.item)} illustration · ${base}` : `Isometric illustrations · ${base}`;
-    if (r.animated) return `Animated icons · ${base}`;
-    return r.item ? `${cap(r.item)} icon · ${base}` : `Icons · ${base}`;
+    if (r.category) return `${r.mode === 'illustrations' ? `${industryTitle(r.category)} illustrations` : iconCategoryName(cap(r.category))} · ${base}`;
+    if (r.mode === 'illustrations') return r.item ? `${cap(r.item)} illustration · ${base}` : (r.animated ? META.animatedIllustrations : META.illustrations).title;
+    if (r.animated) return META.animatedIcons.title;
+    return r.item ? `${cap(r.item)} icon · ${base}` : META.icons.title;
   }
   return `${LEGAL_TITLE[r.view as LegalView] ?? ACCOUNT_TITLE[r.view] ?? cap(r.view)} · ${base}`;
 }
@@ -106,7 +113,7 @@ const PRELOAD_MARGIN = '0px 0px 1200px 0px';
 
 export function Library({ initial = '/' }: { initial?: string }) {
   const [userTheme, toggleTheme] = useTheme();
-  const [mode, setMode] = useState<Mode>('icons');
+  const [mode, setMode] = useState<Mode>(() => routeOf(initial).mode);
   const [index, setIndex] = useState<Index | null>(null);
   const [summary, setSummary] = useState<Summary | null>(null);
   // false until the URL hash has been read, so the landing page doesn't start the library's index download
@@ -121,6 +128,8 @@ export function Library({ initial = '/' }: { initial?: string }) {
   const [query, setQuery] = useState('');
   const [style, setStyle] = useState<IconStyle>('regular');
   const [animated, setAnimated] = useState(false);
+  // /illustrations/animated: the same library under its own title
+  const [animatedIlls, setAnimatedIlls] = useState(false);
   const [motionKind, setMotionKind] = useState<MotionKind>('all');
   // Animated tiles always play (no Autoplay toggle, per Abdur).
   const autoplay = true;
@@ -157,6 +166,8 @@ export function Library({ initial = '/' }: { initial?: string }) {
   const acct = useAccount();
   const route = useRoute();
   const [openIll, setOpenIll] = useState<string | null>(null);
+  // the category in the address (/icons/category/<id>), so leaving it for /icons shows everything again
+  const urlCategory = useRef<Mode | null>(null);
   useEffect(() => interceptLinks(), []);
   useEffect(() => {
     // bookmarks and emailed links from the #hash days land on their page
@@ -173,19 +184,31 @@ export function Library({ initial = '/' }: { initial?: string }) {
     setSheet(null);
     if (r.view === 'library') {
       setMode(r.mode);
-      setAnimated(r.animated);
+      setAnimated(r.mode === 'icons' && r.animated);
+      setAnimatedIlls(r.mode === 'illustrations' && r.animated);
+      const show = (m: Mode, id: string) => (m === 'illustrations' ? ill.setCollection : setCollection)(id);
+      if (r.category) show(r.mode, r.category);
+      else if (urlCategory.current && !r.animated) show(urlCategory.current, 'all');
+      urlCategory.current = r.category ? r.mode : null;
       setOpenIll(r.mode === 'illustrations' ? r.item : null);
       const q = route.params.get('q') ?? (r.mode === 'icons' && r.item ? r.item.replace(/-/g, ' ') : null);
       setQuery(q ?? '');
     }
     // set again after hydration: the prerendered page's own <title> (one per route file) is restored by React
-    const title = titleOf(r);
+    const title = ssrTitle(route.path) ?? titleOf(r);
     document.title = title;
     const keep = new MutationObserver(() => document.title !== title && (document.title = title));
     keep.observe(document.head, { subtree: true, childList: true, characterData: true });
     return () => keep.disconnect();
   }, [route]);
   const libraryPath = (m: Mode, anim = false) => (m === 'illustrations' ? '/illustrations' : anim ? '/icons/animated' : '/icons');
+  /** Shows a collection. A real category also gets its own address, to share and for search engines. */
+  const openCollection = (m: Mode, id: string) => {
+    (m === 'illustrations' ? ill.setCollection : setCollection)(id);
+    if (IN_FIGMA || (m === 'icons' && animated) || route.path.startsWith('/home')) return;
+    const own = id === 'favourites' || id === 'recent' || id === 'latest' || id === 'last5';
+    if (!own) navigate(`/${m}${id === 'all' ? '' : `/category/${id}`}${query ? `?q=${encodeURIComponent(query)}` : ''}`);
+  };
   const toLibrary = (m: Mode) => navigate(libraryPath(m));
   const ill = useIllustrationState();
   // /illustrations/<name> opens that illustration's details once the list is in
@@ -293,8 +316,8 @@ export function Library({ initial = '/' }: { initial?: string }) {
     const none = { items: [] as IconEntry[], fallback: false, elsewhere: [] as IconEntry[] };
     if (!index) {
       // before the index arrives, the default view paints from the page's own first screen
-      const first = hydrated ? ssrIcons() : null;
-      const plain = collection === 'all' && !deferredQuery.trim() && !animated && sort === 'popular';
+      const first = hydrated ? ssrIcons(collection) : null;
+      const plain = !deferredQuery.trim() && !animated && sort === 'popular';
       return first && plain ? { ...none, items: first } : none;
     }
     const scoped = collection !== 'all' && collection !== 'favourites' && collection !== 'recent';
@@ -399,7 +422,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
             ? 'Favourites'
             : collection === 'recent'
               ? 'Recently used'
-              : (catTitles.get(collection) ?? '');
+              : iconCategoryName(catTitles.get(collection) ?? ssrCategoryTitle(collection) ?? cap(collection));
   const visible = useMemo(() => list.slice(0, shown), [list, shown]);
   // SVGs only for the icons on screen; their chunk files load on demand.
   // Style of the SVGs currently in `svgs`. A style switch keeps the old drawings on screen until the
@@ -641,7 +664,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
       className="coll"
       aria-current={collection === id ? 'true' : undefined}
       onClick={() => {
-        setCollection(id);
+        openCollection('icons', id);
         setSheet(null);
       }}
     >
@@ -760,7 +783,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
             </>
           ) : (
             <>
-              <IllustrationSidebar s={ill} />
+              <IllustrationSidebar s={ill} onPick={(id) => openCollection('illustrations', id)} />
               <p className="side-label">YOUR LIBRARY</p>
               {collectionRow('favourites', 'Favourites', favourites.items.length, 'heart')}
               {collectionRow('recent', 'Recently used', recent.items.length, 'star')}
@@ -787,7 +810,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
               <div className="compact-controls only-compact">
                 {searchField('search-tablet only-tablet')}
                 <div className="chip-scroll" role="group" aria-label="Collections">
-                  <button className="chip" aria-pressed={collection === 'all'} onClick={() => setCollection('all')}>
+                  <button className="chip" aria-pressed={collection === 'all'} onClick={() => openCollection('icons', 'all')}>
                     All icons · {fmt(total)}
                   </button>
                   {index?.categories.map((c) => (
@@ -795,7 +818,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
                       key={c.id}
                       className="chip"
                       aria-pressed={collection === c.id}
-                      onClick={() => setCollection(c.id)}
+                      onClick={() => openCollection('icons', c.id)}
                     >
                       {c.title}
                     </button>
@@ -809,7 +832,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
                   <p className="only-desktop">
                     {animated
                       ? `${batchNote}${fmt(list.length)} icons with motion. Download as Lottie, .lottie, GIF or animated SVG`
-                      : `${batchNote}${fmt(list.length)} ${list.length === 1 ? 'icon' : 'icons'}${deferredQuery ? ` for “${deferredQuery}”` : ''}, every one in Light, Regular, Bold, Fill and Duotone`}
+                      : `${batchNote}${index || list.length ? `${fmt(list.length)} ${list.length === 1 ? 'icon' : 'icons'}` : 'Icons'}${deferredQuery ? ` for “${deferredQuery}”` : ''}, every one in Light, Regular, Bold, Fill and Duotone`}
                   </p>
                   <p className="only-tablet">{batchNote}{fmt(list.length)} icons · 5 styles each</p>
                   <p className="only-phone result-count">{fmt(list.length)} icons · 5 styles</p>
@@ -948,6 +971,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
           ) : (
             <Illustrations
               s={ill}
+              heading={animatedIlls ? 'Animated illustrations' : undefined}
               query={deferredQuery}
               searchField={searchField('search-tablet only-tablet')}
               openFilters={() => setSheet('filters')}

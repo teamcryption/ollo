@@ -5,14 +5,16 @@
 //   /api/plugin/*              Figma plugin sign-in (worker/plugin.ts)
 //   /api/billing/*             Stripe payments and their webhook (worker/billing.ts)
 //   /, /icons…, /illustrations…  pages with their first screen of data (worker/pages.ts)
+//   /sitemap.xml, /sitemaps/*, /img/*   for search engines (worker/seo.ts)
 //   everything else            static files from ./out (404.html with status 404 when missing)
 import './auth-runtime';
 import { handleAccount } from './account';
 import { handleAssets, type AssetsEnv } from './assets';
 import { authErrorResponse, forRequest, handleAuthRequest } from './auth';
 import { dailyBilling, handleBilling, type BillingEnv } from './billing';
-import { handlePage, isDataPage } from './pages';
+import { handlePage, isDataPage, regularSvg } from './pages';
 import { handlePlugin } from './plugin';
+import { handleSeo, isSeoPath } from './seo';
 
 type Env = AssetsEnv & BillingEnv & { ASSETS: Fetcher };
 
@@ -31,6 +33,7 @@ export default {
       }
     }
     if ((request.method === 'GET' || request.method === 'HEAD') && isDataPage(pathname)) return handlePage(request, env, ctx);
+    if ((request.method === 'GET' || request.method === 'HEAD') && isSeoPath(pathname)) return handleSeo(request, env, ctx, (name) => regularSvg(env, ctx, new URL(request.url).origin, name));
     if (pathname.startsWith('/_next/static/')) return buildFile(request, env);
     return env.ASSETS.fetch(request);
   },

@@ -159,8 +159,10 @@ const rendered = new Map<string, string>(); // `${style}:${name}` -> svg
 /* The first screen of data the Worker put into the page (worker/pages.ts): it paints before any
    API call. Plan-independent only (Regular SVGs, free Stroke templates). */
 type Ssr = {
+  page?: { path: string; title: string };
+  category?: { id: string; title: string };
   summary?: Summary;
-  icons?: { style: IconStyle; items: Omit<IconEntry, 'a' | 'k'>[]; svg: Record<string, string> };
+  icons?: { style: IconStyle; collection?: string; items: Omit<IconEntry, 'a' | 'k'>[]; svg: Record<string, string> };
   illustrations?: Illustration[];
 };
 const SSR: Ssr = (() => {
@@ -173,9 +175,13 @@ const SSR: Ssr = (() => {
 })();
 if (SSR.icons) for (const [n, svg] of Object.entries(SSR.icons.svg)) rendered.set(`${SSR.icons.style}:${n}`, svg);
 let ssrIconList: IconEntry[] | null = null;
-/** The first page of "All icons, Most popular" from the page itself, until the index arrives. */
-export function ssrIcons(): IconEntry[] | null {
-  if (!SSR.icons) return null;
+/** The title the Worker gave this address (worker/pages.ts), if the page was loaded on it. */
+export const ssrTitle = (path: string) => (SSR.page?.path === path ? SSR.page.title : null);
+/** A category's shown name, from the page itself, until the index arrives. */
+export const ssrCategoryTitle = (id: string) => (SSR.category?.id === id ? SSR.category.title : null);
+/** The first page of "All icons" or one category, Most popular, from the page itself, until the index arrives. */
+export function ssrIcons(collection = 'all'): IconEntry[] | null {
+  if (!SSR.icons || (SSR.icons.collection ?? 'all') !== collection) return null;
   return (ssrIconList ??= SSR.icons.items.map((i) => ({ ...i, a: i.mi === undefined ? 0 : 1, k: 0 }) as IconEntry));
 }
 /** The first illustrations (with free Stroke templates) from the page itself, until the list arrives. */

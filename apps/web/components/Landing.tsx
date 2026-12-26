@@ -59,7 +59,7 @@ const PRO_STYLE = new Set<IconStyle>(['fill', 'duotone']);
 export function Landing(p: Props) {
   const a = useAccount();
   const icons = p.summary?.total ?? 78000;
-  const ills = p.illustrations?.length ?? 1000;
+  const ills = p.illustrations?.length ?? 5000;
   const latest = p.summary?.latest ?? 0;
   const latestCount = p.summary?.latestCount ?? 0;
   const allSvgs = useLibraryIcons(SHOW.flatMap((n) => STYLES.map(([s]) => [n, s] as [string, IconStyle])));

@@ -10,7 +10,7 @@ import wasm from '@resvg/resvg-wasm/index_bg.wasm';
 let ready: Promise<void> | null = null;
 export const rasterReady = () => (ready ??= initWasm(wasm as WebAssembly.Module));
 
-function png(svg: string, width: number): Uint8Array {
+export function png(svg: string, width: number): Uint8Array {
   const r = new Resvg(svg, { fitTo: { mode: 'width', value: width }, shapeRendering: 2 });
   const img = r.render();
   const out = img.asPng();
