@@ -308,7 +308,7 @@ const PAGES: Record<LegalView, Doc> = {
             ['Pro, first payment', 'Full refund within 7 days'],
             ['Pro, yearly renewal', 'Full refund within 7 days of the renewal, if you haven’t downloaded paid files since'],
             ['Lifetime', 'Full refund within 7 days'],
-            ['Upgrade from Pro to Lifetime', 'The upgrade amount within 7 days. You go back to Pro.'],
+            ['Upgrade from Pro to Lifetime', 'The upgrade amount within 7 days. You go back to Pro until the year you paid for ends.'],
             ['Free', 'Nothing to pay, so nothing to refund'],
           ]}
         />,

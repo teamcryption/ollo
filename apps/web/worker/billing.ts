@@ -196,6 +196,7 @@ export type Snapshot = {
   /** Subscriptions to end in Stripe: replaced by Lifetime, or fully refunded. */
   end: string[];
 };
+const yearAfter = (unix: number) => new Date(unix * 1000).setUTCFullYear(new Date(unix * 1000).getUTCFullYear() + 1) / 1000;
 const isoDate = (unix: number) => new Date(unix * 1000).toISOString().slice(0, 10);
 
 /** What the customer owns, from what Stripe holds. `charges`: payment id -> its charge (refunded = money fully back). */
@@ -203,6 +204,8 @@ export function snapshotOf(stripeData: { sessions: Obj[]; subscriptions: Obj[]; 
   const { sessions, subscriptions, invoices, refunded } = stripeData;
   const snap: Snapshot = { plan: null, status: null, purchased: null, batchesUntil: null, subscriptionId: null, periodEnd: null, cancelAtPeriodEnd: false, credit: 0, pending: false, invoices: [], open: [], end: [] };
 
+  /** When each Lifetime that was paid back had been bought. */
+  const lifetimesBack: number[] = [];
   // Lifetime: one-time payments. The first one counts.
   for (const s of sessions) {
     if (s.metadata?.app === 'ollo' && s.status === 'open') snap.open.push(s.id);
@@ -215,10 +218,13 @@ export function snapshotOf(stripeData: { sessions: Obj[]; subscriptions: Obj[]; 
     const back = !!payment && refunded.has(payment);
     const created = Number(s.created) || 0;
     if (s.amount_total > 0 && payment) snap.invoices.push({ ref: payment, date: isoDate(created), label: 'Lifetime', cents: s.amount_total, refunded: back });
+    if (back) lifetimesBack.push(created);
     if (back || (snap.purchased && snap.purchased <= isoDate(created))) continue;
     Object.assign(snap, { plan: 'lifetime', status: 'paid', purchased: isoDate(created) });
   }
 
+  /** Pro years that an upgrade cut short, to go back to if that Lifetime was paid back. */
+  let kept: { start: number; until: number; credit: number } | null = null;
   // Pro: the yearly subscription and what was paid for it.
   for (const sub of subscriptions) {
     if (sub.metadata?.app !== 'ollo') continue;
@@ -227,6 +233,7 @@ export function snapshotOf(stripeData: { sessions: Obj[]; subscriptions: Obj[]; 
     const end = Number(item?.current_period_end ?? sub.current_period_end) || null;
     let credit = 0;
     let newestBack: boolean | null = null; // invoices come newest first
+    let newest: { made: number; cents: number } | null = null;
     for (const inv of invoices) {
       if (idOf(inv.parent?.subscription_details?.subscription) !== sub.id || inv.status !== 'paid' || !(inv.amount_paid > 0)) continue;
       const payments: (string | null)[] = (inv.payments?.data ?? []).map((p: Obj) => idOf(p.payment?.payment_intent));
@@ -234,9 +241,17 @@ export function snapshotOf(stripeData: { sessions: Obj[]; subscriptions: Obj[]; 
       const made = Number(inv.created) || 0;
       snap.invoices.push({ ref: inv.id, date: isoDate(made), label: 'Pro, yearly', cents: inv.amount_paid, refunded: back });
       newestBack ??= back;
+      newest ??= { made, cents: inv.amount_paid };
       if (!back && made >= start - DAY) credit += inv.amount_paid;
     }
-    if (!LIVE_STATUSES.includes(sub.status)) continue;
+    if (!LIVE_STATUSES.includes(sub.status)) {
+      // Buying Lifetime ended this subscription. With that money returned, the Pro year still paid for counts again.
+      const from = Number(sub.start_date) || start;
+      const until = newest && !newestBack ? yearAfter(newest.made) : 0;
+      const upgraded = sub.status === 'canceled' && lifetimesBack.some((t) => from <= t && Number(sub.ended_at) >= t);
+      if (newest && upgraded && until > Date.now() / 1000 && until > (kept?.until ?? 0)) kept = { start: from, until, credit: newest.cents };
+      continue;
+    }
     if (newestBack || snap.plan) {
       snap.end.push(sub.id); // money returned, or Lifetime (or another live Pro) already covers it
       continue;
@@ -253,6 +268,9 @@ export function snapshotOf(stripeData: { sessions: Obj[]; subscriptions: Obj[]; 
       credit,
     });
   }
+  // The subscription itself is over in Stripe, so this Pro runs out at the end of its year instead of renewing.
+  if (!snap.plan && kept)
+    Object.assign(snap, { plan: 'pro', status: 'paid', purchased: isoDate(kept.start), batchesUntil: isoDate(kept.until), periodEnd: kept.until, cancelAtPeriodEnd: true, credit: kept.credit });
   return snap;
 }
 

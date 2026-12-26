@@ -92,6 +92,7 @@ class FakeStripe {
       const s = this.subscriptions.find((x) => x.id === r.split('/')[1]);
       if (s.status === 'canceled') return reply({ error: { code: 'resource_missing', message: 'No such subscription' } }, 404);
       s.status = 'canceled';
+      s.ended_at = now();
       return reply(s);
     }
     if (r === 'invoices') return list(mine(this.invoices));
@@ -317,6 +318,58 @@ test('Pro to Lifetime: what was paid for Pro comes off, and the renewal stops', 
   await s.event('customer.subscription.deleted', { customer: session.customer });
   const me = await u.me();
   assert.equal(me.profile.plan, 'lifetime');
+});
+
+test('a refunded upgrade goes back to the Pro year already paid for', async () => {
+  const s = await site();
+  const nextYear = new Date(); nextYear.setUTCFullYear(nextYear.getUTCFullYear() + 1);
+  const u = await s.signUp('back@example.com');
+  await buy(s, u, 'pro');
+  const proCharge = stripe.charges[0];
+  await buy(s, u, 'lifetime');
+  const upgrade = stripe.charges.at(-1);
+  assert.equal(upgrade.amount, 8000);
+  upgrade.refunded = true;
+  await s.event('charge.refunded', upgrade);
+  let me = await u.me();
+  assert.equal(me.profile.plan, 'pro');
+  assert.equal(me.profile.batches_until, nextYear.toISOString().slice(0, 10));
+  assert.deepEqual([me.billing.ending, me.billing.credit, me.billing.renews], [true, 19, me.profile.batches_until]);
+  assert.deepEqual(me.invoices.map((i) => [i.label, i.refunded]).sort(), [['Lifetime', 1], ['Pro, yearly', 0]]);
+  assert.equal((await u.post('/api/billing/checkout', { plan: 'pro' })).status, 409, 'not charged for Pro twice');
+
+  // upgrading again takes the Pro money off again; refunded again, it is still Pro
+  assert.equal((await buy(s, u, 'lifetime')).amount_total, 8000);
+  assert.equal((await u.me()).profile.plan, 'lifetime');
+  const again = stripe.charges.at(-1);
+  again.refunded = true;
+  await s.event('charge.refunded', again);
+  assert.equal((await u.me()).profile.plan, 'pro');
+
+  // the paid year runs out: the daily check ends it
+  stripe.invoices[0].created = now() - 367 * DAY;
+  await s.db.prepare('UPDATE billing_customer SET period_end = ?').bind(now() - 2 * DAY).run();
+  await (await s.mf.getWorker()).scheduled({ cron: '17 4 * * *' });
+  assert.equal((await u.me()).profile.plan, 'free');
+
+  // Pro refunded as well: nothing left
+  stripe.invoices[0].created = now();
+  proCharge.refunded = true;
+  await s.event('charge.refunded', proCharge);
+  assert.equal((await u.me()).profile.plan, 'free');
+
+  // a Pro that ended for another reason does not come back
+  const v = await s.signUp('other@example.com');
+  await buy(s, v, 'lifetime');
+  const life = stripe.charges.at(-1);
+  life.refunded = true;
+  await s.event('charge.refunded', life);
+  stripe.sessions.at(-1).created = now() - 60;
+  await buy(s, v, 'pro');
+  const sub = stripe.subscriptions.at(-1);
+  Object.assign(sub, { status: 'canceled', ended_at: now() });
+  await s.event('customer.subscription.deleted', { customer: sub.customer });
+  assert.equal((await v.me()).profile.plan, 'free');
 });
 
 test('full refunds and lost disputes end the plan; a partial refund does not', async () => {
