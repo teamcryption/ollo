@@ -28,6 +28,7 @@ import { BrandMark, type BrandId } from './BrandMarks';
 import { FigmaMark } from './Account';
 import { LiveIllustration } from './LiveIllustration';
 import { SiteFooter } from './SiteFooter';
+import { SiteNav } from './SiteNav';
 import { Logo } from './Logo';
 import { PricingBlock, type PlanAction } from './Pricing';
 import { copyText } from './shared';
@@ -86,7 +87,6 @@ export function Landing(p: Props) {
   }, []);
   // Phones get the iPhone layout from Figma (156:11302): fewer, stacked sections.
   const phone = usePhone();
-  const [menu, setMenu] = useState(false);
 
   return (
     <div className="landing" ref={root}>
@@ -111,80 +111,16 @@ export function Landing(p: Props) {
       </button>
       </div>
 
-      <nav className="lp-nav" aria-label="Main">
-        <a href="/" className="logo-link" aria-label="ollo home">
-          <Logo />
-        </a>
-        <div className="lp-links only-desktop">
-          {[
-            ['Icons', 'icons'],
-            ['Illustrations', 'illustrations'],
-            ['Figma plugin', '/connect-figma'],
-            ['Pricing', 'pricing'],
-            ['FAQ', 'faq'],
-          ].map(([l, id]) => (
-            <a key={l} className="btn btn-ghost btn-sm" href={id.startsWith('/') ? id : `/#${id}`} onClick={(e) => id.startsWith('/') || (e.preventDefault(), toSection(id))}>
-              <Roll text={l} />
-            </a>
-          ))}
-        </div>
-        {phone ? (
-          <div className="lp-actions">
-            <a className="btn btn-primary btn-sm" href="/icons">
-              Browse
-            </a>
-            <button className="icon-btn" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
-              <UiIcon name={menu ? 'close' : 'menu'} size={20} />
-            </button>
-          </div>
-        ) : (
-        <div className="lp-actions">
-          {a ? (
-            <a className="avatar header-avatar" href="/account" aria-label={`Account: ${a.name}`}>
-              {initials(a.name)}
-            </a>
-          ) : (
-            <a className="btn btn-ghost btn-md only-wide" href="/signin">
-              Sign in
-            </a>
-          )}
-          <a className="btn btn-primary btn-md" href="/icons">
-            <UiIcon name="arrow-up-right" size={18} />
-            <span className="only-wide">
-              <Roll text="Browse library" />
-            </span>
-            <span className="only-phone">Browse</span>
-          </a>
-        </div>
-        )}
-      </nav>
-      {phone && menu && (
-        <div className="lp-menu" role="menu">
-          {[
-            ['Icons', 'icons'],
-            ['Illustrations', 'illustrations'],
-            ['Figma plugin', '/connect-figma'],
-            ['Pricing', 'pricing'],
-            ['FAQ', 'faq'],
-          ].map(([l, id]) => (
-            <a key={id} role="menuitem" href={id.startsWith('/') ? id : `/#${id}`} onClick={(e) => id.startsWith('/') || (e.preventDefault(), setMenu(false), requestAnimationFrame(() => requestAnimationFrame(() => toSection(id))))}>
-              {l}
-              <UiIcon name="chevron-right" size={16} />
-            </a>
-          ))}
-          <div className="lp-menu-foot">
-            {a ? (
-              <a className="btn btn-primary btn-md" href="/account">
-                Account
-              </a>
-            ) : (
-              <a className="btn btn-primary btn-md" href="/signin">
-                Sign in
-              </a>
-            )}
-          </div>
-        </div>
-      )}
+      <SiteNav
+        links={[
+          ['Icons', '/#icons'],
+          ['Illustrations', '/#illustrations'],
+          ['Figma plugin', '/connect-figma'],
+          ['Pricing', '/#pricing'],
+          ['FAQ', '/#faq'],
+        ]}
+        onSection={toSection}
+      />
 
       <Hero icons={icons} ills={ills} onSearch={p.onSearch} phone={phone} />
       <Showcase phone={phone} svgs={allSvgs} theme={p.theme} illustrations={p.illustrations} icons={icons} ills={ills} onToast={p.onToast} />
@@ -230,30 +166,7 @@ export function Landing(p: Props) {
         <FinalCta theme={p.theme} phone={phone} />
       </section>
 
-      {phone ? (
-        <footer className="lp-footer lp-pfooter">
-          <Logo />
-          <p>Hand-drawn icons and isometric illustrations for Figma, code and every screen in between.</p>
-          <div className="lp-pfooter-cols">
-            {[
-              ['PRODUCT', [['Icons', '/icons'], ['Illustrations', '/illustrations'], ['Figma plugin', '/connect-figma'], ['Pricing', '/pricing']]],
-              ['COMPANY', [['About', '/#faq'], ['Contact', '/#faq'], ['Terms', '/terms'], ['Privacy', '/privacy'], ['Refunds', '/refunds'], ['Licence', '/licence']]],
-            ].map(([h, items]) => (
-              <div key={h as string} className="lp-footer-col">
-                <span>{h as string}</span>
-                {(items as string[][]).map(([l, href]) => (
-                  <a key={l} href={href}>
-                    {l}
-                  </a>
-                ))}
-              </div>
-            ))}
-          </div>
-          <span className="lp-pfooter-copy">© {new Date().getFullYear()} ollo. Every asset drawn from scratch.</span>
-        </footer>
-      ) : (
       <SiteFooter />
-      )}
     </div>
   );
 }
@@ -361,7 +274,7 @@ function Hero({ icons, ills, onSearch, phone }: { icons: number; ills: number; o
         </a>
       </div>
       <div className="rv" data-reveal="" style={{ ['--i' as string]: 8 }}>
-        <Ticks items={phone ? ['Light, Regular and Bold free forever', 'Commercial licence · 14-day refund'] : ['Light, Regular and Bold free forever', 'Commercial licence', '14-day refund']} />
+        <Ticks items={phone ? ['Light, Regular and Bold free forever', 'Commercial licence · 7-day refund'] : ['Light, Regular and Bold free forever', 'Commercial licence', '7-day refund']} />
       </div>
     </section>
   );
@@ -895,7 +808,7 @@ const QA: [string, string][] = [
   ['What’s free and what’s Pro?', 'Every icon in Light, Regular and Bold, a set of animated icons and the illustrations marked Free are free forever. Pro adds Fill and Duotone, every animated icon and every illustration. Lifetime is the same as Pro, paid once, with every future batch.'],
   ['How often do new illustrations arrive?', `A new batch of illustrations ships every month. Pro includes ${PRO_BATCHES} batches a year; Lifetime includes every batch, forever.`],
   ['When does the Figma plugin arrive?', 'Soon. You will search inside Figma and click to insert, and each asset becomes a component with its styles as variants. Until then, copy an SVG here and paste it straight into Figma.'],
-  ['Is ollo a subscription? Can I get a refund?', 'Pro renews every year and you can cancel any time. Lifetime is paid once. Everything you’ve downloaded stays yours. Not happy within 14 days and haven’t downloaded any files? We refund in full.'],
+  ['Is ollo a subscription? Can I get a refund?', 'Pro renews every year and you can cancel any time. Lifetime is paid once. Everything you’ve downloaded stays yours. Not happy within 7 days and haven’t downloaded any files? We refund in full.'],
   ['Were these icons drawn from scratch?', 'Yes. Every icon and illustration is drawn by hand on our own grid. Nothing is traced or copied from another library.'],
 ];
 
@@ -1035,7 +948,7 @@ function FinalCta({ theme, phone }: { theme: Theme; phone: boolean }) {
           <Roll text="See pricing" />
         </a>
       </div>
-      {!phone && <Ticks items={['Commercial licence', '14-day refund', 'New illustrations every month']} />}
+      {!phone && <Ticks items={['Commercial licence', '7-day refund', 'New illustrations every month']} />}
     </div>
   );
 }

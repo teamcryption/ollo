@@ -7,11 +7,12 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { LEGAL_TITLE, type LegalView } from '@/lib/views';
 import { LEGAL_INFO as BIZ } from '@/lib/legal-info';
 import { SiteFooter } from './SiteFooter';
+import { SiteNav } from './SiteNav';
 import { UiIcon } from './ui-icons';
 
 export { LEGAL_TITLE, LEGAL_VIEWS, isLegalView, type LegalView } from '@/lib/views';
 
-const UPDATED = '25 December 2026';
+const UPDATED = '26 December 2026';
 const TABS: [LegalView, string][] = [
   ['privacy', 'Privacy'],
   ['refunds', 'Refunds'],
@@ -21,21 +22,22 @@ const TABS: [LegalView, string][] = [
 
 /* ------------------------------------------------------------------ pieces */
 
+// from the design (Figma 424:14877, "In short" cards)
 const ICONS = {
-  eye: 'M4 4L20 20M9.9 5.8A9.6 9.6 0 0 1 12 5.5C17 5.5 20.5 12 20.5 12A16 16 0 0 1 18 15.2M14.2 14.3A3 3 0 0 1 9.8 10M6.3 7.8A16.500 16.500 0 0 0 3.500 12S7 18.500 12 18.500A8.800 8.800 0 0 0 15.600 17.700',
-  down: 'M12 4V15M7.500 11L12 15.500L16.500 11M5 19.500H19',
-  shield: 'M12 3.500L19 6.200V11.500C19 16 16 19.200 12 20.500C8 19.200 5 16 5 11.500V6.200L12 3.500ZM9 12L11.200 14.200L15.200 10',
-  undo: 'M8 5L4.500 8.500L8 12M4.500 8.500H14A5.250 5.250 0 0 1 14 19H9',
-  calendar: 'M7 5.500H17A2.500 2.500 0 0 1 19.500 8V17A2.500 2.500 0 0 1 17 19.500H7A2.500 2.500 0 0 1 4.500 17V8A2.500 2.500 0 0 1 7 5.500ZM8.500 3.500V7M15.500 3.500V7M8 11H16M8 15H11.500',
-  wallet: 'M18 8.500V7A2 2 0 0 0 16 5H6.500A2.500 2.500 0 0 0 4 7.500V17A2.500 2.500 0 0 0 6.500 19.500H17.500A2.500 2.500 0 0 0 20 17V11A2.500 2.500 0 0 0 17.500 8.500H7M16 14H16.500',
-  mail: 'M6.500 5.500H17.500A2.500 2.500 0 0 1 20 8V16A2.500 2.500 0 0 1 17.500 18.500H6.500A2.500 2.500 0 0 1 4 16V8A2.500 2.500 0 0 1 6.500 5.500ZM8 9.500L12 12.500L16 9.500',
-  card: 'M6.500 5.500H17.500A2.500 2.500 0 0 1 20 8V16A2.500 2.500 0 0 1 17.500 18.500H6.500A2.500 2.500 0 0 1 4 16V8A2.500 2.500 0 0 1 6.500 5.500ZM4 10H20M7.500 14.500H10',
-  tag: 'M4.500 11V6A1.500 1.500 0 0 1 6 4.500H11L19 12.500A1.800 1.800 0 0 1 19 15L15 19A1.800 1.800 0 0 1 12.500 19L4.500 11ZM8.500 8.500H8.600',
-  scale: 'M12 4V19.500M8 19.500H16M5 7H19M5 7L2.800 12.500A2.600 2.600 0 0 0 7.200 12.500L5 7ZM19 7L16.800 12.500A2.600 2.600 0 0 0 21.200 12.500L19 7Z',
-  work: 'M6.500 8H17.500A2.500 2.500 0 0 1 20 10.500V16.500A2.500 2.500 0 0 1 17.500 19H6.500A2.500 2.500 0 0 1 4 16.500V10.500A2.500 2.500 0 0 1 6.500 8ZM9 8V6.500A1.500 1.500 0 0 1 10.500 5H13.500A1.500 1.500 0 0 1 15 6.500V8M4 13H20',
-  quote: 'M10 8C7.500 8.500 6 10.500 6 13.500A2 2 0 1 0 8 11.500M18 8C15.500 8.500 14 10.500 14 13.500A2 2 0 1 0 16 11.500',
-  user: 'M12 4.500A3.500 3.500 0 1 1 12 11.500A3.500 3.500 0 1 1 12 4.500ZM5 19.500C5 16.500 8 14.500 12 14.500S19 16.500 19 19.500',
-  lock: 'M7.500 10.500H16.500A2 2 0 0 1 18.500 12.500V17.500A2 2 0 0 1 16.500 19.500H7.500A2 2 0 0 1 5.500 17.500V12.500A2 2 0 0 1 7.500 10.500ZM8.500 10.500V8A3.500 3.500 0 0 1 15.500 8V10.500M12 14V16',
+  eye: 'M14.82 18C13.92 18.33 12.97 18.5 12 18.5C8.4 18.5 5.2 16.2 3 12C3.7 10.66 4.5 9.51 5.39 8.57M9.18 6C10.08 5.67 11.03 5.5 12 5.5C15.6 5.5 18.8 7.8 21 12C20.3 13.34 19.5 14.49 18.61 15.43M9.49 12.67C9.73 13.57 10.44 14.27 11.33 14.51M14.51 11.33C14.27 10.43 13.56 9.73 12.67 9.49M4.5 4.5L19.5 19.5',
+  down: 'M4 15V17.5C4 18.88 5.12 20 6.5 20H11.56M12 4V13.28M9.17 11.17L11.43 13.43C11.53 13.53 11.64 13.61 11.75 13.66M14.8 11.2L14.83 11.17M13 17A4 4 0 1 0 21 17A4 4 0 1 0 13 17ZM15.2 17.1L16.2 18.03C16.4 18.21 16.59 18.2 16.78 18.01L18.8 15.9',
+  shield: 'M12 3.4L18.5 5.8A1 1 0 0 1 19.1 6.7V11.5C19.1 15.8 16.2 19.1 12 20.6C7.8 19.1 4.9 15.8 4.9 11.5V6.7A1 1 0 0 1 5.5 5.8ZM10.3 11.5V10A1.7 1.7 0 0 1 13.7 10V11.5M10.1 11.5H13.9A.9 .9 0 0 1 14.8 12.4V15.1A.9 .9 0 0 1 13.9 16H10.1A.9 .9 0 0 1 9.2 15.1V12.4A.9 .9 0 0 1 10.1 11.5Z',
+  undo: 'M5.5 9H14.5A5 5 0 0 1 14.5 19H9M7.83 6.17L5.57 8.43C5.19 8.81 5.19 9.19 5.57 9.57L7.83 11.83',
+  calendar: 'M7 5.5H17C18.66 5.5 20 6.84 20 8.5V17C20 18.66 18.66 20 17 20H7C5.34 20 4 18.66 4 17V8.5C4 6.84 5.34 5.5 7 5.5ZM8.5 3.5V7M15.5 3.5V7M8 11H16M8 15H11',
+  wallet: 'M5.5 6L14.8 3.4C15.24 3.28 15.72 3.37 16.09 3.64C16.46 3.91 16.69 4.34 16.7 4.8V6M11.12 19H6C4.62 19 3.5 17.88 3.5 16.5V8.5C3.5 7.12 4.62 6 6 6H18C19.38 6 20.5 7.12 20.5 8.5V11.85M13 17A4 4 0 1 0 21 17A4 4 0 1 0 13 17ZM15.2 17.1L16.2 18.03C16.4 18.21 16.59 18.2 16.78 18.01L18.8 15.9',
+  mail: 'M6.5 5.5H17.5C19.16 5.5 20.5 6.84 20.5 8.5V15.5C20.5 17.16 19.16 18.5 17.5 18.5H6.5C4.84 18.5 3.5 17.16 3.5 15.5V8.5C3.5 6.84 4.84 5.5 6.5 5.5ZM7.5 9.5L10.8 11.9C11.5 12.4 12.5 12.4 13.2 11.9L16.5 9.5',
+  card: 'M5.5 5.5H18.5A2.5 2.5 0 0 1 21 8V16A2.5 2.5 0 0 1 18.5 18.5H5.5A2.5 2.5 0 0 1 3 16V8A2.5 2.5 0 0 1 5.5 5.5ZM3.2 9.5H20.8M6.5 15H10',
+  tag: 'M3.5 5.5V10.7C3.51 11.23 3.72 11.73 4.1 12.1L11.9 19.9A2 2 0 0 0 14.7 19.9L19.9 14.7A2 2 0 0 0 19.9 11.9L12.1 4.1C11.73 3.72 11.23 3.51 10.7 3.5H5.5A2 2 0 0 0 3.5 5.5ZM6.7 8A1.3 1.3 0 1 0 9.3 8A1.3 1.3 0 1 0 6.7 8Z',
+  scale: 'M5 7H19M12 7V19.5M8.5 19.5H15.5M3.5 13.5L5.5 7.5L7.5 13.5M3.5 13.5A2 2 0 0 0 7.5 13.5ZM16.5 13.5L18.5 7.5L20.5 13.5M16.5 13.5A2 2 0 0 0 20.5 13.5ZM12 4H12.01',
+  work: 'M11.32 19.5H6C4.62 19.5 3.5 18.38 3.5 17V10C3.5 8.62 4.62 7.5 6 7.5H18C19.38 7.5 20.5 8.62 20.5 10V11.85M9 7.5V6C9 5.17 9.67 4.5 10.5 4.5H13.5C14.33 4.5 15 5.17 15 6V7.5M3.7 12.5H12.66M13 17A4 4 0 1 0 21 17A4 4 0 1 0 13 17ZM15.2 17.1L16.2 18.03C16.4 18.21 16.59 18.2 16.78 18.01L18.8 15.9',
+  quote: 'M5 14.5A2.5 2.5 0 1 0 10 14.5A2.5 2.5 0 1 0 5 14.5C5 11 6.5 8.5 9.5 7.5M13.5 14.5A2.5 2.5 0 1 0 18.5 14.5A2.5 2.5 0 1 0 13.5 14.5C13.5 11 15 8.5 18 7.5',
+  user: 'M13.8 7.6A2.4 2.4 0 1 0 18.6 7.6A2.4 2.4 0 1 0 13.8 7.6ZM17.6 12.8A4.6 4.6 0 0 1 21 17.2M6.2 8.6A3 3 0 1 0 12.2 8.6A3 3 0 1 0 6.2 8.6ZM3.4 19.5A5.8 5.8 0 0 1 15 19.5Z',
+  lock: 'M8.5 10.5V8A3.5 3.5 0 0 1 15.5 8V10.5M8.5 10.5H15.5A3 3 0 0 1 18.5 13.5V17A3 3 0 0 1 15.5 20H8.5A3 3 0 0 1 5.5 17V13.5A3 3 0 0 1 8.5 10.5ZM12 14.5V16',
 };
 
 /** "Write to help@…", or plain "Contact us" until there is an address. */
@@ -54,10 +56,17 @@ const List = ({ items }: { items: ReactNode[] }) => (
     ))}
   </ul>
 );
-function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
+/** `cols`: the design's column widths in %, the last one takes the rest. */
+function Table({ head, rows, cols }: { head: string[]; rows: ReactNode[][]; cols: number[] }) {
   return (
-    <div className="lg-table" tabIndex={0} role="region" aria-label={head.filter(Boolean).join(', ')}>
-      <table style={{ ['--cols' as string]: head.length }}>
+    <div className={`lg-table${head.length === 2 ? ' is-pair' : ''}`} tabIndex={0} role="region" aria-label={head.filter(Boolean).join(', ')}>
+      <table>
+        <colgroup>
+          {cols.map((w, i) => (
+            <col key={i} style={{ width: `${w}%` }} />
+          ))}
+          <col />
+        </colgroup>
         <thead>
           <tr>
             {head.map((h, i) => (
@@ -95,7 +104,7 @@ const PAGES: Record<LegalView, Doc> = {
       ['eye', 'No ads, no tracking', 'We don’t sell your data or use advertising or analytics trackers.'],
       ['down', 'No account for free assets', 'Copy and download free icons and illustrations without signing up.'],
       ['shield', 'Your designs stay yours', 'The Figma plugin never sends us your file or what’s in it.'],
-      ['undo', '14-day refund', 'Don’t like a paid plan? Ask for your money back within 14 days.'],
+      ['undo', '7-day refund', 'Don’t like a paid plan? Ask for your money back within 7 days.'],
     ],
     sections: [
       [
@@ -120,6 +129,7 @@ const PAGES: Record<LegalView, Doc> = {
           </p>
           <Table
             head={['What', 'Details', 'Why we need it']}
+            cols={[22.9, 43.3]}
             rows={[
               ['Account', 'Your name, email and password. The password is stored only in scrambled (hashed) form. If you use Google, we get your name, email and profile picture.', 'To create your account and sign you in'],
               ['Preferences', 'Your role, how you plan to use ollo, and your favourites.', 'To set up your account and save your favourites'],
@@ -157,6 +167,7 @@ const PAGES: Record<LegalView, Doc> = {
           <p>We never sell your data. These companies help us run ollo and only get what they need for that.</p>
           <Table
             head={['Company', 'What it does for ollo']}
+            cols={[33.8]}
             rows={[
               ['Cloudflare', 'Website hosting, database, file storage and security'],
               ['Google', 'Sign-in, if you choose Google, and fonts in the Figma plugin'],
@@ -178,6 +189,7 @@ const PAGES: Record<LegalView, Doc> = {
           </p>
           <Table
             head={['What', 'What it does', 'How long']}
+            cols={[33.8, 37.9]}
             rows={[
               ['Sign-in cookie', 'Keeps you signed in to your account', '30 days'],
               ['Theme', 'Remembers light or dark mode', 'Until you clear your browser'],
@@ -203,9 +215,9 @@ const PAGES: Record<LegalView, Doc> = {
         'Refunds',
         <>
           <div className="lg-callout">
-            <b>Don’t like it? You have 14 days.</b>
+            <b>Don’t like it? You have 7 days.</b>
             <p>
-              If Pro or Lifetime isn’t right for you, ask for a full refund within 14 days of paying, as long as you haven’t downloaded
+              If Pro or Lifetime isn’t right for you, ask for a full refund within 7 days of paying, as long as you haven’t downloaded
               any paid files. You don’t need to give a reason.
             </p>
           </div>
@@ -251,24 +263,24 @@ const PAGES: Record<LegalView, Doc> = {
   },
 
   refunds: {
-    intro: 'If ollo isn’t right for you, ask for your money back within 14 days.',
+    intro: 'If ollo isn’t right for you, ask for your money back within 7 days.',
     short: [
-      ['calendar', '14 days to decide', 'Counted from the day you pay for Pro or Lifetime.'],
+      ['calendar', '7 days to decide', 'Counted from the day you pay for Pro or Lifetime.'],
       ['wallet', 'A full refund', 'You get back everything you paid if you haven’t downloaded paid files.'],
-      ['mail', 'One message is enough', 'Write to us from the email on your ollo account.'],
+      ['mail', BIZ.supportEmail ? 'One email is enough' : 'One message is enough', 'Write to us from the email on your ollo account.'],
       ['card', 'Back to the same place', 'Refunds go to the card or account you paid with.'],
     ],
     sections: [
       [
-        'The 14-day refund',
+        'The 7-day refund',
         <>
           <p>
-            Tried Pro or Lifetime and don’t like it? Ask us within <b>14 days of the day you paid</b> and we’ll refund you in full, as
+            Tried Pro or Lifetime and don’t like it? Ask us within <b>7 days of the day you paid</b> and we’ll refund you in full, as
             long as you haven’t downloaded any paid files. You don’t have to give a reason.
           </p>
           <div className="lg-days">
             <ol aria-hidden="true">
-              {Array.from({ length: 14 }, (_, i) => (
+              {Array.from({ length: 7 }, (_, i) => (
                 <li key={i}>
                   <small>Day</small>
                   {i + 1}
@@ -277,10 +289,10 @@ const PAGES: Record<LegalView, Doc> = {
             </ol>
             <p>
               <span>
-                <b>Days 1 to 14:</b> full refund if you haven’t downloaded paid files
+                <b>Days 1 to 7:</b> full refund if you haven’t downloaded paid files
               </span>
               <span>
-                <b>From day 15:</b> normally no refund
+                <b>From day 8:</b> normally no refund
               </span>
             </p>
           </div>
@@ -291,11 +303,12 @@ const PAGES: Record<LegalView, Doc> = {
         <Table
           key="t"
           head={['Payment', 'Your refund']}
+            cols={[36]}
           rows={[
-            ['Pro, first payment', 'Full refund within 14 days'],
-            ['Pro, yearly renewal', 'Full refund within 14 days of the renewal, if you haven’t downloaded paid files since'],
-            ['Lifetime', 'Full refund within 14 days'],
-            ['Upgrade from Pro to Lifetime', 'The upgrade amount within 14 days. You go back to Pro.'],
+            ['Pro, first payment', 'Full refund within 7 days'],
+            ['Pro, yearly renewal', 'Full refund within 7 days of the renewal, if you haven’t downloaded paid files since'],
+            ['Lifetime', 'Full refund within 7 days'],
+            ['Upgrade from Pro to Lifetime', 'The upgrade amount within 7 days. You go back to Pro.'],
             ['Free', 'Nothing to pay, so nothing to refund'],
           ]}
         />,
@@ -330,24 +343,36 @@ const PAGES: Record<LegalView, Doc> = {
         />,
       ],
       [
-        'After 14 days',
+        'After 7 days',
         <>
-          <p>Payments can’t normally be refunded after 14 days. We’ll still help if:</p>
+          <p>Payments can’t normally be refunded after 7 days. We’ll still help if:</p>
           <List items={['you were charged twice or by mistake', 'a paid feature doesn’t work and we can’t fix it', 'the law in your country gives you more time']} />
           <p>You can cancel a yearly Pro plan at any time. It stays active until the end of the year you paid for and won’t renew.</p>
         </>,
       ],
       ['Fair use', <p key="p">The refund is there in case ollo turns out not to be right for you. We may refuse one if someone keeps buying and refunding.</p>],
-      ['Your legal rights', <p key="p">Some countries, such as those in the EU and the UK, give you extra rights when you cancel an online purchase. This policy adds to those rights and never replaces them.</p>],
+      [
+        'Your legal rights',
+        <>
+          <p>This policy adds to the rights the law gives you and never replaces them.</p>
+          <List
+            items={[
+              <><b>Australia:</b> what you buy from us comes with guarantees that can’t be excluded under the Australian Consumer Law. If there’s a major problem with it, you can cancel and get a refund, even after 7 days.</>,
+              <><b>EU and UK:</b> you usually have 14 days to cancel an online purchase, as long as you haven’t started downloading.</>,
+              <><b>Elsewhere:</b> if the law where you live gives you more, you get that.</>,
+            ]}
+          />
+        </>,
+      ],
     ],
   },
 
   terms: {
     intro: 'The rules for using the ollo website, Figma plugin and assets.',
     short: [
-      ['user', 'Free needs no account', 'You sign up only for a paid plan or to connect the Figma plugin.'],
+      ['down', 'Free needs no account', 'You sign up only for a paid plan or to connect the Figma plugin.'],
       ['tag', 'Clear pricing', 'Pro is billed yearly. Lifetime is paid once.'],
-      ['undo', '14-day refund', 'Don’t like it? Ask for your money back within 14 days.'],
+      ['undo', '7-day refund', 'Don’t like it? Ask for your money back within 7 days.'],
       ['scale', 'Fair use', 'Use the assets in your work. Don’t resell or bulk-copy the library.'],
     ],
     sections: [
@@ -369,6 +394,7 @@ const PAGES: Record<LegalView, Doc> = {
         <>
           <Table
             head={['Plan', 'How you pay', 'What to know']}
+            cols={[20.7, 36.8]}
             rows={[
               ['Free', 'Nothing', 'Use free assets with a credit to ollo'],
               ['Pro', 'Once a year', 'Renews every year until you cancel'],
@@ -385,7 +411,7 @@ const PAGES: Record<LegalView, Doc> = {
         'Cancelling and refunds',
         <p key="p">
           You can cancel Pro at any time and it stays active until the end of the year you paid for. If you don’t like a paid plan, ask
-          for a full refund within 14 days of paying, as long as you haven’t downloaded any paid files. See the{' '}
+          for a full refund within 7 days of paying, as long as you haven’t downloaded any paid files. See the{' '}
           <a href="/refunds">Refund Policy</a>.
         </p>,
       ],
@@ -435,6 +461,7 @@ const PAGES: Record<LegalView, Doc> = {
         <Table
           key="t"
           head={['', 'Free', 'Pro', 'Lifetime']}
+            cols={[27, 24, 24]}
           rows={[
             ['Personal and commercial projects', 'Yes', 'Yes', 'Yes'],
             ['Client work', 'Yes', 'Yes', 'Yes'],
@@ -454,7 +481,7 @@ const PAGES: Record<LegalView, Doc> = {
             <ul>
               {['Use the assets in websites, apps, products, marketing and print', 'Change the colour, size, stroke or shape', 'Hand finished work to your clients', 'Use them in as many projects as you like'].map((t) => (
                 <li key={t}>
-                  <UiIcon name="check" size={18} />
+                  <UiIcon name="check" size={20} />
                   {t}
                 </li>
               ))}
@@ -465,7 +492,7 @@ const PAGES: Record<LegalView, Doc> = {
             <ul>
               {['Sell, share or give away the assets on their own or as a pack, kit or font', 'Upload them to other icon, stock or asset sites', 'Use them as your logo or trademark', 'Use them to train AI models', 'Claim you made them'].map((t) => (
                 <li key={t}>
-                  <UiIcon name="close" size={18} />
+                  <UiIcon name="close" size={20} />
                   {t}
                 </li>
               ))}
@@ -494,9 +521,11 @@ const PAGES: Record<LegalView, Doc> = {
 export function LegalPage({ view }: { view: LegalView }) {
   const p = PAGES[view];
   const [at, setAt] = useState(0);
+  const [toc, setToc] = useState(false); // small screens: "On this page" is a drop-down
   // the section being read, for "On this page"
   useEffect(() => {
     setAt(0);
+    setToc(false);
     const find = () => {
       const all = [...document.querySelectorAll<HTMLElement>('.lg-section')];
       const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
@@ -508,6 +537,15 @@ export function LegalPage({ view }: { view: LegalView }) {
   }, [view]);
   return (
     <>
+      <SiteNav
+        links={[
+          ['Icons', '/icons'],
+          ['Illustrations', '/illustrations'],
+          ['Figma plugin', '/connect-figma'],
+          ['Docs', '/#anywhere'],
+          ['Pricing', '/pricing'],
+        ]}
+      />
       <main className="lg" id="main">
         <div className="lg-hero">
           <div className="lg-intro">
@@ -541,10 +579,14 @@ export function LegalPage({ view }: { view: LegalView }) {
           </section>
         </div>
         <div className="lg-body">
-          <nav className="lg-toc" aria-label="On this page">
+          <nav className="lg-toc" aria-label="On this page" data-open={toc || undefined}>
             <span>On this page</span>
+            <button type="button" aria-expanded={toc} onClick={() => setToc((o) => !o)}>
+              On this page
+              <UiIcon name="chevron-down" size={20} />
+            </button>
             {p.sections.map(([h], i) => (
-              <a key={h} href={`#s${i + 1}`} aria-current={i === at ? 'true' : undefined}>
+              <a key={h} href={`#s${i + 1}`} onClick={() => setToc(false)} aria-current={i === at ? 'true' : undefined}>
                 {i + 1}. {h}
               </a>
             ))}

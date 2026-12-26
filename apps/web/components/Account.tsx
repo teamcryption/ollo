@@ -918,7 +918,7 @@ function SetupPlan() {
         <PriceCards actions={actions} />
       </div>
       <ul className="trust-row" role="list">
-        {['14-day refund if you haven’t downloaded Pro files', open ? 'Secure checkout with Stripe' : 'Checkout opens soon: you’ll hear first'].map((t) => (
+        {['7-day refund if you haven’t downloaded Pro files', open ? 'Secure checkout with Stripe' : 'Checkout opens soon: you’ll hear first'].map((t) => (
           <li key={t}>
             <UiIcon name="check" size={16} strokeWidth={2} />
             {t}

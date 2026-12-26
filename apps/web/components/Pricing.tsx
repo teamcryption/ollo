@@ -231,7 +231,7 @@ export function TrustRow() {
   const open = useCheckoutOpen() !== false;
   return (
   <ul className="trust-row" role="list">
-    {['Commercial licence on every paid plan', open ? 'Secure checkout with Stripe' : 'Checkout opens soon · join the waitlist today', '14-day refund if you haven’t downloaded any files'].map((t) => (
+    {['Commercial licence on every paid plan', open ? 'Secure checkout with Stripe' : 'Checkout opens soon · join the waitlist today', '7-day refund if you haven’t downloaded any files'].map((t) => (
       <li key={t}>
         <UiIcon name="check" size={16} strokeWidth={2} />
         {t}

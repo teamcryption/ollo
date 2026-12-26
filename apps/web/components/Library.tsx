@@ -665,7 +665,7 @@ export function Library({ initial = '/' }: { initial?: string }) {
           onSearch={(q, m) => navigate(`${m === 'illustrations' ? '/illustrations' : m === 'animated' ? '/icons/animated' : '/icons'}${q ? `?q=${encodeURIComponent(q)}` : ''}`)}
         />
       )}
-      {view !== 'home' && (!isAccountView(view) || view === 'account') && (
+      {view !== 'home' && !isLegalView(view) && (!isAccountView(view) || view === 'account') && (
       <header className="header">
         <div className="header-left">
           <a href="/" className="logo-link" aria-label="ollo home">
