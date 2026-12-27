@@ -417,7 +417,7 @@ button.lp-tile:hover { background: var(--color-bg-muted); border-color: var(--co
 .lp-social { display: inline-flex; gap: 8px; }
 .lp-social span { display: inline-flex; width: 16px; height: 16px; }
 .lp-social svg { width: 16px; height: 16px; }
-.lp-ill-tag { padding: 0 8px; height: 22px; display: inline-flex; align-items: center; border-radius: var(--radius-full); background: var(--color-bg-inverse, #141416); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .3px; z-index: 1; }
+.lp-ill-tag { padding: 0 8px; height: 22px; display: inline-flex; align-items: center; border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse); font-size: 11px; font-weight: 600; letter-spacing: .3px; z-index: 1; }
 .lp-code-copy { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: var(--radius-xs); color: var(--color-text-tertiary); }
 .lp-code-copy:hover { color: var(--color-text-primary); background: var(--color-bg-muted); }
 .lp-faq .lp-copy { justify-content: space-between; align-self: stretch; }

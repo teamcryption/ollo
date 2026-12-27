@@ -6,11 +6,23 @@ import { accountApi, useUserId } from './account';
 
 export type Theme = 'light' | 'dark';
 
-/** Theme lives on <html data-theme>; the inline script in layout.tsx sets it before paint. */
+const deviceTheme = (): Theme => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+/** Theme lives on <html data-theme>; the inline script in layout.tsx sets it before paint. It follows the
+ *  device, also while the page is open. The button's choice holds until the device's setting changes. */
 export function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>('light');
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    if (IN_FIGMA) return; // Figma's own theme decides there (lib/figma.ts)
+    const m = window.matchMedia('(prefers-color-scheme: dark)');
+    const follow = () => {
+      const next = deviceTheme();
+      document.documentElement.dataset.theme = next;
+      setTheme(next);
+    };
+    m.addEventListener('change', follow);
+    return () => m.removeEventListener('change', follow);
   }, []);
   const toggle = useCallback(() => {
     setTheme((t) => {
@@ -18,6 +30,7 @@ export function useTheme(): [Theme, () => void] {
       document.documentElement.dataset.theme = next;
       try {
         localStorage.setItem('ollo-theme', next);
+        localStorage.setItem('ollo-theme-device', deviceTheme());
       } catch {}
       return next;
     });

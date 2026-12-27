@@ -20,6 +20,7 @@ type Actions = {
 };
 type Element = { mount(el: HTMLElement): void; destroy(): void; on(e: 'ready' | 'loaderror', f: () => void): void };
 type CheckoutSdk = {
+  changeAppearance?(o: object): void;
   createPaymentElement(o?: object): Element;
   on(e: 'change', f: (s: PayView) => void): void;
   loadActions(): Promise<{ type: 'success'; actions: Actions } | { type: 'error'; error: { message?: string } }>;
@@ -127,6 +128,7 @@ export function usePayForm(enabled: boolean, plan: PaidPlan): PayForm {
     if (!enabled) return;
     let live = true;
     let element: Element | null = null;
+    let recolour: MutationObserver | null = null;
     actions.current = null;
     setState('loading');
     setProblem(null);
@@ -154,6 +156,9 @@ export function usePayForm(enabled: boolean, plan: PaidPlan): PayForm {
           },
         });
         checkout.on('change', (s) => live && setView(s));
+        // light and dark can switch while the form is open (useTheme in lib/hooks.ts)
+        recolour = new MutationObserver(() => host.current && checkout.changeAppearance?.(look(host.current)));
+        recolour.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
         element = checkout.createPaymentElement({ layout: 'tabs' });
         element.on('ready', () => live && setState('ready'));
         element.on('loaderror', () => fail('The payment form didn’t load. Try again.'));
@@ -171,6 +176,7 @@ export function usePayForm(enabled: boolean, plan: PaidPlan): PayForm {
       live = false;
       clearTimeout(timer);
       actions.current = null;
+      recolour?.disconnect();
       element?.destroy();
     };
   }, [enabled, plan, attempt]);

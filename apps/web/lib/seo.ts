@@ -6,7 +6,7 @@ export type Meta = { title: string; description: string };
 
 export const META = {
   home: {
-    title: 'ollo: icon library with animated icons & illustrations',
+    title: 'ollo: A unified animated icons and illustrations library',
     description:
       'An icon library with 78,000+ icons in five styles and 5,000+ isometric illustrations, still or animated. Copy the SVG, or download PNG and Lottie. Start free.',
   },

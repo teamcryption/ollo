@@ -50,6 +50,8 @@ ul[role='list'] { list-style: none; margin: 0; padding: 0; }
 .btn-ghost { color: var(--color-text-primary); }
 .btn-ghost:hover { background: var(--color-bg-hover); }
 .btn:disabled { background: var(--color-bg-muted); color: var(--color-text-disabled); cursor: default; }
+/* in dark, the disabled text colour is the same as this background */
+:root[data-theme='dark'] .btn:disabled { color: var(--color-text-tertiary); }
 
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
